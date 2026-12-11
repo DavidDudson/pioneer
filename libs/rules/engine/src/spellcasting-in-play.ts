@@ -1,6 +1,8 @@
 import { Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import {
+  FOCUS_POOL_MAX,
+  FocusPoints,
   RuleElementKey,
   SLOT_COUNT_MAX,
   SlotCount,
@@ -56,6 +58,8 @@ interface EntrySignatures {
  * for any other entry (ADR-0050). */
 interface EntryFocusSpells {
   readonly focusSpells: ReadonlyArray<ContentId>;
+  /** The Focus Points the `FocusPool` elements in play add to the pool beyond its spells, at most 3; none for another entry. */
+  readonly focusPool: FocusPoints;
 }
 
 /** The spells the `RepertoireSpells` elements in play give a spontaneous entry, each once; none for another (ADR-0062). */
@@ -237,6 +241,13 @@ function gather(gathered: Gathered, rule: RuleInPlay, facts: PredicateFacts): vo
   gatherSpells(gathered, element);
 }
 
+/** The Focus Points the `FocusPool` elements in play add to a focus entry's pool, at most 3; none for any other entry. */
+function pointsAdded(gathered: ReadonlyMap<Slug, number>, entry: EntryInPlay): FocusPoints {
+  const added = entry.preparation === SpellPreparation.Focus ? (gathered.get(entry.slug) ?? 0) : 0;
+
+  return FocusPoints.parse(Math.min(added, FOCUS_POOL_MAX));
+}
+
 /**
  * The spellcasting entries the `SpellcastingEntry` elements in play give (ADR-0040): one per slug, from the first
  * element with that slug whose predicate holds, in slug order. One that depends on the situation gives none on the
@@ -255,6 +266,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
     deitySpells: new Set(),
     signatures: new Set(),
     focusSpells: new Map(),
+    focusPool: new Map(),
     innateSpells: new Map(),
     grantedSpells: new Map(),
     repertoireCounts: new Map(),
@@ -272,6 +284,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
     deitySpells,
     signatures,
     focusSpells,
+    focusPool,
     innateSpells,
     grantedSpells,
     repertoireCounts,
@@ -288,6 +301,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
         deitySpells: deitySpells.has(entry.slug),
         signatures: spontaneous && signatures.has(entry.slug),
         focusSpells: focus,
+        focusPool: pointsAdded(focusPool, entry),
         innateSpells: entry.preparation === SpellPreparation.Innate ? (innateSpells.get(entry.slug) ?? []) : [],
         grantedSpells: spontaneous ? (grantedSpells.get(entry.slug) ?? []) : [],
         repertoireCounts: spontaneous ? (repertoireCounts.get(entry.slug) ?? []) : [],

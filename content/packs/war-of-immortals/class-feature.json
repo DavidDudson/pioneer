@@ -1441,6 +1441,13 @@
             "predicate": ["feature:witness-to-ancient-battles"]
           }
         ]
+      },
+      {
+        "key": "SpellcastingEntry",
+        "slug": "animist-focus",
+        "tradition": "divine",
+        "attribute": "wis",
+        "preparation": "focus"
       }
     ],
     "externalIds": {
@@ -2855,6 +2862,12 @@
             "spell": "0c07289f-ca48-58ac-a9e3-3ff2cc46c5f1"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["99db87e7-176c-5890-aef3-e317338ca39d"],
+        "predicate": ["apparition-primary:crafter-in-the-vault"]
       }
     ],
     "externalIds": {
@@ -3304,6 +3317,12 @@
             "spell": "302117bc-c48c-50a8-a5e0-ce4093296cee"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["c283c239-c8a7-59ad-bc26-993217a1ec89"],
+        "predicate": ["apparition-primary:custodian-of-groves-and-gardens"]
       }
     ],
     "externalIds": {
@@ -4291,6 +4310,12 @@
             "spell": "fb2cc36e-8e1c-5149-a202-43938814f46a"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["6d80a508-7979-576d-9118-1e373c7ff640"],
+        "predicate": ["apparition-primary:echo-of-lost-moments"]
       }
     ],
     "externalIds": {
@@ -4811,6 +4836,11 @@
         "item": {
           "choice": "apparition-fourth"
         }
+      },
+      {
+        "key": "FocusPool",
+        "entry": "animist-focus",
+        "value": 1
       }
     ],
     "externalIds": {
@@ -6137,6 +6167,12 @@
             "spell": "e551a4eb-8b73-5a89-979e-a15f470a28ce"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["b1fbcc1b-7d1c-576c-976c-d2c9f4e2fcc1"],
+        "predicate": ["apparition-primary:impostor-in-hidden-places"]
       }
     ],
     "externalIds": {
@@ -6651,6 +6687,12 @@
             "spell": "c59f4c18-32ac-5cd1-b3d2-7215c3e00868"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["6d3d1548-42ce-5932-ac9b-deb80c87b27f"],
+        "predicate": ["apparition-primary:lurker-in-devouring-dark"]
       }
     ],
     "externalIds": {
@@ -7461,6 +7503,12 @@
             "spell": "3997d8f7-14a9-5f54-869a-920fa859cd44"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["cee91e2e-ed61-57c0-a480-778ad0e1bd5c"],
+        "predicate": ["apparition-primary:monarch-of-the-fey-courts"]
       }
     ],
     "externalIds": {
@@ -8931,6 +8979,12 @@
             "spell": "c23eeb10-88b1-58d0-9b0e-326d9538d589"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["3e339fc6-d601-5dcd-b9d5-27ae7c37c74a"],
+        "predicate": ["apparition-primary:reveler-in-lost-glee"]
       }
     ],
     "externalIds": {
@@ -10402,6 +10456,12 @@
             "spell": "05d5f598-dca0-5144-b846-56f387c85245"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["479b6228-a2a1-521f-af0f-6084758fa4e4"],
+        "predicate": ["apparition-primary:stalker-in-darkened-boughs"]
       }
     ],
     "externalIds": {
@@ -11014,6 +11074,12 @@
             "spell": "6096b768-43d9-56ca-a7f1-8317781601df"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["0ccc6af4-f317-528c-8aee-53a4e5d27537"],
+        "predicate": ["apparition-primary:steward-of-stone-and-fire"]
       }
     ],
     "externalIds": {
@@ -11727,6 +11793,11 @@
         "item": {
           "choice": "apparition-third"
         }
+      },
+      {
+        "key": "FocusPool",
+        "entry": "animist-focus",
+        "value": 1
       }
     ],
     "externalIds": {
@@ -12722,6 +12793,12 @@
             "spell": "05d5f598-dca0-5144-b846-56f387c85245"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["7a7c25c1-1627-58e5-9db6-0657fcebbd3e"],
+        "predicate": ["apparition-primary:vanguard-of-roaring-waters"]
       }
     ],
     "externalIds": {
@@ -13829,6 +13906,12 @@
             "spell": "95c17b7c-b6ab-509f-97ac-64002004ca80"
           }
         ]
+      },
+      {
+        "key": "FocusSpells",
+        "entry": "animist-focus",
+        "spells": ["84fc8ce9-c6e4-55c2-a3c2-154e0da2784b"],
+        "predicate": ["apparition-primary:witness-to-ancient-battles"]
       }
     ],
     "externalIds": {

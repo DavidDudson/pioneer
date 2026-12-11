@@ -295,3 +295,39 @@ describe('characterFocus: the focus pool', () => {
     expect(poolOf('unloaded')).toBe(0);
   });
 });
+
+/** An animist-shaped class: its vessel spell, and a Focus Point apart from any spell from 7th level. */
+const vessels = new ContentPackBuilder().withId('vessels');
+
+vessels
+  .withSpell('traveling-workshop', { rank: 1, traditions: [], traits: ['animist', 'focus'] })
+  .withClassFeature('attunement', {
+    rules: [
+      focusEntry('animist-focus'),
+      knows('animist-focus', [vessels.idOf(ContentKind.Spell, 'traveling-workshop')]),
+      { key: 'FocusPool', entry: 'animist-focus', value: 1, predicate: [{ gte: ['self:level', 7] }] },
+      { key: 'FocusPool', entry: 'animist-focus', value: 3, predicate: [{ gte: ['self:level', 15] }] },
+    ],
+  })
+  .withClass('animist', ['wis'], {
+    rules: [{ key: 'GrantItem', item: vessels.idOf(ContentKind.ClassFeature, 'attunement') }],
+  });
+
+const vesselRegistry = new ContentRegistry();
+
+vesselRegistry.register(vessels.build());
+
+/** The focus pool of an animist of `level`. */
+function vesselPool(level: number): number {
+  const animist = vessels.idOf(ContentKind.Class, 'animist');
+  const builder = new CharacterBuilder().atLevel(level).picking('class', animist);
+  const { pool } = focusOf(builder, contentOf(vesselRegistry), vesselRegistry);
+
+  return Number(pool);
+}
+
+describe('characterFocus: points a focus pool element adds', () => {
+  test('add to the points the focus spells give, and never take the pool past 3', () => {
+    expect([1, 7, 15].map((level) => vesselPool(level))).toEqual([1, 2, 3]);
+  });
+});

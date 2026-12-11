@@ -57,10 +57,10 @@ function entriesOf(slots: ReadonlyArray<PreparedSlot>): Array<Entry> {
   });
 }
 
-/** Where one listed spell went: a slot, or the reason it found none. */
+/** Where one listed spell went: a slot, a granted slot that already holds it, or the reason it found none. */
 type Placed = { readonly slot: PreparedSlot } | { readonly held: true } | { readonly reason: SpellGapReason };
 
-/** Where one listed spell goes: the first open slot of its rank that offers it, else why none did. */
+/** Where one listed spell goes: a granted slot already holding it, else the first open slot of its rank that offers it, else why none did. */
 function placeOne(entry: Entry, { rank, id }: Listed, used: ReadonlySet<SlotKey>): Placed {
   const { slots, granted } = entry;
 

@@ -340,10 +340,10 @@ not enforced yet. Schema version 28.
 
 A focus entry has the focus spells its `FocusSpells` elements name
 ([ADR-0050](../adr/0050-focus-spells-are-rule-elements.md)), cast heightened to half the level rounded up, focus
-cantrips too. The focus pool holds one Focus Point per focus spell that isn't a cantrip, at most 3, worked out from
-the spells (`characterFocus`) for the play state's focus points (#345). A choice that grants them (a domain, a warden
-spell) is a listed `ChoiceSet`, picked in Choices. The sheet lists focus spells under Spellcasting, by entry, with the
-pool and the rank they are cast at.
+cantrips too. The focus pool holds one Focus Point per focus spell that isn't a cantrip, plus those a `FocusPool`
+element adds, at most 3, worked out from them (`characterFocus`) for the play state's focus points (#345). A choice
+that grants them (a domain, a warden spell) is a listed `ChoiceSet`, picked in Choices. The sheet lists focus spells
+under Spellcasting, by entry, with the pool and the rank they are cast at.
 
 An innate entry has the innate spells its `InnateSpells` elements name
 ([ADR-0067](../adr/0067-innate-spells-are-a-rule-element.md)), each at the rank it is cast at and a cantrip at half the level

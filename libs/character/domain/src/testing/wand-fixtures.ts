@@ -1,6 +1,15 @@
 import { DieFace } from '@pioneer/rules/dice';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Attribute, HitPoints, Origin, SlotCount, Slug, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import {
+  Attribute,
+  FocusPoints,
+  HitPoints,
+  Origin,
+  SlotCount,
+  Slug,
+  SpellPreparation,
+  SpellRank,
+} from '@pioneer/rules/sdk';
 import type { MagicTradition } from '@pioneer/rules/sdk';
 
 import { wandMaxima } from '../counted-resources';
@@ -62,6 +71,7 @@ export function casterEntry({ slug, tradition, attribute, preparation, ranks }: 
     pools: [],
     signatures: false,
     focusSpells: [],
+    focusPool: FocusPoints.parse(0),
     innateSpells: [],
     grantedSpells: [],
     repertoireCounts: [],

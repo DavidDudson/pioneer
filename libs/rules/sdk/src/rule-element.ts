@@ -43,6 +43,7 @@ import { SenseElement } from './rule-element-sense';
 import { SpecialStatisticElement } from './rule-element-special-statistic';
 import {
   DeitySpellsElement,
+  FocusPoolElement,
   FocusSpellsElement,
   InnateSpellsElement,
   PoolSpellsElement,
@@ -83,6 +84,7 @@ const Element = z.discriminatedUnion('key', [
   DeitySpellsElement,
   SignatureSpellsElement,
   FocusSpellsElement,
+  FocusPoolElement,
   RepertoireCountElement,
   RepertoireDeitySpellsElement,
   InnateSpellsElement,

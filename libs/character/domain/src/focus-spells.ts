@@ -18,7 +18,7 @@ export interface CharacterFocus {
   readonly entries: ReadonlyArray<FocusEntrySpells>;
   /** The rank every focus spell, focus cantrips included, is cast at: half the level, rounded up (Player Core). */
   readonly rank: SpellRank;
-  /** The most Focus Points the pool holds: one per focus spell that isn't a cantrip, at most 3 (Player Core). */
+  /** The most Focus Points the pool holds: one per focus spell that isn't a cantrip, and the points a `FocusPool` element adds, at most 3 (Player Core). */
   readonly pool: FocusPoints;
 }
 
@@ -45,9 +45,11 @@ export function characterFocus(
     focusEntries.flatMap(({ spells }) => spells.filter((spell) => !spell.cantrip).map((spell) => spell.id)),
   );
 
+  const added = focusEntries.reduce((total, { entry }) => total + entry.focusPool, 0);
+
   return {
     entries: focusEntries,
     rank: cantripRank(level),
-    pool: FocusPoints.parse(Math.min(pointsFrom.size, FOCUS_POOL_MAX)),
+    pool: FocusPoints.parse(Math.min(pointsFrom.size + added, FOCUS_POOL_MAX)),
   };
 }

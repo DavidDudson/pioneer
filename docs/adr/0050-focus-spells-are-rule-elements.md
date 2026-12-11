@@ -51,7 +51,8 @@ Alternatives:
 ## Consequences
 
 - Later books and homebrew add focus spells the same way; a feature that adds a Focus Point without a spell (a later
-  book's) would need its own element.
+  book's) needs its own element: `FocusPool { entry, value }` adds points to a focus entry's pool, which an animist's
+  Third and Fourth Apparition use (ADR-0092).
 - Player Core's archetype feats do: Counter Perform teaches Counter Performance, Order Spell the initial order spell of
   the order Druid Dedication picked (`feat:druid-dedication:<order>`), and Arcane School Spell the initial school spell
   of the school Wizard Dedication picked (`feat:wizard-dedication:<school>`). Each gives the focus entry of its class's
