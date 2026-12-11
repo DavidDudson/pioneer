@@ -1,7 +1,8 @@
 import { characterFocus, characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { CharacterDocument, CharacterFocus, SlotContent } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ContentId, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import { ContentId, isRollOptionStatement, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import type { Predicate } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 
 import { openPicks, picking } from './choice-search';
@@ -91,6 +92,35 @@ function homeOf(tradition: string, attribute: string): string {
 /** What names a focus spell with the tradition and attribute of the entry that has it. */
 function keyOf(tradition: string, attribute: string, id: ContentId): string {
   return `${tradition}|${attribute}|${id}`;
+}
+
+/** The choice flag of the primary apparition: an animist casts the vessel spell of that one only (ADR-0092). */
+const PRIMARY_APPARITION = 'apparition-primary';
+
+/** Whether every way `statements` holds needs a roll option of the primary apparition: a bare option, or one inside an `and`. */
+function needsPrimary(statements: Predicate): boolean {
+  return statements.some((statement) => {
+    if (isRollOptionStatement(statement)) {
+      return statement.startsWith(`${PRIMARY_APPARITION}:`);
+    }
+
+    return 'and' in statement && needsPrimary(statement.and);
+  });
+}
+
+/**
+ * The focus spells the character's features name for the primary apparition alone. Pathbuilder lists the vessel spell of
+ * every attuned apparition, but only the primary's can be cast (War of Immortals, Apparition Attunement), so the others
+ * are expected to be missing and are no gap.
+ */
+function primaryOnly(document: CharacterDocument, content: SpellPlacementContent): Set<ContentId> {
+  return new Set(
+    characterGrants(document, content.slots).items.flatMap(({ entry }) =>
+      entry.rules.flatMap((rule) =>
+        rule.key === RuleElementKey.FocusSpells && needsPrimary(rule.predicate ?? []) ? rule.spells : [],
+      ),
+    ),
+  );
 }
 
 /** The focus spells the character has, by `keyOf`. */
@@ -211,9 +241,10 @@ function lacking(
   const have = held(document, content);
   const { rank, entries } = documentFocus(document, content.slots);
   const homes = new Set(entries.map(({ entry }) => homeOf(entry.tradition, entry.attribute)));
+  const expected = primaryOnly(document, content);
 
   return wanted.flatMap((spell): Array<SpellGap> =>
-    have.has(spell.key)
+    have.has(spell.key) || (expected.has(spell.id) && homes.has(homeOf(spell.tradition, spell.attribute)))
       ? []
       : [
           {
@@ -232,8 +263,9 @@ function lacking(
  * Pathbuilder's focus spells and focus cantrips on the character (ADR-0050). They come from the features that grant them,
  * so nothing is placed in a slot; what can be set is a feature's own choice (a mystery, a devotion spell, a domain),
  * picked as the option that gives the spell. A listed spell no choice gives is a gap: the character has no focus entry of
- * its tradition and attribute (`no-entry`), or the entry does not have it (`not-granted`). A cantrip is listed as one, any
- * other focus spell at the rank every focus spell is cast at.
+ * its tradition and attribute (`no-entry`), or the entry does not have it (`not-granted`), except the vessel spell of an
+ * apparition that is not the primary, which cannot be cast. A cantrip is listed as one, any other focus spell at the rank
+ * every focus spell is cast at.
  */
 export function placeFocus(
   document: CharacterDocument,
