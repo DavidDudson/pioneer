@@ -85,9 +85,10 @@ function assertFinishAllowed(character: Character, patch: CraftingPatch, limits:
 
 /**
  * Refuses a crafting edit the character can't make: a second project, an item the book has no formula for, one no
- * loaded pack has or that has no price, one above the character's level, one that needs a higher rank in Crafting than the character reports, no project to work on, finishing before the
- * four days of setup, a finish the coins don't cover and an item with no room in the inventory. Whether the coins cover
- * the materials is checked with the cost (`editInputs`).
+ * loaded pack has or that has no price, one above the character's level, one that needs a higher rank in Crafting than
+ * the character reports, no project to work on, finishing before the four days of setup, a finish the coins don't cover
+ * and an item with no room in the inventory. Whether the coins cover the materials is checked with the cost
+ * (`editInputs`).
  */
 export function assertCraftingAllowed(
   character: Character,

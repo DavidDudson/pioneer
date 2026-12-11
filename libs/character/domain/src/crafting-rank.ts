@@ -3,14 +3,7 @@ import * as z from 'zod';
 
 import data from './crafting-rank.json';
 import { EarnRank, TaskLevel } from './earn-income-fields';
-
-/** The ranks that can craft, lowest first. */
-const RANKS: ReadonlyArray<EarnRank> = [
-  Proficiency.Trained,
-  Proficiency.Expert,
-  Proficiency.Master,
-  Proficiency.Legendary,
-];
+import { RANKS } from './skill-raises';
 
 /** One step of the table: from this item level up, the rank in Crafting an item needs. */
 const CraftingRankStepSchema = z.strictObject({ fromLevel: TaskLevel, rank: EarnRank });
@@ -49,7 +42,7 @@ export const CORE_CRAFTING_RANKS: CraftingRankTable = CraftingRankTableSchema.pa
 export function rankForLevel(table: CraftingRankTable, level: TaskLevel): EarnRank {
   const step = table.steps.findLast(({ fromLevel }) => fromLevel <= level);
 
-  return step?.rank ?? RANKS[0] ?? Proficiency.Trained;
+  return step?.rank ?? Proficiency.Trained;
 }
 
 /** Whether `rank` is high enough to craft an item of `level`. */
