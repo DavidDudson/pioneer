@@ -49,7 +49,7 @@ function brokenBy(violation: RuleViolation): RuleCount {
 }
 
 /** Whether `approval` covers `violation`: the same item and rule (and rune), at no more than the count approved. */
-export function covers(approval: ItemApproval, violation: RuleViolation): boolean {
+function covers(approval: ItemApproval, violation: RuleViolation): boolean {
   return (
     approval.item === violation.item &&
     approval.rule === violation.rule &&
