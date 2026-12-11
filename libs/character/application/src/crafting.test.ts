@@ -1,0 +1,129 @@
+import { beforeEach, describe, expect, test } from 'bun:test';
+
+import {
+  CharacterCommand,
+  CharacterName,
+  CharacterPatchField,
+  CoinsSchema,
+  coinsValue,
+  CraftDays,
+  CRAFTING_SETUP_DAYS,
+  LedgerReason,
+} from '@pioneer/character/domain';
+import type { Character, CharacterPatch } from '@pioneer/character/domain';
+import { humanAncestryId, ITEM_FIXTURES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
+import { DegreeOfSuccess, Proficiency } from '@pioneer/rules/sdk';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
+import { rejection } from '@pioneer/shared/kernel/testing';
+
+import { CharacterService } from './character-service';
+import { InMemoryCharacterRepository } from './in-memory-character-repository';
+
+const amiri = UserId.parse(newId());
+const SWORD = itemFixtureId(ItemFixture.Longsword);
+const SETUP = CraftDays.parse(CRAFTING_SETUP_DAYS);
+
+const FINISH = {
+  field: CharacterPatchField.FinishCrafting,
+  rank: Proficiency.Trained,
+  degree: DegreeOfSuccess.Success,
+} as const;
+
+describe('CharacterService crafting', () => {
+  let service: CharacterService;
+  let repository: InMemoryCharacterRepository;
+  let character: Character;
+
+  beforeEach(async () => {
+    const core = new ContentPackBuilder().withId('player-core').withAncestry('human').build();
+    repository = new InMemoryCharacterRepository();
+    service = new CharacterService(repository, fixedContent(core, ITEM_FIXTURES), fixedClock('2026-10-07T10:00:00Z'));
+    character = await service.create(amiri, { name: CharacterName.parse('Kyra'), ancestry: humanAncestryId });
+    await edit({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({ gp: 10 }) });
+  });
+
+  /** Applies `patch` to the character at its current version and keeps the result. */
+  async function edit(patch: CharacterPatch): Promise<Character> {
+    ({ character } = await service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
+
+    return character;
+  }
+
+  /** The message keys the service refuses `patch` with. */
+  async function refusal(patch: CharacterPatch): Promise<ReadonlyArray<string>> {
+    const error = await rejection(service.patch(amiri, character.id, { expectedVersion: character.version, patch }));
+
+    if (!(error instanceof ValidationError)) {
+      throw new TypeError('expected the patch to be refused with a ValidationError');
+    }
+
+    return error.issues.map((issue) => issue.message.key);
+  }
+
+  test('refuses a start with no formula for the item', async () => {
+    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
+      'character.validation.craftingNoFormula',
+    ]);
+  });
+
+  test('starts, works and finishes a project, paying through the ledger', async () => {
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+
+    expect(character.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ gp: 9, sp: 5 }));
+    expect(character.document.inventory.ledger.at(-1)?.reason).toBe(LedgerReason.Crafting);
+    expect(repository.audits.at(-1)?.command).toBe(CharacterCommand.StartCrafting);
+
+    expect(await refusal(FINISH)).toEqual(['character.validation.craftingNotSetUp']);
+
+    await edit({ field: CharacterPatchField.WorkCrafting, days: SETUP });
+    await edit(FINISH);
+
+    expect(character.document.build.crafting).toBeUndefined();
+    expect(character.document.inventory.items.map(({ item }) => item)).toContain(SWORD);
+    expect(character.document.inventory.coins).toStrictEqual(CoinsSchema.parse({ gp: 9 }));
+    expect(repository.audits.at(-1)?.command).toBe(CharacterCommand.FinishCrafting);
+  });
+
+  test('refuses a second project and work with none', async () => {
+    expect(await refusal({ field: CharacterPatchField.WorkCrafting, days: SETUP })).toEqual([
+      'character.validation.craftingNone',
+    ]);
+
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+
+    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
+      'character.validation.craftingBusy',
+    ]);
+  });
+
+  test('refuses materials the coins do not cover', async () => {
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+    await edit({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({}) });
+
+    expect(await refusal({ field: CharacterPatchField.StartCrafting, item: SWORD })).toEqual([
+      'character.validation.cannotAffordCrafting',
+    ]);
+  });
+
+  test('refuses a finish the coins do not cover, and keeps the project', async () => {
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit({ field: CharacterPatchField.WorkCrafting, days: SETUP });
+    await edit({ field: CharacterPatchField.SetCoins, coins: CoinsSchema.parse({}) });
+
+    expect(await refusal(FINISH)).toEqual(['character.validation.cannotAffordCrafting']);
+    expect(character.document.build.crafting).toBeDefined();
+  });
+
+  test('gives the project up with the materials back', async () => {
+    await edit({ field: CharacterPatchField.AddFormula, item: SWORD });
+    await edit({ field: CharacterPatchField.StartCrafting, item: SWORD });
+    await edit({ field: CharacterPatchField.CancelCrafting });
+
+    expect(character.document.build.crafting).toBeUndefined();
+    expect(coinsValue(character.document.inventory.coins)).toBe(coinsValue(CoinsSchema.parse({ gp: 10 })));
+  });
+});

@@ -5,6 +5,7 @@ import * as z from 'zod';
 import { CURRENT_SCHEMA_VERSION, StoredCharacterDocument, upgradeDocument } from './character-document-upgrades';
 import { CharacterId, CharacterLevel, CharacterName } from './character-fields';
 import { CharacterPortrait } from './character-portrait';
+import { CraftingProject } from './crafting-fields';
 import { CUSTOM_EFFECTS_MAX, CustomEffectSchema } from './custom-effect-schema';
 import { CUSTOM_LANGUAGES_MAX, LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
@@ -67,6 +68,8 @@ export const BuildSchema = z.strictObject({
   repertoireSwaps: z.array(RepertoireSwapRecord).readonly().default([]),
   /** The one retraining under way: the pick in a slot, and the one it becomes once the days are worked. */
   retraining: RetrainingProject.optional(),
+  /** The one crafting project under way: the item, its materials and the days worked (#2389). */
+  crafting: CraftingProject.optional(),
   /** The formulas the character knows, archived ones too: what the sheet lists as craftable (#2388). */
   formulas: z.array(FormulaEntry).max(FORMULAS_MAX).readonly().default([]),
   /** The permanent boons (`effect` entries) the character carries; their rules are in play for good (#1619). */

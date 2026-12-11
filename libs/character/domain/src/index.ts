@@ -1259,7 +1259,7 @@ export {
   shiftedInventory,
 } from './weapon-shifts';
 
-export { CORE_EARN_INCOME, earnIncomeDc, incomeForDays } from './earn-income';
+export { addCopper, CORE_EARN_INCOME, earnIncomeDc, incomeForDays } from './earn-income';
 
 export { EarnDays, EarnRank, TASK_LEVEL_MAX, TaskLevel } from './earn-income-fields';
 
@@ -1276,3 +1276,13 @@ export { isFormulaPatch } from './formula-patch';
 export type { FormulaPatch } from './formula-patch';
 
 export { formulaPrice } from './formula-price';
+
+export { CRAFTING_SETUP_DAYS, CraftDays, CraftingProject, CraftProgress, type CraftedItem } from './crafting-fields';
+
+export { isCraftingPatch } from './crafting-patch';
+
+export type { CraftingPatch } from './crafting-patch';
+
+export { craftingMaterials, craftingOutcome, CraftingRefusal, craftingRefusal, CraftingResult } from './crafting';
+
+export type { CraftingCheck, CraftingOutcome } from './crafting';

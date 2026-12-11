@@ -9,16 +9,15 @@ import { CoinGrantFields } from './coin-grant';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
+import { DowntimePatchField, DowntimePatchSchemas } from './downtime-patch';
+import type { DowntimePatch } from './downtime-patch';
 import { EarnDays, EarnRank, TaskLevel } from './earn-income-fields';
-import { FormulaPatchField, FormulaPatchSchemas } from './formula-patch';
-import type { DowntimePatch } from './formula-patch';
 import { CoinsSchema, InventoryItemId, InventoryItemName, ItemQuantity } from './inventory';
 import { CarrySchema } from './item-carry';
 import { ItemStateSchema } from './item-state';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId, OverrideInput, OverrideReason } from './override-schema';
 import type { ProsePatch } from './prose-patch';
-import { RetrainingPatchField, RetrainingPatchSchemas } from './retraining-patch';
 import { RuneEtchingSchema, RuneRefSchema } from './rune-etching';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
@@ -89,8 +88,7 @@ export const CharacterPatchField = {
   DismissUnplacedSpell: 'dismissUnplacedSpell',
   /** A custom language an import kept by name, taken off the build. */
   RemoveCustomLanguage: 'removeCustomLanguage',
-  ...RetrainingPatchField,
-  ...FormulaPatchField,
+  ...DowntimePatchField,
   /** A modifier or pinned value put on a statistic by hand, with the reason for it (#1127). */
   AddOverride: 'addOverride',
   /** An override changed; the state it replaces is kept. */
@@ -185,8 +183,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.AddCustomEffect), effect: CustomEffectInput }),
   z.object({ field: z.literal(CharacterPatchField.ToggleCustomEffect), id: CustomEffectId, enabled: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.RemoveCustomEffect), id: CustomEffectId, reason: OverrideReason }),
-  ...RetrainingPatchSchemas,
-  ...FormulaPatchSchemas,
+  ...DowntimePatchSchemas,
   z.object({ field: z.literal(CharacterPatchField.SetAppearance), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPersonality), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: CharacterPortrait.optional() }),
@@ -226,8 +223,7 @@ const DOCUMENT_FIELD_LIST: ReadonlyArray<DocumentPatch['field']> = [
   CharacterPatchField.AddCustomEffect,
   CharacterPatchField.ToggleCustomEffect,
   CharacterPatchField.RemoveCustomEffect,
-  ...Object.values(RetrainingPatchField),
-  ...Object.values(FormulaPatchField),
+  ...Object.values(DowntimePatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,

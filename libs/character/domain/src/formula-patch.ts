@@ -2,7 +2,6 @@ import { ContentId } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterPatch, CharacterPatchField } from './character-patch';
-import type { RetrainingPatch } from './retraining-patch';
 
 /** The formula book's edits: add a formula, buy one, archive one or restore one. */
 export const FormulaPatchField = {
@@ -28,9 +27,6 @@ export type FormulaPatch = Extract<
   CharacterPatch,
   { readonly field: (typeof FormulaPatchField)[keyof typeof FormulaPatchField] }
 >;
-
-/** The edits of the Downtime tab that change the build: a retraining or the formula book. */
-export type DowntimePatch = RetrainingPatch | FormulaPatch;
 
 const FIELDS: ReadonlySet<CharacterPatchField> = new Set<CharacterPatchField>(Object.values(FormulaPatchField));
 

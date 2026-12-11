@@ -3,6 +3,7 @@ import type { UserId } from '@pioneer/shared/kernel';
 
 import { CharacterPatchField } from './character-patch';
 import type { CharacterPatch, KitPatch } from './character-patch';
+import type { CraftedItem } from './crafting-fields';
 import type { CustomEffectId } from './custom-effect-schema';
 import { addItem } from './inventory';
 import type { Inventory, InventoryItemId, NewItem } from './inventory';
@@ -18,6 +19,8 @@ export interface EditInputs {
   readonly newItemId?: InventoryItemId | undefined;
   readonly kitItems?: ReadonlyArray<NewItem> | undefined;
   readonly cost?: CopperValue | undefined;
+  /** The item a started crafting project makes, read from content: its level and price. */
+  readonly craft?: CraftedItem | undefined;
   /** The slot edit is the level's repertoire swap, which it records (#594). */
   readonly countsAsSwap?: boolean | undefined;
   /** The user making an override edit, which it records as its author (#1127). */

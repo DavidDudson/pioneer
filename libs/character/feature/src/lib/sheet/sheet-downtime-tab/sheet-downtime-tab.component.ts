@@ -5,6 +5,7 @@ import { Section, SectionBody, Stack } from '@pioneer/frontier';
 import { ActionMode } from '@pioneer/rules/sdk';
 
 import { SheetActions } from '../sheet-actions/sheet-actions.component';
+import { SheetCrafting } from '../sheet-crafting/sheet-crafting.component';
 import { SheetEarnIncome } from '../sheet-earn-income/sheet-earn-income.component';
 import { SheetFormulaBook } from '../sheet-formula-book/sheet-formula-book.component';
 import { SheetRest } from '../sheet-rest/sheet-rest.component';
@@ -16,7 +17,7 @@ import { Shop } from '../shop/shop.component';
 
 /**
  * The Downtime tab: what the character does between adventures. Rest and the other restoring actions, Earn Income and
- * retraining, the formula book and the shop.
+ * retraining, the formula book, crafting and the shop.
  */
 @Component({
   selector: 'pio-sheet-downtime-tab',
@@ -25,6 +26,7 @@ import { Shop } from '../shop/shop.component';
     SheetActions,
     Section,
     SectionBody,
+    SheetCrafting,
     SheetEarnIncome,
     SheetFormulaBook,
     SheetRest,

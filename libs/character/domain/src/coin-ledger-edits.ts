@@ -19,6 +19,9 @@ const REASONS: Readonly<Partial<Record<CharacterPatchField, LedgerReason>>> = {
   [CharacterPatchField.SetCoins]: LedgerReason.Adjustment,
   [CharacterPatchField.EarnIncome]: LedgerReason.Income,
   [CharacterPatchField.SimplifyCoins]: LedgerReason.Simplify,
+  [CharacterPatchField.StartCrafting]: LedgerReason.Crafting,
+  [CharacterPatchField.FinishCrafting]: LedgerReason.Crafting,
+  [CharacterPatchField.CancelCrafting]: LedgerReason.Crafting,
 };
 
 /** The reason `patch` moves coins, for a patch that does. A gift or a take names its own reason. */

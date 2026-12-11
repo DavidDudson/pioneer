@@ -1,6 +1,7 @@
 import type { Character } from '../character';
 import { CharacterPatchField } from '../character-patch';
 import type { CharacterPatch } from '../character-patch';
+import { isCraftingPatch } from '../crafting-patch';
 import { formulaRefusal } from '../formula-book';
 import { isFormulaPatch } from '../formula-patch';
 import { retrainDaysFor } from '../retraining-fields';
@@ -23,4 +24,9 @@ export function formulaRefused(held: Character, patch: CharacterPatch): boolean 
   }
 
   return patch.field === CharacterPatchField.BuyFormula || formulaRefusal(held.document, patch) !== undefined;
+}
+
+/** Whether `patch` is a crafting edit: every one needs a project, a formula and the item's price, which the service reads. */
+export function craftingRefused(_held: Character, patch: CharacterPatch): boolean {
+  return isCraftingPatch(patch);
 }

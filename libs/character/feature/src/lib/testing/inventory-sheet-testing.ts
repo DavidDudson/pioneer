@@ -263,3 +263,10 @@ export async function openFormulaBook(): Promise<HTMLElement> {
 
   return present(sheet.querySelector<HTMLElement>('pio-sheet-formula-book'));
 }
+
+/** Opens Valeros's Crafting section on the Downtime tab. */
+export async function openCrafting(): Promise<HTMLElement> {
+  const sheet = await openSheet(`/characters/${id}/downtime/crafting`, VALEROS, { limits: false });
+
+  return present(sheet.querySelector<HTMLElement>('pio-sheet-crafting'));
+}

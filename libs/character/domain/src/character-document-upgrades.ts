@@ -112,6 +112,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 26 → 27: the formula book (#2388). A version 26 build knows no formulas. */
   (document) => document,
+  /** 27 → 28: crafting projects (#2389). A version 27 build has no project under way. */
+  (document) => document,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

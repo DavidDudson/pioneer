@@ -15,15 +15,22 @@ import type { CharacterPatch } from './character-patch';
 import { customEffectProblem } from './custom-effect';
 import type { CustomEffectProblem } from './custom-effect';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
-import type { FormulaPatch } from './formula-patch';
+import { DowntimePatchField } from './downtime-patch';
+import type { DowntimePatch } from './downtime-patch';
 import { InventoryItemId, inventoryRefusal, ItemQuantity } from './inventory';
 import type { InventoryEdit, InventoryItem, NewItem } from './inventory';
 import { inventoryTarget } from './inventory-target';
 import { isCustomEffectPatch, isOverridePatch } from './override-patches';
 import type { CustomEffectPatch, OverridePatch } from './override-patches';
 import { OverrideId } from './override-schema';
-import type { RetrainingPatch } from './retraining-patch';
-import { CharacterBuilder, formulaRefused, inventory, retrainingRefused, takeRefused } from './testing';
+import {
+  CharacterBuilder,
+  craftingRefused,
+  formulaRefused,
+  inventory,
+  retrainingRefused,
+  takeRefused,
+} from './testing';
 import type { UnplacedPickPatch } from './unplaced-pick-patch';
 
 installRulesFakes();
@@ -114,8 +121,7 @@ type UnaimedField =
   | UnplacedPickPatch['field']
   | OverridePatch['field']
   | CustomEffectPatch['field']
-  | RetrainingPatch['field']
-  | FormulaPatch['field']
+  | DowntimePatch['field']
   | typeof CharacterPatchField.SetAppearance
   | typeof CharacterPatchField.SetPersonality
   | typeof CharacterPatchField.SetPortrait;
@@ -145,13 +151,7 @@ const UNAIMED: ReadonlySet<CharacterPatchField> = new Set<UnaimedField>([
   CharacterPatchField.AddCustomEffect,
   CharacterPatchField.ToggleCustomEffect,
   CharacterPatchField.RemoveCustomEffect,
-  CharacterPatchField.StartRetraining,
-  CharacterPatchField.WorkRetraining,
-  CharacterPatchField.CancelRetraining,
-  CharacterPatchField.AddFormula,
-  CharacterPatchField.BuyFormula,
-  CharacterPatchField.ArchiveFormula,
-  CharacterPatchField.RestoreFormula,
+  ...Object.values(DowntimePatchField),
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,
@@ -287,6 +287,7 @@ describe('Character (properties)', () => {
         pre(customEffectRefusal(original, patch) === undefined);
         pre(!retrainingRefused(original, patch));
         pre(!formulaRefused(original, patch));
+        pre(!craftingRefused(original, patch));
         pre(!takeRefused(original, patch));
 
         const next = original.apply(patch, later, {
