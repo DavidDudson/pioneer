@@ -96,9 +96,9 @@ export function incomeForDays(table: EarnIncomeTable, check: EarnCheck, days: Ea
   return CopperValue.parse(incomePerDay(table, check) * days);
 }
 
-/** The purse with the income of `days` days of the task added, in the fewest coins and each coin kept as it was. */
-function withIncomeCoins(coins: Coins, check: EarnCheck, days: EarnDays): Coins {
-  const earned = coinsOf(incomeForDays(CORE_EARN_INCOME, check, days));
+/** The purse with `copper` added, in the fewest coins and each coin kept as it was. */
+export function addCopper(coins: Coins, copper: CopperValue): Coins {
+  const earned = coinsOf(copper);
 
   return {
     [Coin.Platinum]: CoinAmount.parse(coins[Coin.Platinum] + earned[Coin.Platinum]),
@@ -111,7 +111,7 @@ function withIncomeCoins(coins: Coins, check: EarnCheck, days: EarnDays): Coins 
 /** `document` with the days of work the patch records paid into its purse. */
 export function withEarnedIncome(document: CharacterDocument, patch: EarnIncomePatch): CharacterDocument {
   const { level, rank, degree, days } = patch;
-  const coins = withIncomeCoins(document.inventory.coins, { level, rank, degree }, days);
+  const coins = addCopper(document.inventory.coins, incomeForDays(CORE_EARN_INCOME, { level, rank, degree }, days));
 
   return withCoins(document, coins);
 }

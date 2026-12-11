@@ -22,6 +22,8 @@ export const LedgerReason = {
   Gift: 'gift',
   /** Coins found or won: treasure, a reward, a payout. */
   Loot: 'loot',
+  /** Raw materials paid for a crafting project, the rest of the price on finishing it, or materials returned. */
+  Crafting: 'crafting',
   /** Small coins traded up for larger ones: no change in value. */
   Simplify: 'simplify',
 } as const;

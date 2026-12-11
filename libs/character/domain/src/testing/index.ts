@@ -14,7 +14,7 @@ export { TEST_SPEND, within } from './play-limits';
 
 export { takeRefused } from './take-refused';
 
-export { formulaRefused, retrainingRefused } from './service-refusals';
+export { craftingRefused, formulaRefused, retrainingRefused } from './service-refusals';
 
 export { HUMAN_HIT_POINTS, hitPointsContent } from './hit-points-content';
 

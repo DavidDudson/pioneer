@@ -226,6 +226,12 @@ const VERSION_26 = {
   schemaVersion: 26,
 };
 
+/** Version 27, before crafting projects (#2389): the build had no `crafting`. */
+const VERSION_27 = {
+  ...VERSION_26,
+  schemaVersion: 27,
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -257,4 +263,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_24.schemaVersion), VERSION_24],
   [CharacterSchemaVersion.parse(VERSION_25.schemaVersion), VERSION_25],
   [CharacterSchemaVersion.parse(VERSION_26.schemaVersion), VERSION_26],
+  [CharacterSchemaVersion.parse(VERSION_27.schemaVersion), VERSION_27],
 ]);

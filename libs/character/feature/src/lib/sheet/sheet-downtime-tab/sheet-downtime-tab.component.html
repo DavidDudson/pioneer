@@ -52,6 +52,16 @@
   </fr-section>
 
   <fr-section
+    [concealed]="shown()?.anchor !== sections.crafting.anchor"
+    [anchor]="sections.crafting.anchor"
+    [heading]="sections.crafting.headingKey | transloco"
+  >
+    <ng-template frSectionBody>
+      <pio-sheet-crafting />
+    </ng-template>
+  </fr-section>
+
+  <fr-section
     [concealed]="shown()?.anchor !== sections.downtime.anchor"
     [anchor]="sections.downtime.anchor"
     [heading]="sections.downtime.headingKey | transloco"

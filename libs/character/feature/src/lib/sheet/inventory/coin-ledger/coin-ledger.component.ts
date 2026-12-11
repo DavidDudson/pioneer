@@ -29,6 +29,7 @@ const REASON_MESSAGES: Readonly<Record<LedgerReason, string>> = {
   [LedgerReason.Transfer]: 'character.sheet.inventory.ledger.reason.transfer',
   [LedgerReason.Gift]: 'character.sheet.inventory.ledger.reason.gift',
   [LedgerReason.Loot]: 'character.sheet.inventory.ledger.reason.loot',
+  [LedgerReason.Crafting]: 'character.sheet.inventory.ledger.reason.crafting',
   [LedgerReason.Simplify]: 'character.sheet.inventory.ledger.reason.simplify',
 };
 

@@ -5,6 +5,7 @@ import {
   coinsValue,
   InventoryItemId,
   isCoinPatch,
+  isCraftingPatch,
   isFormulaPatch,
   isKitPatch,
   itemContent,
@@ -14,10 +15,19 @@ import {
   payCost,
   purchaseCost,
 } from '@pioneer/character/domain';
-import type { Character, CharacterPatch, CoinPatch, EditInputs, KitPatch } from '@pioneer/character/domain';
+import type {
+  Character,
+  CharacterPatch,
+  CoinPatch,
+  CraftingPatch,
+  EditInputs,
+  FormulaPatch,
+  KitPatch,
+} from '@pioneer/character/domain';
 import type { ContentSource, CopperValue } from '@pioneer/rules/sdk';
 import { message, newId, ValidationError } from '@pioneer/shared/kernel';
 
+import { craftedItem, craftingStartCost } from './crafting-guard';
 import { formulaCost } from './formula-guard';
 
 /** A fresh id for an item an edit adds. */
@@ -40,6 +50,7 @@ const OVERFULL_PURSE: Unaffordable = { field: 'coins', key: 'character.validatio
 const NOTHING_TO_SIMPLIFY: Unaffordable = { field: 'coins', key: 'character.validation.nothingToSimplify' };
 const UNAFFORDABLE_KIT: Unaffordable = { field: 'kit', key: 'character.validation.cannotAffordKit' };
 const UNAFFORDABLE_FORMULA: Unaffordable = { field: 'item', key: 'character.validation.cannotAffordFormula' };
+const UNAFFORDABLE_CRAFTING: Unaffordable = { field: 'item', key: 'character.validation.cannotAffordCrafting' };
 
 /**
  * `cost`, once the character's coins are found to cover it; refused on its field, with its reason, when they are worth
@@ -80,6 +91,33 @@ async function kitInputs(content: ContentSource, character: Character, patch: Ki
   const cost = purchaseCost(kit.data.price, ONE_KIT);
 
   return { kitItems: lines, cost: affordable(character, cost, UNAFFORDABLE_KIT) };
+}
+
+/** A crafting edit's inputs: what a started project is made of, refused when the coins don't cover its materials; a finished one takes the id of its item. */
+async function craftingInputs(content: ContentSource, character: Character, patch: CraftingPatch): Promise<EditInputs> {
+  if (patch.field !== CharacterPatchField.StartCrafting) {
+    return { newItemId: newItemId() };
+  }
+
+  const registry = await content.registry();
+  affordable(character, craftingStartCost(registry, patch.item), UNAFFORDABLE_CRAFTING);
+
+  return { craft: craftedItem(registry, patch.item) };
+}
+
+/** A formula or crafting edit's inputs: a bought formula's price, a started project's item, a made item's id. */
+async function downtimeInputs(
+  content: ContentSource,
+  character: Character,
+  patch: CraftingPatch | FormulaPatch,
+): Promise<EditInputs> {
+  if (isCraftingPatch(patch)) {
+    return craftingInputs(content, character, patch);
+  }
+
+  return patch.field === CharacterPatchField.BuyFormula
+    ? { cost: affordable(character, formulaCost(await content.registry(), patch.item), UNAFFORDABLE_FORMULA) }
+    : {};
 }
 
 /** Coin edits that add no item: a take is refused when the purse is worth less, a gift when it cannot hold it, a simplify when no coin trades up. */
@@ -123,10 +161,8 @@ export async function editInputs(
     return coinInputs(character, patch);
   }
 
-  if (isFormulaPatch(patch)) {
-    return patch.field === CharacterPatchField.BuyFormula
-      ? { cost: affordable(character, formulaCost(await content.registry(), patch.item), UNAFFORDABLE_FORMULA) }
-      : {};
+  if (isCraftingPatch(patch) || isFormulaPatch(patch)) {
+    return downtimeInputs(content, character, patch);
   }
 
   if (patch.field !== CharacterPatchField.BuyItem) {

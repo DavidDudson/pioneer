@@ -1,6 +1,7 @@
 import {
   inventoryRefusal,
   inventoryTarget,
+  isCraftingPatch,
   isFormulaPatch,
   itemContent,
   itemRefusal,
@@ -14,6 +15,8 @@ import {
 import type {
   Character,
   CharacterPatch,
+  CraftingPatch,
+  FormulaPatch,
   Inventory,
   InventoryRefusal,
   InventoryTarget,
@@ -22,6 +25,7 @@ import type {
 import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
 import { ValidationError } from '@pioneer/shared/kernel';
 
+import { assertCraftingAllowed } from './crafting-guard';
 import { assertFormulaAllowed } from './formula-guard';
 
 /** Throws a refused inventory edit as a 422 on the patch field it blames. */
@@ -69,8 +73,8 @@ export async function assertInventoryAllows(
 ): Promise<void> {
   refuse(keyItemRefusal(character.document.inventory, patch));
 
-  if (isFormulaPatch(patch)) {
-    assertFormulaAllowed(character, await options.content.registry(), patch);
+  if (isFormulaPatch(patch) || isCraftingPatch(patch)) {
+    await assertDowntimeAllowed(character, patch, options);
 
     return;
   }
@@ -79,6 +83,21 @@ export async function assertInventoryAllows(
 
   if (target !== undefined) {
     await assertTargetAllowed(character, target, options);
+  }
+}
+
+/** Refuses a formula or crafting edit the character can't make. */
+async function assertDowntimeAllowed(
+  character: Character,
+  patch: FormulaPatch | CraftingPatch,
+  { content, tableLimits }: InventoryGuardOptions,
+): Promise<void> {
+  const registry = await content.registry();
+
+  if (isCraftingPatch(patch)) {
+    assertCraftingAllowed(character, patch, { registry, limits: tableLimits });
+  } else {
+    assertFormulaAllowed(character, registry, patch);
   }
 }
 
