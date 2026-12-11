@@ -199,6 +199,11 @@
         "preparation": "spontaneous"
       },
       {
+        "key": "SignatureSpells",
+        "entry": "animist-apparition",
+        "every": true
+      },
+      {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",

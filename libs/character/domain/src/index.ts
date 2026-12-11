@@ -268,6 +268,7 @@ export type { FamiliarSpellSlot } from './familiar-spells';
 
 export {
   castRanks,
+  everySignatureCastRanks,
   isSignatureKey,
   SignaturePickProblem,
   type SignatureSlot,

@@ -8,7 +8,7 @@ import { SlotInvalidMessage, SlotStatus, SlotSubjectKind } from './character-slo
 import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
 import { preparedSlots } from './prepared-spells';
-import { castRanks, SignaturePickProblem, signatureSlots } from './signature-spells';
+import { castRanks, everySignatureCastRanks, SignaturePickProblem, signatureSlots } from './signature-spells';
 import type { SignatureSlot } from './signature-spells';
 import { preparedReads, slotContent, slotRefusal } from './slot-offer';
 import type { SlotPick } from './slot-offer';
@@ -22,6 +22,15 @@ registry.register(playerCoreClasses());
 registry.register(spellFixtures());
 
 const content = { ...slotContent(registry), namespaces: CORE_NAMESPACES };
+
+/** The content with every repertoire spell of the bard a signature spell. */
+const everyRegistry = new ContentRegistry();
+
+everyRegistry.register(playerCoreClasses({ everySignature: true }));
+
+everyRegistry.register(spellFixtures());
+
+const everyContent = { ...slotContent(everyRegistry), namespaces: CORE_NAMESPACES };
 
 const KEY_ATTRIBUTE = 'boost:1:class:0';
 
@@ -167,6 +176,54 @@ describe('signature slots', () => {
       field: 'selection',
     });
     expect(slotRefusal(bard(2), content, pick('signature:bard:1', 'force-barrage'))).toMatchObject({ field: 'slot' });
+  });
+});
+
+function castRanksOf(document: CharacterDocument): ReadonlyMap<SlotKey, ReadonlyArray<SpellRank>> {
+  return everySignatureCastRanks(document, preparedReads(document, everyContent));
+}
+
+describe('an entry whose every spell is a signature spell', () => {
+  test('has no signature slots to pick, as one per rank is the other form', () => {
+    const document = bard(5);
+    const reads = preparedReads(document, everyContent);
+
+    expect(signatureSlots(document, reads)).toStrictEqual([]);
+    expect(signaturesOf(document)).not.toStrictEqual([]);
+  });
+
+  test("casts each spell its repertoire holds at every rank from its own to the entry's highest", () => {
+    const document = bard(5, {
+      'repertoire:bard:1:0': 'force-barrage',
+      'repertoire:bard:2:0': 'force-barrage',
+      'repertoire:bard:3:0': 'force-barrage',
+    });
+
+    expect(castRanksOf(document).get(SlotKey.parse('repertoire:bard:1:0'))).toStrictEqual(ranks(1, 2, 3));
+    expect(castRanksOf(document).get(SlotKey.parse('repertoire:bard:2:0'))).toStrictEqual(ranks(1, 2, 3));
+    expect(castRanksOf(document).get(SlotKey.parse('repertoire:bard:3:0'))).toStrictEqual(ranks(1, 2, 3));
+  });
+
+  test('lists no cantrip', () => {
+    const document = bard(5, { 'repertoire:bard:cantrip:0': 'detect-magic', 'repertoire:bard:1:0': 'force-barrage' });
+    const cast = castRanksOf(document);
+
+    expect(cast.has(SlotKey.parse('repertoire:bard:cantrip:0'))).toBe(false);
+    expect(cast.size).toBe(1);
+  });
+
+  test('lists no empty slot, and never casts into the 10th-rank slot', () => {
+    const document = bard(19, { 'repertoire:bard:1:0': 'force-barrage' });
+    const cast = castRanksOf(document);
+
+    expect(cast.size).toBe(1);
+    expect(cast.get(SlotKey.parse('repertoire:bard:1:0'))?.at(-1)).toBe(SpellRank.parse(9));
+  });
+
+  test('is none for an entry that only has signature spells of its own', () => {
+    const document = bard(5, { 'repertoire:bard:1:0': 'force-barrage' });
+
+    expect(everySignatureCastRanks(document, preparedReads(document, content)).size).toBe(0);
   });
 });
 
