@@ -146,7 +146,7 @@ export function resolveSupersession(entries: ReadonlyArray<SupersedingEntry>): S
 
 /** The ancestries, creatures and statistics of `pack`, which the pack holds as definitions, as the entries they came from. */
 function definitionsOf(pack: ContentPack): ReadonlyArray<SupersedingEntry> {
-  const definitions = [...pack.ancestries, ...pack.creatures, ...pack.statistics];
+  const definitions = [...pack.ancestries, ...pack.creatures, ...pack.statistics, ...pack.variantRules];
 
   return definitions.map(({ slug, sources, supersedes }) => ({
     id: ContentId.parse(contentId(pack.id, slug)),

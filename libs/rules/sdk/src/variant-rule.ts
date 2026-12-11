@@ -2,7 +2,7 @@ import { Uuid } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { EntrySlug } from './content-id';
+import { ContentId, EntrySlug } from './content-id';
 import { ContentText } from './content-text';
 import { RuleReferences } from './rule-reference';
 import { SourceRef } from './source-ref';
@@ -47,6 +47,9 @@ export type VariantRuleId = z.infer<typeof VariantRuleId>;
 
 const SOURCES_MAX = 16;
 
+/** How many entries a variant rule may replace, as an entry's `supersedes` allows. */
+const SUPERSEDES_MAX = 10;
+
 /**
  * A variant rule as a pack defines it (GM Core's Proficiency Without Level): what it changes is in `rules`, put in
  * play for every character it is enabled for, each element's origin naming the variant. `sources` are where it is
@@ -62,6 +65,8 @@ export const VariantRuleDefinitionModel = z.strictObject({
   structure: StructureList.optional(),
   /** The table limits it changes while it is in force (ADR-0064); absent when it changes none. */
   limits: VariantRuleLimits.optional(),
+  /** Entries it replaces for whoever has its pack in force; absent when it replaces none. */
+  supersedes: z.array(ContentId).max(SUPERSEDES_MAX).readonly().optional(),
 });
 
 export type VariantRuleDefinitionModel = z.infer<typeof VariantRuleDefinitionModel>;

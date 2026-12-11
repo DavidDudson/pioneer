@@ -55,7 +55,14 @@ function addDefinition(definitions: PackDefinitions, entry: ContentEntry): void 
   } else if (entry.kind === ContentKind.Statistic) {
     definitions.statistics.push({ slug, name, sources, supersedes, ...entry.data });
   } else if (entry.kind === ContentKind.VariantRule) {
-    definitions.variantRules.push({ slug, name, sources: [...sources], rules: [...entry.rules], ...entry.data });
+    definitions.variantRules.push({
+      slug,
+      name,
+      sources: [...sources],
+      supersedes,
+      rules: [...entry.rules],
+      ...entry.data,
+    });
   } else {
     definitions.otherEntries.push(entry);
   }
