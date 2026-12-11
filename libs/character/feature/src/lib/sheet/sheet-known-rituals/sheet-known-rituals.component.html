@@ -1,0 +1,34 @@
+<fr-stack gap="sm">
+  <fr-text tone="muted">{{ 'character.sheet.knownRituals.explain' | transloco }}</fr-text>
+  @if (rituals().length > 0) {
+    <fr-list gap="xs">
+      @for (ritual of rituals(); track ritual.id) {
+        <fr-list-item>
+          <fr-item-content [heading]="ritual.name" />
+          <fr-item-actions>
+            <fr-async-button
+              variant="ghost"
+              [ariaLabel]="'character.sheet.knownRituals.forgetNamed' | transloco: { name: ritual.name }"
+              [action]="forget(ritual.id)"
+              >{{ 'character.sheet.knownRituals.forget' | transloco }}</fr-async-button
+            >
+          </fr-item-actions>
+        </fr-list-item>
+      }
+    </fr-list>
+  } @else {
+    <fr-text tone="muted">{{ 'character.sheet.knownRituals.empty' | transloco }}</fr-text>
+  }
+  <fr-stack direction="horizontal" align="center" gap="sm" wrap>
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.knownRituals.pick' | transloco"
+      [placeholder]="'character.sheet.knownRituals.pick' | transloco"
+      [options]="choices()"
+      [value]="picked()"
+      (valueChange)="picked.set($event)"
+    />
+    <fr-async-button size="sm" [action]="learn" [disabled]="picked() === undefined">{{
+      'character.sheet.knownRituals.learn' | transloco
+    }}</fr-async-button>
+  </fr-stack>
+</fr-stack>

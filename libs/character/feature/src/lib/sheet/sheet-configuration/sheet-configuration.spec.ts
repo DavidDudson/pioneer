@@ -12,6 +12,7 @@ const CONFIGURATION: ReadonlySet<SheetSection> = new Set([
   SHEET_SECTIONS.variantRules,
   SHEET_SECTIONS.ruleLimits,
   SHEET_SECTIONS.overrides,
+  SHEET_SECTIONS.knownRituals,
   SHEET_SECTIONS.boons,
   SHEET_SECTIONS.customEffects,
 ]);
@@ -50,6 +51,7 @@ describe('character configuration', () => {
           'Variant rules',
           'Table limits',
           'Overrides',
+          'Known rituals',
           'Permanent boons',
           'Custom effects',
         ]),

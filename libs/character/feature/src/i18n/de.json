@@ -119,6 +119,15 @@
     "sidePanel": {
       "title": "Inhalt"
     },
+    "knownRitualsHeading": "Bekannte Rituale",
+    "knownRituals": {
+      "explain": "Ein bekanntes Ritual kann mit den passenden Fertigkeiten und Wirkenden gewirkt werden. Lernen Sie eines, das der Inhalt kennt.",
+      "empty": "Keine bekannten Rituale",
+      "pick": "Ritual wählen",
+      "learn": "Ritual lernen",
+      "forget": "Vergessen",
+      "forgetNamed": "{name} vergessen"
+    },
     "boonsHeading": "Dauerhafte Gaben",
     "boons": {
       "explain": "Eine dauerhafte Gabe ist ein Effekt, dessen Regeln für immer gelten, etwa Harvestmans Segen. Fügen Sie eine hinzu, die der Inhalt kennt, und ihre Modifikatoren erscheinen in jeder Aufschlüsselung.",
@@ -1094,6 +1103,8 @@
     "spellAccessFull": "Dieser Charakter hat bereits Zugang zu {maximum} ungewöhnlichen, seltenen und einzigartigen Zaubern, so vielen, wie ein Aufbau auflistet. Entfernen Sie zuerst einen.",
     "boonUnknown": "Dieser Effekt ist keine Gabe, die dieser Aufbau tragen kann. Wählen Sie einen anderen.",
     "boonFull": "Diese Figur trägt bereits {maximum} dauerhafte Gaben, so viele wie ein Aufbau höchstens führt. Entfernen Sie zuerst eine.",
+    "ritualUnknown": "Das ist kein Ritual, das diese Figur lernen kann. Wählen Sie ein anderes.",
+    "ritualFull": "Diese Figur kennt bereits {maximum} Rituale, so viele wie ein Aufbau höchstens führt. Vergessen Sie zuerst eines.",
     "overrideReasonRequired": "Geben Sie an, warum sich dieser Wert von dem unterscheidet, was die Regeln ergeben. Eine Überschreibung braucht eine Begründung.",
     "overrideUnknown": "Diese Überschreibung ist nicht mehr beim Charakter. Laden Sie den Bogen neu und versuchen Sie es erneut.",
     "overrideFull": "Dieser Charakter hat so viele Überschreibungen, wie er fassen kann. Entfernen Sie zuerst eine.",

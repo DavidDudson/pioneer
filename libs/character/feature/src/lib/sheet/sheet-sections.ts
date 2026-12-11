@@ -47,6 +47,8 @@ export const SHEET_SECTIONS = {
   overrides: { anchor: 'sheet-overrides', headingKey: 'character.sheet.overridesHeading' },
   /** Named bundles of adjust lines the player or GM switches on and off, with the reason for them. */
   customEffects: { anchor: 'sheet-custom-effects', headingKey: 'character.sheet.customEffectsHeading' },
+  /** The rituals the character knows, learned and forgotten here (#516). */
+  knownRituals: { anchor: 'sheet-known-rituals', headingKey: 'character.sheet.knownRitualsHeading' },
   /** The permanent boons the character carries, whose rules are in play for good (#511). */
   boons: { anchor: 'sheet-boons', headingKey: 'character.sheet.boonsHeading' },
   inventory: { anchor: 'sheet-inventory', headingKey: 'character.sheet.inventory.heading' },
