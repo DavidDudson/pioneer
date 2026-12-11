@@ -6,15 +6,28 @@ import { Badge, BadgeTone, Heading, ItemActions, ItemContent, List, ListItem, St
 
 import { CharacterStore } from '../../../data/character-store';
 import { ItemRemove } from '../item-remove/item-remove.component';
+import { CustomItemBulk } from './custom-item-bulk.component';
 
 /**
  * The items an import kept by name because no loaded content has them (#310 feat(interop): import Pathbuilder
- * inventory, runes and coins). They weigh nothing and can be removed once the player has replaced them with content.
+ * inventory, runes and coins). They weigh nothing until the player sets their Bulk, and can be removed once the player has replaced them with content.
  * Nothing shows when there are none.
  */
 @Component({
   selector: 'pio-custom-items',
-  imports: [Badge, Heading, ItemActions, ItemContent, ItemRemove, List, ListItem, Stack, Text, TranslocoPipe],
+  imports: [
+    Badge,
+    CustomItemBulk,
+    Heading,
+    ItemActions,
+    ItemContent,
+    ItemRemove,
+    List,
+    ListItem,
+    Stack,
+    Text,
+    TranslocoPipe,
+  ],
   templateUrl: './custom-items.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

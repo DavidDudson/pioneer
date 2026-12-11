@@ -1,4 +1,5 @@
-import { DestroyRef, Directive, effect, inject, untracked } from '@angular/core';
+import { Directive, effect, inject, untracked } from '@angular/core';
+import { outputToObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FieldContext } from '../forms/field/field-context';
 import { INLINE_EDITABLE } from './inline-editable';
@@ -32,25 +33,23 @@ export class InlineEditor {
       });
     });
 
-    const subscriptions = [
-      editable.value.subscribe((value) => {
+    outputToObservable(editable.value)
+      .pipe(takeUntilDestroyed())
+      .subscribe((value) => {
         // The write above comes back through here; only a change made in the control is the user's.
         if (!Object.is(value, field.edit().draft())) {
           field.edit().change(value);
         }
-      }),
-      editable.committed.subscribe(() => {
+      });
+    outputToObservable(editable.committed)
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
         field.edit().flushSoon();
-      }),
-      editable.cancelled.subscribe(() => {
+      });
+    outputToObservable(editable.cancelled)
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
         field.edit().cancel();
-      }),
-    ];
-
-    inject(DestroyRef).onDestroy(() => {
-      for (const subscription of subscriptions) {
-        subscription.unsubscribe();
-      }
-    });
+      });
   }
 }

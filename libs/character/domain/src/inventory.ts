@@ -1,4 +1,4 @@
-import { ContentId } from '@pioneer/rules/sdk';
+import { Bulk, ContentId } from '@pioneer/rules/sdk';
 import { message, Pg, Uuid } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -103,20 +103,22 @@ const Items = z
   .check(playerLimits);
 
 /**
- * An item an import found no content for, kept by the name Pathbuilder gave it: a name and how many, weighing nothing.
- * It is never dropped, and the player removes it (`removeItem`) once they replace it with a content item or no longer
- * carry it (#310 feat(interop): import Pathbuilder inventory, runes and coins).
+ * An item an import found no content for, kept by the name Pathbuilder gave it: a name and how many. It is never
+ * dropped, and the player removes it (`removeItem`) once they replace it with a content item or no longer carry it
+ * (#310 feat(interop): import Pathbuilder inventory, runes and coins).
  */
 export const CustomItemSchema = z.strictObject({
   id: InventoryItemId,
   name: InventoryItemName,
   quantity: ItemQuantity,
   origin: z.literal(ItemOrigin.Import),
+  /** One of it, as the player sets it: negligible, light or whole. Absent weighs nothing (`setCustomItemBulk`). */
+  bulk: Bulk.optional(),
 });
 
 export type CustomItem = z.infer<typeof CustomItemSchema>;
 
-/** What the character carries: items, the custom items an import kept, and coins. Bulk is worked out on every read (`inventoryBulk`). */
+/** What the character carries: items, the custom items an import kept, and coins. Bulk is worked out on every read. */
 export const InventorySchema = z.strictObject({
   items: Items.default([]),
   customItems: z.array(CustomItemSchema).max(INVENTORY_ITEMS_MAX).readonly().default([]),
@@ -163,6 +165,14 @@ export function removeItem(inventory: Inventory, id: InventoryItemId): Inventory
     .map((each) => (each.container === id ? movedOut(each, removed.container, dropped) : each));
 
   return { ...inventory, items };
+}
+
+/** The custom item `id` weighing `bulk` each. Another id changes nothing. */
+export function setCustomItemBulk(inventory: Inventory, id: InventoryItemId, bulk: Bulk): Inventory {
+  return {
+    ...inventory,
+    customItems: inventory.customItems.map((each) => (each.id === id ? { ...each, bulk } : each)),
+  };
 }
 
 function updateItem(
@@ -213,12 +223,19 @@ export function renameItem(inventory: Inventory, id: InventoryItemId, name: Inve
   return updateItem(inventory, id, (item) => withName(item, name));
 }
 
+/** Which lines of the inventory an edit may name: the items with content, the custom items an import kept, or either. */
+export const EditLine = { Item: 'item', Custom: 'custom', Either: 'either' } as const;
+
+export type EditLine = ValueOf<typeof EditLine>;
+
 /**
  * An inventory edit, as the refusal reads it: the item it changes, the item or kit it adds, the container it puts
  * something in, how it carries the item and whether it invests it.
  */
 export interface InventoryEdit {
   readonly id?: InventoryItemId | undefined;
+  /** Which lines `id` may name; absent is the items with content. */
+  readonly line?: EditLine | undefined;
   /** The content an added item is. */
   readonly item?: ContentId | undefined;
   /** The kit whose items an edit adds. */
@@ -273,7 +290,7 @@ export function inventoryRefusal(
 
   const items = byId(inventory.items);
 
-  if (id !== undefined && !items.has(id)) {
+  if (id !== undefined && !namesLine(inventory, items, edit)) {
     return { field: InventoryRefusalField.Id, message: message('character.validation.itemNotFound') };
   }
 
@@ -282,6 +299,20 @@ export function inventoryRefusal(
   }
 
   return limitRefusal(inventory, edit, limits) ?? containerRefusal(items, edit);
+}
+
+/** Whether the edit's `id` is a line of the kind the edit may name. */
+function namesLine(
+  inventory: Inventory,
+  items: ReadonlyMap<InventoryItemId, unknown>,
+  { id, line }: InventoryEdit,
+): boolean {
+  const isItem = id !== undefined && items.has(id);
+  const isCustom = inventory.customItems.some((each) => each.id === id);
+
+  const kind = line ?? EditLine.Item;
+
+  return (kind !== EditLine.Custom && isItem) || (kind !== EditLine.Item && isCustom);
 }
 
 /** Refuses holding more than two hands hold, and investing an item past the limit. */

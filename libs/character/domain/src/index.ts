@@ -126,7 +126,7 @@ export {
   ResourcesSpentSchema,
 } from './resources';
 
-export { abilityFrequencies, characterCounted, itemActivations, itemActivationsOf } from './ability-frequency';
+export { abilityFrequencies, characterCounted, itemActivationsOf } from './ability-frequency';
 
 export type { ActivationsOf, CarriedActivations } from './ability-frequency';
 
@@ -316,13 +316,9 @@ export {
   loreDisplayName,
   type LoreSelection,
   loreSelectionOf,
-  loreSelectorOf,
   loreTopicOf,
-  loreTopicOfChoice,
   type LoreNames,
-  loresOf,
   TypedLore,
-  withCustomLores,
   withoutUnpickedLores,
 } from './custom-lore';
 
@@ -457,7 +453,7 @@ export { authorizedDamage, hasAuthorizedRune, unauthorizedWielder } from './auth
 
 export type { AuthorizedDamage } from './authorized-weapon';
 
-export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, fitsCoating, hasCoatingRune } from './coating';
+export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, hasCoatingRune } from './coating';
 
 export { setItemState } from './inventory-state';
 
@@ -534,6 +530,7 @@ export {
   type NewItem,
   removeItem,
   renameItem,
+  setCustomItemBulk,
   setItemQuantity,
 } from './inventory';
 
@@ -901,7 +898,7 @@ export {
 
 export { isStaff } from './staff-items';
 
-export { isWand, itemWands, type WandSpell, wandSpell, wandSpellOf } from './wand-items';
+export { itemWands, type WandSpell, wandSpell } from './wand-items';
 
 export {
   isWandCommand,
@@ -1042,7 +1039,6 @@ export {
   shieldCondition,
   ShieldDamageSchema,
   shieldContent,
-  shieldDamaged,
   shieldHitPoints,
   ShieldProblem,
 } from './shield-commands';
@@ -1096,7 +1092,6 @@ export type { RollAs } from './initiative-roll';
 export {
   AcknowledgeItemBody,
   CharacterItemApprovals,
-  covers,
   ItemAcknowledgementId,
   ItemApproval,
   partitionApproved,
@@ -1297,7 +1292,6 @@ export {
   FormulaGrantRefusal,
   formulaGrantRefusal,
   formulasFromFeat,
-  grantOf,
   heldGrantFeats,
   isLapsed,
   isStartingFormula,

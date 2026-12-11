@@ -43,14 +43,14 @@ export function loreChoiceOf(topic: Slug): LoreChoice {
 }
 
 /** The topic a pick of a custom Lore names; undefined for any other pick. */
-export function loreTopicOfChoice(pick: ChoiceValue): Slug | undefined {
+function loreTopicOfChoice(pick: ChoiceValue): Slug | undefined {
   const choice = LoreChoice.safeParse(pick);
 
   return choice.success ? Slug.safeParse(choice.data.slice(LORE_CHOICE_PREFIX.length)).data : undefined;
 }
 
 /** A Lore's selector from its topic: `skill:lore:sailing`. */
-export function loreSelectorOf(topic: Slug): Selector {
+function loreSelectorOf(topic: Slug): Selector {
   return Selector.parse(`${LORE_SELECTOR_PREFIX}${topic}`);
 }
 
@@ -79,7 +79,7 @@ function entriesOf(lores: LoreNames): Array<[Slug, LoreName]> {
  * `content` with the custom Lores `lores` names, each a skill like a loaded one. A Lore the loaded content has a
  * statistic for keeps that statistic: it wins, and a pick of its topic names it.
  */
-export function withCustomLores(content: SkillContent, lores: LoreNames): SkillContent {
+function withCustomLores(content: SkillContent, lores: LoreNames): SkillContent {
   const loaded = new Map(content.skills.map((skill) => [skill.selector, skill]));
 
   const custom = entriesOf(lores).flatMap(([topic, name]): Array<SkillOption> =>
@@ -115,7 +115,7 @@ function topicName(topic: Slug): LoreName {
 }
 
 /** `document`'s custom Lores, and those it picks without a name kept: they read by their topic. */
-export function loresOf(document: CharacterDocument): LoreNames {
+function loresOf(document: CharacterDocument): LoreNames {
   const picked = Object.values(document.build.choices).flatMap((pick) => loreTopicOfChoice(pick) ?? []);
   const unnamed = picked.filter((topic) => document.build.lores[topic] === undefined);
 

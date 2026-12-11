@@ -72,7 +72,7 @@ function idsIn(value: unknown): ReadonlySet<ContentId> {
 }
 
 /** The ids `entry` (or some of its fields) references, anywhere in it but its own id and external ids. */
-export function referencedIds(entry: Readonly<Record<string, unknown>>): ReadonlySet<ContentId> {
+function referencedIds(entry: Readonly<Record<string, unknown>>): ReadonlySet<ContentId> {
   return idsIn(Object.entries(entry).flatMap(([field, value]) => (NOT_REFERENCES.has(field) ? [] : [value])));
 }
 

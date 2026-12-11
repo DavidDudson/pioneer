@@ -83,7 +83,7 @@ function isTranslated(message: string | undefined): message is string {
 }
 
 /** Every message of a bundle by its dotted key, relative to the bundle (no scope prefix). */
-export function messageEntries(tree: MessageTree, prefix = ''): ReadonlyMap<string, string> {
+function messageEntries(tree: MessageTree, prefix = ''): ReadonlyMap<string, string> {
   const entries = new Map<string, string>();
 
   for (const [name, value] of Object.entries(tree)) {

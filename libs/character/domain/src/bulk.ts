@@ -179,6 +179,13 @@ function contentsByContainer(
   return contents;
 }
 
+/** The custom items, each at the Bulk the player set (nothing until then). */
+function customBulk({ customItems }: Inventory): LightBulk {
+  return totalBulk(
+    customItems.map((each) => LightBulk.parse(each.quantity * lightBulk(each.bulk ?? BulkWeight.Negligible))),
+  );
+}
+
 /**
  * The Bulk the character carries: every item but those dropped, each container with what it holds, and the coins.
  * Fractions are kept, in tenths; the limits drop them (`wholeBulk`).
@@ -190,7 +197,7 @@ export function carriedBulk(inventory: Inventory, content: ItemContent): LightBu
     (each) => each.container === undefined && each.carry.state !== CarryState.Dropped,
   );
 
-  return totalBulk([levelBulk(context, loose), coinBulk(inventory.coins)]);
+  return totalBulk([levelBulk(context, loose), customBulk(inventory), coinBulk(inventory.coins)]);
 }
 
 /** Whether the character carries more than it should: encumbered past one limit, over its maximum past the other. */

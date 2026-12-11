@@ -2,6 +2,7 @@ import type { ContentId } from '@pioneer/rules/sdk';
 
 import { CharacterPatchField, isKitPatch } from './character-patch';
 import type { CharacterPatch, KitPatch } from './character-patch';
+import { EditLine } from './inventory';
 import type { InventoryItemId } from './inventory';
 import type { Carry } from './item-carry';
 import { isUntargetedPatch } from './patch-kinds';
@@ -15,6 +16,8 @@ import type { RuneEdit } from './rune-edits';
  */
 export interface InventoryTarget {
   readonly id?: InventoryItemId | undefined;
+  /** Which lines of the inventory `id` may name; absent is the items with content. */
+  readonly line?: EditLine | undefined;
   readonly item?: ContentId | undefined;
   readonly kit?: ContentId | undefined;
   readonly container?: InventoryItemId | undefined;
@@ -92,10 +95,17 @@ function itemTarget(patch: Exclude<CharacterPatch, KitPatch | UntargetedPatch>):
 
     case CharacterPatchField.SetItemBroken:
     case CharacterPatchField.SetItemState:
-    case CharacterPatchField.RemoveItem:
     case CharacterPatchField.SetItemQuantity:
     case CharacterPatchField.RenameItem: {
       return { id: patch.id };
+    }
+
+    case CharacterPatchField.RemoveItem: {
+      return { id: patch.id, line: EditLine.Either };
+    }
+
+    case CharacterPatchField.SetCustomItemBulk: {
+      return { id: patch.id, line: EditLine.Custom };
     }
 
     case CharacterPatchField.SetCoins:

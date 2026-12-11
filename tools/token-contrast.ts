@@ -116,7 +116,7 @@ export function oklchToLinearRgb(color: string): LinearRgb {
 }
 
 /** WCAG 2 relative luminance. */
-export function relativeLuminance({ red, green, blue }: LinearRgb): number {
+function relativeLuminance({ red, green, blue }: LinearRgb): number {
   const [redWeight, greenWeight, blueWeight] = LUMINANCE_WEIGHTS;
 
   return redWeight * red + greenWeight * green + blueWeight * blue;
