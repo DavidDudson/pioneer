@@ -47,6 +47,8 @@ export const SHEET_SECTIONS = {
   overrides: { anchor: 'sheet-overrides', headingKey: 'character.sheet.overridesHeading' },
   /** Named bundles of adjust lines the player or GM switches on and off, with the reason for them. */
   customEffects: { anchor: 'sheet-custom-effects', headingKey: 'character.sheet.customEffectsHeading' },
+  /** The permanent boons the character carries, whose rules are in play for good (#511). */
+  boons: { anchor: 'sheet-boons', headingKey: 'character.sheet.boonsHeading' },
   inventory: { anchor: 'sheet-inventory', headingKey: 'character.sheet.inventory.heading' },
   /** Rest, daily preparations, Refocus and start of session (#347). */
   rest: { anchor: 'sheet-rest', headingKey: 'character.sheet.rest.heading' },

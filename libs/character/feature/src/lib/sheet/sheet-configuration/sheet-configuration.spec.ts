@@ -12,6 +12,7 @@ const CONFIGURATION: ReadonlySet<SheetSection> = new Set([
   SHEET_SECTIONS.variantRules,
   SHEET_SECTIONS.ruleLimits,
   SHEET_SECTIONS.overrides,
+  SHEET_SECTIONS.boons,
   SHEET_SECTIONS.customEffects,
 ]);
 
@@ -44,7 +45,14 @@ describe('character configuration', () => {
       render();
       const headings = [...document.querySelectorAll('h2')].map((heading) => textOf(heading));
       expect(headings).toStrictEqual(
-        expect.arrayContaining(['Content packs', 'Variant rules', 'Table limits', 'Overrides', 'Custom effects']),
+        expect.arrayContaining([
+          'Content packs',
+          'Variant rules',
+          'Table limits',
+          'Overrides',
+          'Permanent boons',
+          'Custom effects',
+        ]),
       );
     });
   });

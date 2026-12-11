@@ -16,7 +16,7 @@ import { FRESH_PLAY, PlayStateSchema } from './play-state';
 import { RetrainingProject } from './retraining-fields';
 
 /** The most permanent boons a build lists. */
-const BOONS_MAX = 100;
+export const BOONS_MAX = 100;
 
 /** The most uncommon and rare spells a build lists access to. */
 export const SPELL_ACCESS_MAX = 500;

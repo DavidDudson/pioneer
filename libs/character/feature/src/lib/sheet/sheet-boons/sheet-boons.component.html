@@ -1,0 +1,34 @@
+<fr-stack gap="sm">
+  <fr-text tone="muted">{{ 'character.sheet.boons.explain' | transloco }}</fr-text>
+  @if (boons().length > 0) {
+    <fr-list gap="xs">
+      @for (boon of boons(); track boon.id) {
+        <fr-list-item>
+          <fr-item-content [heading]="boon.name" />
+          <fr-item-actions>
+            <fr-async-button
+              variant="ghost"
+              [ariaLabel]="'character.sheet.boons.removeNamed' | transloco: { name: boon.name }"
+              [action]="remove(boon.id)"
+              >{{ 'character.sheet.boons.remove' | transloco }}</fr-async-button
+            >
+          </fr-item-actions>
+        </fr-list-item>
+      }
+    </fr-list>
+  } @else {
+    <fr-text tone="muted">{{ 'character.sheet.boons.empty' | transloco }}</fr-text>
+  }
+  <fr-stack direction="horizontal" align="center" gap="sm" wrap>
+    <pio-option-picker
+      [ariaLabel]="'character.sheet.boons.pick' | transloco"
+      [placeholder]="'character.sheet.boons.pick' | transloco"
+      [options]="choices()"
+      [value]="picked()"
+      (valueChange)="picked.set($event)"
+    />
+    <fr-async-button size="sm" [action]="add" [disabled]="picked() === undefined">{{
+      'character.sheet.boons.add' | transloco
+    }}</fr-async-button>
+  </fr-stack>
+</fr-stack>
