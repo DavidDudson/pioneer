@@ -65,5 +65,7 @@ Alternatives:
 - Pathbuilder lists the vessel spell of every attuned apparition, but only the primary's can be cast (Apparition
   Attunement: "your primary attuned apparition can use your body as a conduit"), so the importer treats the others as
   expected and reports no gap for them (#2881).
+- Every apparition spell is a signature spell: Animist & Apparition Spellcasting carries `SignatureSpells` with `every`
+  for the `animist-apparition` entry (ADR-0047), so any of them heightens freely and there are no signature slots (#2879).
 - Variants an apparition's text mentions (the Dark Tapestry Lurker) stay text on the same feature, not modelled.
 - The Foundry export (roadmap) writes no attunement; Foundry players pick their apparitions by hand.

@@ -1,4 +1,6 @@
 import { ContentId, contentId, ContentKind, ContentLicense, ContentPack, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import type { ContentEntry } from '@pioneer/rules/sdk';
+import type * as z from 'zod';
 
 import entries from './player-core-classes.json';
 
@@ -43,8 +45,22 @@ const HUMAN = {
   sources: [{ kind: 'book', book: 'player-core', page: 62 }],
 } as const;
 
-/** The pack: Player Core's human, and the classes with their 1st-level class features. */
-export function playerCoreClasses(): ContentPack {
+type PackEntries = ReadonlyArray<z.input<typeof ContentEntry>>;
+
+/** The entries with the bard's Signature Spells naming every repertoire spell a signature spell, as the Animist's are. */
+function everySignatureEntries(): PackEntries {
+  return entries.map((entry) =>
+    entry.name === 'Signature Spells'
+      ? { ...entry, rules: [{ key: 'SignatureSpells', entry: 'bard', every: true }] }
+      : entry,
+  );
+}
+
+/**
+ * The pack: Player Core's human, and the classes with their 1st-level class features. `everySignature` makes the bard's
+ * every repertoire spell a signature spell, to test that form of the element.
+ */
+export function playerCoreClasses({ everySignature = false }: { readonly everySignature?: boolean } = {}): ContentPack {
   return ContentPack.define({
     manifest: {
       id: PLAYER_CORE_CLASS_PACK,
@@ -56,7 +72,7 @@ export function playerCoreClasses(): ContentPack {
     creatures: [],
     statistics: [],
     rollOptionNamespaces: {},
-    otherEntries: entries,
+    otherEntries: everySignature ? everySignatureEntries() : entries,
   });
 }
 

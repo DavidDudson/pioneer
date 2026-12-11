@@ -1,4 +1,4 @@
-import { SlotKey, SPELL_RANK_MAX, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { SlotKey, SlotRank, SPELL_RANK_MAX, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
 import type { ChoiceValue, ContentId, Slug } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
@@ -66,6 +66,11 @@ export function castRanks({ own, learned, signature, highest }: KnownSpell): Rea
   return Array.from({ length: top - own + 1 }, (_unused, index) => SpellRank.parse(own + index));
 }
 
+/** The highest rank below 10th an entry has slots of, which no heightened spell is cast above (Magnum Opus's 10th). */
+function highestBelowTenth(ranks: ReadonlyArray<{ readonly rank: SpellRank }>): SpellRank | undefined {
+  return ranks.findLast(({ rank }) => rank < SPELL_RANK_MAX)?.rank;
+}
+
 /** Each spell once, in the order first met. */
 function distinct(spells: ReadonlyArray<SpellOption>): Array<SpellOption> {
   const seen = new Set<ContentId>();
@@ -90,16 +95,17 @@ function knownAt(repertoire: ReadonlyArray<PreparedSlot>, rank: SpellRank): Arra
 /**
  * Every signature slot on the character at its level (#479): for each spontaneous entry a `SignatureSpells` element
  * gives signature spells, one per rank of its own slots, 1st and up, keyed `signature:<entry>:<rank>`. Each offers the
- * spells the entry's repertoire knows at that rank. Like a repertoire's, they open at the character's level only.
+ * spells the entry's repertoire knows at that rank. Like a repertoire's, they open at the character's level only. An
+ * entry whose every spell is a signature spell (`everySignature`) has none: see `everySignatureCastRanks`.
  */
 export function signatureSlots(document: CharacterDocument, reads: PreparedReads): Array<SignatureSlot> {
   const { spells, resolution } = reads;
   const repertoires = preparedSlots(document, reads);
 
   return characterSpellcasting(resolution)
-    .filter((entry) => entry.preparation === SpellPreparation.Spontaneous && entry.signatures)
+    .filter((entry) => entry.preparation === SpellPreparation.Spontaneous && entry.signatures && !entry.everySignature)
     .flatMap(({ slug, slots }) => {
-      const highest = slots.ranks.findLast(({ rank }) => rank < SPELL_RANK_MAX)?.rank;
+      const highest = highestBelowTenth(slots.ranks);
       const repertoire = repertoires.filter((slot) => slot.entry === slug);
 
       return slots.ranks.map(({ rank }): SignatureSlot => {
@@ -118,6 +124,43 @@ export function signatureSlots(document: CharacterDocument, reads: PreparedReads
         return { key, entry: slug, rank, options, stored, pick, problem, castRanks: ranks };
       });
     });
+}
+
+/**
+ * The ranks each repertoire spell is cast at, for an entry whose every spell is a signature spell (Animist & Apparition
+ * Spellcasting, ADR-0047): by the key of the repertoire slot holding it, the ranks from its own up to the entry's highest
+ * below 10th, or the rank it was learned at if that is higher. Cantrips heighten by themselves and an empty slot holds
+ * nothing, so neither is listed; an entry with its own signature slots, or none, lists nothing.
+ */
+export function everySignatureCastRanks(
+  document: CharacterDocument,
+  reads: PreparedReads,
+): ReadonlyMap<SlotKey, ReadonlyArray<SpellRank>> {
+  const repertoires = preparedSlots(document, reads);
+
+  const entries = characterSpellcasting(reads.resolution).filter(
+    (entry) => entry.preparation === SpellPreparation.Spontaneous && entry.everySignature,
+  );
+
+  return new Map(
+    entries.flatMap(({ slug, slots }) =>
+      repertoires.flatMap(({ key, entry, pool, rank, pick }) =>
+        entry === slug && pool === undefined && rank !== SlotRank.Cantrip && pick !== undefined
+          ? [
+              [
+                key,
+                castRanks({
+                  own: pick.rank,
+                  learned: rank,
+                  signature: true,
+                  highest: highestBelowTenth(slots.ranks) ?? rank,
+                }),
+              ] as const,
+            ]
+          : [],
+      ),
+    ),
+  );
 }
 
 /**

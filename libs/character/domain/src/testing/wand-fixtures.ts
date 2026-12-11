@@ -70,6 +70,7 @@ export function casterEntry({ slug, tradition, attribute, preparation, ranks }: 
     slots: { ranks: ranks.map((rank) => ({ rank: SpellRank.parse(rank), count: SlotCount.parse(1) })) },
     pools: [],
     signatures: false,
+    everySignature: false,
     focusSpells: [],
     focusPool: FocusPoints.parse(0),
     innateSpells: [],

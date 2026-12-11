@@ -52,6 +52,8 @@ interface EntrySlots {
 /** Whether a `SignatureSpells` element in play names the entry (ADR-0047). */
 interface EntrySignatures {
   readonly signatures: boolean;
+  /** Whether it names every repertoire spell a signature spell, with no slot to pick them in. */
+  readonly everySignature: boolean;
 }
 
 /** The focus spells the `FocusSpells` elements in play give a focus entry, each once in the order they name them; none
@@ -218,6 +220,24 @@ function holds(rule: RuleInPlay, facts: PredicateFacts): boolean {
   return truthOf(rule.element.predicate, facts) === Truth.True;
 }
 
+/** What `spellcastingInPlay` has gathered before it reads any rule. */
+function nothingGathered(): Gathered {
+  return {
+    entries: new Map(),
+    slots: new Map(),
+    poolSpells: new Map(),
+    deitySpells: new Set(),
+    signatures: new Set(),
+    everySignature: new Set(),
+    focusSpells: new Map(),
+    focusPool: new Map(),
+    innateSpells: new Map(),
+    grantedSpells: new Map(),
+    repertoireCounts: new Map(),
+    deityRepertoire: new Map(),
+  };
+}
+
 /**
  * Adds what one rule in play gives, if it holds: an entry the first time its slug holds, slots, pool spells, the
  * entries deity or signature spells name, or focus spells.
@@ -259,19 +279,7 @@ function pointsAdded(gathered: ReadonlyMap<Slug, number>, entry: EntryInPlay): F
  * An innate entry has the spells the `InnateSpells` elements in play name it (ADR-0067).
  */
 export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyArray<SpellcastingInPlay> {
-  const gathered: Gathered = {
-    entries: new Map(),
-    slots: new Map(),
-    poolSpells: new Map(),
-    deitySpells: new Set(),
-    signatures: new Set(),
-    focusSpells: new Map(),
-    focusPool: new Map(),
-    innateSpells: new Map(),
-    grantedSpells: new Map(),
-    repertoireCounts: new Map(),
-    deityRepertoire: new Map(),
-  };
+  const gathered = nothingGathered();
 
   for (const rule of rules) {
     gather(gathered, rule, facts);
@@ -283,6 +291,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
     poolSpells,
     deitySpells,
     signatures,
+    everySignature,
     focusSpells,
     focusPool,
     innateSpells,
@@ -300,6 +309,7 @@ export function spellcastingInPlay({ rules, facts }: ModifierInputs): ReadonlyAr
       return Object.assign(counted, entry, {
         deitySpells: deitySpells.has(entry.slug),
         signatures: spontaneous && signatures.has(entry.slug),
+        everySignature: spontaneous && everySignature.has(entry.slug),
         focusSpells: focus,
         focusPool: pointsAdded(focusPool, entry),
         innateSpells: entry.preparation === SpellPreparation.Innate ? (innateSpells.get(entry.slug) ?? []) : [],

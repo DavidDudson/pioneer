@@ -2,6 +2,7 @@ import {
   availableSpellsToYou,
   characterGrants,
   characterSpellcasting,
+  everySignatureCastRanks,
   preparedReads,
   preparedSlots,
   signatureSlots,
@@ -252,6 +253,9 @@ export function sheetPreparedSlots(
   const entryNames = entryNamesOf(character, content);
   const sourceOf = ({ slot, pool }: NamedSlot): string | undefined => pool ?? entryNames.get(slot.entry);
 
+  const reads = preparedReads(character.document, content);
+  const everySignature = everySignatureCastRanks(character.document, reads);
+
   const sheetSlot = (named: NamedSlot, index: number): SheetPreparedSlot => ({
     key: named.slot.key,
     label: slotLabel(named, index + 1),
@@ -265,13 +269,12 @@ export function sheetPreparedSlots(
     slotKey: slotKeyOf(named.slot),
     preset: availableSpellsToYou(named.slot),
     spell: spellOf(named.slot.pick, {
-      rank: named.slot.castRank,
-      tags: cantripTags(named.slot.rank),
+      rank: everySignature.get(named.slot.key)?.at(-1) ?? named.slot.castRank,
+      tags: everySignature.has(named.slot.key) ? [SpellListMessage.TagSignature] : cantripTags(named.slot.rank),
       source: sourceOf(named),
     }),
   });
 
-  const reads = preparedReads(character.document, content);
   const signatures = signatureSlots(character.document, reads);
   const all = namedSlots(preparedSlots(character.document, reads), content);
 
