@@ -85,7 +85,9 @@
             }
           }
         ],
-        "senses": ["low-light vision"]
+        "senses": ["low-light vision"],
+        "support": "Your ape threatens your foes with menacing growls. Until the start of your next turn, if you hit and deal damage to a creature in your ape's reach, the creature becomes frightened 1.",
+        "maneuver": "Frightening Display"
       }
     }
   },
@@ -172,7 +174,9 @@
             }
           }
         ],
-        "senses": ["low-light vision"]
+        "senses": ["low-light vision"],
+        "support": "Your arboreal sapling plants roots around your foe, impeding its movement. Until the start of your next turn, if you hit and deal damage to a creature in your arboreal sapling's reach, the first square the creature moves into after taking that damage is difficult terrain.",
+        "maneuver": "Throw Rock"
       }
     }
   },
@@ -272,7 +276,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your badger digs around your foe's position, interfering with its footing. Until the start of your next turn, if you hit and deal damage to a creature your badger threatens, the target can't use a Step action (unless it can Step through difficult terrain) until it moves from its current position.",
+        "maneuver": "Badger Rage"
       }
     }
   },
@@ -374,7 +380,9 @@
         "senses": [
           "echolocation 20 feet (the bat can use hearing as a precise sense within this range)",
           "low-light vision"
-        ]
+        ],
+        "support": "Your bat flaps around your foes' arms and faces, getting in the way of their attacks. Until the start of your next turn, creatures in your bat's reach that you damage with Strikes take a –1 circumstance penalty to their attack rolls.",
+        "maneuver": "Wing Thrash"
       }
     }
   },
@@ -470,7 +478,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your bear mauls your enemies when you create an opening. Until the start of your next turn, each time you hit a creature in the bear's reach with a Strike, the creature takes 1d8 slashing damage from the bear. If your bear is nimble or savage, the slashing damage increases to 2d8.",
+        "maneuver": "Bear Hug"
       }
     }
   },
@@ -569,7 +579,9 @@
             }
           }
         ],
-        "senses": ["low-light vision"]
+        "senses": ["low-light vision"],
+        "support": "The bird pecks at your foes' eyes when you create an opening. Until the start of your next turn, your Strikes that damage a creature that your bird threatens also deal 1d4 persistent bleed damage, and the target is dazzled until it removes the bleed damage. If your bird is nimble or savage, the persistent bleed damage increases to 2d4.",
+        "maneuver": "Flyby Attack"
       }
     }
   },
@@ -656,7 +668,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your boar gores your foes. Until the start of your next turn, your Strikes that damage a creature in your boar's reach also deal 1d6 persistent bleed damage. If your boar is nimble or savage, the persistent bleed damage increases to 2d6.",
+        "maneuver": "Boar Charge"
       }
     }
   },
@@ -762,7 +776,9 @@
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
-        "special": ["Your cat deals 1d4 extra precision damage against off-guard targets."]
+        "special": ["Your cat deals 1d4 extra precision damage against off-guard targets."],
+        "support": "Your cat throws your enemies off-balance when you create an opening. Until the start of your next turn, your Strikes that deal damage to a creature within your cat's reach make the target off-guard until the end of your next turn.",
+        "maneuver": "Cat Pounce"
       }
     }
   },
@@ -871,7 +887,9 @@
           }
         ],
         "senses": ["low-light vision"],
-        "special": ["The crocodile can hold its breath for about 2 hours."]
+        "special": ["The crocodile can hold its breath for about 2 hours."],
+        "support": "Your crocodile clamps its jaws on your foe, refusing to let go. Until the start of your next turn, if your Strike damages a creature in your crocodile's reach, your crocodile can latch onto the creature. While thus attached, the crocodile can move along with the target whenever the target moves until the end of your next turn. Your crocodile can latch onto only one creature in this way, and it must release the creature to make a jaws Strike. If the target is smaller than the crocodile, it takes a –10-foot circumstance penalty to its Speeds and can't Fly while the crocodile is latched on.",
+        "maneuver": "Death Roll"
       }
     }
   },
@@ -967,7 +985,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your raptor constantly darts into flanking position. Until the start of your next turn, it counts as being in its space or an empty space of your choice within 10 feet when determining whether you and your companion are flanking; you can choose a different space for each of your attacks.",
+        "maneuver": "Darting Attack"
       }
     }
   },
@@ -1064,7 +1084,9 @@
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
-        "special": ["mount"]
+        "special": ["mount"],
+        "support": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
+        "maneuver": "Gallop"
       }
     }
   },
@@ -1161,7 +1183,9 @@
           }
         ],
         "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
-        "special": ["mount"]
+        "special": ["mount"],
+        "support": "Until the start of your next turn, if you're mounted on your horse and moved 10 feet or more on the action before a melee Strike, add a circumstance bonus to damage for that Strike equal to twice the number of weapon damage dice. If your weapon already has the jousting weapon trait, increase the trait's damage bonus by 2 per die instead.",
+        "maneuver": "Gallop"
       }
     }
   },
@@ -1267,7 +1291,9 @@
           }
         ],
         "senses": ["darkvision"],
-        "special": ["mount"]
+        "special": ["mount"],
+        "support": "Your drake snorts fire in your foes' faces. Until the start of your next turn, each time you Strike while riding the drake and hit a creature in the drake's reach, the creature takes 1d4 fire damage from the drake. If your drake is nimble or savage, the fire damage increases to 2d4.",
+        "maneuver": "Fire Breath"
       }
     }
   },
@@ -1375,7 +1401,9 @@
         "senses": ["darkvision"],
         "special": [
           "The scorpion's stinger attack deals an additional 1d4 poison damage or 2d4 poison damage if the scorpion is a specialized companion."
-        ]
+        ],
+        "support": "Your scorpion drips poison from its stinger when you create an opening. Until the start of your next turn, your Strikes that damage a creature in your scorpion's reach also deal 1d6 persistent poison damage. If your scorpion is nimble or savage, the persistent poison damage increases to 2d6.",
+        "maneuver": "Grab and Sting"
       }
     }
   },
@@ -1477,7 +1505,9 @@
         "senses": ["blood scent", "scent (imprecise, 60 feet)"],
         "special": [
           "The shark has the aquatic trait. Its blood scent enables it to smell blood in the water from up to 1 mile away."
-        ]
+        ],
+        "support": "When your shark senses blood, it tears into your enemies. Until the start of your next turn, each time you hit a creature in the shark's reach with a Strike and deal slashing or piercing damage, the creature takes 1d8 slashing damage from the shark. If your shark is nimble or savage, the slashing damage increases to 2d8.",
+        "maneuver": "Shred"
       }
     }
   },
@@ -1568,7 +1598,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your snake holds your enemies with its coils, interfering with reactions. Until the start of your next turn, any creature your snake threatens can't use reactions triggered by your actions unless its level is higher than yours.",
+        "maneuver": "Constrict"
       }
     }
   },
@@ -1655,7 +1687,9 @@
             }
           }
         ],
-        "senses": ["low-light vision", "scent (imprecise, 30 feet)"]
+        "senses": ["low-light vision", "scent (imprecise, 30 feet)"],
+        "support": "Your wolf tears tendons with each opening. Until the start of your next turn, your Strikes that damage creatures your wolf threatens give the target a –5-foot status penalty to its Speeds for 1 minute (–10 on a critical success).",
+        "maneuver": "Takedown"
       }
     }
   }

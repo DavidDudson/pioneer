@@ -240,6 +240,8 @@ export function deriveCompanionStatistics(inputs: CompanionInputs): CompanionSta
     movement: inputs.block.movement ?? {},
     senses: inputs.block.senses ?? [],
     special: inputs.block.special ?? [],
+    support: inputs.block.support,
+    maneuver: inputs.block.maneuver,
     attributes,
     hitPoints: { total: HitPoints.parse(Math.max(ZERO, sum(hitPointLines))), lines: hitPointLines },
     armorClass: checkStatistic(inputs, attributes, {

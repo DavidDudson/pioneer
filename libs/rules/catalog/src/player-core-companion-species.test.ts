@@ -44,6 +44,19 @@ describe('Player Core companion species', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { special: ['mount'] } });
   });
 
+  test('support benefit and advanced maneuver are structured', () => {
+    expect(named('Ape')?.data).toMatchObject({ block: { maneuver: 'Frightening Display' } });
+    expect(named('Bear')?.data).toMatchObject({
+      block: { support: expect.stringContaining('1d8 slashing damage from the bear') },
+    });
+
+    const lacking = SPECIES.filter(
+      ({ data }) => !('block' in data) || data.block.support === undefined || data.block.maneuver === undefined,
+    ).map(({ name }) => String(name));
+
+    expect(lacking).toEqual([]);
+  });
+
   test('a horse is Medium or Large, as two entries over one block', () => {
     expect(named('Horse')?.data).toMatchObject({ block: { size: 'medium', speed: 40 } });
     expect(named('Horse (Large)')?.data).toMatchObject({ block: { size: 'large', speed: 40 } });

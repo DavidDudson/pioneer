@@ -89,6 +89,10 @@ export const CompanionStatBlock = z.strictObject({
   senses: z.array(ContentText).readonly().optional(),
   /** What the book lists under Special, one line each. */
   special: z.array(ContentText).readonly().optional(),
+  /** What the master gains when it uses Support, as the book words it: "Until the start of your next turn, ...". */
+  support: ContentText.optional(),
+  /** The name of the advanced maneuver a nimble or savage companion of the species learns: `Bear Hug`. */
+  maneuver: ContentText.optional(),
   attacks: z.array(CompanionAttack).min(1).readonly(),
 });
 
