@@ -1,5 +1,7 @@
 /** Counts Nx cache hits and misses from a CI job's log and formats the job's cache report. */
 
+import { stripVTControlCharacters } from 'node:util';
+
 const BYTES_PER_MEGABYTE = 1_048_576;
 const CAP_MEGABYTES = 512;
 
@@ -8,9 +10,6 @@ export const CACHE_CAP_BYTES = CAP_MEGABYTES * BYTES_PER_MEGABYTE;
 const RATE_DIGITS = 2;
 const SIZE_DIGITS = 1;
 
-// ESC [ ... m: the colours Nx adds when it believes it is writing to a terminal.
-// oxlint-disable-next-line eslint/no-control-regex
-const ANSI = /\u001B\[[0-9;]*m/gu;
 const TASK_LINE = /^> nx run (?<task>\S+)(?<rest>.*)$/u;
 const CACHE_MARKER = /\[(?:local cache|remote cache|existing outputs match the cache, left as is)\]/u;
 
@@ -55,7 +54,7 @@ function taskHits(lines: ReadonlyArray<string>): Map<string, boolean> {
 
 /** The tasks `log` ran and which of them the cache answered. A log without Nx tasks counts zero. */
 export function parseNxLog(log: string): CacheCounts {
-  const lines = log.replaceAll(ANSI, '').split('\n');
+  const lines = stripVTControlCharacters(log).split('\n');
   const tasks = taskHits(lines);
   const hits = [...tasks.values()].filter(Boolean).length;
 
