@@ -173,20 +173,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "consumable:twig-of-knowledge-and-memory",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.cw05uEofzYkHwv8p",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "held-in-1-hand-hung-on-a-cord-or-attached-to-clothing"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "effect:effect-drop-of-convergent-waters",
       "foundry": "Compendium.pf2e.equipment-effects.Item.YjcV6eW4u9OpSNC2",
       "gaps": [
@@ -509,20 +495,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "equipment:weapon-of-false-wounds",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.JKrqKeBxSlLjF8xU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "held-in-one-or-two-hands"
         }
       ]
     },

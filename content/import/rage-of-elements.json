@@ -5299,20 +5299,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "equipment:morphing-weapon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WJTtO3mI3BlYyBMg",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "held-in-one-or-two-hands"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "equipment:rhyton-of-the-radiant-ifrit",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ZTQLe0i6KHrhnSMm",
       "gaps": [

@@ -4612,43 +4612,9 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "equipment:arcane-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.j86sLZkEN6TVfW1E",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:arcane-standard-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.eX15uF7JR1jWDFHs",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "equipment:banner-of-creeping-death-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.BkC3xfOIOZ365gST",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -4674,12 +4640,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.VkbmZ9gkhuPTz6dn",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -4703,12 +4663,6 @@
       "slug": "equipment:banner-of-creeping-death-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.eFIReVuLOx0GzArc",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -4734,12 +4688,6 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.qssQ3oMvONWZCX8u",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -4754,62 +4702,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:banner-of-piercing-shards",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.rEuz05qaDTX5oxMi",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:banner-of-piercing-shards-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.FSr3pbQJpaENl59R",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:banner-of-piercing-shards-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.oknxWGSQPJzN2SvX",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:banner-of-the-restful",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xldy59c3WDGYlAYs",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -4870,12 +4762,6 @@
             "radius": 30,
             "traits": []
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -4936,12 +4822,6 @@
             "radius": 30,
             "traits": []
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -4951,12 +4831,6 @@
       "slug": "equipment:banner-of-the-rising-star",
       "foundry": "Compendium.pf2e.equipment-srd.Item.J9CaXPcb931XRZev",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[traits]"
@@ -4990,20 +4864,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "equipment:beacon-of-the-wilds",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.aZXfzcH3Es2ezs6T",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "equipment:benthic-drums",
       "foundry": "Compendium.pf2e.equipment-srd.Item.FNkak1PoL9vDWiGL",
       "gaps": [
@@ -5022,20 +4882,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:blazing-banner",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.LTepkOAQfuMKj401",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5096,12 +4942,6 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5162,12 +5002,6 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5226,34 +5060,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "equipment:dawnfire-beacon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GhIBjLO1h90L7BCp",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:dawnfire-beacon-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.a0qkmzbhgq6o1eSU",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "equipment:draconic-verge",
       "foundry": "Compendium.pf2e.equipment-srd.Item.EeTbJQpWGPm7EFlQ",
       "gaps": [
@@ -5284,48 +5090,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:flag-of-the-stronghold",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.iJuY7fH2l0rkl5it",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:flag-of-the-stronghold-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Or69xk2mRbwnOP4r",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:hexwise-banner",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.VGsfKBMHnz1gDPdg",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5385,12 +5149,6 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5431,20 +5189,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:knaves-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.itn5hOuobNvNaHw1",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5504,12 +5248,6 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5569,12 +5307,6 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5623,20 +5355,6 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "equipment:quickened-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.pXMofNAbzT3QbOlJ",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "equipment:semaphore-of-slanders",
       "foundry": "Compendium.pf2e.equipment-srd.Item.n528aLyM5kli91XG",
       "gaps": [
@@ -5665,180 +5383,12 @@
     {
       "type": "entry",
       "pack": "battlecry",
-      "slug": "equipment:stalwarts-banner",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.de8DDy0Qi5tdeNWh",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:stalwarts-banner-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.rZJipZrmJzfoROZI",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:stalwarts-banner-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.uUIbYZgT6c74F6T7",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:standard-of-the-sure-footed",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.BxoCXx6VpeS3puog",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:standard-of-the-true-ally",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.dUKVwr8nwMgn7CiJ",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:swift-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5dM1ysuBsLj0OWIv",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:swift-standard-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WJkVwjoSsGU2fAgi",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:swift-standard-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.i2krvXNn4QQfh3ov",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:timepiece-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.E8enukNHPfK86DGc",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:timepiece-standard-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.LLJy5YpLULtzyXWu",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
       "slug": "equipment:timpani-of-panic",
       "foundry": "Compendium.pf2e.equipment-srd.Item.bEJqfbnM5QOEXXdR",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:titans-standard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.hIDRnAzAACHOoCZS",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:vandals-banner",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.76G48WrYc7DHoJRI",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },
@@ -5855,20 +5405,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "battlecry",
-      "slug": "equipment:zealous-banner",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZOhmP9diADFlkUfG",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "usage",
-          "raw": "affixed-or-held-in-one-hand"
         }
       ]
     },

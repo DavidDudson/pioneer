@@ -22546,7 +22546,11 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.oJLQaiCSmFJx0bxe"
     },
     "data": {
-      "bulk": "negligible"
+      "bulk": "negligible",
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
     }
   },
   {

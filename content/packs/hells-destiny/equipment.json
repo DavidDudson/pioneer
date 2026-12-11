@@ -250,6 +250,10 @@
         }
       },
       "bulk": "light",
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      },
       "activations": [
         {
           "slug": "pass-the-banner",

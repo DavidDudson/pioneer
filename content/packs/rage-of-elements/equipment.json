@@ -6732,6 +6732,10 @@
         }
       },
       "bulk": "negligible",
+      "usage": {
+        "type": "held",
+        "hands": "one-plus"
+      },
       "activations": [
         {
           "slug": "morphing-weapon",

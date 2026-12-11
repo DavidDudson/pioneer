@@ -191,6 +191,13 @@ const HELD: ReadonlyMap<string, Hands> = new Map([
   ['held-in-one-hand', UsageHands.One],
   ['held-in-one-plus-hands', UsageHands.OnePlus],
   ['held-in-two-hands', UsageHands.Two],
+  // One hand, or two to use it another way: the `one-plus` hands (a Morphing Weapon).
+  ['held-in-one-or-two-hands', UsageHands.OnePlus],
+  // Held in one hand, or else carried another way (affixed, hung on a cord, free-standing). `Usage` names one way, so
+  // They are the held one, which is how the item is used in play (an Arcane Standard, a hung charm).
+  ['affixed-or-held-in-one-hand', UsageHands.One],
+  ['held-in-1-hand-hung-on-a-cord-or-attached-to-clothing', UsageHands.One],
+  ['held-in-one-hand-or-free-standing', UsageHands.One],
 ]);
 
 /** Usages with nothing more to them. */
@@ -234,7 +241,7 @@ function simpleUsage(usage: string): object | undefined {
 
 /**
  * Foundry's `usage` split into its parts: held in some hands, worn in a slot, affixed (or attached, applied,
- * installed) to something, or one of the bare usages. Anything else (`held-in-one-or-two-hands`) is
+ * installed) to something, or one of the bare usages. Anything else (`touched`) is
  * reported.
  */
 export function usageOf(usage: string, log: GapLog): object | undefined {

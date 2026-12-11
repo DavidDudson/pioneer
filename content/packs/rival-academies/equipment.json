@@ -1466,7 +1466,11 @@
           "gp": 80
         }
       },
-      "bulk": "light"
+      "bulk": "light",
+      "usage": {
+        "type": "held",
+        "hands": "one-plus"
+      }
     }
   },
   {
