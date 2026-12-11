@@ -259,14 +259,28 @@ export function preparedSlots(document: CharacterDocument, reads: PreparedReads)
   const accessible = (spell: SpellOption, place: SlotPlace): boolean =>
     place.takes !== undefined || fitsAsDeitySpell(spell, place) || !needsAccess(spell.rarity) || access.has(spell.id);
 
+  // A slot's options depend only on its place: the key up to its trailing index (entry, pool, rank or choice).
+  // Slots sharing a place share one scan of every spell in the content.
+  const offered = new Map<string, ReadonlyArray<SpellOption>>();
+
+  const optionsOf = (place: SlotPlace): ReadonlyArray<SpellOption> => {
+    const placeKey = place.key.slice(0, place.key.lastIndexOf(':'));
+
+    const known =
+      offered.get(placeKey) ?? spells.spells.filter((spell) => fits(spell, place) && accessible(spell, place));
+
+    offered.set(placeKey, known);
+
+    return known;
+  };
+
   return characterSpellcasting(resolution)
     .flatMap((entry) => (isPicked(entry.preparation) ? entryPlaces(entry, entry.preparation, reads) : []))
     .map((place): PreparedSlot => {
       const { key, entry, preparation, tradition, pool } = place;
       const gift = place.gift === undefined ? undefined : spells.spell(place.gift);
 
-      const options =
-        gift === undefined ? spells.spells.filter((spell) => fits(spell, place) && accessible(spell, place)) : [gift];
+      const options = gift === undefined ? optionsOf(place) : [gift];
 
       const stored = gift === undefined ? document.build.choices[key] : gift.id;
       const named = stored === undefined ? undefined : spells.spell(stored);
