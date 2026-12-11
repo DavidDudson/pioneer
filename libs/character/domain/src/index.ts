@@ -808,11 +808,14 @@ export {
   needsRestContent,
 } from './play-needs';
 
+export { reinvest, type ReinvestOutcome, type Reinvestment, type ReinvestRefusal } from './reinvest';
+
 export { applyRestCommand, preparedDaily, refocused, rested, sessionStarted } from './rest-actions';
 
 export { conditionRecovery, restHealing, restRecovery } from './rest-limits';
 
 export {
+  INVESTED_PICKS_MAX,
   isRestCommand,
   PREPARED_PICKS_MAX,
   type PreparedPick,

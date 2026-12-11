@@ -26,6 +26,8 @@ import { describeSaveError } from '../sheet-field';
 import { sheetPreparedSlots, SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 import { restLines } from '../sheet-rest';
 import type { RestLine } from '../sheet-rest';
+import { SheetRestInvested } from '../sheet-rest-invested/sheet-rest-invested.component';
+import type { InvestedChange } from '../sheet-rest-invested/sheet-rest-invested.component';
 import { preparedLines, preparedPicks, restPreparedEntries } from '../sheet-rest-prepared';
 import type { RestPreparedEntry } from '../sheet-rest-prepared';
 import { SheetRestPrepared } from '../sheet-rest-prepared/sheet-rest-prepared.component';
@@ -95,6 +97,7 @@ interface RestPreview {
     AsyncRegion,
     Button,
     SheetFamiliarReplace,
+    SheetRestInvested,
     SheetRestPrepared,
     Skeleton,
     Stack,
@@ -187,6 +190,12 @@ export class SheetRest {
         );
   });
 
+  /** What the invested items staged would do; undefined while none is staged. */
+  protected readonly invested = signal<InvestedChange | undefined>(undefined);
+
+  /** Whether daily preparations is chosen. */
+  protected readonly isPreparing = computed((): boolean => this.#preparing());
+
   /** The slots picked other than the spell they already hold, as the command carries them. */
   readonly #picks = computed((): Array<PreparedPick> => preparedPicks(this.preparedEntries(), this.staged()));
 
@@ -201,12 +210,15 @@ export class SheetRest {
     const staff = this.#staves().find(({ id }) => id === this.staffPicked());
     const slot = this.#slots().find(({ key }) => key === this.slotPicked());
     const prepared = this.#picks();
+    const invested = this.invested()?.picks;
 
     const preparing: RestCommand = { field: RestCommandField.DailyPreparations };
     const staffed: RestCommand = staff === undefined ? preparing : { ...preparing, staff: staff.id };
     const slotted: RestCommand = staff === undefined || slot === undefined ? staffed : { ...staffed, slot: slot.slot };
 
-    return prepared.length === 0 ? slotted : { ...slotted, prepared };
+    const withSpells: RestCommand = prepared.length === 0 ? slotted : { ...slotted, prepared };
+
+    return invested === undefined ? withSpells : { ...withSpells, invested };
   });
 
   /** What each spell changed would do, worded. */
@@ -246,6 +258,7 @@ export class SheetRest {
       lines: [
         ...restLines({ registry, character, play: read.play, maxima: { hitPoints, resources } }, command),
         ...this.#preparedLines(),
+        ...(this.invested()?.lines ?? []),
       ],
     };
   });
@@ -306,5 +319,6 @@ export class SheetRest {
     this.staffPicked.set(NONE);
     this.slotPicked.set(NONE);
     this.staged.set({});
+    this.invested.set(undefined);
   }
 }

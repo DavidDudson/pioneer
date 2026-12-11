@@ -37,6 +37,7 @@
             [disabled]="busy()"
             (picked)="stagePick($event)"
           />
+          <pio-sheet-rest-invested [active]="isPreparing()" [disabled]="busy()" (changed)="invested.set($event)" />
           @if (preview(); as shown) {
             <fr-stack gap="xs">
               <fr-text weight="semibold">{{ shown.action.previewKey | transloco }}</fr-text>
