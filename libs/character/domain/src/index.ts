@@ -1299,6 +1299,10 @@ export { formulaPrice } from './formula-price';
 
 export { CRAFTING_SETUP_DAYS, CraftDays, CraftingProject, CraftProgress, type CraftedItem } from './crafting-fields';
 
+export { CORE_CRAFTING_RANKS, rankForLevel, rankMeetsLevel } from './crafting-rank';
+
+export type { CraftingRankTable } from './crafting-rank';
+
 export { isCraftingPatch } from './crafting-patch';
 
 export type { CraftingPatch } from './crafting-patch';

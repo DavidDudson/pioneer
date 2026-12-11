@@ -1,5 +1,6 @@
 import {
   CharacterPatchField,
+  CORE_CRAFTING_RANKS,
   craftingMaterials,
   craftingOutcome,
   CraftingRefusal,
@@ -10,6 +11,7 @@ import {
   ItemQuantity,
   payCost,
   purchaseCost,
+  rankMeetsLevel,
   storableLimits,
   TASK_LEVEL_MAX,
   TaskLevel,
@@ -83,7 +85,7 @@ function assertFinishAllowed(character: Character, patch: CraftingPatch, limits:
 
 /**
  * Refuses a crafting edit the character can't make: a second project, an item the book has no formula for, one no
- * loaded pack has or that has no price, one above the character's level, no project to work on, finishing before the
+ * loaded pack has or that has no price, one above the character's level, one that needs a higher rank in Crafting than the character reports, no project to work on, finishing before the
  * four days of setup, a finish the coins don't cover and an item with no room in the inventory. Whether the coins cover
  * the materials is checked with the cost (`editInputs`).
  */
@@ -98,11 +100,16 @@ export function assertCraftingAllowed(
     throw refused('field', REFUSALS[refusal]);
   }
 
-  if (
-    patch.field === CharacterPatchField.StartCrafting &&
-    craftedItem(registry, patch.item).level > character.document.level
-  ) {
-    throw refused('item', message('character.validation.craftingTooHigh'));
+  if (patch.field === CharacterPatchField.StartCrafting) {
+    const { level } = craftedItem(registry, patch.item);
+
+    if (level > character.document.level) {
+      throw refused('item', message('character.validation.craftingTooHigh'));
+    }
+
+    if (!rankMeetsLevel(CORE_CRAFTING_RANKS, patch.rank, level)) {
+      throw refused('rank', message('character.validation.craftingRankTooLow'));
+    }
   }
 
   assertFinishAllowed(character, patch, limits);

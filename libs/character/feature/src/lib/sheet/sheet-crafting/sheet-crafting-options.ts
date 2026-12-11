@@ -1,4 +1,14 @@
-import { craftingMaterials, EarnRank, itemContent, ItemQuantity, purchaseCost } from '@pioneer/character/domain';
+import {
+  CORE_CRAFTING_RANKS,
+  craftingMaterials,
+  EarnRank,
+  itemContent,
+  ItemQuantity,
+  purchaseCost,
+  rankForLevel,
+  rankMeetsLevel,
+  TaskLevel,
+} from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
 import { DegreeOfSuccess, Proficiency } from '@pioneer/rules/sdk';
@@ -24,14 +34,81 @@ export const DEGREE_MESSAGES: Readonly<Record<DegreeOfSuccess, string>> = {
 
 const ONE_ITEM = ItemQuantity.parse(1);
 
-/** The items the character can start a project on: every formula in the book that is not archived. */
-export function craftableOptions(
+/** Why a formula is not offered to craft: the item is above the character's level, or needs a higher rank in Crafting. */
+export const Withheld = {
+  Level: 'level',
+  Rank: 'rank',
+} as const;
+
+export type Withheld = (typeof Withheld)[keyof typeof Withheld];
+
+/** A formula the Crafting section leaves out, with the reason and what it needs. */
+export interface WithheldFormula {
+  readonly name: string;
+  readonly level: TaskLevel;
+  readonly reason: Withheld;
+  /** The rank in Crafting the item needs. */
+  readonly needs: EarnRank;
+}
+
+/** What the section offers: the items to start a project on, and those it leaves out with why. */
+export interface CraftingOffer {
+  readonly options: ReadonlyArray<SelectOption<string>>;
+  readonly withheld: ReadonlyArray<WithheldFormula>;
+}
+
+/** Where one formula stands: offered, or withheld with the reason. */
+function classify({
+  name,
+  level,
+  rank,
+  characterLevel,
+}: {
+  name: string;
+  level: TaskLevel;
+  rank: EarnRank | undefined;
+  characterLevel: number;
+}): WithheldFormula | undefined {
+  const needs = rankForLevel(CORE_CRAFTING_RANKS, level);
+
+  if (level > characterLevel) {
+    return { name, level, reason: Withheld.Level, needs };
+  }
+
+  return rank !== undefined && !rankMeetsLevel(CORE_CRAFTING_RANKS, rank, level)
+    ? { name, level, reason: Withheld.Rank, needs }
+    : undefined;
+}
+
+/**
+ * The items the character can start a project on: every formula in the book that is not archived, no higher than the
+ * character's level and, once a rank is reported, within the rank it needs. The rest are withheld, each with its reason.
+ */
+export function craftingOffer(
   character: Character,
   registry: ContentRegistry | undefined,
-): ReadonlyArray<SelectOption<string>> {
-  return formulaRows(character, registry).flatMap(({ item, name, archived }) =>
-    archived ? [] : [{ value: item, label: name }],
-  );
+  rank: EarnRank | undefined,
+): CraftingOffer {
+  const items = registry === undefined ? undefined : itemContent(registry);
+
+  const rows = formulaRows(character, registry)
+    .filter(({ archived }) => !archived)
+    .map(({ item, name }) => {
+      const level = TaskLevel.safeParse(items?.get(item)?.level ?? 0);
+
+      return {
+        item,
+        name,
+        withheld: level.success
+          ? classify({ name, level: level.data, rank, characterLevel: character.document.level })
+          : undefined,
+      };
+    });
+
+  return {
+    options: rows.flatMap(({ item, name, withheld }) => (withheld === undefined ? [{ value: item, label: name }] : [])),
+    withheld: rows.flatMap(({ withheld }) => (withheld === undefined ? [] : [withheld])),
+  };
 }
 
 /** The raw materials a project on `item` starts with; undefined for an item no loaded pack has. */

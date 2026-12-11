@@ -36,6 +36,7 @@ const ARROWS_PER_BULK = 10;
 const ARROWS_PER_BATCH = 10;
 const BAG_OF_HOLDING_CAPACITY = 25;
 const FLAME_TONGUE_LEVEL = 8;
+const MASTERWORK_LEVEL = 9;
 
 /** The id of the fixture rune `name`. */
 export function runeFixtureId(name: RuneFixture): ContentId {
@@ -79,6 +80,8 @@ export const ItemFixture = {
   AlchemistsFire: 'alchemists-fire',
   /** Holy water, a thrown consumable of 1d6 spirit with 1 splash. */
   HolyWater: 'holy-water',
+  /** A cheap sword of level 9, which only a master of Crafting can make. */
+  MasterworkSword: 'masterwork-sword',
   /** A specific magic weapon at level 8: +1 striking, with the flaming rune printed on it. */
   FlameTongue: 'flame-tongue',
   /** Worn boots with an activation once per hour, to count its uses. */
@@ -149,6 +152,18 @@ const ITEMS: Readonly<Record<ItemFixture, ItemFixtureFields>> = {
       damage: { dice: 1, die: 'd8', damageType: 'slashing' },
       usage: { type: 'held', hands: 'one' },
       tags: ['starlit-sentinel-weapon'],
+    },
+  },
+  [ItemFixture.MasterworkSword]: {
+    kind: ContentKind.Weapon,
+    level: MASTERWORK_LEVEL,
+    data: {
+      bulk: 1,
+      price: { coins: { gp: 1 } },
+      category: 'martial',
+      group: 'sword',
+      damage: { dice: 1, die: 'd8', damageType: 'slashing' },
+      usage: { type: 'held', hands: 'one' },
     },
   },
   [ItemFixture.LeatherArmor]: {

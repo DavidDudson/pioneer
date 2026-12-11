@@ -35,12 +35,14 @@ import { describeSaveError } from '../sheet-field';
 import { SheetState } from '../sheet-state';
 import {
   CRAFT_RANKS,
-  craftableOptions,
+  craftingOffer,
   DEGREE_MESSAGES,
   itemName,
   materialsFor,
   RANK_MESSAGES,
+  Withheld,
 } from './sheet-crafting-options';
+import type { WithheldFormula } from './sheet-crafting-options';
 
 /** What the days field checks: the days the server takes for one edit. */
 const WorkedSchema = z.object({ days: CraftDays });
@@ -79,6 +81,8 @@ export class SheetCrafting {
 
   /** The item to start a project on, while none is under way. */
   protected readonly item = signal<string | undefined>(undefined);
+  /** The rank in Crafting the player reports for starting a project: it decides which items are offered. */
+  protected readonly startRank = signal<string | undefined>(undefined);
   /** The rank in Crafting and the degree of the check, for finishing. */
   protected readonly rank = signal<string | undefined>(undefined);
   protected readonly degree = signal<string | undefined>(undefined);
@@ -91,10 +95,35 @@ export class SheetCrafting {
   /** The project under way. */
   protected readonly project = computed(() => this.#sheet.character()?.document.build.crafting);
 
-  protected readonly itemOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
+  /** The items on offer for the reported rank, and the ones left out with why. */
+  readonly #offer = computed(() => {
     const character = this.#sheet.character();
+    const rank = EarnRank.safeParse(this.startRank());
 
-    return character === undefined ? [] : craftableOptions(character, this.#sheet.equipment.data());
+    return character === undefined
+      ? undefined
+      : craftingOffer(character, this.#sheet.equipment.data(), rank.success ? rank.data : undefined);
+  });
+
+  protected readonly itemOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(
+    () => this.#offer()?.options ?? [],
+  );
+
+  /** Why each formula left out is not offered, in words. */
+  protected readonly withheldLines: Signal<ReadonlyArray<string>> = computed(() => {
+    this.#messages();
+
+    return (this.#offer()?.withheld ?? []).map((formula) => this.#withheldLine(formula));
+  });
+
+  /** Whether the item and the rank are both picked, so a project can start. */
+  protected readonly canStart = computed(() => this.item() !== undefined && this.startRank() !== undefined);
+
+  /** Whether the formula book has any item to craft, offered or not. */
+  protected readonly hasFormulas = computed(() => {
+    const offer = this.#offer();
+
+    return offer !== undefined && offer.options.length + offer.withheld.length > 0;
   });
 
   protected readonly rankOptions: Signal<ReadonlyArray<SelectOption<string>>> = computed(() => {
@@ -160,12 +189,17 @@ export class SheetCrafting {
 
   protected readonly start = async (): Promise<void> => {
     const item = this.item();
+    const rank = EarnRank.safeParse(this.startRank());
 
-    if (item === undefined) {
+    if (item === undefined || !rank.success) {
       return;
     }
 
-    await this.#characters.patch({ field: CharacterPatchField.StartCrafting, item: ContentId.parse(item) });
+    await this.#characters.patch({
+      field: CharacterPatchField.StartCrafting,
+      item: ContentId.parse(item),
+      rank: rank.data,
+    });
     this.item.set(undefined);
   };
 
@@ -202,6 +236,17 @@ export class SheetCrafting {
 
     return this.#i18n.translate(key, params);
   };
+
+  /** Why `formula` is not offered, in words. */
+  #withheldLine({ name, level, reason, needs }: WithheldFormula): string {
+    if (reason === Withheld.Level) {
+      return this.#i18n.translate('character.sheet.crafting.withheldLevel', { item: name, level });
+    }
+
+    const rank: string = this.#i18n.translate(RANK_MESSAGES[needs]);
+
+    return this.#i18n.translate('character.sheet.crafting.withheldRank', { item: name, level, rank });
+  }
 
   /** `copper` as coins in words, or "nothing" for none. */
   #coins(copper: CopperValue): string {
