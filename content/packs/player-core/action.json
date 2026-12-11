@@ -17261,5 +17261,64 @@
       "category": "offensive",
       "modes": ["encounter"]
     }
+  },
+  {
+    "id": "0af475b6-143d-5987-8705-5a9a29ce2bbb",
+    "pack": "player-core",
+    "kind": "action",
+    "slug": "action:support",
+    "name": "Support",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core",
+        "page": 206,
+        "aon": "https://2e.aonprd.com/Rules.aspx?ID=149"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature is an animal companion."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You gain the Support Benefit of your companion's type until the start of your next turn. A companion that uses Support can use only basic move actions on that turn, and it cannot Support if it already used another action this turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Rules.aspx?ID=149"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
   }
 ]

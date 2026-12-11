@@ -30,6 +30,9 @@
     @if (commanded()) {
       <fr-text tone="muted">{{ messages().commanded | transloco }}</fr-text>
     }
+    @if (supporting()) {
+      <fr-text tone="muted">{{ 'character.sheet.companion.supporting' | transloco }}</fr-text>
+    }
   </fr-stack>
   <fr-stack gap="xs">
     @for (view of conditions(); track view.id) {

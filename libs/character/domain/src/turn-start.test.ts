@@ -150,6 +150,14 @@ describe('startTurn', () => {
     expect(play.companions[familiar]?.commanded).toBe(false);
   });
 
+  test('a companion that supported last turn starts the new turn not supporting', () => {
+    const familiar = CompanionId.parse(newId());
+    const supporting = { ...FRESH_COMPANION, supporting: true };
+    const { play } = start({ ...FRESH_PLAY, companions: { [familiar]: supporting } });
+
+    expect(play.companions[familiar]?.supporting).toBe(false);
+  });
+
   test('a timed effect counts down a round, including one from another creature', () => {
     const other = effect(1, { remaining: rounds(3), source: { kind: EffectSourceKind.Gm } });
     const { play, events } = start({ ...FRESH_PLAY, effects: [other, effect(2)] });

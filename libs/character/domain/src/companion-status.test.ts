@@ -204,6 +204,35 @@ describe('a companion’s Hit Points, conditions and Command', () => {
     expect(commanded[pip]?.commanded).toBe(true);
   });
 
+  test('Support is remembered until the master’s next turn', () => {
+    const supporting = applyCompanionCommand(
+      {},
+      { field: CompanionCommandField.SetCompanionSupporting, companion: pip, supporting: true },
+    );
+
+    expect(supporting[pip]?.supporting).toBe(true);
+  });
+
+  test('a commanded companion cannot Support, and a supporting one cannot be commanded', () => {
+    const command = (field: 'setCompanionCommanded' | 'setCompanionSupporting'): CompanionCommand =>
+      field === CompanionCommandField.SetCompanionCommanded
+        ? { field, companion: pip, commanded: true }
+        : { field, companion: pip, supporting: true };
+
+    const commanded = applyCompanionCommand({}, command(CompanionCommandField.SetCompanionCommanded));
+    const supporting = applyCompanionCommand({}, command(CompanionCommandField.SetCompanionSupporting));
+
+    expect(companionProblem(commanded, command(CompanionCommandField.SetCompanionSupporting), [pip])).toBe(
+      CompanionProblem.Occupied,
+    );
+
+    expect(companionProblem(supporting, command(CompanionCommandField.SetCompanionCommanded), [pip])).toBe(
+      CompanionProblem.Occupied,
+    );
+
+    expect(companionProblem({}, command(CompanionCommandField.SetCompanionSupporting), [pip])).toBeUndefined();
+  });
+
   test('any of these edits to a companion the character does not own is unknown', () => {
     const edit: CompanionCommand = {
       field: CompanionCommandField.SetCompanionDamage,
