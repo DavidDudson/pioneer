@@ -1054,12 +1054,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "regeneration 20 (reduced by 4 for each missing limb); limb regrowth"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Mammoth Land Star Limbs"
         }
       ]
     },
@@ -1174,12 +1168,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.ActiveEffectLike",
           "raw": {
             "key": "ActiveEffectLike",
@@ -1272,12 +1260,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "hydra regeneration"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
         },
         {
           "type": "field",
@@ -1388,12 +1370,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "hydra regeneration"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
         },
         {
           "type": "field",
@@ -1579,12 +1555,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "hydra regeneration"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
         },
         {
           "type": "field",

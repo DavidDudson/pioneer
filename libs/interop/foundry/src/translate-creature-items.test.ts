@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { ContentEntry, ContentKind } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
+import { ANCHORED_WYRM } from './testing/anchored-wyrm-fixture';
 import { ARBITER } from './testing/arbiter-fixture';
 import { AZARKETI_CRAB_CATCHER } from './testing/azarketi-crab-catcher-fixture';
 import { coreRulesEntry, coreRulesId, translate } from './testing/import-fixtures';
@@ -111,6 +112,36 @@ describe('translateCreature: an NPC with gear', () => {
     ]);
     expect(swim).toMatchObject({ cost: 'reaction' });
     expect(swim?.trigger).toBeDefined();
+  });
+});
+
+describe('translateCreature: reactions, effects and death notes', () => {
+  const translation = translate([ANCHORED_WYRM]);
+  const { abilities } = Abilities.parse(entryOf(translation, 'anchored-wyrm')?.kindData?.data);
+
+  test('a reaction whose first paragraph, set off by a rule from its Effect, is its trigger', () => {
+    const anchor = abilities.find(({ name }) => name === 'Soul Anchor');
+
+    expect(anchor).toMatchObject({ cost: 'reaction' });
+    expect(anchor?.trigger).toStrictEqual([
+      {
+        type: 'paragraph',
+        content: [{ type: 'text', text: 'A creature within 60 feet would drop to 0 Hit Points' }],
+      },
+    ]);
+  });
+
+  test('a reaction with no trigger text still has none, and is reported', () => {
+    expect(abilities.find(({ name }) => name === 'Ferocity')).toStrictEqual({ name: 'Ferocity' });
+    expect(
+      translation.kindDataGaps.filter(({ field }) => field === 'abilities.trigger').map(({ raw }) => raw),
+    ).toStrictEqual(['Ferocity']);
+  });
+
+  test('an embedded effect and a death note are left out on purpose, not reported', () => {
+    expect(abilities.map(({ name }) => name)).toContain('Death Throes');
+    expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('items.effect');
+    expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('deathNote');
   });
 });
 

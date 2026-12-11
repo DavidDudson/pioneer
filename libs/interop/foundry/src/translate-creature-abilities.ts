@@ -65,6 +65,36 @@ function rulesOf(item: Embedded, input: KindInput): ReadonlyArray<RuleElement> {
   return translation.rules;
 }
 
+/**
+ * A reaction whose trigger is its first paragraph, with no "Trigger" label, set off from an "Effect" paragraph by a rule
+ * (Soul Anchor, Ferocious Fall): the description with that paragraph labelled as a trigger, or undefined when it has no
+ * such shape. A reaction written otherwise (a glossary line) has no trigger text to take.
+ */
+const UNLABELLED_TRIGGER =
+  /^\s*<p>(?<trigger>(?:(?!<\/p>).)+)<\/p>\s*<hr\s*\/?>\s*(?=<p>\s*<strong>Effect<\/strong>)/su;
+
+function labelledTrigger(html: string): string | undefined {
+  const trigger = UNLABELLED_TRIGGER.exec(html)?.groups?.['trigger'];
+
+  return trigger === undefined
+    ? undefined
+    : html.replace(UNLABELLED_TRIGGER, () => `<p><strong>Trigger</strong> ${trigger}</p><hr />`);
+}
+
+/** An ability's usage and the description it was read from. */
+interface TriggeredUsage {
+  readonly usage: Usage | undefined;
+  readonly html: string;
+}
+
+/** The ability's usage: that of its description, or of it with an unlabelled trigger paragraph labelled when a reaction has none. */
+function usageWithTrigger(item: Embedded, html: string, input: KindInput): TriggeredUsage {
+  const usage = usageOf(item, html, input);
+  const labelled = usage?.cost === REACTION && usage.trigger === undefined ? labelledTrigger(html) : undefined;
+
+  return labelled === undefined ? { usage, html } : { usage: usageOf(item, labelled, input), html: labelled };
+}
+
 /** The cost an ability keeps: a reaction with no trigger would not validate, so it is reported and kept as text. */
 function costOf(usage: Usage | undefined, item: Embedded, input: KindInput): string | undefined {
   if (usage?.cost === REACTION && usage.trigger === undefined) {
@@ -83,8 +113,8 @@ function abilityOf(item: Embedded, input: KindInput): object | undefined {
     return undefined;
   }
 
-  const html = expandLocalize(system.description.value, input.lang ?? {}, { item: item.name });
-  const usage = usageOf(item, html.text, input);
+  const expanded = expandLocalize(system.description.value, input.lang ?? {}, { item: item.name });
+  const { usage, html: text } = usageWithTrigger(item, expanded.text, input);
   const cost = costOf(usage, item, input);
 
   return {
@@ -92,7 +122,7 @@ function abilityOf(item: Embedded, input: KindInput): object | undefined {
     ...present({ cost }),
     ...present({ trigger: usage?.trigger, requirements: usage?.requirementsText, frequency: usage?.frequency }),
     traits: remasterTraits(system.traits.value).filter((trait) => Trait.safeParse(trait).success),
-    description: htmlToRichText(html.text, input.links).richText,
+    description: htmlToRichText(text, input.links).richText,
     rules: rulesOf(item, input),
   };
 }

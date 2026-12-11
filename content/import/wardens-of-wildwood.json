@@ -11,12 +11,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.edpED1d9NbvR2NmB",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -978,12 +972,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "strikes.Tendril.damage",
           "raw": {
@@ -1825,12 +1813,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(can't speak any languages)"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Phytohydra Heads"
         }
       ]
     },

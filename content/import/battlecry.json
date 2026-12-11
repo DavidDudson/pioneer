@@ -2703,12 +2703,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Ferocious Fall"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "attributes.weaknesses.type",
           "raw": "area-damage"
@@ -2750,12 +2744,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "entropy sense (imprecise) 30 feet"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Unfettered Movement (Constant)"
         },
         {
           "type": "field",

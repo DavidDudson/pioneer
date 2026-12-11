@@ -6395,6 +6395,23 @@
         },
         {
           "name": "Fervent Casting",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " once per day"
+                }
+              ]
+            }
+          ],
           "frequency": {
             "max": 1,
             "per": "day"
@@ -6406,7 +6423,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Frequency",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Frequency",
                   "marks": ["strong"]
                 },
                 {
@@ -16348,6 +16370,23 @@
         },
         {
           "name": "Fervent Casting",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " once per day"
+                }
+              ]
+            }
+          ],
           "frequency": {
             "max": 1,
             "per": "day"
@@ -16359,7 +16398,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Frequency",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Frequency",
                   "marks": ["strong"]
                 },
                 {

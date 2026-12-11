@@ -415,12 +415,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Hidden Mind"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.ItemAlteration",
           "raw": {
             "itemType": "action",
@@ -532,12 +526,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },
@@ -557,12 +545,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },

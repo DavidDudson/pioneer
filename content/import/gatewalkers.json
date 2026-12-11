@@ -11,12 +11,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.v14HanKkdPGQd7Km",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
           "type": "enricher",
           "enricher": "@Damage[options]"
         },
@@ -595,12 +589,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "hydra regeneration"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
         },
         {
           "type": "field",

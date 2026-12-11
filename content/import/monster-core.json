@@ -138,12 +138,6 @@
       "gaps": [
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
-          "type": "field",
           "reason": "invalid-data",
           "field": "trigger",
           "raw": {
@@ -240,20 +234,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:ghost-rejuvenation",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.unR8VVR4yyRnsmnB",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:ghost-telekinetic-assault",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.0K3vhX14UEPftqu8",
       "gaps": [
@@ -324,20 +304,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:graveknight-rejuvenation",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.ZIFaA4jDQjM0vq8q",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
         }
       ]
     },
@@ -431,12 +397,6 @@
       "slug": "action:lich-rejuvenation",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.a7A4xY3NeWI2Ya4Z",
       "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Bestiary"
@@ -607,20 +567,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:regeneration",
-      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.lR9R5Vld8Eu2Dha5",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:shield-block",
       "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.m4HQ2o5aPxjXf2kY",
       "leftOut": {
@@ -673,12 +619,6 @@
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.W77QhVNE46WDyMXi",
       "gaps": [
         {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
-        },
-        {
           "type": "enricher",
           "enricher": "@Check[dc]"
         }
@@ -721,20 +661,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:vampire-basic-coffin-restoration",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.FXHjmH1oce7Z3tZb",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
         }
       ]
     },
@@ -795,20 +721,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:vampire-true-mist-escape",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sAyR4uJbsWukZFZf",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "deathNote",
-          "raw": true
         }
       ]
     },
@@ -1374,12 +1286,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "flawless hearing"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },
@@ -6302,18 +6208,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Haste"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.Aura",
           "raw": {
             "effects": [
@@ -6407,12 +6301,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Haste"
         },
         {
           "type": "field",
@@ -7101,12 +6989,6 @@
           "reason": "unmapped-field",
           "field": "attributes.hp.details",
           "raw": "hydra regeneration"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hydra Heads"
         },
         {
           "type": "field",
@@ -8323,12 +8205,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "status sight"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
         },
         {
           "type": "field",
@@ -10327,12 +10203,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "strikes.Beak.damage",
           "raw": {
@@ -10852,12 +10722,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(Can't Speak Any Language), Telepathy 100 feet"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },
@@ -11305,12 +11169,6 @@
               "value": 1
             }
           }
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },
@@ -12533,12 +12391,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "Truespeech"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: See the Unseen"
         }
       ]
     },

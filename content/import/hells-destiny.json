@@ -1939,12 +1939,6 @@
         },
         {
           "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Hellfire Hydra Heads"
-        },
-        {
-          "type": "field",
           "reason": "unmapped-value",
           "field": "strikes.Fiery Fangs.damage",
           "raw": {
@@ -6334,12 +6328,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "(Can't Speak Any Language), Telepathy 100 feet"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Fly"
         }
       ]
     },

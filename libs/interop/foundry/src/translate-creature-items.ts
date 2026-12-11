@@ -7,7 +7,6 @@ import { reportUnresolved, resolveEmbedded } from './creature-references';
 import { FOUNDRY_TYPE_KINDS } from './entry-slugs';
 import { isFoundryItemType } from './foundry-document';
 import { slugify } from './foundry-slug';
-import { KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
 import { abilitiesOf } from './translate-creature-abilities';
 import { spellcastingOf } from './translate-creature-spellcasting';
@@ -69,13 +68,13 @@ function gearOf(item: Embedded, input: KindInput): GearItem | undefined {
   };
 }
 
-/** The stat block parts the embedded items make; each list is absent when empty. */
+/**
+ * The stat block parts the embedded items make; each list is absent when empty. An embedded `effect` is left out on
+ * purpose: it is the state Foundry applies to a token while a buff lasts ("Effect: Raise a Shield"), and the ability
+ * that grants it already says so in its text. Effects are applied at the table, not authored on a creature.
+ */
 export function creatureItems(input: KindInput): Readonly<Record<string, ReadonlyArray<unknown>>> {
   const items = embeddedOf(input);
-
-  for (const item of itemsOfType(items, 'effect')) {
-    report(input.log, { reason: KindDataGapReason.UnmappedField, field: 'items.effect', raw: item.name });
-  }
 
   const parts = {
     strikes: strikesOf(items, input),

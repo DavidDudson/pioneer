@@ -21047,6 +21047,23 @@
         },
         {
           "name": "Sideswipe",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requirements",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The driver is taking a Drive action with a vehicle and moves the vehicle adjacent to a creature"
+                }
+              ]
+            }
+          ],
           "requirements": [
             {
               "type": "paragraph",
@@ -21065,7 +21082,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "Requirements",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Requirements",
                   "marks": ["strong"]
                 },
                 {
@@ -63554,6 +63576,18 @@
         },
         {
           "name": "Retort",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature fails a Charisma-based skill check against the political upstart"
+                }
+              ]
+            }
+          ],
           "traits": [],
           "description": [
             {
@@ -63561,7 +63595,12 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "A creature fails a Charisma-based skill check against the political upstart"
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature fails a Charisma-based skill check against the political upstart"
                 }
               ]
             },

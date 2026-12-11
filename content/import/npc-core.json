@@ -1985,12 +1985,6 @@
           "reason": "unmapped-field",
           "field": "attributes.allSaves",
           "raw": "+6 status to all defenses while driving"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Sideswipe"
         }
       ]
     },
@@ -2230,12 +2224,6 @@
           "reason": "unmapped-field",
           "field": "details.languages.details",
           "raw": "up to 6 additional languages"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Energy Aegis"
         },
         {
           "type": "field",
@@ -5262,12 +5250,6 @@
           "reason": "unmapped-field",
           "field": "perception.details",
           "raw": "(+11 to Sense Motive)"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "abilities.trigger",
-          "raw": "Retort"
         },
         {
           "type": "field",

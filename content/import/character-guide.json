@@ -365,12 +365,6 @@
         {
           "type": "field",
           "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Effect: Raise a Shield"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
           "field": "abilities.rules.CriticalSpecialization",
           "raw": {
             "key": "CriticalSpecialization",
@@ -480,12 +474,6 @@
           "reason": "unmapped-field",
           "field": "attributes.allSaves",
           "raw": "+1 status to all saves vs. poison"
-        },
-        {
-          "type": "field",
-          "reason": "unmapped-field",
-          "field": "items.effect",
-          "raw": "Spell Effect: Longstrider"
         },
         {
           "type": "field",

@@ -27,6 +27,8 @@ export const ACTION_FIELDS: ReadonlySet<string> = new Set([
   'category',
   'frequency',
   'selfEffect',
+  // A display flag of Foundry's NPC sheet for a death note, left out on purpose: the ability's text says when it applies.
+  'deathNote',
 ]);
 
 /** Foundry's action types, by their own glyph; `action` counts its glyph from `actions.value`. */
