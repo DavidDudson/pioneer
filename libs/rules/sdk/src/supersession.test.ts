@@ -64,6 +64,28 @@ describe('resolveSupersession', () => {
     expect(result.isReplaced(edge)).toBe(false);
   });
 
+  test('a cycle is still reported when another entry also names one of its members', () => {
+    const result = resolveSupersession([homebrew(blade, [edge]), homebrew(edge, [blade]), homebrew(rival, [blade])]);
+
+    expect(result.cycles).toHaveLength(1);
+    expect(result.conflicts).toStrictEqual([{ target: blade, replacers: [edge, rival] }]);
+    expect(result.isReplaced(edge)).toBe(false);
+  });
+
+  test('a loop of three is one cycle, and a chain running into it replaces nothing', () => {
+    const outside = idOf('far', 'start');
+
+    const result = resolveSupersession([
+      homebrew(blade, [edge, outside]),
+      homebrew(edge, [rival]),
+      homebrew(rival, [blade]),
+    ]);
+
+    expect(result.cycles).toHaveLength(1);
+    expect(result.cycles[0]).toHaveLength(3);
+    expect(result.isReplaced(outside)).toBe(false);
+  });
+
   test('an entry with no homebrew source replaces nothing', () => {
     const official: SupersedingEntry = { id: blade, supersedes: [sword], sources: [] };
 

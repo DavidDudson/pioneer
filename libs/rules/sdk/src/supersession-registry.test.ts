@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId } from './content-id';
+import { ContentId, contentPackId, PackId } from './content-id';
 import { ContentKind } from './content-kind';
 import { ContentRegistry } from './content-registry';
 import { supersessionOf } from './supersession';
 import { ContentPackBuilder } from './testing/content-pack-builder';
+import { putUnsupportedPacks } from './unsupported-packs';
 
 const official = new ContentPackBuilder().withId('player-core').withFeat('sword');
 const swordId = official.idOf(ContentKind.Feat, 'sword');
@@ -24,6 +25,15 @@ describe('supersessionOf', () => {
   test('a registry without the pack leaves the official entry as it is', () => {
     const registry = new ContentRegistry();
     registry.register(official.build());
+
+    expect(supersessionOf(registry).isReplaced(sword)).toBe(false);
+  });
+
+  test('a pack kept only for held picks replaces nothing', () => {
+    const registry = new ContentRegistry();
+    registry.register(official.build());
+    registry.register(house.build());
+    putUnsupportedPacks(registry, [contentPackId(PackId.parse('house'))]);
 
     expect(supersessionOf(registry).isReplaced(sword)).toBe(false);
   });

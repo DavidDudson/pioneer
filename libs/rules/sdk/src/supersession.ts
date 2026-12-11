@@ -1,7 +1,9 @@
+import { contentPackId } from './content-id';
 import type { ContentId } from './content-id';
 import type { ContentRegistry } from './content-registry';
 import { SourceKind } from './source-ref';
 import type { ContentEntry } from './typed-content-entry';
+import { unsupportedPacksOf } from './unsupported-packs';
 
 /** An entry that names others it replaces: the part of a `ContentEntry` supersession reads. */
 export type SupersedingEntry = Pick<ContentEntry, 'id' | 'sources' | 'supersedes'>;
@@ -21,7 +23,7 @@ export interface Supersession {
   readonly isReplaced: (id: ContentId) => boolean;
   /** Entries named by two or more different homebrew entries; none of them is replaced. */
   readonly conflicts: ReadonlyArray<SupersessionConflict>;
-  /** Chains that loop back on themselves, each from its first id round to the id that repeats; none of them is replaced. */
+  /** Each group of entries that replace one another round in a loop (every id on it); none of them is replaced. */
   readonly cycles: ReadonlyArray<ReadonlyArray<ContentId>>;
 }
 
@@ -47,6 +49,39 @@ function replacersByTarget(entries: ReadonlyArray<SupersedingEntry>): ReadonlyMa
   return byTarget;
 }
 
+/** Every id that can be reached from `start` by following who replaces whom, over every declared edge. */
+function reachableFrom(
+  start: ContentId,
+  byTarget: ReadonlyMap<ContentId, ReadonlyArray<ContentId>>,
+): ReadonlySet<ContentId> {
+  const reached = new Set<ContentId>();
+  const pending = [...(byTarget.get(start) ?? [])];
+
+  for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+    if (!reached.has(id)) {
+      reached.add(id);
+      pending.push(...(byTarget.get(id) ?? []));
+    }
+  }
+
+  return reached;
+}
+
+/** The entries on a loop, grouped by the loop they share; found over every declared edge, conflicted or not. */
+function loopsIn(byTarget: ReadonlyMap<ContentId, ReadonlyArray<ContentId>>): ReadonlyArray<ReadonlyArray<ContentId>> {
+  const reach = new Map([...byTarget.keys()].map((id) => [id, reachableFrom(id, byTarget)]));
+  const onLoop = [...reach].flatMap(([id, reached]) => (reached.has(id) ? [id] : []));
+  const loops: Array<ReadonlyArray<ContentId>> = [];
+
+  for (const id of onLoop) {
+    if (!loops.some((loop) => loop.includes(id))) {
+      loops.push(onLoop.filter((other) => reach.get(id)?.has(other) === true && reach.get(other)?.has(id) === true));
+    }
+  }
+
+  return loops;
+}
+
 /** The single entry that replaces `id`, or undefined when none or several do. */
 function onlyReplacer(
   id: ContentId,
@@ -57,28 +92,22 @@ function onlyReplacer(
   return named?.length === 1 ? named[0] : undefined;
 }
 
-/** The chain from `start` through single replacers: where it ended, and the loop it ran into, if any. */
-interface Walk {
-  readonly end: ContentId;
-  readonly loop?: ReadonlyArray<ContentId>;
-}
+/** The ids from `start` through single replacers, `start` first; it stops before an id it has already passed. */
+function chainFrom(
+  start: ContentId,
+  byTarget: ReadonlyMap<ContentId, ReadonlyArray<ContentId>>,
+): ReadonlyArray<ContentId> {
+  const chain = [start];
 
-function walk(start: ContentId, byTarget: ReadonlyMap<ContentId, ReadonlyArray<ContentId>>): Walk {
-  const path: Array<ContentId> = [start];
-  let current = start;
-  let next = onlyReplacer(current, byTarget);
-
-  while (next !== undefined) {
-    if (path.includes(next)) {
-      return { end: current, loop: [...path, next] };
-    }
-
-    path.push(next);
-    current = next;
-    next = onlyReplacer(current, byTarget);
+  for (
+    let next = onlyReplacer(start, byTarget);
+    next !== undefined && !chain.includes(next);
+    next = onlyReplacer(next, byTarget)
+  ) {
+    chain.push(next);
   }
 
-  return { end: current };
+  return chain;
 }
 
 /** The entries named by more than one homebrew entry. */
@@ -86,54 +115,40 @@ function conflictsIn(byTarget: ReadonlyMap<ContentId, ReadonlyArray<ContentId>>)
   return [...byTarget].flatMap(([target, replacers]) => (replacers.length > 1 ? [{ target, replacers }] : []));
 }
 
-/** Each loop is found from every id on it; keep the first found of each. */
-function distinctLoops(loops: ReadonlyArray<ReadonlyArray<ContentId>>): ReadonlyArray<ReadonlyArray<ContentId>> {
-  const kept: Array<ReadonlyArray<ContentId>> = [];
-
-  for (const loop of loops) {
-    const members = new Set(loop);
-
-    const repeated = kept.some((other) => {
-      const present = new Set(other);
-
-      return present.size === members.size && [...members].every((id) => present.has(id));
-    });
-
-    if (!repeated) {
-      kept.push(loop);
-    }
-  }
-
-  return kept;
-}
-
 /**
  * Works out what the homebrew `entries` replace. A homebrew entry's `supersedes` hides the entries it names, for
  * whoever has its pack in force: hand this the entries of one character's or campaign's registry, so everyone else
  * sees the official entries unchanged. Chains are followed to the last entry. Two homebrew entries naming one entry
- * are a conflict, and a loop is a cycle; both are reported and replace nothing. Stored ids are never rewritten.
+ * are a conflict, and a loop is a cycle, found over every declared edge; both are reported and replace nothing,
+ * and neither does a chain that runs into a loop. Stored ids are never rewritten.
  */
 export function resolveSupersession(entries: ReadonlyArray<SupersedingEntry>): Supersession {
   const byTarget = replacersByTarget(entries);
-  const walks = [...byTarget.keys()].map((target) => ({ target, found: walk(target, byTarget) }));
-  const loops = walks.flatMap(({ found }) => (found.loop === undefined ? [] : [found.loop]));
+  const loops = loopsIn(byTarget);
   const looping = new Set(loops.flat());
 
   const replaced = new Map<ContentId, ContentId>(
-    walks.flatMap(({ target, found }) =>
-      found.loop === undefined && found.end !== target && !looping.has(target) ? [[target, found.end]] : [],
-    ),
+    [...byTarget.keys()].flatMap((target) => {
+      const chain = chainFrom(target, byTarget);
+      const end = chain.at(-1);
+
+      return end === undefined || end === target || chain.some((id) => looping.has(id)) ? [] : [[target, end]];
+    }),
   );
 
   return {
     replacementFor: (id) => replaced.get(id),
     isReplaced: (id) => replaced.has(id),
     conflicts: conflictsIn(byTarget),
-    cycles: distinctLoops(loops),
+    cycles: loops,
   };
 }
 
-/** What the homebrew entries of the packs `registry` holds replace. A registry holds one character's or campaign's packs. */
+/** What the homebrew entries of the packs in force in `registry` replace. A pack kept only for held picks is not in force. */
 export function supersessionOf(registry: ContentRegistry): Supersession {
-  return resolveSupersession(registry.packs.flatMap((pack) => pack.otherEntries));
+  const unsupported = unsupportedPacksOf(registry);
+
+  return resolveSupersession(
+    registry.packs.filter((pack) => !unsupported.has(contentPackId(pack.id))).flatMap((pack) => pack.otherEntries),
+  );
 }
