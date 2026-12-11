@@ -37,6 +37,7 @@ import {
   MultipleAttackPenaltyElement,
 } from './rule-element-numbers';
 import { PersistentFlatCheckElement } from './rule-element-persistent-flat-check';
+import { FlankingOverrideElement, LatchElement, ReactionBlockElement } from './rule-element-positioning';
 import { MartialProficiencyElement, ProficiencyBonusElement, ProficiencyElement } from './rule-element-proficiency';
 import { AdjustDegreeOfSuccessElement, RollTwiceElement, SubstituteRollElement } from './rule-element-rolls';
 import { SenseElement } from './rule-element-sense';
@@ -116,6 +117,9 @@ const Element = z.discriminatedUnion('key', [
   CriticalEffectElement,
   CriticalRangeElement,
   HitEffectElement,
+  FlankingOverrideElement,
+  ReactionBlockElement,
+  LatchElement,
 ]);
 
 /** Names the `key` when the value is an object whose `key` is a string Pioneer does not know. */

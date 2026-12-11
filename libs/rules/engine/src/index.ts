@@ -75,6 +75,14 @@ export { type SpellAtRank, type SpellCast, spellAtRank } from './spell-at-rank';
 
 export { type AncestryVision, type SenseInPlay, sensesInPlay } from './senses-in-play';
 
+export {
+  type FlankingOverride,
+  type Latch,
+  type PositioningInPlay,
+  positioningInPlay,
+  type ReactionBlock,
+} from './positioning-in-play';
+
 export { type LiftedRestriction, liftedRestrictions } from './lifted-restrictions';
 
 export {
