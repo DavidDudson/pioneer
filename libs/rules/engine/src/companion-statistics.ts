@@ -8,6 +8,7 @@ import {
   Modifier,
   Proficiency,
   Size,
+  Trait,
 } from '@pioneer/rules/sdk';
 import type {
   CompanionAttack,
@@ -185,7 +186,18 @@ function strikeOf(inputs: CompanionInputs, attributes: Attributes, attack: Compa
       ...tierDamage,
     ]),
     damageType: damage.damageType,
+    traits: strikeTraits(attack, held),
   };
+}
+
+/** Nimble and savage make a companion's unarmed attacks magical (Player Core p. 211). */
+const MAGICAL = Trait.parse('magical');
+const MAGICAL_TIERS: ReadonlySet<CompanionTier> = new Set([CompanionTier.Nimble, CompanionTier.Savage]);
+
+function strikeTraits(attack: CompanionAttack, held: ReadonlyArray<CompanionTier>): ReadonlyArray<Trait> {
+  const magical = held.some((tier) => MAGICAL_TIERS.has(tier)) && !attack.traits.includes(MAGICAL);
+
+  return magical ? [...attack.traits, MAGICAL] : attack.traits;
 }
 
 function skillsOf(

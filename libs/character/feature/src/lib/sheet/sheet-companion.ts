@@ -102,6 +102,7 @@ function strikesOf(statistics: CompanionStatistics, translate: Translate): Reado
       damageLines: cardLines(strike.damage, translate),
       damage: `${expression ?? strike.dice + bonus}${type}`,
       expression,
+      traits: strike.traits,
     };
   });
 }

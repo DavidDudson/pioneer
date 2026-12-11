@@ -107,6 +107,18 @@ describe('Player Core companion species', () => {
     });
   });
 
+  test('attacks carry the traits Player Core lists for them', () => {
+    expect(named('Bear')?.data).toMatchObject({
+      block: { attacks: [{ traits: [] }, { traits: ['agile'] }] },
+    });
+
+    expect(named('Cat')?.data).toMatchObject({
+      block: { attacks: [{ traits: ['finesse'] }, { traits: ['agile', 'finesse'] }] },
+    });
+
+    expect(named('Horse')?.data).toMatchObject({ block: { attacks: [{ traits: ['agile'] }] } });
+  });
+
   test('the bird flies 60 feet and its land Speed is 10', () => {
     expect(named('Bird')?.data).toMatchObject({ block: { speed: 10, movement: { fly: 60 } } });
   });

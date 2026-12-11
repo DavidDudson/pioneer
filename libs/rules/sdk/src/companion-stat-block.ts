@@ -7,6 +7,7 @@ import { ContentText } from './content-text';
 import { RuleElement } from './rule-element';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
+import { Trait } from './trait';
 import { Feet, HitPoints } from './units';
 import { WeaponDamage } from './weapon';
 
@@ -69,6 +70,8 @@ export const CompanionAttack = z.strictObject({
   /** The attribute that adds to the attack and its damage: Strength, or Dexterity for a finesse attack. */
   attribute: AttributeSchema,
   damage: WeaponDamage,
+  /** The attack's own traits (agile, finesse); a nimble or savage companion's attacks gain magical on top, in the engine. */
+  traits: z.array(Trait).readonly().default([]),
 });
 
 export type CompanionAttack = z.infer<typeof CompanionAttack>;
