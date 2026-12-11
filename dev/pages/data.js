@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796994458673,
+  "lastUpdate": 1796999910755,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -10918,6 +10918,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d25204d0c398bd35a545f35f75563f7fd8bd63bc",
+          "message": "feat(play): learn and forget rituals on the build (#2939)\n\nTwo new edits put a ritual the content defines on the character's known\nrituals or take it off. Learning one no loaded pack has, or past the most a\nbuild lists, is refused; learning a known one again keeps the order. The\nconfiguration drawer gets a Known rituals section to learn and forget. The\nboon and ritual list edits share one content-list edit, and the patch\nkind helpers move out of character-patch to keep it under the line limit.\n\nRunning a ritual (rolled primary check, secondary casters, cost through the\nledger) is not part of this change.\n\nPart of #516\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:41:26+10:00",
+          "tree_id": "4719555117802ecfbdcc7b4ebb1b06230f95322a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d25204d0c398bd35a545f35f75563f7fd8bd63bc"
+        },
+        "date": 1796999907224,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 502,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4891,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7254,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
