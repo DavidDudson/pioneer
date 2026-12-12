@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079757577,
+  "lastUpdate": 1797079803750,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12778,6 +12778,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3746e8e58770dd594ecc521281d286af5e60da15",
+          "message": "test(content): pin Animist and apparition slot rows for levels 1-20 (#2962)\n\n* test(content): pin Animist apparition and prepared slot rows for levels 1-20\n\nAnimist & Apparition Spellcasting's slot rows came from an Archives of\nNethys fetch and were checked against no fixture past level 11. Re-read\nthe Animist Spells per Day table: every cantrip and slot row for levels\n1-20, prepared and apparition, already matches, and the repertoire\n(slots plus RepertoireCount) holds one spell per attuned apparition at\neach rank. No content change was needed.\n\nA table-driven spec now pins those rows against the real war-of-immortals\npack, so a wrong row fails by level.\n\nRefs #2878\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(content): tighten the Animist slot spec after review\n\nName the rule-key filter, fail with the per-rank sizes instead of a\nboolean, and throw when the feature is missing from the pack.\n\nRefs #2878\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:45:36+10:00",
+          "tree_id": "d81e5c138009ae784aa8d3aa08ba348c21687ff5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3746e8e58770dd594ecc521281d286af5e60da15"
+        },
+        "date": 1797079797817,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 207,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7266,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
