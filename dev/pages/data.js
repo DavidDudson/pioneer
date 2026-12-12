@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797065589528,
+  "lastUpdate": 1797065635621,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12418,6 +12418,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f7b8fb368f5067d823b17e00ef50f3f1120d7b23",
+          "message": "refactor(frontier): share the two row layouts six components repeated (#2955)\n\nwrapRowClasses (flex flex-wrap items-center gap-xs) and splitRowClasses\n(flex items-center justify-between gap-sm) were each spelled out in three\ncomponents. Move them to tokens.ts beside figureClasses. Same classes, no\nrendered change.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T18:49:11+10:00",
+          "tree_id": "d34ebf4512043c6f5aa38fbff23601a3ef46ae50",
+          "url": "https://github.com/DavidDudson/pioneer/commit/f7b8fb368f5067d823b17e00ef50f3f1120d7b23"
+        },
+        "date": 1797065629708,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4899,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 223,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
