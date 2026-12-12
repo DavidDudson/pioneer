@@ -5,7 +5,7 @@ import {
   InMemoryCharacterVariantRepository,
   PathbuilderImportService,
 } from '@pioneer/character/application';
-import { ImportKind } from '@pioneer/interop/pathbuilder';
+import { ImportKind, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import type {
   Discrepancy,
   PathbuilderFileJson,
@@ -320,6 +320,20 @@ describe('Pathbuilder item names over the official packs', () => {
       ]);
 
       expect(unmatched.filter((name) => variants.has(name))).toStrictEqual([]);
+    },
+    LOAD_TIMEOUT_MS,
+  );
+
+  test(
+    'Aeon Stone (Azure Briolette), published only in the Pathfinder Society Guide and Cradle of Quartz, is not loaded',
+    async () => {
+      const { report } = await imported(briarRoseExport);
+
+      const items = report.unmatched.find((group) => group.kind === ImportKind.Item)?.names ?? [];
+
+      expect(
+        items.filter(({ name }) => name.startsWith('Aeon Stone')).map(({ name, reason }) => [String(name), reason]),
+      ).toStrictEqual([['Aeon Stone (Azure Briolette)', UnmatchedReason.Unmatched]]);
     },
     LOAD_TIMEOUT_MS,
   );
