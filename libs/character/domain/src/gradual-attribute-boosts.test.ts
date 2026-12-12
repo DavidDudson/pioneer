@@ -7,6 +7,7 @@ import { attributeModifiers, boostSlots, BoostSource } from './attribute-boosts'
 import type { BoostContent, BoostSlot } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';
 import { BACKGROUND_SLOT, CLASS_SLOT } from './character-slots';
+import { repeatedBoosts } from './repeated-boosts';
 import { slotContent } from './slot-offer';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from './testing';
 
@@ -78,7 +79,7 @@ describe('Gradual Attribute Boosts', () => {
 });
 
 describe('a group of gradual boosts', () => {
-  test('raises an attribute once, however many of its four levels name it', () => {
+  test('counts every level of a group that names the attribute, and flags the repeats as rule breaks', () => {
     const picks = {
       'boost:2:free:0': 'str',
       'boost:3:free:0': 'str',
@@ -89,7 +90,13 @@ describe('a group of gradual boosts', () => {
     const once = attributeModifiers(fighter(5, { 'boost:2:free:0': 'str' }), GRADUAL).toWire();
     const four = attributeModifiers(fighter(5, picks), GRADUAL).toWire();
 
-    expect(four.str).toBe(once.str);
+    expect(Number(once.str)).toBe(1);
+    expect(Number(four.str)).toBe(4);
+    expect(repeatedBoosts(fighter(5, picks), GRADUAL).map((slot) => String(slot.key))).toEqual([
+      'boost:3:free:0',
+      'boost:4:free:0',
+      'boost:5:free:0',
+    ]);
   });
 
   test('counts the same attribute again in the next group', () => {

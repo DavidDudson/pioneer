@@ -12,6 +12,9 @@ import { ANCESTRY_SLOT, BACKGROUND_SLOT, CLASS_SLOT } from './character-slots';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from './testing';
 
 const ATTRIBUTES = Object.values(Attribute);
+
+/** The modifier from which a boost is partial. */
+const PARTIAL_FROM = 4;
 const ancestries = constantFrom('ancestry:dwarf', 'ancestry:human');
 const classes = constantFrom('class:fighter', 'class:wizard');
 const levels = integer({ min: 1, max: 20 });
@@ -69,8 +72,11 @@ const characters: Arbitrary<CharacterDocument> = tuple(ancestries, classes, leve
   ([ancestry, characterClass, level, chosen, flaws]) => characterOf({ ancestry, characterClass, level, chosen, flaws }),
 );
 
-function raises(set: BoostSet, attribute: Attribute): boolean {
-  return set.fixed.includes(attribute) || set.slots.some((slot) => slot.pick === attribute);
+/** How many boosts of `attribute` the set holds: a repeated pick counts again (ADR-0064). */
+function raises(set: BoostSet, attribute: Attribute): number {
+  return (
+    set.fixed.filter((fixed) => fixed === attribute).length + set.slots.filter((slot) => slot.pick === attribute).length
+  );
 }
 
 /** Whether the ancestry or any voluntary flaw lowers `attribute`; however many do, it is lowered once. */
@@ -85,17 +91,16 @@ function flawed(document: CharacterDocument, attribute: Attribute): boolean {
 }
 
 /**
- * The rule in closed form: 1st level gives +1 per set that raises the attribute, less one if it is flawed, which never
- * passes +4. Each later boost adds one until +4; past it, every two add one.
+ * The rule in closed form: -1 if flawed, then +1 per boost until +4; from there every two boosts add one, whichever
+ * level they come at.
  */
 function expected(document: CharacterDocument, attribute: Attribute): number {
   const sets = boostSets(document, BOOST_FIXTURES).filter((set) => set.level <= document.level);
   const flaw = flawed(document, attribute) ? 1 : 0;
-  const first = sets.filter((set) => set.level === 1 && raises(set, attribute)).length - flaw;
-  const later = sets.filter((set) => set.level > 1 && raises(set, attribute)).length;
-  const full = Math.max(0, Math.min(later, 4 - first));
+  const boosts = sets.reduce((sum, set) => sum + raises(set, attribute), 0);
+  const full = Math.min(boosts, PARTIAL_FROM + flaw);
 
-  return first + full + Math.floor((later - full) / 2);
+  return full - flaw + Math.floor((boosts - full) / 2);
 }
 
 describe('attributeModifiers (properties)', () => {

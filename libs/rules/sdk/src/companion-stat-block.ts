@@ -4,7 +4,7 @@ import * as z from 'zod';
 import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute';
 import { EntrySlug } from './content-id';
 import { ContentText } from './content-text';
-import { RuleElement } from './rule-element';
+import { RuleReferences } from './rule-reference';
 import { RuleSlug } from './rule-slug';
 import { SizeSchema } from './size';
 import { Trait } from './trait';
@@ -102,9 +102,10 @@ export const CompanionStatBlock = z.strictObject({
   maneuverAction: EntrySlug.optional(),
   /**
    * What the Support Benefit does to the master's Strikes while it lasts, as rule elements read off the book's wording.
-   * A benefit no element can express yet is a `Note`. Tier scaling reads the companion's tier roll options.
+   * A benefit no element can express yet is a `Note`. Tier scaling reads the companion's tier roll options. Held as
+   * references like an entry's `rules`, so the content model stays clear of the rule elements; the sheet parses them.
    */
-  supportRules: z.array(RuleElement).readonly().optional(),
+  supportRules: RuleReferences.optional(),
   attacks: z.array(CompanionAttack).min(1).readonly(),
 });
 

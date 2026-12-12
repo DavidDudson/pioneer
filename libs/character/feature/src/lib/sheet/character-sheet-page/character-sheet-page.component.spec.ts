@@ -57,6 +57,8 @@ describe('CharacterSheetPage', () => {
       ['Actions', true],
       ['Earn Income', true],
       ['Retraining', true],
+      ['Formula book', true],
+      ['Crafting', true],
       ['Downtime', true],
     ]);
   });

@@ -1,5 +1,5 @@
 import type { RuleInPlay } from '@pioneer/rules/engine';
-import { CompanionKind, ContentKind, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import { CompanionKind, ContentKind, OriginHopKind, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 
 import type { Companion } from './companion';
@@ -40,14 +40,22 @@ export function supportRulesInPlay(registry: ContentRegistry, species: ReadonlyA
       return [];
     }
 
-    return (entry.data.block.supportRules ?? []).map((element, rule): RuleInPlay => ({
-      element,
-      origin: {
-        hops: [{ kind: OriginHopKind.Companion, companion: CompanionKind.AnimalCompanion, ability: id }],
-        entry: id,
-        sources: [...entry.sources],
-      },
-      rule: RuleIndex.parse(rule),
-    }));
+    return (entry.data.block.supportRules ?? []).flatMap((reference, rule): Array<RuleInPlay> => {
+      const element = RuleElement.safeParse(reference);
+
+      return element.success
+        ? [
+            {
+              element: element.data,
+              origin: {
+                hops: [{ kind: OriginHopKind.Companion, companion: CompanionKind.AnimalCompanion, ability: id }],
+                entry: id,
+                sources: [...entry.sources],
+              },
+              rule: RuleIndex.parse(rule),
+            },
+          ]
+        : [];
+    });
   });
 }

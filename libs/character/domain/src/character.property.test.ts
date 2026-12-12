@@ -45,14 +45,16 @@ const later = fixedClock('2030-01-01T00:00:00Z').now();
 const FREE = CopperValue.parse(0);
 
 /** Rich text has no generator here (`character.test.ts` covers the prose edits), so they are left out of the edits drawn. */
-const PROSE_FIELDS: ReadonlySet<CharacterPatchField> = new Set([
+const UNDRAWN_FIELDS: ReadonlySet<CharacterPatchField> = new Set([
   CharacterPatchField.SetAppearance,
   CharacterPatchField.SetPersonality,
   CharacterPatchField.SetPortrait,
+  // The fake makes an empty list, which its `min(1)` refuses, and the service refuses a starting book here anyway.
+  CharacterPatchField.StartFormulas,
 ]);
 
 const GeneratedPatchSchema = z.union(
-  CharacterPatchSchema.options.filter((variant) => !PROSE_FIELDS.has(variant.shape.field.value)),
+  CharacterPatchSchema.options.filter((variant) => !UNDRAWN_FIELDS.has(variant.shape.field.value)),
 );
 
 const ONE = ItemQuantity.parse(1);

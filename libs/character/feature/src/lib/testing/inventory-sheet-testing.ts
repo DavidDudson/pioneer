@@ -15,6 +15,7 @@ import { expect, onTestFinished, vi } from 'vitest';
 
 import type { JsonObject } from './json-fixture';
 import { prebuildServerStateTesting, provideServerStateTesting } from './provide-server-state-testing';
+import { answerCompanionsRead } from './rule-limit-reads-testing';
 import { ruleLimitSettingsOf } from './rule-limit-settings-testing';
 import { answerItemApprovalsRead, answerSheetBundle } from './sheet-page-harness';
 import { NO_CHARACTER_PACKS, NO_VARIANT_RULES, playOf } from './sheet-reads-testing';
@@ -100,6 +101,9 @@ async function answerServerState(
   if (limits) {
     await answerItemApprovalsRead(approvals);
   }
+
+  // The content registry reads the companions on every sheet.
+  await answerCompanionsRead();
 }
 
 /** Opens Valeros's sheet at `url` with the item fixtures and kits loaded, once his character has loaded. */

@@ -163,7 +163,7 @@ const companionSpeciesData: Arbitrary<JsonObject> = constant({
     ancestryHp: 8,
     extraSkill: 'survival',
     speed: 35,
-    attacks: [{ slug: 'jaws', attribute: 'str', damage: { dice: 1, die: 'd8', damageType: 'piercing' } }],
+    attacks: [{ slug: 'jaws', attribute: 'str', damage: { dice: 1, die: 'd8', damageType: 'piercing' }, traits: [] }],
   },
 });
 
