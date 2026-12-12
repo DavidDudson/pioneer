@@ -3,7 +3,23 @@ import { describe, expect, it } from 'vitest';
 
 import type { TableColumn } from './table-features';
 import { cell, column, grid, header, key, menuItem, menuTrigger, openMenu, render } from './table-grid-fixture';
-import type { Member } from './table-grid-fixture';
+import type { Member, Rendered } from './table-grid-fixture';
+
+/** Opens the menu of header `index`, picks `label` in it and lets the grid settle. */
+async function choose(rendered: Rendered, index: number, label: string): Promise<void> {
+  await openMenu(rendered, index);
+  menuItem(label).click();
+  await rendered.fixture.whenStable();
+}
+
+/** Focuses the first header and opens its menu from the keyboard. */
+async function pressAltDown(rendered: Rendered): Promise<void> {
+  header(rendered.host, 0).focus();
+  header(rendered.host, 0).dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }),
+  );
+  await rendered.fixture.whenStable();
+}
 
 describe('Table grid', () => {
   describe('roles', () => {
@@ -93,25 +109,19 @@ describe('Table grid', () => {
 
     it('sorts descending from the menu', async () => {
       const rendered = await render();
-      await openMenu(rendered, 0);
-      menuItem('Sort descending').click();
-      await rendered.fixture.whenStable();
+      await choose(rendered, 0, 'Sort descending');
       expect(rendered.fixture.componentInstance.sorting()).toStrictEqual([{ column: 'name', descending: true }]);
     });
 
     it('clears the sort from the menu', async () => {
       const rendered = await render({ sorting: [{ column: 'name', descending: false }] });
-      await openMenu(rendered, 0);
-      menuItem('Clear sort').click();
-      await rendered.fixture.whenStable();
+      await choose(rendered, 0, 'Clear sort');
       expect(rendered.fixture.componentInstance.sorting()).toStrictEqual([]);
     });
 
     it('hides the column from the menu', async () => {
       const rendered = await render();
-      await openMenu(rendered, 1);
-      menuItem('Hide column').click();
-      await rendered.fixture.whenStable();
+      await choose(rendered, 1, 'Hide column');
       expect(rendered.fixture.componentInstance.visibleColumns()).toStrictEqual(['name']);
       expect(rendered.host.querySelectorAll('thead th')).toHaveLength(1);
     });
@@ -122,9 +132,7 @@ describe('Table grid', () => {
       rendered.fixture.componentInstance.filterRequested.subscribe((id) => {
         requested.push(id);
       });
-      await openMenu(rendered, 0);
-      menuItem('Add filter').click();
-      await rendered.fixture.whenStable();
+      await choose(rendered, 0, 'Add filter');
       expect(requested).toStrictEqual(['name']);
     });
   });
@@ -153,21 +161,13 @@ describe('Table grid', () => {
 
     it('opens the menu on Alt+Down', async () => {
       const rendered = await render();
-      header(rendered.host, 0).focus();
-      header(rendered.host, 0).dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }),
-      );
-      await rendered.fixture.whenStable();
+      await pressAltDown(rendered);
       expect(menuTrigger(rendered.host, 0).getAttribute('aria-expanded')).toBe('true');
     });
 
     it('takes focus back to the header cell when the menu closes', async () => {
       const rendered = await render();
-      header(rendered.host, 0).focus();
-      header(rendered.host, 0).dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, bubbles: true, cancelable: true }),
-      );
-      await rendered.fixture.whenStable();
+      await pressAltDown(rendered);
       menuTrigger(rendered.host, 0).focus();
       key(menuTrigger(rendered.host, 0), 'Escape');
       await rendered.fixture.whenStable();
@@ -196,9 +196,7 @@ describe('Table grid', () => {
 
     it('leaves focus on the next header after Hide column', async () => {
       const rendered = await render();
-      await openMenu(rendered, 0);
-      menuItem('Hide column').click();
-      await rendered.fixture.whenStable();
+      await choose(rendered, 0, 'Hide column');
       expect(document.activeElement).toBe(header(rendered.host, 0));
       expect(header(rendered.host, 0).textContent).toContain('Level');
     });
