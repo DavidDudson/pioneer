@@ -4707,7 +4707,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:sense-direction", "option:subsist"],
+        "predicate": {
+          "nodes": ["action:sense-direction", "option:subsist"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Providence (sense direction & subsist)"
         }
@@ -4717,7 +4720,10 @@
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Staff of Providence (recall knowledge)"
         }
@@ -5027,7 +5033,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:sense-direction", "option:subsist"],
+        "predicate": {
+          "nodes": ["action:sense-direction", "option:subsist"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Providence (sense direction & subsist)"
         }
@@ -5037,7 +5046,10 @@
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Staff of Providence (recall knowledge)"
         }
@@ -5419,7 +5431,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:sense-direction", "option:subsist"],
+        "predicate": {
+          "nodes": ["action:sense-direction", "option:subsist"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Providence (sense direction & subsist)"
         }
@@ -5429,7 +5444,10 @@
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Staff of Providence (recall knowledge)"
         }
@@ -5872,7 +5890,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:sense-direction", "option:subsist"],
+        "predicate": {
+          "nodes": ["action:sense-direction", "option:subsist"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Providence (sense direction & subsist)"
         }
@@ -5882,7 +5903,10 @@
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Staff of Providence (recall knowledge)"
         }

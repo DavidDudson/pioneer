@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ModifierType, RollOption, Selector } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import type { RuleJson } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
+import type { PredicateTableJson, RuleJson } from '@pioneer/rules/sdk/testing';
 import {
   array,
   assert,
@@ -42,16 +42,23 @@ const facts = new PredicateFacts([RollOption.parse('self:effect:raise-a-shield')
 
 /** Types that stack by type, and predicates that hold, fail or depend on the situation. */
 const TYPED = Object.values(ModifierType).filter((type) => type !== ModifierType.Untyped);
-const PREDICATES = [undefined, ['self:effect:raise-a-shield'], ['self:effect:rage'], ['terrain:forest']];
+
+const PREDICATES = [
+  undefined,
+  predicateTable(['self:effect:raise-a-shield']),
+  predicateTable(['self:effect:rage']),
+  predicateTable(['terrain:forest']),
+];
 
 /** The slug some modifiers carry, so adjustments can find them. */
 const SLUG = 'cover';
+const FOREST = predicateTable(['terrain:forest']);
 
 interface ModifierSpec {
   readonly type: string;
   readonly value: number;
   readonly target: string;
-  readonly predicate: ReadonlyArray<string> | undefined;
+  readonly predicate: PredicateTableJson | undefined;
   readonly slug: string | undefined;
 }
 
@@ -69,7 +76,7 @@ function modifierSpec(types: Arbitrary<string>): Arbitrary<ModifierSpec> {
 
 /** The fields beside type, value and target: the predicate if any, and the attribute an attribute modifier names. */
 interface ExtraFields {
-  predicate?: ReadonlyArray<string>;
+  predicate?: PredicateTableJson;
   slug?: string;
   attribute?: string;
 }
@@ -104,7 +111,7 @@ interface AdjustmentSpec {
   readonly slug: string | undefined;
   readonly suppress: boolean;
   readonly value: number;
-  readonly predicate: ReadonlyArray<string> | undefined;
+  readonly predicate: PredicateTableJson | undefined;
 }
 
 const adjustmentSpecs = array(
@@ -112,7 +119,7 @@ const adjustmentSpecs = array(
     slug: constantFrom(undefined, SLUG),
     suppress: boolean(),
     value: integer({ min: -VALUE_MAX, max: VALUE_MAX }),
-    predicate: constantFrom(undefined, ['terrain:forest']),
+    predicate: constantFrom(undefined, FOREST),
   }),
   { maxLength: ADJUSTMENTS_MAX },
 );
@@ -124,7 +131,7 @@ interface AdjustmentFields extends RuleJson {
   suppress?: boolean;
   mode?: string;
   value?: number;
-  predicate?: ReadonlyArray<string>;
+  predicate?: PredicateTableJson;
 }
 
 function adjustmentElement({ slug, suppress, value, predicate }: AdjustmentSpec): AdjustmentFields {
@@ -181,7 +188,13 @@ const beatenPair: Arbitrary<Array<ModifierSpec>> = tuple(
 ).chain(([type, larger, sign, slug]) =>
   integer({ min: 1, max: larger }).map((smaller) => [
     { type, value: sign * larger, target: 'ac', predicate: undefined, slug },
-    { type, value: sign * smaller, target: 'ac', predicate: ['terrain:forest'], slug: undefined },
+    {
+      type,
+      value: sign * smaller,
+      target: 'ac',
+      predicate: { nodes: ['terrain:forest'], roots: [0] },
+      slug: undefined,
+    },
   ]),
 );
 

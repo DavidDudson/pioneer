@@ -5,6 +5,7 @@ import {
   DamageAmount,
   DamageType,
   DieSize,
+  flattenPredicate,
   Origin,
   RuleElement,
   RuleElementKey,
@@ -127,7 +128,7 @@ const CHOSEN_RUNES: ReadonlyMap<Slug, ChosenRune> = new Map([
           selectors: [ETCHED_DAMAGE],
           diceNumber: 1,
           dieSize: DieSize.D6,
-          predicate: [{ or: baneTraits(choice).map((trait) => `target:trait:${trait}`) }],
+          predicate: flattenPredicate([{ or: baneTraits(choice).map((trait) => `target:trait:${trait}`) }]),
         },
       ],
       distinct: false,
@@ -165,7 +166,7 @@ export function chosenRuneRules(inventory: Inventory, content: ItemContent, look
         return element.success
           ? [
               RuleInPlay.parse({
-                element: element.data,
+                element: raw,
                 origin: Origin.parse({ hops: [inventoryHop(active)], entry: entry.id, sources: entry.sources }),
                 rule: RuleIndex.parse(etching * CHOSEN_ELEMENTS_MAX + position),
                 itemLevel: content.get(active.item.item)?.level,

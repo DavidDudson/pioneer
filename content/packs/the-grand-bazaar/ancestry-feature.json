@@ -55,18 +55,20 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "inflicts:drained",
-              "inflicts:paralyzed",
-              "inflicts:sickened",
-              "item:trait:death",
-              "item:trait:disease",
-              "item:trait:poison"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:drained",
+            "inflicts:paralyzed",
+            "inflicts:sickened",
+            "item:trait:death",
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -105,11 +107,17 @@
         "key": "Weakness",
         "type": ["fire"],
         "value": "max(1, floor(@level / 3))",
-        "predicate": [
-          {
-            "nor": ["feat:sealed-poppet", "tsukumogami-poppet:electricity", "tsukumogami-poppet:cold"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:sealed-poppet",
+            "tsukumogami-poppet:electricity",
+            "tsukumogami-poppet:cold",
+            {
+              "nor": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

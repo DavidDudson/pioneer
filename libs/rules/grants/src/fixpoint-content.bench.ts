@@ -1,6 +1,7 @@
 import { expect } from 'bun:test';
 
 import type { SlotKey } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import { benchmark } from '@pioneer/shared/bench';
 
 import type { GrantEntry } from './grant-entry';
@@ -48,8 +49,8 @@ function slotRules([trait, level]: readonly [string, number]): ReadonlyArray<obj
     {
       key: 'ChoiceSet',
       flag,
-      predicate: [{ gte: ['self:level', level] }],
-      choices: { kind: 'feat', filter: [`item:trait:${trait}`, { lte: ['item:level', 'self:level'] }] },
+      predicate: predicateTable([{ gte: ['self:level', level] }]),
+      choices: { kind: 'feat', filter: predicateTable([`item:trait:${trait}`, { lte: ['item:level', 'self:level'] }]) },
     },
     { key: 'GrantItem', item: { choice: flag } },
   ];

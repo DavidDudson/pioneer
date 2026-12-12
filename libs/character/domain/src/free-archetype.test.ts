@@ -10,7 +10,7 @@ import {
   VariantStructure,
 } from '@pioneer/rules/sdk';
 import type { SlotKey, VariantRuleEntry } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { SlotStatus } from './character-slot';
 import { characterSlots } from './character-slot-status';
@@ -34,14 +34,17 @@ const SLOT_LEVELS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((level) => Level.pa
 function freeArchetypeRules(): Array<object> {
   return SLOT_LEVELS.flatMap((level) => {
     const flag = `free-archetype-${level}`;
-    const predicate = [{ gte: ['self:level', level] }];
+    const predicate = predicateTable([{ gte: ['self:level', level] }]);
 
     return [
       {
         key: 'ChoiceSet',
         flag,
         prompt: 'Free archetype feat',
-        choices: { kind: 'feat', filter: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }] },
+        choices: {
+          kind: 'feat',
+          filter: { nodes: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+        },
         predicate,
       },
       { key: 'GrantItem', item: { choice: flag }, predicate },

@@ -88,8 +88,18 @@ describe('spellcastingInPlay: innate spells', () => {
   test('an element gives its spells only while it holds', () => {
     const placed: Array<readonly [RuleJson, string]> = [
       [entry('innate', 'fey-influence'), 'fey-influence'],
-      [innate([[1, ILL_OMEN]], { predicate: ['fey-influence:cursed-bluebird'] }, 'fey-influence'), 'fey-influence'],
-      [innate([[1, OAKEN_RESILIENCE]], { predicate: ['fey-influence:dryad'] }, 'fey-influence'), 'fey-influence'],
+      [
+        innate(
+          [[1, ILL_OMEN]],
+          { predicate: { nodes: ['fey-influence:cursed-bluebird'], roots: [0] } },
+          'fey-influence',
+        ),
+        'fey-influence',
+      ],
+      [
+        innate([[1, OAKEN_RESILIENCE]], { predicate: { nodes: ['fey-influence:dryad'], roots: [0] } }, 'fey-influence'),
+        'fey-influence',
+      ],
     ];
 
     expect(ranked(entriesOf(placed, ['fey-influence:cursed-bluebird'])[0])).toStrictEqual([[1, ILL_OMEN]]);

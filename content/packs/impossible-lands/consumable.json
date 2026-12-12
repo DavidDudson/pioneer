@@ -648,11 +648,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Oozepick (Pick Lock & Disable Device)"
         }
@@ -747,11 +752,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Oozepick (Pick Lock & Disable Device)"
         }

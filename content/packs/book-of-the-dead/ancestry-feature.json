@@ -77,11 +77,16 @@
         "type": "circumstance",
         "value": 2,
         "slug": "advanced-undead-disease-poison",
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -89,11 +94,16 @@
         "type": "circumstance",
         "value": 1,
         "slug": "advanced-undead-paralyzed-sleep",
-        "predicate": [
-          {
-            "or": ["inflicts:paralyzed", "option:sleep"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:paralyzed",
+            "option:sleep",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
@@ -227,11 +237,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Immunity",

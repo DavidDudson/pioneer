@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentLicense, ContentPack, ContentRegistry, NamespaceKind, Predicate } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentLicense, ContentPack, ContentRegistry, NamespaceKind } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES, predicateFrom } from '@pioneer/rules/sdk/testing';
 
 import { coreRules } from './testing/core-rules';
 
@@ -24,7 +24,7 @@ function missing(option: string, ...packs: ReadonlyArray<ContentPack>): Truth {
     registry.register(pack);
   }
 
-  return evaluatePredicate(Predicate.parse([option]), new PredicateFacts([], registry.rollOptionNamespaces()));
+  return evaluatePredicate(predicateFrom([option]), new PredicateFacts([], registry.rollOptionNamespaces()));
 }
 
 describe('core rules roll option namespaces', () => {

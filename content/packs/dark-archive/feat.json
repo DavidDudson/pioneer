@@ -1049,11 +1049,15 @@
         "key": "GrantItem",
         "item": "ccc5cb3b-da91-5b5b-9739-725edc24507f",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:dragon-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:dragon-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1151,11 +1155,15 @@
         "key": "GrantItem",
         "item": "a787c11a-f2b2-564d-a6d5-b946dbcc71bf",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:troll-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:troll-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -2330,7 +2338,10 @@
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 10,
-        "predicate": ["self:effect:unleash-psyche"]
+        "predicate": {
+          "nodes": ["self:effect:unleash-psyche"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2452,11 +2463,15 @@
         "item": "ccc5cb3b-da91-5b5b-9739-725edc24507f",
         "flag": "dragon-deviant-classification",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:dragon-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:dragon-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -3631,11 +3646,15 @@
       {
         "key": "GrantItem",
         "item": "cc83a273-f738-54a0-a930-8f484c87f40c",
-        "predicate": [
-          {
-            "not": "feature:wraith-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:wraith-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -3680,7 +3699,10 @@
         "selectors": ["esoteric", "esoteric-lore", "lore-esoteric"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:diverse-lore"]
+        "predicate": {
+          "nodes": ["option:diverse-lore"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3799,18 +3821,20 @@
         "selectors": ["skill:intimidation", "skill:deception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:divine-disharmony",
-          {
-            "or": [
-              "target:trait:cleric",
-              "target:trait:fiend",
-              "target:trait:monitor",
-              "target:trait:celestial",
-              "target:caster:tradition:divine"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:divine-disharmony",
+            "target:trait:cleric",
+            "target:trait:fiend",
+            "target:trait:monitor",
+            "target:trait:celestial",
+            "target:caster:tradition:divine",
+            {
+              "or": [1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       }
     ],
     "externalIds": {
@@ -3876,11 +3900,15 @@
         "key": "Resistance",
         "type": ["cold", "fire"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "option:thermal-eruption"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:thermal-eruption",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
@@ -4126,7 +4154,10 @@
             "spell": "d6b0d1ae-f695-5de3-a7ba-b3eef2060313"
           }
         ],
-        "predicate": ["dream-magic:dream-message"]
+        "predicate": {
+          "nodes": ["dream-magic:dream-message"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -4137,7 +4168,10 @@
             "spell": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
           }
         ],
-        "predicate": ["dream-magic:sleep"]
+        "predicate": {
+          "nodes": ["dream-magic:sleep"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -4534,11 +4568,15 @@
       {
         "key": "GrantItem",
         "item": "cc83a273-f738-54a0-a930-8f484c87f40c",
-        "predicate": [
-          {
-            "not": "feature:wraith-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:wraith-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -5176,7 +5214,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -5385,11 +5426,15 @@
       {
         "key": "GrantItem",
         "item": "cc83a273-f738-54a0-a930-8f484c87f40c",
-        "predicate": [
-          {
-            "not": "feature:wraith-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:wraith-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -6520,11 +6565,15 @@
       {
         "key": "GrantItem",
         "item": "cc83a273-f738-54a0-a930-8f484c87f40c",
-        "predicate": [
-          {
-            "not": "feature:wraith-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:wraith-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -6958,11 +7007,15 @@
         "key": "GrantItem",
         "item": "a787c11a-f2b2-564d-a6d5-b946dbcc71bf",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:troll-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:troll-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -8527,7 +8580,10 @@
         "key": "Resistance",
         "type": ["mental"],
         "value": "@level",
-        "predicate": ["option:unleashed-psyche"]
+        "predicate": {
+          "nodes": ["option:unleashed-psyche"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9330,7 +9386,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:transmutation"]
+        "predicate": {
+          "nodes": ["option:transmutation"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -9339,11 +9398,16 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["item:trait:polymorph", "item:trait:morph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:polymorph",
+            "item:trait:morph",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -10315,11 +10379,14 @@
         "type": ["physical"],
         "value": "@attr.con",
         "exceptions": ["adamantine"],
-        "predicate": [
-          {
-            "lt": ["option:hp-percent", 50]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lt": ["option:hp-percent", 50]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10466,11 +10533,15 @@
         "item": "ccc5cb3b-da91-5b5b-9739-725edc24507f",
         "flag": "dragon-deviant-classification",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:dragon-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:dragon-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -13353,11 +13424,15 @@
         "key": "GrantItem",
         "item": "ccc5cb3b-da91-5b5b-9739-725edc24507f",
         "flag": "dragon-deviant-classification",
-        "predicate": [
-          {
-            "not": "feature:dragon-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:dragon-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -14205,11 +14280,15 @@
       {
         "key": "GrantItem",
         "item": "a787c11a-f2b2-564d-a6d5-b946dbcc71bf",
-        "predicate": [
-          {
-            "not": "feature:troll-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:troll-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -14566,7 +14645,10 @@
         "sense": "c8883485-32c8-5422-b7ed-a58f2b160eae",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["self:effect:unleash-psyche"]
+        "predicate": {
+          "nodes": ["self:effect:unleash-psyche"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -14813,7 +14895,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
-        "predicate": ["item:melee", "option:titan-swing"]
+        "predicate": {
+          "nodes": ["item:melee", "option:titan-swing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -14828,7 +14913,10 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:titan-swing", "item:melee", "awakening:titan-swing:bleed"]
+        "predicate": {
+          "nodes": ["option:titan-swing", "item:melee", "awakening:titan-swing:bleed"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -14845,13 +14933,16 @@
             ]
           }
         ],
-        "predicate": [
-          "option:titan-swing",
-          {
-            "lte": ["self:level", 9]
-          },
-          "item:melee"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:titan-swing",
+            {
+              "lte": ["self:level", 9]
+            },
+            "item:melee"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -14868,16 +14959,19 @@
             ]
           }
         ],
-        "predicate": [
-          "option:titan-swing",
-          {
-            "gte": ["self:level", 10]
-          },
-          {
-            "lt": ["self:level", 18]
-          },
-          "item:melee"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:titan-swing",
+            {
+              "gte": ["self:level", 10]
+            },
+            {
+              "lt": ["self:level", 18]
+            },
+            "item:melee"
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "Note",
@@ -14894,13 +14988,16 @@
             ]
           }
         ],
-        "predicate": [
-          "option:titan-swing",
-          {
-            "gte": ["self:level", 18]
-          },
-          "item:melee"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:titan-swing",
+            {
+              "gte": ["self:level", 18]
+            },
+            "item:melee"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -14918,16 +15015,23 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:titan-swing", "awakening:titan-swing:prone", "item:melee"]
+        "predicate": {
+          "nodes": ["option:titan-swing", "awakening:titan-swing:prone", "item:melee"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "a787c11a-f2b2-564d-a6d5-b946dbcc71bf",
-        "predicate": [
-          {
-            "not": "feature:troll-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:troll-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -15905,31 +16009,46 @@
       {
         "key": "CreatureSize",
         "value": "large",
-        "predicate": [
-          "option:vessels-form",
-          {
-            "or": ["origin:size:medium", "origin:size:small", "origin:size:tiny"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:vessels-form",
+            "origin:size:medium",
+            "origin:size:small",
+            "origin:size:tiny",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack", "damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:vessels-form"]
+        "predicate": {
+          "nodes": ["option:vessels-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:vessels-form", "item:type:spell"]
+        "predicate": {
+          "nodes": ["option:vessels-form", "item:type:spell"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "TempHP",
         "value": 40,
-        "predicate": ["option:vessels-form"]
+        "predicate": {
+          "nodes": ["option:vessels-form"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

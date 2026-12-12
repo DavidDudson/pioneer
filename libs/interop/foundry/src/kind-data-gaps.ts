@@ -1,4 +1,4 @@
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement, tabledRule } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
@@ -125,8 +125,16 @@ export interface RuleDraft {
   readonly key?: unknown;
 }
 
+/** What reading a rule element gives: the element, or why it is not one. */
+export type ParsedRule = z.ZodSafeParseResult<RuleElement>;
+
+/** A rule element as Foundry spells it, read once its predicates are tables. */
+export function parseRuleElement(raw: unknown): ParsedRule {
+  return RuleElement.safeParse(tabledRule(raw));
+}
+
 export function addRule({ rules, log }: KindInput, field: string, raw: Fields | RuleDraft): void {
-  const element = RuleElement.safeParse(raw);
+  const element = parseRuleElement(raw);
 
   if (element.success) {
     rules.push(element.data);
@@ -151,7 +159,7 @@ export interface KindBuilder<Data> {
 export function parsedWith<Data>({ schema, fields, build }: KindBuilder<Data>, input: KindInput): Data | undefined {
   reportUnmapped(input.document.system, fields, input.log);
   const data = build(input);
-  const parsed = data === undefined ? undefined : schema.safeParse(data);
+  const parsed = data === undefined ? undefined : schema.safeParse(tabledRule(data));
 
   if (parsed?.success === false) {
     report(input.log, { reason: KindDataGapReason.InvalidData, field: issuePath(parsed.error), raw: data });

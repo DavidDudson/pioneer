@@ -685,17 +685,26 @@
         "selectors": ["fly-speed"],
         "type": "untyped",
         "value": 15,
-        "predicate": ["option:shadow-form"]
+        "predicate": {
+          "nodes": ["option:shadow-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["incorporeal"],
-        "predicate": ["option:shadow-form"]
+        "predicate": {
+          "nodes": ["option:shadow-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["precision"],
-        "predicate": ["option:shadow-form"]
+        "predicate": {
+          "nodes": ["option:shadow-form"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

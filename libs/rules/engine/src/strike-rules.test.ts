@@ -65,7 +65,13 @@ describe('Strike damage dice from rule elements', () => {
 
   test('an element for other selectors or a failing predicate does nothing', () => {
     const elsewhere = { key: 'DamageDice', selectors: ['spell-damage'], dieSize: 'd6' };
-    const calm = { key: 'DamageDice', selectors: ['damage'], dieSize: 'd6', predicate: ['self:effect:calm'] };
+
+    const calm = {
+      key: 'DamageDice',
+      selectors: ['damage'],
+      dieSize: 'd6',
+      predicate: { nodes: ['self:effect:calm'], roots: [0] },
+    };
 
     expect(
       strikeOf([
@@ -130,7 +136,13 @@ describe('Strike notes from rule elements', () => {
 
   test('a Note for other rolls, or whose predicate fails, is not on the Strike', () => {
     const elsewhere = { key: 'Note', selectors: ['perception'], text: text(SENSATE) };
-    const calm = { key: 'Note', selectors: ['damage'], text: text(SENSATE), predicate: ['self:effect:calm'] };
+
+    const calm = {
+      key: 'Note',
+      selectors: ['damage'],
+      text: text(SENSATE),
+      predicate: { nodes: ['self:effect:calm'], roots: [0] },
+    };
 
     expect(
       strikeOf([
@@ -276,7 +288,7 @@ describe('Strike weaknesses from rule elements', () => {
       selectors: ['strike-damage'],
       type: 'cold',
       value: 5,
-      predicate: ['self:effect:calm'],
+      predicate: { nodes: ['self:effect:calm'], roots: [0] },
     };
 
     expect(

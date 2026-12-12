@@ -82,7 +82,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -127,7 +130,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -1,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -219,18 +225,25 @@
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "not": "self:trait:troop"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:trait:troop",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["inline-dc", "spell-dc"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["self:trait:troop"]
+        "predicate": {
+          "nodes": ["self:trait:troop"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -278,18 +291,25 @@
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "not": "self:trait:troop"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:trait:troop",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["inline-dc", "spell-dc"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["self:trait:troop"]
+        "predicate": {
+          "nodes": ["self:trait:troop"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -385,7 +405,10 @@
         "selectors": ["cha-skill-check"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:asmodeus-follower"]
+        "predicate": {
+          "nodes": ["option:asmodeus-follower"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
@@ -488,7 +511,10 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

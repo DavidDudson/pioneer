@@ -1468,7 +1468,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:magical"],
+        "predicate": {
+          "nodes": ["option:magical"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skymetal Metamorphosis (Djezet)"
         }
@@ -1577,7 +1580,10 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["target:caster"],
+        "predicate": {
+          "nodes": ["target:caster"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skymetal Metamorphosis (Noqual)"
         }
@@ -1635,11 +1641,14 @@
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
-        "predicate": [
-          {
-            "lte": ["self:effect:hydra-heads", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:effect:hydra-heads", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1712,24 +1721,36 @@
       {
         "key": "Immunity",
         "type": ["fire"],
-        "predicate": ["skymetal-metamorphosis:siccatite:superheated"]
+        "predicate": {
+          "nodes": ["skymetal-metamorphosis:siccatite:superheated"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": 10,
-        "predicate": ["skymetal-metamorphosis:siccatite:superheated"]
+        "predicate": {
+          "nodes": ["skymetal-metamorphosis:siccatite:superheated"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["cold"],
-        "predicate": ["skymetal-metamorphosis:siccatite:chilled"]
+        "predicate": {
+          "nodes": ["skymetal-metamorphosis:siccatite:chilled"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": 10,
-        "predicate": ["skymetal-metamorphosis:siccatite:chilled"]
+        "predicate": {
+          "nodes": ["skymetal-metamorphosis:siccatite:chilled"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

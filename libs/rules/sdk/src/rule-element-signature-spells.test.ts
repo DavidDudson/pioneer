@@ -16,7 +16,7 @@ function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
 /** A bard's signature spells, the same gated on a level, and an entry whose every spell is one. */
 const examples: Array<object> = [
   { key: 'SignatureSpells', entry: 'bard' },
-  { key: 'SignatureSpells', entry: 'bard', predicate: [{ gte: ['self:level', 3] }] },
+  { key: 'SignatureSpells', entry: 'bard', predicate: { nodes: [{ gte: ['self:level', 3] }], roots: [0] } },
   { key: 'SignatureSpells', entry: 'animist-apparition', every: true },
 ];
 

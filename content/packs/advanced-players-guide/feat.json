@@ -725,7 +725,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:tumble-through"]
+        "predicate": {
+          "nodes": ["action:tumble-through"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -857,7 +860,10 @@
         "flag": "companion-species",
         "choices": {
           "kind": "companion-species",
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select your animal companion's species."
       }
@@ -1068,12 +1074,18 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "or": ["action:escape", "action:force-open", "action:lift-heavy-object"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "action:escape",
+            "action:force-open",
+            "action:lift-heavy-object",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
         "display": {
           "label": "To Escape, Force Open, or Lift Heavy Objects"
         }
@@ -1646,7 +1658,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:maneuver-in-flight"],
+        "predicate": {
+          "nodes": ["action:maneuver-in-flight"],
+          "roots": [0]
+        },
         "display": {
           "label": "Aerobatics Mastery (Maneuver in Flight)"
         }
@@ -2349,7 +2364,10 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:analyze-idiolect"]
+        "predicate": {
+          "nodes": ["option:analyze-idiolect"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -2690,7 +2708,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:control-effects"],
+        "predicate": {
+          "nodes": ["option:control-effects"],
+          "roots": [0]
+        },
         "display": {
           "label": "Against Control Effects"
         }
@@ -2700,7 +2721,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:control-effects"],
+        "predicate": {
+          "nodes": ["option:control-effects"],
+          "roots": [0]
+        },
         "display": {
           "label": "To Determine if Under a Control Effect"
         }
@@ -2824,7 +2848,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "predicate": ["option:marked-for-death"],
+        "predicate": {
+          "nodes": ["option:marked-for-death"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "death"
@@ -3358,7 +3385,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion", "skill:society"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:recall-knowledge", "option:ancient-history"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:ancient-history"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Knowledge of Ancient History"
         }
@@ -3472,7 +3502,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:trap"]
+        "predicate": {
+          "nodes": ["option:trap"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3556,14 +3589,21 @@
       {
         "key": "MartialProficiency",
         "slug": "simple-martial-bows",
-        "definition": [
-          {
-            "or": ["item:group:bow", "item:group:crossbow"]
-          },
-          {
-            "or": ["item:category:simple", "item:category:martial"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:bow",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        },
         "sameAs": "unarmed",
         "display": {
           "label": "Simple & Martial Bows"
@@ -3571,14 +3611,19 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": ["item:group:bow", "item:group:crossbow"]
-          },
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:bow",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [2, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3638,7 +3683,10 @@
         "selectors": ["bow-weapon-group-attack", "crossbow-weapon-group-attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:archers-aim", "option:ranged"]
+        "predicate": {
+          "nodes": ["option:archers-aim", "option:ranged"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3655,7 +3703,10 @@
             ]
           }
         ],
-        "predicate": ["option:archers-aim", "target:condition:concealed"]
+        "predicate": {
+          "nodes": ["option:archers-aim", "target:condition:concealed"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3681,7 +3732,10 @@
             ]
           }
         ],
-        "predicate": ["option:archers-aim", "target:condition:hidden"]
+        "predicate": {
+          "nodes": ["option:archers-aim", "target:condition:hidden"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4125,7 +4179,10 @@
         "diceNumber": 10,
         "dieSize": "d10",
         "category": "precision",
-        "predicate": ["option:arrow-of-death", "item:group:bow"]
+        "predicate": {
+          "nodes": ["option:arrow-of-death", "item:group:bow"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -4151,7 +4208,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:arrow-of-death", "item:group:bow"]
+        "predicate": {
+          "nodes": ["option:arrow-of-death", "item:group:bow"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4384,7 +4444,10 @@
             ]
           }
         ],
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4582,11 +4645,16 @@
           "success": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Note",
@@ -4603,11 +4671,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -4925,33 +4998,47 @@
         "selectors": ["save:fortitude"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:morph", "option:polymorph"]
-          },
-          {
-            "not": "origin:trait:aberration"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:morph",
+            "option:polymorph",
+            {
+              "or": [0, 1]
+            },
+            "origin:trait:aberration",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [2, 4]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:fortitude"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          "origin:trait:aberration",
-          {
-            "or": ["option:morph", "option:polymorph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:trait:aberration",
+            "option:morph",
+            "option:polymorph",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:mental", "origin:trait:aberration"]
+        "predicate": {
+          "nodes": ["option:mental", "origin:trait:aberration"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5417,7 +5504,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:bashing-charge"]
+        "predicate": {
+          "nodes": ["option:bashing-charge"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -6242,7 +6332,10 @@
         "flag": "companion-species",
         "choices": {
           "kind": "companion-species",
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select your animal companion's species."
       }
@@ -7212,7 +7305,10 @@
         "selectors": ["skill:crafting"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:craft", "item:holy-water", "option:own-blood"],
+        "predicate": {
+          "nodes": ["action:craft", "item:holy-water", "option:own-blood"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Blessed Blood (craft Holy Water with own blood)"
         }
@@ -8056,12 +8152,16 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          "option:unarmed",
-          {
-            "not": "option:nonlethal"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:unarmed",
+            "option:nonlethal",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -8156,7 +8256,10 @@
             ]
           }
         ],
-        "predicate": ["target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["target:condition:off-guard"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8527,7 +8630,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:gather-information", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:gather-information", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Gather Information regarding hunted prey"
         }
@@ -8667,7 +8773,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -8676,7 +8785,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8888,7 +9000,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:bullseye"]
+        "predicate": {
+          "nodes": ["option:bullseye"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9277,7 +9392,10 @@
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. mental effects (Called)"
         }
@@ -9298,7 +9416,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -9307,7 +9428,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:mental", "target:condition:controlled"]
+        "predicate": {
+          "nodes": ["option:mental", "target:condition:controlled"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -9378,13 +9502,16 @@
         "key": "RollOption",
         "domain": "attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": [
-          "encounter:round:1",
-          "self:participant:initiative:stat:deception",
-          {
-            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "encounter:round:1",
+            "self:participant:initiative:stat:deception",
+            {
+              "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -9742,7 +9869,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-catfolk-weapons",
-        "definition": ["item:trait:catfolk", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:catfolk", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Catfolk Weapons"
@@ -9751,13 +9881,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-catfolk-weapons",
-        "definition": [
-          "item:trait:catfolk",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:catfolk",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Catfolk Weapons"
@@ -9808,18 +9942,20 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:catfolk",
-              "item:base:hatchet",
-              "item:base:kama",
-              "item:base:kukri",
-              "item:base:scimitar",
-              "item:base:sickle"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:catfolk",
+            "item:base:hatchet",
+            "item:base:kama",
+            "item:base:kukri",
+            "item:base:scimitar",
+            "item:base:sickle",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -10113,7 +10249,10 @@
         "flag": "companion-species",
         "choices": {
           "kind": "companion-species",
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select your animal companion's species."
       }
@@ -10650,22 +10789,32 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "or": ["item:melee", "item:ranged"]
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:melee",
+            "item:ranged",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "magical"
       },
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "or": ["item:melee", "item:ranged"]
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:melee",
+            "item:ranged",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "holy"
@@ -10914,7 +11063,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:charmed-life"]
+        "predicate": {
+          "nodes": ["option:charmed-life"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11216,16 +11368,20 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          {
-            "nand": [
-              "self:effect:dragon-claws",
-              {
-                "or": ["feature:bloodline-draconic", "feature:bloodline-wyrmblessed"]
-              }
-            ]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:dragon-claws",
+            "feature:bloodline-draconic",
+            "feature:bloodline-wyrmblessed",
+            {
+              "or": [1, 2]
+            },
+            {
+              "nand": [0, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Claw"
         }
@@ -12064,7 +12220,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "option:critical-assessment"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:critical-assessment"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Combat Assessment (critical hit)"
         }
@@ -12485,7 +12644,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "Conceited Mindset (vs. mental)"
         }
@@ -12505,7 +12667,10 @@
             ]
           }
         ],
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13011,7 +13176,10 @@
             ]
           }
         ],
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -14122,7 +14290,10 @@
         "selectors": ["strike-damage"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:group:crossbow"]
+        "predicate": {
+          "nodes": ["item:group:crossbow"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14926,7 +15097,10 @@
         "override": {
           "damageType": "bludgeoning"
         },
-        "predicate": ["option:dazing-blow"]
+        "predicate": {
+          "nodes": ["option:dazing-blow"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -15037,7 +15211,10 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": ["option:dazing-blow"]
+        "predicate": {
+          "nodes": ["option:dazing-blow"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15188,11 +15365,16 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["self:condition:persistent-damage", "self:condition:wounded"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:condition:persistent-damage",
+            "self:condition:wounded",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -15921,7 +16103,10 @@
         "key": "RollTwice",
         "selectors": ["skill-check"],
         "keep": "higher",
-        "predicate": ["self:effect:panache", "option:grants-panache"]
+        "predicate": {
+          "nodes": ["self:effect:panache", "option:grants-panache"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -17471,7 +17656,10 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:ranged", "option:mundane"]
+        "predicate": {
+          "nodes": ["option:ranged", "option:mundane"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -17662,7 +17850,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:divine"],
+        "predicate": {
+          "nodes": ["option:divine"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Countermeasures (vs. divine effects)"
         }
@@ -17949,7 +18140,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:dodge-away"]
+        "predicate": {
+          "nodes": ["option:dodge-away"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18359,7 +18553,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["self:effect:rage", "option:emotion"],
+        "predicate": {
+          "nodes": ["self:effect:rage", "option:emotion"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "vs. Emotion effects"
         }
@@ -18832,11 +19029,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:sleep", "option:paralysis"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:sleep",
+            "option:paralysis",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
@@ -18962,12 +19164,15 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "action:demoralize",
-          {
-            "lte": ["target:level", "self:level"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:demoralize",
+            {
+              "lte": ["target:level", "self:level"]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -18976,7 +19181,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -18985,7 +19193,10 @@
           "failure": "one-degree-worse"
         },
         "checkType": "save",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -19002,7 +19213,10 @@
             ]
           }
         ],
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19223,11 +19437,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:sleep", "option:dream"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:sleep",
+            "option:dream",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "vs. sleep or dream-related effects (Dream May)"
         }
@@ -20252,7 +20471,10 @@
             ]
           }
         ],
-        "predicate": ["action:make-an-impression", "target:trait:elf"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "target:trait:elf"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -20261,7 +20483,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:make-an-impression", "target:trait:elf"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "target:trait:elf"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -21964,7 +22189,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:enchanting-arrow", "item:group:bow"]
+        "predicate": {
+          "nodes": ["option:enchanting-arrow", "item:group:bow"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -23013,7 +23241,10 @@
         "selectors": ["skill:deception", "skill:diplomacy", "skill:intimidation", "perception", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:forebear"]
+        "predicate": {
+          "nodes": ["target:forebear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -23192,7 +23423,10 @@
         "type": "circumstance",
         "value": 4,
         "slug": "esoteric-oath",
-        "predicate": ["option:retributive-strike", "feature:paladin", "target:trait:aberration"]
+        "predicate": {
+          "nodes": ["option:retributive-strike", "feature:paladin", "target:trait:aberration"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -23200,11 +23434,14 @@
         "slug": "esoteric-oath",
         "mode": "add",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -23382,12 +23619,17 @@
         "type": "untyped",
         "value": 4,
         "slug": "esoteric-not-master",
-        "predicate": [
-          "option:esoteric-oath",
-          {
-            "nor": ["proficiency:master", "proficiency:legendary"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:esoteric-oath",
+            "proficiency:master",
+            "proficiency:legendary",
+            {
+              "nor": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Esoteric Oath"
         }
@@ -23398,12 +23640,17 @@
         "type": "untyped",
         "value": 6,
         "slug": "esoteric-master",
-        "predicate": [
-          "option:esoteric-oath",
-          {
-            "or": ["proficiency:master", "proficiency:legendary"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:esoteric-oath",
+            "proficiency:master",
+            "proficiency:legendary",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Esoteric Oath"
         }
@@ -23715,7 +23962,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:request", "option:member-of-your-faith"],
+        "predicate": {
+          "nodes": ["action:request", "option:member-of-your-faith"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Exhort the Faithful (Request members of your faith)"
         }
@@ -23725,7 +23975,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:coerce", "option:member-of-your-faith"],
+        "predicate": {
+          "nodes": ["action:coerce", "option:member-of-your-faith"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Exhort the Faithful (Coerce members of your faith)"
         }
@@ -23735,12 +23988,17 @@
         "selectors": ["skill:religion"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:member-of-your-faith",
-          {
-            "or": ["action:request", "action:coerce"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:member-of-your-faith",
+            "action:request",
+            "action:coerce",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Exhort the Faithful (Request/Coerce members of your faith)"
         }
@@ -24519,7 +24777,10 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:shove", "option:while-squeezing"]
+        "predicate": {
+          "nodes": ["action:shove", "option:while-squeezing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -24536,7 +24797,10 @@
             ]
           }
         ],
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -24544,7 +24808,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -24633,7 +24900,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:decipher-writing", "option:numerical"],
+        "predicate": {
+          "nodes": ["action:decipher-writing", "option:numerical"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Eye for Number (decipher numerical writing)"
         }
@@ -24726,7 +24996,10 @@
         "selectors": ["skill:crafting"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -25124,7 +25397,10 @@
       {
         "key": "GrantItem",
         "item": "f71d7de3-e812-5b9b-a5b8-873248b692de",
-        "predicate": ["self:has-familiar"]
+        "predicate": {
+          "nodes": ["self:has-familiar"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -25467,7 +25743,10 @@
         "slug": "range-penalty",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:thrown"]
+        "predicate": {
+          "nodes": ["item:trait:thrown"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -25531,7 +25810,10 @@
         "key": "RollTwice",
         "selectors": ["strike-attack-roll"],
         "keep": "higher",
-        "predicate": ["option:opportune-riposte"]
+        "predicate": {
+          "nodes": ["option:opportune-riposte"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -25970,22 +26252,32 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "or": ["item:melee", "item:ranged"]
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:melee",
+            "item:ranged",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "unholy"
       },
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "or": ["item:melee", "item:ranged"]
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:melee",
+            "item:ranged",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "magical"
@@ -26368,43 +26660,64 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["912fa9a0-4abd-5bfe-97a5-947107ea814f"],
-        "predicate": ["feat:oracle-dedication:ancestors"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:ancestors"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["6b8124a6-c48e-5873-adae-69ba0cd33023"],
-        "predicate": ["feat:oracle-dedication:bones"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:bones"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["00ac54ca-28d8-5812-a85d-45db0fc07318"],
-        "predicate": ["feat:oracle-dedication:cosmos"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:cosmos"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["9549e408-8af7-5983-9194-b54af5809e0e"],
-        "predicate": ["feat:oracle-dedication:flames"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:flames"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["f8d84b3b-064a-5eaa-88e6-5202648f8ae5"],
-        "predicate": ["feat:oracle-dedication:life"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:life"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["41d5ae1d-9b49-5b81-b590-cf8a4000341e"],
-        "predicate": ["feat:oracle-dedication:lore"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:lore"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["fc7a915e-7a3a-5e9c-be3b-18ecc7ec400d"],
-        "predicate": ["feat:oracle-dedication:tempest"]
+        "predicate": {
+          "nodes": ["feat:oracle-dedication:tempest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -26968,82 +27281,130 @@
           {
             "value": "acr",
             "label": "Acrobatics",
-            "predicate": ["skill:acr:rank:0"]
+            "predicate": {
+              "nodes": ["skill:acr:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "arc",
             "label": "Arcana",
-            "predicate": ["skill:arc:rank:0"]
+            "predicate": {
+              "nodes": ["skill:arc:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "ath",
             "label": "Athletics",
-            "predicate": ["skill:ath:rank:0"]
+            "predicate": {
+              "nodes": ["skill:ath:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "cra",
             "label": "Crafting",
-            "predicate": ["skill:cra:rank:0"]
+            "predicate": {
+              "nodes": ["skill:cra:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "dec",
             "label": "Deception",
-            "predicate": ["skill:dec:rank:0"]
+            "predicate": {
+              "nodes": ["skill:dec:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "dip",
             "label": "Diplomacy",
-            "predicate": ["skill:dip:rank:0"]
+            "predicate": {
+              "nodes": ["skill:dip:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "itm",
             "label": "Intimidation",
-            "predicate": ["skill:itm:rank:0"]
+            "predicate": {
+              "nodes": ["skill:itm:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "med",
             "label": "Medicine",
-            "predicate": ["skill:med:rank:0"]
+            "predicate": {
+              "nodes": ["skill:med:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "nat",
             "label": "Nature",
-            "predicate": ["skill:nat:rank:0"]
+            "predicate": {
+              "nodes": ["skill:nat:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "occ",
             "label": "Occultism",
-            "predicate": ["skill:occ:rank:0"]
+            "predicate": {
+              "nodes": ["skill:occ:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "prf",
             "label": "Performance",
-            "predicate": ["skill:prf:rank:0"]
+            "predicate": {
+              "nodes": ["skill:prf:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "rel",
             "label": "Religion",
-            "predicate": ["skill:rel:rank:0"]
+            "predicate": {
+              "nodes": ["skill:rel:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "soc",
             "label": "Society",
-            "predicate": ["skill:soc:rank:0"]
+            "predicate": {
+              "nodes": ["skill:soc:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "ste",
             "label": "Stealth",
-            "predicate": ["skill:ste:rank:0"]
+            "predicate": {
+              "nodes": ["skill:ste:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "sure",
             "label": "Survival",
-            "predicate": ["skill:sure:rank:0"]
+            "predicate": {
+              "nodes": ["skill:sure:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thi",
             "label": "Thievery",
-            "predicate": ["skill:thi:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thi:rank:0"],
+              "roots": [0]
+            }
           }
         ]
       }
@@ -28234,7 +28595,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["form-fiend:claw"],
+        "predicate": {
+          "nodes": ["form-fiend:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -28250,7 +28614,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["form-fiend:hoof"],
+        "predicate": {
+          "nodes": ["form-fiend:hoof"],
+          "roots": [0]
+        },
         "display": {
           "label": "Hoof"
         }
@@ -28266,7 +28633,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["form-fiend:jaws"],
+        "predicate": {
+          "nodes": ["form-fiend:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -28282,7 +28652,10 @@
           "die": "d4",
           "damageType": "bludgeoning"
         },
-        "predicate": ["form-fiend:tail"],
+        "predicate": {
+          "nodes": ["form-fiend:tail"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tail"
         }
@@ -28415,7 +28788,10 @@
         "type": "circumstance",
         "value": 4,
         "slug": "fresh-herbs-wild",
-        "predicate": ["action:treat-wounds", "option:natural-medicine", "terrain:wilderness"],
+        "predicate": {
+          "nodes": ["action:treat-wounds", "option:natural-medicine", "terrain:wilderness"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Spend a batch of herbs in wilderness"
         }
@@ -28426,7 +28802,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "fresh-herbs",
-        "predicate": ["action:treat-wounds", "option:natural-medicine"],
+        "predicate": {
+          "nodes": ["action:treat-wounds", "option:natural-medicine"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Spend a batch of herbs"
         }
@@ -28714,8 +29093,14 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:magical"],
-        "predicate": ["target:trait:incorporeal"],
+        "strikes": {
+          "nodes": ["item:magical"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["target:trait:incorporeal"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -29284,7 +29669,10 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["self:effect:gorilla-stance"]
+        "predicate": {
+          "nodes": ["self:effect:gorilla-stance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -31480,7 +31868,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["self:companion:animal-companion"]
+      "prerequisitePredicate": {
+        "nodes": ["self:companion:animal-companion"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -32203,7 +32594,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:hireling"],
+        "predicate": {
+          "nodes": ["option:hireling"],
+          "roots": [0]
+        },
         "display": {
           "label": "Hireling Manager (from your hireling)"
         }
@@ -32340,30 +32734,45 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "hold-mark:axe",
-          {
-            "or": ["item:group:axe", "item:group:pick"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "hold-mark:axe",
+            "item:group:axe",
+            "item:group:pick",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "hold-mark:shield",
-          {
-            "or": ["item:group:shield", "item:group:hammer"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "hold-mark:shield",
+            "item:group:shield",
+            "item:group:hammer",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "hold-mark:torch",
-          {
-            "or": ["item:group:bomb", "item:group:knife"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "hold-mark:torch",
+            "item:group:bomb",
+            "item:group:knife",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -33739,7 +34148,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:tag:improvised"]
+        "predicate": {
+          "nodes": ["item:tag:improvised"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -34963,11 +35375,17 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["option:destructive-vengeance", "option:iron-command", "option:selfish-shield"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:destructive-vengeance",
+            "option:iron-command",
+            "option:selfish-shield",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -35450,7 +35868,10 @@
         "selectors": ["perception", "skill-check"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:just-one-more-thing"]
+        "predicate": {
+          "nodes": ["option:just-one-more-thing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -36074,7 +36495,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:devise-a-strategem", "option:known-weakness"],
+        "predicate": {
+          "nodes": ["option:devise-a-strategem", "option:known-weakness"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Known Weakness (critically succeeded on Recall Knowledge)"
         }
@@ -36251,11 +36675,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:poison", "option:elixir"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:elixir",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -36264,11 +36693,16 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["option:poison", "option:elixir"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:elixir",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Note",
@@ -36285,11 +36719,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["option:poison", "option:elixir"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:elixir",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -36341,7 +36780,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:emotion"],
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        },
         "display": {
           "label": "Lawbringer (vs. emotion effects)"
         }
@@ -36362,7 +36804,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -36371,7 +36816,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -37260,14 +37708,20 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception", "skill:diplomacy", "skill:intimidation", "skill:performance"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:known-liar"],
+        "predicate": {
+          "nodes": ["option:known-liar"],
+          "roots": [0]
+        },
         "display": {
           "label": "Lie Detector (against a known liar)"
         }
@@ -37477,7 +37931,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:divine"]
+        "predicate": {
+          "nodes": ["option:divine"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -38106,7 +38563,10 @@
         "selectors": ["bardic", "bardic-lore"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["feat:bardic-lore"]
+        "predicate": {
+          "nodes": ["feat:bardic-lore"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -39173,38 +39633,52 @@
           {
             "value": "dip-trained",
             "label": "Diplomacy",
-            "predicate": ["skill:dip:rank:0"]
+            "predicate": {
+              "nodes": ["skill:dip:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "dip-expert",
             "label": "Diplomacy",
-            "predicate": ["skill:dip:rank:1"]
+            "predicate": {
+              "nodes": ["skill:dip:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "itm-trained",
             "label": "Intimidation",
-            "predicate": ["skill:itm:rank:0"]
+            "predicate": {
+              "nodes": ["skill:itm:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "itm-expert",
             "label": "Intimidation",
-            "predicate": ["skill:itm:rank:1"]
+            "predicate": {
+              "nodes": ["skill:itm:rank:1"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "marshal-skill",
-        "predicate": [
-          {
-            "or": [
-              {
-                "lte": ["skill:itm:rank", 1]
-              },
-              {
-                "lte": ["skill:dip:rank", 1]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["skill:itm:rank", 1]
+            },
+            {
+              "lte": ["skill:dip:rank", 1]
+            },
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -39332,11 +39806,14 @@
         "selectors": ["strike-attack-roll"],
         "type": "proficiency",
         "value": "@level",
-        "predicate": [
-          {
-            "lte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -39400,7 +39877,10 @@
         "key": "Proficiency",
         "selector": "attack:martial",
         "rank": "expert",
-        "predicate": ["feature:bard-weapon-expertise"]
+        "predicate": {
+          "nodes": ["feature:bard-weapon-expertise"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -39860,21 +40340,25 @@
       {
         "key": "MartialProficiency",
         "slug": "simple-martial-two-hand-weapons",
-        "definition": [
-          "item:melee",
-          {
-            "or": ["item:category:simple", "item:category:martial"]
-          },
-          {
-            "or": [
-              "item:usage:hands:2",
-              "item:trait:two-hand-d6",
-              "item:trait:two-hand-d8",
-              "item:trait:two-hand-d10",
-              "item:trait:two-hand-d12"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:melee",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2]
+            },
+            "item:usage:hands:2",
+            "item:trait:two-hand-d6",
+            "item:trait:two-hand-d8",
+            "item:trait:two-hand-d10",
+            "item:trait:two-hand-d12",
+            {
+              "or": [4, 5, 6, 7, 8]
+            }
+          ],
+          "roots": [0, 3, 9]
+        },
         "sameAs": "unarmed",
         "display": {
           "label": "Simple & Martial Two-Handed Melee Weapons"
@@ -39882,24 +40366,28 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "item:melee",
-          {
-            "or": ["item:category:simple", "item:category:martial"]
-          },
-          {
-            "or": [
-              "item:usage:hands:2",
-              "item:trait:two-hand-d6",
-              "item:trait:two-hand-d8",
-              "item:trait:two-hand-d10",
-              "item:trait:two-hand-d12"
-            ]
-          },
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:melee",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2]
+            },
+            "item:usage:hands:2",
+            "item:trait:two-hand-d6",
+            "item:trait:two-hand-d8",
+            "item:trait:two-hand-d10",
+            "item:trait:two-hand-d12",
+            {
+              "or": [4, 5, 6, 7, 8]
+            },
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0, 3, 9, 10]
+        }
       }
     ],
     "externalIds": {
@@ -40271,7 +40759,10 @@
             ]
           }
         ],
-        "predicate": ["target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["target:condition:off-guard"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -40325,14 +40816,20 @@
         "selectors": ["save:reflex"],
         "type": "untyped",
         "value": 4,
-        "predicate": ["armor:trait:bulwark"]
+        "predicate": {
+          "nodes": ["armor:trait:bulwark"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["save:reflex"],
         "slug": "dex",
         "suppress": true,
-        "predicate": ["armor:trait:bulwark"]
+        "predicate": {
+          "nodes": ["armor:trait:bulwark"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -40723,23 +41220,26 @@
       {
         "key": "MartialProficiency",
         "slug": "monastic-archery",
-        "definition": [
-          "item:group:bow",
-          {
-            "or": [
-              "item:base:longbow",
-              "item:base:shortbow",
-              {
-                "and": [
-                  "item:trait:monk",
-                  {
-                    "or": ["item:category:simple", "item:category:martial"]
-                  }
-                ]
-              }
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:bow",
+            "item:base:longbow",
+            "item:base:shortbow",
+            "item:trait:monk",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [4, 5]
+            },
+            {
+              "and": [3, 6]
+            },
+            {
+              "or": [1, 2, 7]
+            }
+          ],
+          "roots": [0, 8]
+        },
         "display": {
           "label": "Monastic Archery"
         }
@@ -40935,7 +41435,10 @@
         "selectors": ["skill:arcana", "skill:occultism", "skill:religion", "skill:society"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:decipher-writing"],
+        "predicate": {
+          "nodes": ["action:decipher-writing"],
+          "roots": [0]
+        },
         "display": {
           "label": "to Decipher Writing (Multilingual Cipher)"
         }
@@ -41053,7 +41556,10 @@
         "selectors": ["attack", "skill:acrobatics", "skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:escape"],
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        },
         "display": {
           "label": "Musetouched (to Escape)"
         }
@@ -41065,7 +41571,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -41082,7 +41591,10 @@
             ]
           }
         ],
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -41091,7 +41603,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -41108,7 +41623,10 @@
             ]
           }
         ],
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -41117,7 +41635,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -41134,7 +41655,10 @@
             ]
           }
         ],
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41336,22 +41860,29 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:duration:0",
-          {
-            "lte": ["item:rank", 5]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:duration:0",
+            {
+              "lte": ["item:rank", 5]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "cursebound",
-        "predicate": [
-          "option:mystery-conduit",
-          {
-            "not": "option:cantrip"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:mystery-conduit",
+            "option:cantrip",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "priority": 119
       }
     ],
@@ -41395,7 +41926,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41699,7 +42233,10 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:nimble-dodge"]
+        "predicate": {
+          "nodes": ["option:nimble-dodge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41923,12 +42460,18 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 60,
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -42028,7 +42571,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:occult"],
+        "predicate": {
+          "nodes": ["option:occult"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. occult effects (Occult Resistance)"
         }
@@ -42252,35 +42798,43 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
-        "predicate": [
-          "option:melee",
-          {
-            "or": [
-              "option:unarmed",
-              {
-                "and": ["feat:monastic-weaponry", "item:trait:monk"]
-              }
-            ]
-          },
-          "one-inch-punch:two"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:melee",
+            "option:unarmed",
+            "feat:monastic-weaponry",
+            "item:trait:monk",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [1, 4]
+            },
+            "one-inch-punch:two"
+          ],
+          "roots": [0, 5, 6]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 6, ternary(gte(@level, 10), 4, 2))",
-        "predicate": [
-          "option:melee",
-          {
-            "or": [
-              "option:unarmed",
-              {
-                "and": ["feat:monastic-weaponry", "item:trait:monk"]
-              }
-            ]
-          },
-          "one-inch-punch:three"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:melee",
+            "option:unarmed",
+            "feat:monastic-weaponry",
+            "item:trait:monk",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [1, 4]
+            },
+            "one-inch-punch:three"
+          ],
+          "roots": [0, 5, 6]
+        }
       }
     ],
     "externalIds": {
@@ -42583,7 +43137,10 @@
             ]
           }
         ],
-        "predicate": ["self:effect:selfish-shield"]
+        "predicate": {
+          "nodes": ["self:effect:selfish-shield"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -42871,7 +43428,10 @@
       {
         "key": "GrantItem",
         "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
-        "predicate": ["oracular-curse:stage:2"]
+        "predicate": {
+          "nodes": ["oracular-curse:stage:2"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -44635,7 +45195,10 @@
         "key": "RollTwice",
         "selectors": ["strike-attack-roll"],
         "keep": "higher",
-        "predicate": ["finisher:perfect"]
+        "predicate": {
+          "nodes": ["finisher:perfect"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -46546,12 +47109,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "action:command-an-animal",
-          {
-            "or": ["target:pony", "target:riding-dog"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:command-an-animal",
+            "target:pony",
+            "target:riding-dog",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -46673,22 +47241,31 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": [
-          {
-            "or": ["finisher:confident", "option:eternal-confidence"]
-          },
-          {
-            "or": [
-              "item:melee",
-              {
-                "and": ["feat:flying-blade", "item:thrown", "target:range-increment:1"]
-              }
-            ]
-          },
-          {
-            "or": ["item:trait:agile", "item:trait:finesse"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "finisher:confident",
+            "option:eternal-confidence",
+            {
+              "or": [0, 1]
+            },
+            "item:melee",
+            "feat:flying-blade",
+            "item:thrown",
+            "target:range-increment:1",
+            {
+              "and": [4, 5, 6]
+            },
+            {
+              "or": [3, 7]
+            },
+            "item:trait:agile",
+            "item:trait:finesse",
+            {
+              "or": [9, 10]
+            }
+          ],
+          "roots": [2, 8, 11]
+        }
       }
     ],
     "externalIds": {
@@ -47038,7 +47615,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:premonition-of-avoidance", "target:type:hazard"]
+        "predicate": {
+          "nodes": ["option:premonition-of-avoidance", "target:type:hazard"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -47126,7 +47706,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:premonition-of-clarity", "option:mental"]
+        "predicate": {
+          "nodes": ["option:premonition-of-clarity", "option:mental"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -47651,15 +48234,21 @@
       "prerequisiteClauses": [
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Vigilante Dedication",
-          "predicate": ["feat:vigilante-dedication"]
+          "predicate": {
+            "nodes": ["feat:vigilante-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7b072a8c-631e-5bfe-91ce-8ebfb17e39ee"
@@ -51134,7 +51723,10 @@
         "selectors": ["skill:medicine"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:treat-wounds", "option:risky-surgery"]
+        "predicate": {
+          "nodes": ["action:treat-wounds", "option:risky-surgery"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -51164,7 +51756,10 @@
             ]
           }
         ],
-        "predicate": ["action:treat-wounds", "option:risky-surgery"]
+        "predicate": {
+          "nodes": ["action:treat-wounds", "option:risky-surgery"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -51172,7 +51767,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:risky-surgery", "action:treat-wounds"]
+        "predicate": {
+          "nodes": ["option:risky-surgery", "action:treat-wounds"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -51383,12 +51981,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:ritual",
-          {
-            "or": ["option:primary-check", "option:secondary-check"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:ritual",
+            "option:primary-check",
+            "option:secondary-check",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Ritual Researcher (ritual casting)"
         }
@@ -52001,12 +52604,17 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": [
-          "option:devise-a-stratagem",
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:devise-a-stratagem",
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -52083,14 +52691,20 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 5,
-        "predicate": ["option:scamper"]
+        "predicate": {
+          "nodes": ["option:scamper"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:scamper"]
+        "predicate": {
+          "nodes": ["option:scamper"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -52876,7 +53490,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:trick-magic-item", "item:trait:scroll"]
+        "predicate": {
+          "nodes": ["action:trick-magic-item", "item:trait:scroll"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -52884,7 +53501,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:trick-magic-item", "item:trait:scroll"]
+        "predicate": {
+          "nodes": ["action:trick-magic-item", "item:trait:scroll"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -54220,23 +54840,25 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "or": [
-              "item:trait:agile",
-              "item:trait:finesse",
-              {
-                "and": [
-                  "item:ranged",
-                  {
-                    "not": "item:thrown-melee"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            "item:trait:agile",
+            "item:trait:finesse",
+            "item:ranged",
+            "item:thrown-melee",
+            {
+              "not": 4
+            },
+            {
+              "and": [3, 5]
+            },
+            {
+              "or": [1, 2, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       },
       {
         "key": "GrantItem",
@@ -54317,11 +54939,16 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["lighting:dim-light", "lighting:darkness"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "lighting:dim-light",
+            "lighting:darkness",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "In Dim Light or Darkness"
         }
@@ -54861,7 +55488,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["target:mark:devise-a-stratagem"]
+        "predicate": {
+          "nodes": ["target:mark:devise-a-stratagem"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -55114,7 +55744,10 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:shield-of-faith"]
+        "predicate": {
+          "nodes": ["option:shield-of-faith"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -56053,7 +56686,10 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:slag-may-claw"],
+        "strikes": {
+          "nodes": ["item:slug:slag-may-claw"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
@@ -57334,11 +57970,19 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": [
-          {
-            "or": ["option:arcane", "option:divine", "option:primal", "option:occult", "option:magical"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:arcane",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            "option:magical",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {
@@ -57657,7 +58301,10 @@
         "value": 1,
         "slug": "spirit-strikes-undead",
         "damageType": "vitality",
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -57666,7 +58313,10 @@
         "value": 1,
         "slug": "spirit-strikes-living",
         "damageType": "void",
-        "predicate": ["target:mode:living"]
+        "predicate": {
+          "nodes": ["target:mode:living"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
@@ -59208,7 +59858,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:sense-motive"],
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        },
         "display": {
           "label": "to Sense Motive"
         }
@@ -59218,7 +59871,10 @@
         "selectors": ["perception-dc"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -59259,7 +59915,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:thrown"],
+        "strikes": {
+          "nodes": ["item:thrown"],
+          "roots": [0]
+        },
         "property": "range-increment",
         "mode": "add",
         "value": 10
@@ -60288,12 +60947,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:taste",
-          {
-            "or": ["action:recall-knowledge", "action:investigate"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:taste",
+            "action:recall-knowledge",
+            "action:investigate",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Supertaster (recall knowledge or investigate via taste)"
         }
@@ -60938,7 +61602,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:swaggering-initiative"]
+        "predicate": {
+          "nodes": ["option:swaggering-initiative"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -61169,7 +61836,10 @@
         "type": "status",
         "value": 10,
         "slug": "swashbucklers-speed-panache",
-        "predicate": ["self:effect:panache"]
+        "predicate": {
+          "nodes": ["self:effect:panache"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -61177,11 +61847,15 @@
         "type": "status",
         "value": 5,
         "slug": "swashbucklers-speed-no-panache",
-        "predicate": [
-          {
-            "not": "self:effect:panache"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:panache",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -62360,7 +63034,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-tengu-weapons",
-        "definition": ["item:trait:tengu", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:tengu", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Tengu Weapons"
@@ -62369,13 +63046,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-tengu-weapons",
-        "definition": [
-          "item:trait:tengu",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:tengu",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Tengu Weapons"
@@ -62655,7 +63336,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:demoralized-by-you", "item:type:spell"]
+        "predicate": {
+          "nodes": ["option:demoralized-by-you", "item:type:spell"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -62844,7 +63528,10 @@
             ]
           }
         ],
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -62904,7 +63591,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "option:thorough-search"],
+        "predicate": {
+          "nodes": ["action:seek", "option:thorough-search"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Thorough Search (Seek thoroughly)"
         }
@@ -63744,7 +64434,10 @@
         "selectors": ["attack"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:triangle-shot", "option:ranged"]
+        "predicate": {
+          "nodes": ["option:triangle-shot", "option:ranged"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -64863,7 +65556,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:twitchy-deception-diplomacy"],
+        "predicate": {
+          "nodes": ["option:twitchy-deception-diplomacy"],
+          "roots": [0]
+        },
         "display": {
           "label": "Twitchy (Opponent rolling Deception or Diplomacy)"
         }
@@ -64873,7 +65569,10 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:type:hazard"]
+        "predicate": {
+          "nodes": ["origin:type:hazard"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -66578,7 +67277,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression", "target:vampire-friend"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "target:vampire-friend"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -66752,11 +67454,18 @@
         "type": "circumstance",
         "value": 1,
         "slug": "ward-plus-one",
-        "predicate": [
-          {
-            "or": ["option:death", "option:disease", "origin:mode:undead", "origin:trait:sakhil"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:death",
+            "option:disease",
+            "origin:mode:undead",
+            "origin:trait:sakhil",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "FlatModifier",
@@ -66764,14 +67473,21 @@
         "type": "circumstance",
         "value": 2,
         "slug": "ward-plus-two",
-        "predicate": [
-          {
-            "or": ["option:disease", "option:death"]
-          },
-          {
-            "or": ["origin:mode:undead", "origin:trait:sakhil"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:death",
+            {
+              "or": [0, 1]
+            },
+            "origin:mode:undead",
+            "origin:trait:sakhil",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -67009,7 +67725,10 @@
           "all": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -67026,7 +67745,10 @@
             ]
           }
         ],
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -67332,7 +68054,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:disease"],
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. disease (Well-Groomed)"
         }
@@ -67344,7 +68069,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -67362,7 +68090,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -67475,11 +68206,19 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:auditory", "option:illusion", "option:linguistic", "option:sonic", "option:visual"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:auditory",
+            "option:illusion",
+            "option:linguistic",
+            "option:sonic",
+            "option:visual",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        },
         "display": {
           "label": "Well-Versed (vs. performative effects)"
         }

@@ -21,29 +21,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 1]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-1"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 1]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -51,29 +60,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -81,29 +99,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -111,29 +138,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -141,29 +177,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -171,29 +216,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -201,29 +255,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -231,29 +294,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -261,29 +333,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -291,29 +372,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -321,29 +411,38 @@
         "choices": {
           "kind": "feat",
           "ownTrait": "ancestry",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          }
         },
         "prompt": "Ancestry paragon feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-paragon-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "data": {
@@ -371,296 +470,387 @@
         "selectors": ["strike-attack-roll"],
         "type": "potency",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            },
+            {
               "gte": ["self:level", 10]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["strike-attack-roll"],
         "type": "potency",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            },
+            {
+              "gte": ["self:level", 16]
+            },
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["strike-attack-roll"],
+        "type": "potency",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            {
               "gte": ["self:level", 16]
             }
-          }
-        ]
-      },
-      {
-        "key": "FlatModifier",
-        "selectors": ["strike-attack-roll"],
-        "type": "potency",
-        "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "potency",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            {
               "gte": ["self:level", 11]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "potency",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "gte": ["self:level", 18]
+            },
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["ac"],
+        "type": "potency",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            {
               "gte": ["self:level", 18]
             }
-          }
-        ]
-      },
-      {
-        "key": "FlatModifier",
-        "selectors": ["ac"],
-        "type": "potency",
-        "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "potency",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            },
+            {
               "gte": ["self:level", 13]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "potency",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "gte": ["self:level", 19]
+            },
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selectors": ["perception"],
+        "type": "potency",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            {
               "gte": ["self:level", 19]
             }
-          }
-        ]
-      },
-      {
-        "key": "FlatModifier",
-        "selectors": ["perception"],
-        "type": "potency",
-        "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "potency",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            },
+            {
               "gte": ["self:level", 14]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "potency",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            },
+            {
               "gte": ["self:level", 20]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "potency",
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "potency",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor"],
+        "items": {
+          "nodes": ["item:type:armor"],
+          "roots": [0]
+        },
         "property": "potency",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor"],
+        "items": {
+          "nodes": ["item:type:armor"],
+          "roots": [0]
+        },
         "property": "resilient",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 0,
-        "predicate": [
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
               "gte": ["self:level", 4]
+            },
+            {
+              "not": 0
             }
-          }
-        ]
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            },
+            {
               "gte": ["self:level", 12]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            },
+            {
+              "gte": ["self:level", 19]
+            },
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
+      },
+      {
+        "key": "ItemAlteration",
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
+        "property": "striking",
+        "mode": "override",
+        "value": 3,
+        "predicate": {
+          "nodes": [
+            {
               "gte": ["self:level", 19]
             }
-          }
-        ]
-      },
-      {
-        "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
-        "property": "striking",
-        "mode": "override",
-        "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            },
+            {
               "gte": ["self:level", 9]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            },
+            {
               "gte": ["self:level", 17]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "data": {
@@ -709,300 +899,390 @@
         "flag": "free-archetype-2",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-4",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-6",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-8",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-10",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-12",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-14",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-16",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-18",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "free-archetype-20",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:archetype",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:archetype",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Free archetype feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "free-archetype-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "data": {

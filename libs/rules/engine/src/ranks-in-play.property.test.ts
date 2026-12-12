@@ -15,7 +15,7 @@ const RANKS = ['trained', 'expert', 'master', 'legendary'] as const;
 const ELEMENTS_MAX = 12;
 
 /** Holds for a 1st-level character; fails for one below 5th. */
-const AT_FIFTH = [{ gte: ['self:level', 5] }];
+const AT_FIFTH = { nodes: [{ gte: ['self:level', 5] }], roots: [0] };
 const facts = new PredicateFacts([RollOption.parse('self:level:1')], CORE_NAMESPACES);
 
 interface Raise {

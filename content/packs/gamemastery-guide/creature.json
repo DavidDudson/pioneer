@@ -615,14 +615,20 @@
               "selectors": ["attack"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["option:bar-brawler", "item:trait:nonlethal"]
+              "predicate": {
+                "nodes": ["option:bar-brawler", "item:trait:nonlethal"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "dieSize": "d4",
-              "predicate": ["option:bar-brawler", "item:trait:nonlethal"]
+              "predicate": {
+                "nodes": ["option:bar-brawler", "item:trait:nonlethal"],
+                "roots": [0, 1]
+              }
             }
           ]
         },

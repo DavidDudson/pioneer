@@ -20,11 +20,16 @@ const seekBonus = {
   selectors: ['perception'],
   type: 'circumstance',
   value: KEEN_EYES_BONUS,
-  predicate: [
-    'action:seek',
-    { lte: ['target:distance', 30] },
-    { or: ['target:condition:hidden', 'target:condition:undetected'] },
-  ],
+  predicate: {
+    nodes: [
+      'action:seek',
+      { lte: ['target:distance', 30] },
+      'target:condition:hidden',
+      'target:condition:undetected',
+      { or: [2, 3] },
+    ],
+    roots: [0, 1, 4],
+  },
 };
 
 const pack = new ContentPackBuilder().withId('player-core').withAncestryFeature('keen-eyes', [seekBonus]);

@@ -475,7 +475,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["action:subsist"]
+        "predicate": {
+          "nodes": ["action:subsist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -526,7 +529,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -957,7 +963,10 @@
         "flag": "effect-align-armament-chaotic",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1031,7 +1040,10 @@
         "flag": "effect-align-armament-evil",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1105,7 +1117,10 @@
         "flag": "effect-align-armament-good",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1179,7 +1194,10 @@
         "flag": "effect-align-armament-lawful",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1381,7 +1399,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 4,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1459,7 +1480,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1563,7 +1587,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 4,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1641,7 +1668,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1719,7 +1749,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 4,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1797,7 +1830,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1901,7 +1937,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 4,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1979,7 +2018,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2175,7 +2217,10 @@
         "type": "untyped",
         "value": 1,
         "damageType": "spirit",
-        "predicate": ["option:aura-of-faith", "target:trait:unholy"]
+        "predicate": {
+          "nodes": ["option:aura-of-faith", "target:trait:unholy"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2233,7 +2278,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:necromancy"]
+        "predicate": {
+          "nodes": ["option:necromancy"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -2339,7 +2387,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2746,7 +2797,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 3,
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -2763,7 +2817,10 @@
         ],
         "prompt": "Increase penalty to AC to increase damage dice size?",
         "rollOption": "self:bestial-mutagen",
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2771,7 +2828,10 @@
         "type": "untyped",
         "value": -1,
         "slug": "feral-mutagen-greater",
-        "predicate": ["self:bestial-mutagen:feral"]
+        "predicate": {
+          "nodes": ["self:bestial-mutagen:feral"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2928,7 +2988,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -2945,7 +3008,10 @@
         ],
         "prompt": "Increase penalty to AC to increase damage dice size?",
         "rollOption": "self:bestial-mutagen",
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2953,7 +3019,10 @@
         "type": "untyped",
         "value": -1,
         "slug": "feral-mutagen-lesser",
-        "predicate": ["self:bestial-mutagen:feral"]
+        "predicate": {
+          "nodes": ["self:bestial-mutagen:feral"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3136,7 +3205,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 4,
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -3153,7 +3225,10 @@
         ],
         "prompt": "Increase penalty to AC to increase damage dice size?",
         "rollOption": "self:bestial-mutagen",
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -3161,7 +3236,10 @@
         "type": "untyped",
         "value": -1,
         "slug": "feral-mutagen-major",
-        "predicate": ["self:bestial-mutagen:feral"]
+        "predicate": {
+          "nodes": ["self:bestial-mutagen:feral"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3318,7 +3396,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -3335,7 +3416,10 @@
         ],
         "prompt": "Increase penalty to AC to increase damage dice size?",
         "rollOption": "self:bestial-mutagen",
-        "predicate": ["feat:feral-mutagen"]
+        "predicate": {
+          "nodes": ["feat:feral-mutagen"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -3343,7 +3427,10 @@
         "type": "untyped",
         "value": -1,
         "slug": "feral-mutagen-moderate",
-        "predicate": ["self:bestial-mutagen:feral"]
+        "predicate": {
+          "nodes": ["self:bestial-mutagen:feral"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3854,7 +3941,10 @@
         "type": "item",
         "value": 4,
         "slug": "bravos-brew-greater-fear",
-        "predicate": ["option:fear"],
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        },
         "display": {
           "label": "Greater Bravo's Brew (Vs. Fear)"
         }
@@ -3866,7 +3956,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3963,7 +4056,10 @@
         "type": "item",
         "value": 2,
         "slug": "bravos-brew-lesser-fear",
-        "predicate": ["option:fear"],
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        },
         "display": {
           "label": "Lesser Bravo's Brew (Vs. Fear)"
         }
@@ -4063,7 +4159,10 @@
         "type": "item",
         "value": 3,
         "slug": "bravos-brew-moderate-fear",
-        "predicate": ["option:fear"],
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        },
         "display": {
           "label": "Moderate Bravo's Brew (Vs. Fear)"
         }
@@ -4118,7 +4217,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4179,7 +4281,10 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -4187,7 +4292,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4501,7 +4609,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:impersonate"]
+        "predicate": {
+          "nodes": ["option:impersonate"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -4562,7 +4673,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:impersonate"]
+        "predicate": {
+          "nodes": ["option:impersonate"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -4869,7 +4983,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -4878,7 +4995,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5035,7 +5155,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5044,7 +5167,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5201,7 +5327,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 4,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5210,7 +5339,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5367,7 +5499,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5376,7 +5511,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6028,7 +6166,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:group"]
+        "predicate": {
+          "nodes": ["option:group"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6085,7 +6226,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:partially-disarmed"]
+        "predicate": {
+          "nodes": ["option:partially-disarmed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6343,7 +6487,10 @@
         "flag": "effect-divine-weapon-chaotic",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -6415,7 +6562,10 @@
         "flag": "effect-divine-weapon-evil",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -6487,7 +6637,10 @@
         "flag": "effect-divine-weapon-force",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -6559,7 +6712,10 @@
         "flag": "effect-divine-weapon-good",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -6631,7 +6787,10 @@
         "flag": "effect-divine-weapon-lawful",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -6959,11 +7118,16 @@
         "type": "item",
         "value": 4,
         "slug": "eagle-eye-elixir-greater-secrets",
-        "predicate": [
-          {
-            "or": ["option:secret-door", "option:trap"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:secret-door",
+            "option:trap",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Greater Eagle Eye Elixir (To Find Secret Doors or Traps)"
         }
@@ -7433,11 +7597,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7551,11 +7720,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7669,11 +7843,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7787,11 +7966,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7905,11 +8089,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -8023,11 +8212,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -8092,7 +8286,10 @@
         "flag": "effect-emblazon-antimagic-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8185,13 +8382,19 @@
         "flag": "effect-emblazon-armament-shield",
         "choices": {
           "ownedKinds": ["shield"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a shield."
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:picked:effect-emblazon-armament-shield"],
+        "items": {
+          "nodes": ["item:type:shield", "item:picked:effect-emblazon-armament-shield"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 1
@@ -8252,7 +8455,10 @@
         "flag": "effect-emblazon-armament-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8335,7 +8541,10 @@
         "flag": "effect-emblazon-energy-weapon-acid",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8345,11 +8554,15 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "acid",
-        "predicate": [
-          {
-            "not": "option:acid-domain"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:acid-domain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Emblazon Energy (Acid)"
         }
@@ -8360,7 +8573,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "acid",
-        "predicate": ["option:acid-domain"],
+        "predicate": {
+          "nodes": ["option:acid-domain"],
+          "roots": [0]
+        },
         "display": {
           "label": "Emblazon Energy (Acid Domain)"
         }
@@ -8438,7 +8654,10 @@
         "flag": "effect-emblazon-energy-weapon-cold",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8448,11 +8667,15 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "cold",
-        "predicate": [
-          {
-            "not": "option:cold-domain"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:cold-domain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Emblazon Energy (Cold)"
         }
@@ -8463,7 +8686,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": ["option:cold-domain"],
+        "predicate": {
+          "nodes": ["option:cold-domain"],
+          "roots": [0]
+        },
         "display": {
           "label": "Emblazon Energy (Cold Domain)"
         }
@@ -8541,7 +8767,10 @@
         "flag": "effect-emblazon-energy-weapon-electricity",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8551,11 +8780,15 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "electricity",
-        "predicate": [
-          {
-            "not": "option:electricity-domain"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:electricity-domain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Emblazon Energy (Electricity)"
         }
@@ -8566,7 +8799,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "electricity",
-        "predicate": ["option:electricity-domain"],
+        "predicate": {
+          "nodes": ["option:electricity-domain"],
+          "roots": [0]
+        },
         "display": {
           "label": "Emblazon Energy (Electricity Domain)"
         }
@@ -8644,7 +8880,10 @@
         "flag": "effect-emblazon-energy-weapon-fire",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8654,11 +8893,15 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "fire",
-        "predicate": [
-          {
-            "not": "option:fire-domain"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:fire-domain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Emblazon Energy (Fire)"
         }
@@ -8669,7 +8912,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["option:fire-domain"],
+        "predicate": {
+          "nodes": ["option:fire-domain"],
+          "roots": [0]
+        },
         "display": {
           "label": "Emblazon Energy (Fire Domain)"
         }
@@ -8747,7 +8993,10 @@
         "flag": "effect-emblazon-energy-weapon-sonic",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -8757,11 +9006,15 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "sonic",
-        "predicate": [
-          {
-            "not": "option:sonic-domain"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:sonic-domain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Emblazon Energy (Sonic)"
         }
@@ -8772,7 +9025,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "sonic",
-        "predicate": ["option:sonic-domain"],
+        "predicate": {
+          "nodes": ["option:sonic-domain"],
+          "roots": [0]
+        },
         "display": {
           "label": "Emblazon Energy (Sonic Domain)"
         }
@@ -8837,7 +9093,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9211,7 +9470,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:type:weapon"],
+        "strikes": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "flaming"
@@ -9542,7 +9804,10 @@
           {
             "value": "huge",
             "label": "Huge",
-            "predicate": ["feat:titans-stature"]
+            "predicate": {
+              "nodes": ["feat:titans-stature"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a creature size.",
@@ -10191,7 +10456,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek hunted prey"
         }
@@ -10201,7 +10469,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:track", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track hunted prey"
         }
@@ -10275,7 +10546,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek hunted prey"
         }
@@ -10285,7 +10559,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:track", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track hunted prey"
         }
@@ -10295,7 +10572,10 @@
         "selectors": ["skill:deception", "skill:intimidation", "skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:hunted-prey"],
+        "predicate": {
+          "nodes": ["option:hunted-prey"],
+          "roots": [0]
+        },
         "display": {
           "label": "Vs. hunted prey"
         }
@@ -10305,7 +10585,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Recall knowledge on hunted prey"
         }
@@ -10315,7 +10598,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:hunted-prey"],
+        "predicate": {
+          "nodes": ["option:hunted-prey"],
+          "roots": [0]
+        },
         "display": {
           "label": "Vs. attacks from hunted prey"
         }
@@ -10398,7 +10684,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek hunted prey"
         }
@@ -10408,7 +10697,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:track", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track hunted prey"
         }
@@ -10533,12 +10825,17 @@
         "flag": "effect-improved-poison-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": [
-            "item:equipped",
-            {
-              "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:equipped",
+              "item:damage:type:slashing",
+              "item:damage:type:piercing",
+              {
+                "or": [1, 2]
+              }
+            ],
+            "roots": [0, 3]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -10612,7 +10909,10 @@
         "selectors": ["attack-roll"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:improvised"]
+        "predicate": {
+          "nodes": ["option:improvised"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11369,7 +11669,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:monster-hunter"]
+        "predicate": {
+          "nodes": ["option:monster-hunter"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11457,7 +11760,10 @@
         "selectors": ["ac", "attack", "saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:monster-hunter"],
+        "predicate": {
+          "nodes": ["option:monster-hunter"],
+          "roots": [0]
+        },
         "display": {
           "label": "Monster Warden"
         }
@@ -11519,7 +11825,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "saving-throw"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape"],
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        },
         "display": {
           "label": "Liberating Step (vs. dragon)"
         }
@@ -11529,7 +11838,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape", "option:unarmed"],
+        "predicate": {
+          "nodes": ["action:escape", "option:unarmed"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Liberating Step (vs. dragon)"
         }
@@ -11591,7 +11903,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "saving-throw"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape"],
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        },
         "display": {
           "label": "Liberating Step (vs. fiend)"
         }
@@ -11601,7 +11916,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape", "option:unarmed"],
+        "predicate": {
+          "nodes": ["action:escape", "option:unarmed"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Liberating Step (vs. fiend)"
         }
@@ -11663,7 +11981,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "saving-throw"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape"],
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        },
         "display": {
           "label": "Liberating Step (vs. undead)"
         }
@@ -11673,7 +11994,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:escape", "option:unarmed"],
+        "predicate": {
+          "nodes": ["action:escape", "option:unarmed"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Liberating Step (vs. undead)"
         }
@@ -12040,7 +12364,10 @@
         "selectors": ["ac", "attack", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:monster-hunter"]
+        "predicate": {
+          "nodes": ["option:monster-hunter"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12351,7 +12678,10 @@
         "type": "status",
         "value": 4,
         "slug": "inspiration-polymath",
-        "predicate": ["proficiency:untrained", "feature:polymath"]
+        "predicate": {
+          "nodes": ["proficiency:untrained", "feature:polymath"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -12359,7 +12689,10 @@
         "type": "status",
         "value": 2,
         "slug": "inspiration-maestro",
-        "predicate": ["option:composition", "feature:maestro"]
+        "predicate": {
+          "nodes": ["option:composition", "feature:maestro"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -12367,13 +12700,19 @@
         "type": "status",
         "value": 2,
         "slug": "inspiration-other",
-        "predicate": [
-          "feature:muse",
-          "origin:trait:fey",
-          {
-            "nor": ["feature:enigma", "feature:maestro", "feature:polymath"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:muse",
+            "origin:trait:fey",
+            "feature:enigma",
+            "feature:maestro",
+            "feature:polymath",
+            {
+              "nor": [2, 3, 4]
+            }
+          ],
+          "roots": [0, 1, 5]
+        }
       }
     ],
     "externalIds": {
@@ -12473,12 +12812,17 @@
         "flag": "effect-poison-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": [
-            "item:equipped",
-            {
-              "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:equipped",
+              "item:damage:type:slashing",
+              "item:damage:type:piercing",
+              {
+                "or": [1, 2]
+              }
+            ],
+            "roots": [0, 3]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -12488,11 +12832,16 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "poison",
-        "predicate": [
-          {
-            "nor": ["feat:improved-poison-weapon", "feat:deadly-poison-weapon"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:improved-poison-weapon",
+            "feat:deadly-poison-weapon",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "DamageDice",
@@ -12500,12 +12849,16 @@
         "diceNumber": 2,
         "dieSize": "d4",
         "damageType": "poison",
-        "predicate": [
-          "feat:improved-poison-weapon",
-          {
-            "not": "feat:deadly-poison-weapon"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:improved-poison-weapon",
+            "feat:deadly-poison-weapon",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "DamageDice",
@@ -12513,7 +12866,10 @@
         "diceNumber": 4,
         "dieSize": "d4",
         "damageType": "poison",
-        "predicate": ["feat:deadly-poison-weapon"]
+        "predicate": {
+          "nodes": ["feat:deadly-poison-weapon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14346,36 +14702,45 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "lte": ["option:hp-percent", 50]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            {
+              "lte": ["option:hp-percent", 50]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "untyped",
         "value": -2,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "lte": ["option:hp-percent", 50]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            {
+              "lte": ["option:hp-percent", 50]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "untyped",
         "value": -1,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "lte": ["option:hp-percent", 50]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            {
+              "lte": ["option:hp-percent", 50]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -14482,7 +14847,10 @@
       {
         "key": "TempHP",
         "value": "floor(@level / 2) + @attr.con",
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14580,11 +14948,16 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -15095,7 +15468,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 4,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "Serene Mutagen, Greater (vs. mental)"
         }
@@ -15277,7 +15653,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "Serene Mutagen, Lesser (vs. mental)"
         }
@@ -15473,7 +15852,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 5,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "Serene Mutagen, Major (vs. mental)"
         }
@@ -15656,7 +16038,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:mental"],
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        },
         "display": {
           "label": "Serene Mutagen, Moderate(vs. mental)"
         }
@@ -15753,11 +16138,15 @@
         "type": "untyped",
         "value": 2,
         "slug": "rage",
-        "predicate": [
-          {
-            "not": "option:ranged"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:ranged",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Rage"
         }
@@ -15768,7 +16157,10 @@
         "slug": "rage",
         "mode": "multiply",
         "value": 0.5,
-        "predicate": ["item:trait:agile"],
+        "predicate": {
+          "nodes": ["item:trait:agile"],
+          "roots": [0]
+        },
         "priority": 95
       },
       {
@@ -16024,13 +16416,19 @@
         "flag": "effect-silversheen",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:effect-silversheen"],
+        "strikes": {
+          "nodes": ["item:picked:effect-silversheen"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -16231,7 +16629,10 @@
           "failure": "one-degree-worse"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16425,7 +16826,10 @@
           "failure": "one-degree-worse"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16619,7 +17023,10 @@
           "failure": "one-degree-worse"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16813,7 +17220,10 @@
           "failure": "one-degree-worse"
         },
         "checkType": "skill",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16940,13 +17350,16 @@
         "value": 4,
         "slug": "smite-not-master",
         "damageType": "spirit",
-        "predicate": [
-          "target:mark:smite-evil",
-          "target:trait:unholy",
-          {
-            "lt": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:smite-evil",
+            "target:trait:unholy",
+            {
+              "lt": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -16998,7 +17411,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Spellguard Blade (vs. spells)"
         }
@@ -17059,7 +17475,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:type:spell"],
+        "predicate": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Spellguard Shield (vs. spells)"
         }
@@ -17818,7 +18237,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17863,7 +18285,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17908,7 +18333,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18005,7 +18433,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:swim"],
+        "predicate": {
+          "nodes": ["option:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Triton's Conch (Swim)"
         }
@@ -22321,7 +22752,10 @@
         "selectors": ["attack", "skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:celestial-brand"]
+        "predicate": {
+          "nodes": ["option:celestial-brand"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -22329,7 +22763,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "spirit",
-        "predicate": ["option:celestial-brand"]
+        "predicate": {
+          "nodes": ["option:celestial-brand"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22633,11 +23070,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["option:void", "option:death"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:void",
+            "option:death",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
@@ -22703,7 +23145,10 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:diabolic-edict-agree"],
+        "predicate": {
+          "nodes": ["option:diabolic-edict-agree"],
+          "roots": [0]
+        },
         "display": {
           "label": "Diabolic Edict Request"
         }
@@ -22713,11 +23158,15 @@
         "selectors": ["attack"],
         "type": "status",
         "value": -1,
-        "predicate": [
-          {
-            "not": "option:diabolic-edict-agree"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:diabolic-edict-agree",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Diabolic Edict Refused"
         }
@@ -22727,7 +23176,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:diabolic-edict"],
+        "predicate": {
+          "nodes": ["option:diabolic-edict"],
+          "roots": [0]
+        },
         "display": {
           "label": "Diabolic Edict Performed"
         }
@@ -22737,11 +23189,15 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": -1,
-        "predicate": [
-          {
-            "not": "option:diabolic-edict"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:diabolic-edict",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Diabolic Edict Refused"
         }
@@ -24595,7 +25051,10 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": ["divine-vessel:chaotic"],
+        "predicate": {
+          "nodes": ["divine-vessel:chaotic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Bite"
         }
@@ -24610,7 +25069,10 @@
           "die": "d8",
           "damageType": "slashing"
         },
-        "predicate": ["divine-vessel:evil"],
+        "predicate": {
+          "nodes": ["divine-vessel:evil"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -24626,11 +25088,16 @@
           "die": "d8",
           "damageType": "bludgeoning"
         },
-        "predicate": [
-          {
-            "or": ["divine-vessel:good", "divine-vessel:lawful"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "divine-vessel:good",
+            "divine-vessel:lawful",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Fist"
         }
@@ -24640,7 +25107,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"]
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -24651,7 +25121,10 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:melee"]
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -24834,7 +25307,10 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": ["divine-vessel:chaotic"],
+        "predicate": {
+          "nodes": ["divine-vessel:chaotic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Bite"
         }
@@ -24849,7 +25325,10 @@
           "die": "d8",
           "damageType": "slashing"
         },
-        "predicate": ["divine-vessel:evil"],
+        "predicate": {
+          "nodes": ["divine-vessel:evil"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -24865,11 +25344,16 @@
           "die": "d8",
           "damageType": "bludgeoning"
         },
-        "predicate": [
-          {
-            "or": ["divine-vessel:good", "divine-vessel:lawful"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "divine-vessel:good",
+            "divine-vessel:lawful",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Fist"
         }
@@ -24879,7 +25363,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"]
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -24890,7 +25377,10 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:melee"]
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -25086,7 +25576,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Vessel"
         }
@@ -25288,7 +25781,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"]
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -25484,7 +25980,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Vessel"
         }
@@ -25680,7 +26179,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Vessel"
         }
@@ -25882,7 +26384,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Vessel"
         }
@@ -26084,7 +26589,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:spell"],
+        "predicate": {
+          "nodes": ["option:spell"],
+          "roots": [0]
+        },
         "display": {
           "label": "Divine Vessel"
         }
@@ -32188,7 +32696,10 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": 4,
-        "predicate": ["item:melee"],
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        },
         "display": {
           "label": "Enlarge"
         }
@@ -32269,7 +32780,10 @@
         "selectors": ["skill:deception", "skill:stealth"],
         "type": "status",
         "value": 2,
-        "predicate": ["terrain:crowd"],
+        "predicate": {
+          "nodes": ["terrain:crowd"],
+          "roots": [0]
+        },
         "display": {
           "label": "Unnoticed in crowd"
         }
@@ -32572,7 +33086,10 @@
         "diceNumber": "ternary(gte(@item.level, 9), 2, 1)",
         "dieSize": "d4",
         "damageType": "fire",
-        "predicate": ["option:unarmed"],
+        "predicate": {
+          "nodes": ["option:unarmed"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fiery Body"
         }
@@ -32588,7 +33105,10 @@
         "selectors": ["spell-damage"],
         "diceNumber": 1,
         "damageType": "fire",
-        "predicate": ["option:fire"],
+        "predicate": {
+          "nodes": ["option:fire"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fiery Body"
         }
@@ -32688,7 +33208,10 @@
         "diceNumber": 2,
         "dieSize": "d4",
         "damageType": "fire",
-        "predicate": ["option:unarmed"],
+        "predicate": {
+          "nodes": ["option:unarmed"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fiery Body"
         }
@@ -32704,7 +33227,10 @@
         "selectors": ["spell-damage"],
         "diceNumber": 1,
         "damageType": "fire",
-        "predicate": ["option:fire"],
+        "predicate": {
+          "nodes": ["option:fire"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fiery Body"
         }
@@ -33368,7 +33894,10 @@
         "selectors": ["healing-received"],
         "type": "untyped",
         "value": "2 * @item.level",
-        "predicate": ["item:type:spell", "item:trait:healing"]
+        "predicate": {
+          "nodes": ["item:type:spell", "item:trait:healing"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -33522,7 +34051,10 @@
         "selectors": ["skill:deception"],
         "type": "status",
         "value": 4,
-        "predicate": ["action:impersonate"]
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -33530,7 +34062,10 @@
         "type": "proficiency",
         "value": "@level",
         "slug": "illusiory-disguise-proficiency",
-        "predicate": ["action:impersonate"]
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -35189,7 +35724,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -35336,7 +35874,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:fear"],
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        },
         "display": {
           "label": "Inspire Courage (vs fear)"
         }
@@ -35421,7 +35962,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 3,
-        "predicate": ["option:fear"],
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        },
         "display": {
           "label": "Inspire Courage (vs fear)"
         }
@@ -35893,11 +36437,16 @@
         "selectors": ["skill:athletics", "skill:thievery"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:force-open", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:force-open",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -36082,11 +36631,15 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "not": "option:stabilized"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:stabilized",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "RollOption",
@@ -36414,7 +36967,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -36800,7 +37356,10 @@
         "slug": "shroud-of-flame",
         "radius": 20,
         "traits": ["evocation", "fire", "primal"],
-        "predicate": ["option:shrouded"]
+        "predicate": {
+          "nodes": ["option:shrouded"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -37541,11 +38100,16 @@
         "dieSize": "d4",
         "damageType": "bleed",
         "critical": true,
-        "predicate": [
-          {
-            "or": ["item:slug:moon-frenzy-claws", "item:slug:moon-frenzy-fangs"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:moon-frenzy-claws",
+            "item:slug:moon-frenzy-fangs",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -37563,7 +38127,10 @@
         "reach": {
           "add": 5
         },
-        "predicate": ["terrain:full-moon"]
+        "predicate": {
+          "nodes": ["terrain:full-moon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -40102,14 +40669,20 @@
         "selectors": ["favored-weapon-damage"],
         "mode": "add",
         "value": "ternary(gte(@item.level, 8), 3, 2)",
-        "predicate": ["item:melee"]
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["favored-weapon-damage"],
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["deity:alignment:n"]
+        "predicate": {
+          "nodes": ["deity:alignment:n"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -40174,7 +40747,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:safeguard-secret"]
+        "predicate": {
+          "nodes": ["option:safeguard-secret"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -40234,11 +40810,16 @@
         "key": "RollOption",
         "domain": "all",
         "option": "self:shield:equipped",
-        "predicate": [
-          {
-            "or": ["self:type:character", "self:type:npc"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:type:character",
+            "self:type:npc",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -40796,7 +41377,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41237,7 +41821,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:affliction"]
+        "predicate": {
+          "nodes": ["option:affliction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41299,7 +41886,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": ["option:affliction"]
+        "predicate": {
+          "nodes": ["option:affliction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -41527,33 +42117,48 @@
         "selectors": ["attack-roll"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["self:effect:touch-of-the-moon:2", "self:effect:touch-of-the-moon:3"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:touch-of-the-moon:2",
+            "self:effect:touch-of-the-moon:3",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["damage"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["self:effect:touch-of-the-moon:2", "self:effect:touch-of-the-moon:3"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:touch-of-the-moon:2",
+            "self:effect:touch-of-the-moon:3",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["self:effect:touch-of-the-moon:3", "self:effect:touch-of-the-moon:4"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:touch-of-the-moon:3",
+            "self:effect:touch-of-the-moon:4",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -42112,7 +42717,10 @@
         "flag": "spell-effect-weapon-surge",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:equipped"]
+          "filter": {
+            "nodes": ["item:equipped"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -42190,7 +42798,10 @@
         "flag": "spell-effect-weapon-surge-major-striking",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:equipped"]
+          "filter": {
+            "nodes": ["item:equipped"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -42252,27 +42863,42 @@
           {
             "value": "wild-claws",
             "label": "Wild Claws",
-            "predicate": ["feat:wild-shape"]
+            "predicate": {
+              "nodes": ["feat:wild-shape"],
+              "roots": [0]
+            }
           },
           {
             "value": "wild-jaws",
             "label": "Wild Jaws",
-            "predicate": ["feat:insect-shape"]
+            "predicate": {
+              "nodes": ["feat:insect-shape"],
+              "roots": [0]
+            }
           },
           {
             "value": "elemental-matter",
             "label": "Elemental Matter",
-            "predicate": ["feat:elemental-shape"]
+            "predicate": {
+              "nodes": ["feat:elemental-shape"],
+              "roots": [0]
+            }
           },
           {
             "value": "long-vines",
             "label": "Long Vines",
-            "predicate": ["feat:plant-shape"]
+            "predicate": {
+              "nodes": ["feat:plant-shape"],
+              "roots": [0]
+            }
           },
           {
             "value": "wings",
             "label": "Wings",
-            "predicate": ["feat:soaring-shape"]
+            "predicate": {
+              "nodes": ["feat:soaring-shape"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a morph.",
@@ -42285,106 +42911,128 @@
           {
             "value": "wild-claws",
             "label": "Wild Claws",
-            "predicate": [
-              "feat:wild-shape",
-              {
-                "not": "wild-morph:wild-claws"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:wild-shape",
+                "wild-morph:wild-claws",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "wild-jaws",
             "label": "Wild Jaws",
-            "predicate": [
-              "feat:insect-shape",
-              {
-                "not": "wild-morph:wild-jaws"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:insect-shape",
+                "wild-morph:wild-jaws",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "elemental-matter",
             "label": "Elemental Matter",
-            "predicate": [
-              "feat:elemental-shape",
-              {
-                "not": "wild-morph:elemental-matter"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:elemental-shape",
+                "wild-morph:elemental-matter",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "long-vines",
             "label": "Long Vines",
-            "predicate": [
-              "feat:plant-shape",
-              {
-                "not": "wild-morph:long-vines"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:plant-shape",
+                "wild-morph:long-vines",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "wings",
             "label": "Wings",
-            "predicate": [
-              "feat:soaring-shape",
-              {
-                "not": "wild-morph:wings"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:soaring-shape",
+                "wild-morph:wings",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           }
         ],
         "prompt": "Select a 2nd morph.",
         "rollOption": "wild-morph",
         "optional": true,
-        "predicate": [
-          {
-            "gte": ["item:level", 6]
-          },
-          {
-            "or": [
-              {
-                "and": [
-                  "feat:wild-shape",
-                  {
-                    "not": "wild-morph:wild-claws"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:insect-shape",
-                  {
-                    "not": "wild-morph:wild-jaws"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:elemental-shape",
-                  {
-                    "not": "wild-morph:elemental-matter"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:plant-shape",
-                  {
-                    "not": "wild-morph:long-vines"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:soaring-shape",
-                  {
-                    "not": "wild-morph:wings"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:level", 6]
+            },
+            "feat:wild-shape",
+            "wild-morph:wild-claws",
+            {
+              "not": 2
+            },
+            {
+              "and": [1, 3]
+            },
+            "feat:insect-shape",
+            "wild-morph:wild-jaws",
+            {
+              "not": 6
+            },
+            {
+              "and": [5, 7]
+            },
+            "feat:elemental-shape",
+            "wild-morph:elemental-matter",
+            {
+              "not": 10
+            },
+            {
+              "and": [9, 11]
+            },
+            "feat:plant-shape",
+            "wild-morph:long-vines",
+            {
+              "not": 14
+            },
+            {
+              "and": [13, 15]
+            },
+            "feat:soaring-shape",
+            "wild-morph:wings",
+            {
+              "not": 18
+            },
+            {
+              "and": [17, 19]
+            },
+            {
+              "or": [4, 8, 12, 16, 20]
+            }
+          ],
+          "roots": [0, 21]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -42393,106 +43041,128 @@
           {
             "value": "wild-claws",
             "label": "Wild Claws",
-            "predicate": [
-              "feat:wild-shape",
-              {
-                "not": "wild-morph:wild-claws"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:wild-shape",
+                "wild-morph:wild-claws",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "wild-jaws",
             "label": "Wild Jaws",
-            "predicate": [
-              "feat:insect-shape",
-              {
-                "not": "wild-morph:wild-jaws"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:insect-shape",
+                "wild-morph:wild-jaws",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "elemental-matter",
             "label": "Elemental Matter",
-            "predicate": [
-              "feat:elemental-shape",
-              {
-                "not": "wild-morph:elemental-matter"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:elemental-shape",
+                "wild-morph:elemental-matter",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "long-vines",
             "label": "Long Vines",
-            "predicate": [
-              "feat:plant-shape",
-              {
-                "not": "wild-morph:long-vines"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:plant-shape",
+                "wild-morph:long-vines",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "wings",
             "label": "Wings",
-            "predicate": [
-              "feat:soaring-shape",
-              {
-                "not": "wild-morph:wings"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:soaring-shape",
+                "wild-morph:wings",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           }
         ],
         "prompt": "Select a 3rd morph.",
         "rollOption": "wild-morph",
         "optional": true,
-        "predicate": [
-          {
-            "gte": ["item:level", 10]
-          },
-          {
-            "or": [
-              {
-                "and": [
-                  "feat:wild-shape",
-                  {
-                    "not": "wild-morph:wild-claws"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:insect-shape",
-                  {
-                    "not": "wild-morph:wild-jaws"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:elemental-shape",
-                  {
-                    "not": "wild-morph:elemental-matter"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:plant-shape",
-                  {
-                    "not": "wild-morph:long-vines"
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feat:soaring-shape",
-                  {
-                    "not": "wild-morph:wings"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:level", 10]
+            },
+            "feat:wild-shape",
+            "wild-morph:wild-claws",
+            {
+              "not": 2
+            },
+            {
+              "and": [1, 3]
+            },
+            "feat:insect-shape",
+            "wild-morph:wild-jaws",
+            {
+              "not": 6
+            },
+            {
+              "and": [5, 7]
+            },
+            "feat:elemental-shape",
+            "wild-morph:elemental-matter",
+            {
+              "not": 10
+            },
+            {
+              "and": [9, 11]
+            },
+            "feat:plant-shape",
+            "wild-morph:long-vines",
+            {
+              "not": 14
+            },
+            {
+              "and": [13, 15]
+            },
+            "feat:soaring-shape",
+            "wild-morph:wings",
+            {
+              "not": 18
+            },
+            {
+              "and": [17, 19]
+            },
+            {
+              "or": [4, 8, 12, 16, 20]
+            }
+          ],
+          "roots": [0, 21]
+        }
       },
       {
         "key": "Strike",
@@ -42504,7 +43174,10 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": ["wild-morph:wild-claws"],
+        "predicate": {
+          "nodes": ["wild-morph:wild-claws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -42519,7 +43192,10 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": ["wild-morph:wild-jaws"],
+        "predicate": {
+          "nodes": ["wild-morph:wild-jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -42528,21 +43204,30 @@
         "key": "Resistance",
         "type": ["critical-hits", "precision"],
         "value": 5,
-        "predicate": ["wild-morph:elemental-matter"]
+        "predicate": {
+          "nodes": ["wild-morph:elemental-matter"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "reach",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["wild-morph:long-vines"]
+        "predicate": {
+          "nodes": ["wild-morph:long-vines"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["wild-morph:wings"]
+        "predicate": {
+          "nodes": ["wild-morph:wings"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -42638,12 +43323,16 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          "battle-form:own-attack-modifier",
-          {
-            "not": "self:effect:pest-form"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "battle-form:own-attack-modifier",
+            "self:effect:pest-form",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -42859,11 +43548,17 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump", "action:leap"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            "action:leap",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "RollOption",
@@ -42930,14 +43625,20 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:disarm"]
+        "predicate": {
+          "nodes": ["action:disarm"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["reflex-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:disarm"]
+        "predicate": {
+          "nodes": ["action:disarm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -43513,14 +44214,20 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:trip"]
+        "predicate": {
+          "nodes": ["action:trip"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -43732,13 +44439,19 @@
         "selectors": ["strike-damage"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:range-increment:1",
-          "item:ranged",
-          {
-            "nor": ["item:trait:volley-20", "item:trait:volley-30", "item:trait:volley-50"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:range-increment:1",
+            "item:ranged",
+            "item:trait:volley-20",
+            "item:trait:volley-30",
+            "item:trait:volley-50",
+            {
+              "nor": [2, 3, 4]
+            }
+          ],
+          "roots": [0, 1, 5]
+        }
       }
     ],
     "externalIds": {
@@ -44101,7 +44814,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:wild-wind"],
+        "predicate": {
+          "nodes": ["option:wild-wind"],
+          "roots": [0]
+        },
         "display": {
           "label": "Wild Winds Stance (vs. ranged attacks)"
         }

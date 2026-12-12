@@ -342,18 +342,26 @@
         "selectors": ["con-based", "str-based", "str-damage"],
         "mode": "add",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["penalty:slug:drained", "penalty:slug:enfeebled"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "penalty:slug:drained",
+            "penalty:slug:enfeebled",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["hp"],
         "type": "untyped",
         "value": "@level",
-        "predicate": ["self:condition:drained"]
+        "predicate": {
+          "nodes": ["self:condition:drained"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -529,11 +537,18 @@
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": "ternary(gte(@rank.skill.medicine, 4), 3, ternary(gte(@rank.skill.medicine, 3), 2, 1))",
-        "predicate": [
-          {
-            "or": ["action:administer-first-aid", "action:treat-disease", "action:treat-poison", "action:treat-wounds"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:administer-first-aid",
+            "action:treat-disease",
+            "action:treat-poison",
+            "action:treat-wounds",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {

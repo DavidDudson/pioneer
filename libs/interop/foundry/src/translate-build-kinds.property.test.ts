@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { KIND_DATA, RuleElement } from '@pioneer/rules/sdk';
+import { KIND_DATA, RuleElement, tabledRule } from '@pioneer/rules/sdk';
 import { anything, assert, constantFrom, dictionary, property, string } from 'fast-check';
 
 import { translate } from './testing/import-fixtures';
@@ -20,7 +20,7 @@ describe('translateKindData on build kinds', () => {
         const data = entry?.kindData;
 
         expect(data === undefined || KIND_DATA[data.kind].safeParse(data.data).success).toBe(true);
-        expect(entry?.envelope.rules.every((rule) => RuleElement.safeParse(rule).success)).not.toBe(false);
+        expect(entry?.envelope.rules.every((rule) => RuleElement.safeParse(tabledRule(rule)).success)).not.toBe(false);
         expect(data !== undefined || translation.kindDataGaps.length > 0).toBe(true);
       }),
     );

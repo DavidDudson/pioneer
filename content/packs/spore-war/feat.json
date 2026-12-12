@@ -197,19 +197,25 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:olfactory", "item:trait:poison"]
-          },
-          {
-            "or": [
-              "origin:trait:demon",
-              {
-                "and": ["origin:trait:environmental", "origin:tag:outer-rifts"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:olfactory",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            },
+            "origin:trait:demon",
+            "origin:trait:environmental",
+            "origin:tag:outer-rifts",
+            {
+              "and": [4, 5]
+            },
+            {
+              "or": [3, 6]
+            }
+          ],
+          "roots": [2, 7]
+        }
       }
     ],
     "externalIds": {
@@ -268,7 +274,10 @@
         "diceNumber": "ternary(gte(@level, 17), 3, ternary(gte(@level, 13), 2, 1))",
         "dieSize": "d6",
         "damageType": "spirit",
-        "predicate": ["option:demon-hunter"]
+        "predicate": {
+          "nodes": ["option:demon-hunter"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -577,18 +586,24 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": ["target:trait:elf", "action:sense-motive"]
-              },
-              {
-                "and": ["origin:tag:agent-of-tanglebriar", "action:lie"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:elf",
+            "action:sense-motive",
+            {
+              "and": [0, 1]
+            },
+            "origin:tag:agent-of-tanglebriar",
+            "action:lie",
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -898,14 +913,20 @@
         "selectors": ["skill:nature", "skill:society", "lore"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "option:kyonin-elves"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:kyonin-elves"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:act-against-will"]
+        "predicate": {
+          "nodes": ["option:act-against-will"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -261,7 +261,10 @@
         "selectors": ["skill:athletics", "skill:acrobatics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -317,7 +320,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression", "option:enchanting-lily"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "option:enchanting-lily"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -366,11 +372,15 @@
           "damageType": "poison"
         },
         "range": 10,
-        "predicate": [
-          {
-            "not": "feat:venom-spit"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "feat:venom-spit",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Venomous Spit"
         }
@@ -523,7 +533,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -532,7 +545,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -575,7 +591,10 @@
         "flag": "nascent",
         "choices": {
           "kind": "feat",
-          "filter": ["item:level:1", "item:category:ancestry", "item:trait:kashrishi"]
+          "filter": {
+            "nodes": ["item:level:1", "item:category:ancestry", "item:trait:kashrishi"],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st-level ancestry feat."
       },
@@ -829,11 +848,19 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:trip", "inflicts:grabbed", "inflicts:restrained", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:trip",
+            "inflicts:grabbed",
+            "inflicts:restrained",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "Strike",
@@ -976,18 +1003,29 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:trip", "inflicts:grabbed", "inflicts:restrained", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:trip",
+            "inflicts:grabbed",
+            "inflicts:restrained",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:balance"]
+        "predicate": {
+          "nodes": ["action:balance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1235,7 +1273,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:poison", "option:virulent"]
+        "predicate": {
+          "nodes": ["option:poison", "option:virulent"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1253,12 +1294,16 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          "option:poison",
-          {
-            "not": "option:virulent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:virulent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1306,7 +1351,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1349,7 +1397,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1446,11 +1497,15 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "not": "feat:puncturing-horn"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "feat:puncturing-horn",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Horn"
         }

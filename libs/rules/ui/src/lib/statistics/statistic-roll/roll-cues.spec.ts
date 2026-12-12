@@ -26,7 +26,7 @@ const APPLIED: RollEffectStatus = { kind: RollEffectStatusKind.Applied };
 
 const CONDITIONAL: RollEffectStatus = {
   kind: RollEffectStatusKind.Conditional,
-  when: Predicate.parse(['lighting:darkness']),
+  when: Predicate.parse({ nodes: ['lighting:darkness'], roots: [0] }),
   summary: undefined,
 };
 

@@ -3013,7 +3013,10 @@
         "property": "dice-number",
         "mode": "multiply",
         "value": 2,
-        "predicate": ["option:sickening-assault"]
+        "predicate": {
+          "nodes": ["option:sickening-assault"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3483,7 +3486,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:magical"]
+        "predicate": {
+          "nodes": ["item:magical"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

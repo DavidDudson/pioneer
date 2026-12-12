@@ -1059,11 +1059,16 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": [
-          {
-            "or": ["target:trait:incorporeal", "target:trait:shadow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:incorporeal",
+            "target:trait:shadow",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

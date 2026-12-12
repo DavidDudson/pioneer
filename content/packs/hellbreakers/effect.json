@@ -31,7 +31,10 @@
         "selectors": ["saving-throw", "ac"],
         "type": "untyped",
         "value": 1,
-        "predicate": ["origin:trait:devil"]
+        "predicate": {
+          "nodes": ["origin:trait:devil"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -125,7 +128,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "category": "precision",
-        "predicate": ["target:mark:denounce"]
+        "predicate": {
+          "nodes": ["target:mark:denounce"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -257,44 +263,53 @@
           {
             "value": "f5b06b9a-b507-5640-80f3-b15853b6e3e4",
             "label": "Devilwing Badge",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "2fefd6d7-884f-5406-bc43-474a80271c5e",
             "label": "Devilwing Badge (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ed6e0a7d-d4d0-5eeb-890b-2a67289de64b",
             "label": "Devilwing Badge (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -304,19 +319,28 @@
         "key": "Resistance",
         "type": ["fire", "unholy"],
         "value": 2,
-        "predicate": ["devilwing-badge:devilwing-badge"]
+        "predicate": {
+          "nodes": ["devilwing-badge:devilwing-badge"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "unholy"],
         "value": 5,
-        "predicate": ["devilwing-badge:devilwing-badge-greater"]
+        "predicate": {
+          "nodes": ["devilwing-badge:devilwing-badge-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "unholy"],
         "value": 10,
-        "predicate": ["devilwing-badge:devilwing-badge-major"]
+        "predicate": {
+          "nodes": ["devilwing-badge:devilwing-badge-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -392,44 +416,53 @@
           {
             "value": "f5b06b9a-b507-5640-80f3-b15853b6e3e4",
             "label": "Devilwing Badge",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "2fefd6d7-884f-5406-bc43-474a80271c5e",
             "label": "Devilwing Badge (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ed6e0a7d-d4d0-5eeb-890b-2a67289de64b",
             "label": "Devilwing Badge (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:devilwing-badge-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:devilwing-badge-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -481,11 +514,15 @@
         "selectors": ["skill-check", "ac", "saving-throw"],
         "type": "untyped",
         "value": 1,
-        "predicate": [
-          {
-            "not": "target:trait:devil"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:devil",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -692,11 +729,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -1,
-        "predicate": [
-          {
-            "or": ["inflicts:confused", "inflicts:frightened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:confused",
+            "inflicts:frightened",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -779,7 +821,10 @@
         "selectors": ["attack-roll", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:undead"]
+        "predicate": {
+          "nodes": ["option:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -881,7 +926,10 @@
         "selectors": ["attack-roll", "skill:acrobatics", "skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -889,7 +937,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -897,7 +948,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -905,7 +959,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1077,7 +1134,10 @@
         "selectors": ["damage"],
         "type": "status",
         "value": 4,
-        "predicate": ["target:mark:hells-bane"]
+        "predicate": {
+          "nodes": ["target:mark:hells-bane"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1138,7 +1198,10 @@
         "selectors": ["ac", "save:reflex"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:trait:devil"]
+        "predicate": {
+          "nodes": ["origin:trait:devil"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1194,7 +1257,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": -1,
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1292,7 +1358,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1468,7 +1537,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["inflicts:sickened"]
+        "predicate": {
+          "nodes": ["inflicts:sickened"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1512,7 +1584,10 @@
         "key": "Weakness",
         "type": ["fire"],
         "value": 5,
-        "predicate": ["self:condition:frightened"]
+        "predicate": {
+          "nodes": ["self:condition:frightened"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1661,11 +1736,15 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "not": "option:fevered-consciousness"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fevered-consciousness",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1733,30 +1812,36 @@
           {
             "value": "7961700a-f80e-5cf2-a65d-a22c6bd8bacb",
             "label": "Thorn of Milani (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:thorn-of-milani-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:thorn-of-milani-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ccada03d-9752-511f-9a62-64a611f50163",
             "label": "Thorn of Milani (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:thorn-of-milani-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:thorn-of-milani-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1767,7 +1852,10 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1786,7 +1874,10 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["thorn-of-milani:thorn-of-milani-moderate"]
+        "predicate": {
+          "nodes": ["thorn-of-milani:thorn-of-milani-moderate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2161,7 +2252,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:melee", "item:slug:asp-coil"],
+        "items": {
+          "nodes": ["item:type:melee", "item:slug:asp-coil"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "reach-10"
@@ -2226,7 +2320,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -12,6 +12,7 @@ import {
   SpellRank,
 } from '@pioneer/rules/sdk';
 import type { PredicateStatement } from '@pioneer/rules/sdk';
+import { encodedRule } from '@pioneer/rules/sdk/testing';
 
 import { playerCorePack } from './json-packs';
 import { chosen, effectRulesOf, formRulesOf, viewOf } from './testing/battle-forms';
@@ -180,7 +181,7 @@ describe('Player Core: Dragon Form, the breath', () => {
 function castBy(tradition: MagicTradition): ReadonlyArray<RuleInPlay> {
   return effectRulesOf('effect:spell-effect-dragon-form', 6).map(({ element, origin, rule, itemLevel }) =>
     RuleInPlay.parse({
-      element,
+      element: encodedRule(element),
       origin: {
         ...origin,
         hops: [{ kind: OriginHopKind.Effect, effect: origin.entry, rank: SpellRank.parse(6), tradition }],

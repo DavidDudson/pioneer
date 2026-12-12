@@ -132,7 +132,10 @@
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -303,7 +306,10 @@
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -474,7 +480,10 @@
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

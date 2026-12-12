@@ -2345,7 +2345,10 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:disable-a-device", "target:trait:clockwork"]
+        "predicate": {
+          "nodes": ["action:disable-a-device", "target:trait:clockwork"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

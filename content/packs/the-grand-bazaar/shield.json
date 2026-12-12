@@ -357,7 +357,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "cursebreak-bulwark-bonus",
-        "predicate": ["parent:equipped", "self:shield:raised", "item:type:spell"]
+        "predicate": {
+          "nodes": ["parent:equipped", "self:shield:raised", "item:type:spell"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -365,7 +368,10 @@
         "slug": "cursebreak-bulwark-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["item:trait:curse"]
+        "predicate": {
+          "nodes": ["item:trait:curse"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

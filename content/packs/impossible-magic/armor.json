@@ -1555,11 +1555,16 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1727,7 +1732,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:impersonate", "option:suit-of-false-impression"]
+        "predicate": {
+          "nodes": ["action:impersonate", "option:suit-of-false-impression"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

@@ -7,6 +7,7 @@ import * as z from 'zod';
 import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { Predicate, PREDICATE_DEPTH_MAX, PredicateStatement } from './predicate';
+import type { PredicateTableJson, TableJson } from './predicate-table';
 import { RollOption } from './roll-option';
 import { Domain, Selector } from './selector';
 
@@ -16,23 +17,15 @@ function issues(schema: z.ZodType, value: JsonValue): ReadonlyArray<FieldIssue> 
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
-/** A statement negated again and again. */
-interface Negated {
-  readonly not: Negated | string;
-}
-
-function notChain(depth: number): Negated | string {
-  let statement: Negated | string = 'self:condition:frightened';
+/** `depth` negations of one roll option, as a table: the nodes name the one before them. */
+function notTable(depth: number): PredicateTableJson {
+  const nodes: Array<TableJson> = ['self:condition:frightened'];
 
   for (let level = 0; level < depth; level += 1) {
-    statement = { not: statement };
+    nodes.push({ not: level });
   }
 
-  return statement;
-}
-
-function nestedNot(depth: number): Array<unknown> {
-  return [notChain(depth)];
+  return { nodes, roots: [depth] };
 }
 
 const keyFormat = message(RulesMessage.KeyFormat);
@@ -72,75 +65,114 @@ describe('RollOption', () => {
 });
 
 describe('Predicate', () => {
-  test('accepts every Foundry statement form', () => {
-    const foundry = [
-      'self:condition:frightened',
-      { not: 'item:trait:agile' },
-      { or: ['action:seek', 'terrain:forest'] },
+  test('reads nested statements into the tree Foundry spells', () => {
+    const table = {
+      nodes: ['self:effect:rage', 'item:trait:ranged', 'item:category:unarmed', { nor: [1, 2] }, { and: [0, 3] }],
+      roots: [4],
+    };
+
+    const parsed: unknown = Predicate.parse(table);
+    expect(parsed).toStrictEqual([
       { and: ['self:effect:rage', { nor: ['item:trait:ranged', 'item:category:unarmed'] }] },
-      { xor: ['a:b', 'c:d'] },
-      { nand: ['a:b', 'c:d'] },
-      { iff: ['a:b', 'c:d'] },
-      // oxlint-disable-next-line unicorn/no-thenable -- Foundry spells the conditional { if, then } (ADR-0002); then is a statement, never a function
-      { if: 'target:trait:undead', then: 'item:damage:type:vitality' },
-      { gte: ['self:level', 5] },
-      { lt: ['target:level', 'self:level'] },
-      { eq: ['self:condition:frightened', 2] },
-    ];
-
-    const parsed: unknown = Predicate.parse(foundry);
-    expect(parsed).toStrictEqual(foundry);
+    ]);
   });
 
-  test('encodes back to the same JSON (the depth guard is not a one-way transform)', () => {
-    const json = ['a:b', { not: 'c:d' }, { gte: ['self:level', 5] }];
-    const encoded: unknown = z.encode(Predicate, Predicate.parse(json));
-    expect(encoded).toStrictEqual(json);
+  test.each([
+    ['a roll option', { nodes: ['a:b'], roots: [0] }, ['a:b']],
+    ['a comparison', { nodes: [{ gte: ['self:level', 5] }], roots: [0] }, [{ gte: ['self:level', 5] }]],
+    ['two roots', { nodes: ['a:b', 'c:d'], roots: [0, 1] }, ['a:b', 'c:d']],
+    ['a negation', { nodes: ['a:b', { not: 0 }], roots: [1] }, [{ not: 'a:b' }]],
+    [
+      'a conditional',
+      // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+      { nodes: ['a:b', 'c:d', { if: 0, then: 1 }], roots: [2] },
+      // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+      [{ if: 'a:b', then: 'c:d' }],
+    ],
+    ['an empty predicate', { nodes: [], roots: [] }, []],
+  ])('reads %s', (_name, table, tree) => {
+    const parsed: unknown = Predicate.parse(table);
+    expect(parsed).toStrictEqual(tree);
   });
 
-  test('an empty predicate always holds, so it is valid', () => {
-    expect(Predicate.parse([])).toStrictEqual([]);
+  test('encodes back to the same table', () => {
+    const table = { nodes: ['a:b', 'c:d', { not: 1 }, { gte: ['self:level', 5] }], roots: [0, 2, 3] };
+    const encoded: unknown = z.encode(Predicate, Predicate.parse(table));
+    expect(encoded).toStrictEqual(table);
   });
 
-  test('points at the statement no form matches', () => {
-    expect(issues(Predicate, ['a:b', { xand: ['a:b'] }])).toStrictEqual([
-      { path: [1], message: message(ValidationMessage.NoMatch) },
+  test('a tree is not a table', () => {
+    expect(Predicate.safeParse(['a:b']).success).toBe(false);
+  });
+
+  test('points at the node no form matches', () => {
+    expect(issues(Predicate, { nodes: ['a:b', { xand: [0] }], roots: [0, 1] })).toStrictEqual([
+      { path: ['nodes', 1], message: message(ValidationMessage.NoMatch) },
     ]);
   });
 
   test('points at an unknown key beside a known operator', () => {
-    expect(issues(Predicate, [{ and: ['a:b'], label: 'x' }])).toStrictEqual([
-      { path: [0, 'label'], message: message(ValidationMessage.UnrecognizedKeys, { count: 1, keys: 'label' }) },
+    expect(issues(Predicate, { nodes: ['a:b', { and: [0], label: 'x' }], roots: [1] })).toStrictEqual([
+      {
+        path: ['nodes', 1, 'label'],
+        message: message(ValidationMessage.UnrecognizedKeys, { count: 1, keys: 'label' }),
+      },
     ]);
   });
 
-  test('points into nested statements', () => {
-    expect(issues(Predicate, [{ or: ['a:b', { not: 'Bad' }] }])).toStrictEqual([
-      { path: [0, 'or', 1, 'not'], message: rollOptionFormat },
+  test('points at a roll option in the wrong format', () => {
+    expect(issues(Predicate, { nodes: ['Bad'], roots: [0] })).toStrictEqual([
+      { path: ['nodes', 0], message: rollOptionFormat },
     ]);
   });
 
-  test('a lone statement is not a predicate: predicates are arrays', () => {
-    expect(issues(Predicate, 'a:b')).toStrictEqual([
-      { path: [], message: message(ValidationMessage.InvalidType, { expected: 'array' }) },
-    ]);
+  test.each([
+    ['a node that names itself', { nodes: [{ not: 0 }], roots: [0] }],
+    ['a node that names a later one', { nodes: [{ not: 1 }, 'a:b'], roots: [0] }],
+    ['a node that names one past the end', { nodes: [{ not: 5 }], roots: [0] }],
+    ['a node used twice', { nodes: ['a:b', { and: [0, 0] }], roots: [1] }],
+    ['a node used by two parents', { nodes: ['a:b', { not: 0 }, { not: 0 }], roots: [1, 2] }],
+    ['a node nothing uses', { nodes: ['a:b', 'c:d'], roots: [0] }],
+    ['a root past the end', { nodes: ['a:b'], roots: [3] }],
+    ['a root that is also a child', { nodes: ['a:b', { not: 0 }], roots: [0, 1] }],
+    ['a root listed twice', { nodes: ['a:b'], roots: [0, 0] }],
+  ])('rejects %s', (_name, table) => {
+    expect(issues(Predicate, table)).toStrictEqual([{ path: [], message: message(RulesMessage.PredicateTable) }]);
   });
 
-  test('rejects nesting past the limit before walking it', () => {
+  test('rejects nesting past the limit', () => {
     // Each `not` adds one object; the predicate array is one more level.
-    expect(Predicate.safeParse(nestedNot(PREDICATE_DEPTH_MAX - 1)).success).toBe(true);
-    expect(issues(Predicate, nestedNot(PREDICATE_DEPTH_MAX))).toStrictEqual([
+    expect(Predicate.safeParse(notTable(PREDICATE_DEPTH_MAX - 1)).success).toBe(true);
+    expect(issues(Predicate, notTable(PREDICATE_DEPTH_MAX))).toStrictEqual([
       { path: [], message: message(RulesMessage.PredicateTooDeep, { maximum: PREDICATE_DEPTH_MAX }) },
     ]);
   });
 
-  test('very deep input is rejected, not a stack overflow', () => {
-    const deep = nestedNot(100_000);
-    expect(Predicate.safeParse(deep).success).toBe(false);
+  test('a very deep table is rejected, not a stack overflow', () => {
+    expect(Predicate.safeParse(notTable(100_000)).success).toBe(false);
+  });
+});
+
+describe('PredicateStatement', () => {
+  test('reads one root into one statement', () => {
+    const parsed: unknown = PredicateStatement.parse({ nodes: ['a:b', { not: 0 }], roots: [1] });
+    expect(parsed).toStrictEqual({ not: 'a:b' });
   });
 
-  test('a lone statement has the same depth guard as a whole predicate', () => {
-    expect(issues(PredicateStatement, notChain(100_000))).toStrictEqual([
+  test('encodes a statement to a one-root table', () => {
+    const encoded: unknown = z.encode(PredicateStatement, PredicateStatement.parse({ nodes: ['a:b'], roots: [0] }));
+    expect(encoded).toStrictEqual({ nodes: ['a:b'], roots: [0] });
+  });
+
+  test.each([
+    ['no root', { nodes: [], roots: [] }],
+    ['two roots', { nodes: ['a:b', 'c:d'], roots: [0, 1] }],
+  ])('rejects %s', (_name, table) => {
+    expect(PredicateStatement.safeParse(table).success).toBe(false);
+  });
+
+  test('has the same depth guard as a whole predicate', () => {
+    expect(issues(PredicateStatement, notTable(100_000))).toStrictEqual([
       { path: [], message: message(RulesMessage.PredicateTooDeep, { maximum: PREDICATE_DEPTH_MAX }) },
     ]);
   });

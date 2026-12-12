@@ -142,18 +142,20 @@
       {
         "key": "MartialProficiency",
         "slug": "aquatic-efl-weapons",
-        "definition": [
-          {
-            "or": [
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:dagger",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:dagger",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Aquatic Elf Weapons"
@@ -161,21 +163,23 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": [
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:dagger",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:dagger",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [1, 2, 3, 4, 5, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -303,7 +307,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:aquatic-pirouette"]
+        "predicate": {
+          "nodes": ["option:aquatic-pirouette"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -389,7 +396,10 @@
         "selectors": ["ac", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:bitter-taste-of-betrayal"]
+        "predicate": {
+          "nodes": ["option:bitter-taste-of-betrayal"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1187,7 +1197,10 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:cutthroat-grapple"]
+        "predicate": {
+          "nodes": ["option:cutthroat-grapple"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2053,18 +2066,26 @@
         "domain": "damage",
         "option": "option:halyard-strike",
         "toggleable": true,
-        "predicate": ["feat:pirate-dedication"]
+        "predicate": {
+          "nodes": ["feat:pirate-dedication"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["melee-strike-damage"],
         "diceNumber": 1,
-        "predicate": [
-          "option:halyard-strike",
-          {
-            "or": ["item:usage:hands:1", "item:trait:unarmed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:halyard-strike",
+            "item:usage:hands:1",
+            "item:trait:unarmed",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2227,15 +2248,21 @@
       "prerequisiteClauses": [
         {
           "text": "Pirate Dedication",
-          "predicate": ["feat:pirate-dedication"]
+          "predicate": {
+            "nodes": ["feat:pirate-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Sailing Lore",
-          "predicate": [
-            {
-              "gte": ["skill:lore:sailing:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:sailing:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "cdc1b968-acfa-585a-bed0-2d1e874dc0f6"
@@ -2417,11 +2444,16 @@
       {
         "key": "MartialProficiency",
         "slug": "marine-combat",
-        "definition": [
-          {
-            "or": ["item:base:harpoon", "item:base:trident"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:harpoon",
+            "item:base:trident",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Marine Combat"
@@ -2429,14 +2461,19 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": ["item:base:harpoon", "item:base:trident"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:base:harpoon",
+            "item:base:trident",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2523,7 +2560,10 @@
       "prerequisiteClauses": [
         {
           "text": "Marine Marauder Dedication",
-          "predicate": ["feat:marine-marauder-dedication"]
+          "predicate": {
+            "nodes": ["feat:marine-marauder-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have a swim Speed"
@@ -2582,7 +2622,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3679,18 +3722,26 @@
         "selectors": ["skill:athletics", "skill:acrobatics", "basic-unarmed-attack-roll"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:reflex"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:grab-an-edge", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grab-an-edge",
+            "inflicts:prone",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Note",
@@ -3708,7 +3759,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["action:grapple"]
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4166,7 +4220,10 @@
           "criticalFailure": "to-failure",
           "success": "to-critical-success"
         },
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4589,7 +4646,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:think-twice"]
+        "predicate": {
+          "nodes": ["option:think-twice"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4739,7 +4799,10 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["heritage:riverside-tripkee"]
+        "predicate": {
+          "nodes": ["heritage:riverside-tripkee"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

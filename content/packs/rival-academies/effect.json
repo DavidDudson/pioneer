@@ -101,12 +101,16 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": [
-          "item:ranged",
-          {
-            "not": "item:rune:property:underwater"
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:ranged",
+            "item:rune:property:underwater",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "priority": 111,
         "property": "range-increment",
         "mode": "multiply",
@@ -232,7 +236,10 @@
         "key": "RollTwice",
         "selectors": ["pd-recovery-check"],
         "keep": "higher",
-        "predicate": ["item:damage:type:bleed"]
+        "predicate": {
+          "nodes": ["item:damage:type:bleed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -330,17 +337,26 @@
           {
             "value": "raging-stories",
             "label": "Additional melee fire damage",
-            "predicate": ["parent:origin:item:tag:raging-stories"]
+            "predicate": {
+              "nodes": ["parent:origin:item:tag:raging-stories"],
+              "roots": [0]
+            }
           },
           {
             "value": "illuminating-stories",
             "label": "Bonus to Recall Knowledge checks",
-            "predicate": ["parent:origin:item:tag:illuminating-stories"]
+            "predicate": {
+              "nodes": ["parent:origin:item:tag:illuminating-stories"],
+              "roots": [0]
+            }
           },
           {
             "value": "flickering-stories",
             "label": "Gain the concealed condition",
-            "predicate": ["parent:origin:item:tag:flickering-stories"]
+            "predicate": {
+              "nodes": ["parent:origin:item:tag:flickering-stories"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a benefit.",
@@ -352,12 +368,18 @@
         "type": "status",
         "value": 1,
         "slug": "offer-story-ac-will",
-        "predicate": ["offer-story:ac-will"]
+        "predicate": {
+          "nodes": ["offer-story:ac-will"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
-        "predicate": ["offer-story:flickering-stories"]
+        "predicate": {
+          "nodes": ["offer-story:flickering-stories"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -524,12 +546,15 @@
         "selectors": ["attack-roll", "spell-attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          "target:enemy",
-          {
-            "lte": ["target:distance", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:enemy",
+            {
+              "lte": ["target:distance", 20]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -661,14 +686,20 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": -2,
-        "predicate": ["action:sneak"]
+        "predicate": {
+          "nodes": ["action:sneak"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -729,11 +760,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:poison", "check:statistic:will"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "check:statistic:will",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -903,27 +939,43 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "holy",
-        "predicate": [
-          {
-            "nor": ["self:trait:unholy", "item:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:trait:unholy",
+            "item:trait:unholy",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "holy",
-        "predicate": [
-          {
-            "nor": ["self:trait:unholy", "item:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:trait:unholy",
+            "item:trait:unholy",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1231,16 +1283,22 @@
       {
         "key": "TempHP",
         "value": "1 + 3 * @item.level",
-        "predicate": [
-          {
-            "lte": ["option:ibexs-harvests", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["option:ibexs-harvests", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": "3 * @item.level - 4",
-        "predicate": ["ibexs-harvests:3"]
+        "predicate": {
+          "nodes": ["ibexs-harvests:3"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1318,13 +1376,19 @@
         "type": "status",
         "value": 1,
         "slug": "kgalaserkes-axes-attack",
-        "predicate": ["kgalaserkes-axes:1"]
+        "predicate": {
+          "nodes": ["kgalaserkes-axes:1"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "kgalaserkes-axes:damaged-by-target",
         "toggleable": true,
-        "predicate": ["kgalaserkes-axes:2"],
+        "predicate": {
+          "nodes": ["kgalaserkes-axes:2"],
+          "roots": [0]
+        },
         "display": {
           "label": "Kgalaserke's Axes — Damaged by target"
         }
@@ -1335,7 +1399,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "kgalaserkes-axes-damage",
-        "predicate": ["kgalaserkes-axes:damaged-by-target"]
+        "predicate": {
+          "nodes": ["kgalaserkes-axes:damaged-by-target"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1405,12 +1472,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:mental-map",
-          {
-            "or": ["check:statistic:survival", "action:recall-knowledge"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:mental-map",
+            "check:statistic:survival",
+            "action:recall-knowledge",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1531,65 +1603,86 @@
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": [
-              {
-                "gte": ["skill:arcana:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:arcana:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": [
-              {
-                "gte": ["skill:crafting:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:crafting:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": [
-              {
-                "gte": ["skill:medicine:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:medicine:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": [
-              {
-                "gte": ["skill:nature:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:nature:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": [
-              {
-                "gte": ["skill:occultism:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:occultism:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": [
-              {
-                "gte": ["skill:religion:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:religion:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": [
-              {
-                "gte": ["skill:society:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:society:rank", 1]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill."
@@ -1805,7 +1898,10 @@
       {
         "key": "TempHP",
         "value": 5,
-        "predicate": ["the-four-hunters:east"]
+        "predicate": {
+          "nodes": ["the-four-hunters:east"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1813,7 +1909,10 @@
         "type": "status",
         "value": 1,
         "slug": "the-four-hunters-athletics",
-        "predicate": ["the-four-hunters:east"]
+        "predicate": {
+          "nodes": ["the-four-hunters:east"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1821,12 +1920,18 @@
         "type": "status",
         "value": 1,
         "slug": "the-four-hunters-survival",
-        "predicate": ["the-four-hunters:north"]
+        "predicate": {
+          "nodes": ["the-four-hunters:north"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
-        "predicate": ["the-four-hunters:south"]
+        "predicate": {
+          "nodes": ["the-four-hunters:south"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1834,7 +1939,10 @@
         "type": "status",
         "value": 1,
         "slug": "the-four-hunters-stealth",
-        "predicate": ["the-four-hunters:south"]
+        "predicate": {
+          "nodes": ["the-four-hunters:south"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1842,7 +1950,10 @@
         "type": "status",
         "value": 1,
         "slug": "the-four-hunters-acrobatics",
-        "predicate": ["the-four-hunters:west"]
+        "predicate": {
+          "nodes": ["the-four-hunters:west"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1850,7 +1961,10 @@
         "type": "status",
         "value": 10,
         "slug": "the-four-hunters-speed",
-        "predicate": ["the-four-hunters:west"]
+        "predicate": {
+          "nodes": ["the-four-hunters:west"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1979,7 +2093,10 @@
         "selectors": ["all"],
         "type": "status",
         "value": -2,
-        "predicate": ["option:unravel-knowledge"]
+        "predicate": {
+          "nodes": ["option:unravel-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2037,11 +2154,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:flooded-river"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:flooded-river"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "forceful",
-        "predicate": ["terrain:aquatic"]
+        "predicate": {
+          "nodes": ["terrain:aquatic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2134,22 +2257,33 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:disarm", "action:swim", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disarm",
+            "action:swim",
+            "action:trip",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["reflex-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:trip", "action:disarm"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:trip",
+            "action:disarm",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2207,11 +2341,16 @@
         "selectors": ["save:reflex", "skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["check:statistic:reflex", "action:escape"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:statistic:reflex",
+            "action:escape",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
@@ -2271,12 +2410,19 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": ["item:base:dandpatta", "item:base:scimitar", "item:base:talwar", "item:base:zulfikar"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:base:dandpatta",
+            "item:base:scimitar",
+            "item:base:talwar",
+            "item:base:zulfikar",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        },
         "property": "traits",
         "mode": "add",
         "value": "monk"
@@ -2336,11 +2482,18 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          {
-            "or": ["action:tumble-through", "action:leap", "action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:tumble-through",
+            "action:leap",
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {

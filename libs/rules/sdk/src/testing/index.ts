@@ -20,10 +20,13 @@ export {
   knownReferencePath,
   predicateJson,
   predicateStatementJson,
+  predicateTreeJson,
   rollOptionText,
   unknownReferencePath,
   validFormulaText,
 } from './arbitraries';
+
+export { encodedEntries, encodedRule, predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
 
 export { ruleElementJson } from './rule-element-strike-arbitraries';
 
@@ -44,3 +47,5 @@ export { plain } from './plain';
 export type { Plain } from './plain';
 
 export type { JsonObject, JsonValue } from './json-value';
+
+export type { PredicateTableJson } from '../predicate-table';

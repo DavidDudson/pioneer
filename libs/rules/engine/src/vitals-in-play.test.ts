@@ -79,8 +79,8 @@ describe('vitalsInPlay: recovery', () => {
   });
 
   test('an element whose predicate fails gives nothing', () => {
-    const calm = { key: 'FastHealing', value: 5, predicate: ['self:effect:calm'] };
-    const raging = { key: 'FastHealing', value: 4, predicate: ['self:effect:rage'] };
+    const calm = { key: 'FastHealing', value: 5, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
+    const raging = { key: 'FastHealing', value: 4, predicate: { nodes: ['self:effect:rage'], roots: [0] } };
 
     expect(vitalsOf([[calm, 'a']]).recovery).toEqual([]);
     expect(vitalsOf([[raging, 'a']]).recovery.map(({ amount }) => Number(amount))).toEqual([4]);
@@ -120,7 +120,7 @@ describe('vitalsInPlay: healing bonus', () => {
   });
 
   test('a HealingBonus whose predicate fails gives nothing', () => {
-    const calm = { key: 'HealingBonus', value: 2, predicate: ['self:effect:calm'] };
+    const calm = { key: 'HealingBonus', value: 2, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(vitalsOf([[calm, 'a']]).healingBonus).toBeUndefined();
   });
@@ -144,7 +144,11 @@ describe('vitalsInPlay: a new save against a hostile spell', () => {
   });
 
   test('an element whose predicate fails gives nothing', () => {
-    const calm = { key: 'TurnStartSave', against: 'hostile-spell', predicate: ['self:effect:calm'] };
+    const calm = {
+      key: 'TurnStartSave',
+      against: 'hostile-spell',
+      predicate: { nodes: ['self:effect:calm'], roots: [0] },
+    };
 
     expect(vitalsOf([[calm, 'a']]).turnStartSave).toBeUndefined();
   });
@@ -257,7 +261,7 @@ describe('vitalsInPlay: lost Hit Points', () => {
   });
 
   test('an element whose predicate fails costs nothing, and without any there is none', () => {
-    const calm = { key: 'LoseHitPoints', value: 4, predicate: ['self:effect:calm'] };
+    const calm = { key: 'LoseHitPoints', value: 4, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(vitalsOf([[calm, 'calm']]).lostHitPoints).toBeUndefined();
     expect(vitalsOf([]).lostHitPoints).toBeUndefined();

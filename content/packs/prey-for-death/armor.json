@@ -126,7 +126,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "unarmed-strike-attack"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -6,11 +6,22 @@ import {
   isRollOptionStatement,
   NamespaceKind,
   Predicate,
-  PredicateStatement,
   RollOption,
 } from '@pioneer/rules/sdk';
-import type { ComparisonOperands, JsonValue, PredicateComparison, PredicateCompound } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, predicateJson, rollOptionText } from '@pioneer/rules/sdk/testing';
+import type {
+  ComparisonOperands,
+  JsonValue,
+  PredicateComparison,
+  PredicateCompound,
+  PredicateStatement,
+} from '@pioneer/rules/sdk';
+import {
+  CORE_NAMESPACES,
+  predicateFrom,
+  predicateJson,
+  rollOptionText,
+  statementFrom,
+} from '@pioneer/rules/sdk/testing';
 import type { Arbitrary } from 'fast-check';
 import { array, assert, constantFrom, integer, letrec, oneof, property, record, subarray, tuple } from 'fast-check';
 
@@ -35,7 +46,7 @@ const plainOption = constantFrom(...KNOWN_OPTIONS, ...SITUATIONAL_OPTIONS);
 const prefix = constantFrom(KNOWN_PREFIX, SITUATIONAL_PREFIX);
 const smallNumber = integer({ min: 0, max: VALUE_MAX });
 
-const statementJson: Arbitrary<unknown> = letrec<{ statement: unknown }>((tie) => {
+const statementJson: Arbitrary<JsonValue> = letrec<{ statement: JsonValue }>((tie) => {
   const statement = tie('statement');
   const list = array(statement, { minLength: 1, maxLength: LIST_MAX });
 
@@ -54,10 +65,10 @@ const statementJson: Arbitrary<unknown> = letrec<{ statement: unknown }>((tie) =
   };
 }).statement;
 
-const statement: Arbitrary<PredicateStatement> = statementJson.map((json) => PredicateStatement.parse(json));
+const statement: Arbitrary<PredicateStatement> = statementJson.map((json) => statementFrom(json));
 
 const predicate: Arbitrary<Predicate> = array(statementJson, { maxLength: LIST_MAX }).map((json) =>
-  Predicate.parse(json),
+  predicateFrom(json),
 );
 
 const numericOptions = (name: string): Arbitrary<ReadonlyArray<string>> =>
@@ -202,8 +213,8 @@ describe('evaluatePredicate (properties)', () => {
         const given = defaultFacts(present);
 
         for (const operator of ['and', 'or', 'xor', 'iff'] as const) {
-          const forward = evaluateStatement(PredicateStatement.parse({ [operator]: [left, right] }), given);
-          const backward = evaluateStatement(PredicateStatement.parse({ [operator]: [right, left] }), given);
+          const forward = evaluateStatement(statementFrom({ [operator]: [left, right] }), given);
+          const backward = evaluateStatement(statementFrom({ [operator]: [right, left] }), given);
           expect(forward).toBe(backward);
         }
       }),
@@ -216,8 +227,8 @@ describe('evaluatePredicate (properties)', () => {
         const given = defaultFacts(present);
 
         for (const operator of ['and', 'or'] as const) {
-          const leftFirst = PredicateStatement.parse({ [operator]: [{ [operator]: [first, second] }, third] });
-          const rightFirst = PredicateStatement.parse({ [operator]: [first, { [operator]: [second, third] }] });
+          const leftFirst = statementFrom({ [operator]: [{ [operator]: [first, second] }, third] });
+          const rightFirst = statementFrom({ [operator]: [first, { [operator]: [second, third] }] });
           expect(evaluateStatement(leftFirst, given)).toBe(evaluateStatement(rightFirst, given));
         }
       }),
@@ -228,7 +239,7 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(statement, statement, options, (left, right, present) => {
         const given = defaultFacts(present);
-        const evaluate = (json: JsonValue): Truth => evaluateStatement(PredicateStatement.parse(json), given);
+        const evaluate = (json: JsonValue): Truth => evaluateStatement(statementFrom(json), given);
         expect(evaluate({ not: { and: [left, right] } })).toBe(evaluate({ or: [{ not: left }, { not: right }] }));
         expect(evaluate({ not: { or: [left, right] } })).toBe(evaluate({ and: [{ not: left }, { not: right }] }));
         expect(evaluate({ nand: [left, right] })).toBe(evaluate({ not: { and: [left, right] } }));
@@ -242,8 +253,8 @@ describe('evaluatePredicate (properties)', () => {
     assert(
       property(statement, options, (item, present) => {
         const given = defaultFacts(present);
-        const either = evaluateStatement(PredicateStatement.parse({ or: [item, { not: item }] }), given);
-        const both = evaluateStatement(PredicateStatement.parse({ and: [item, { not: item }] }), given);
+        const either = evaluateStatement(statementFrom({ or: [item, { not: item }] }), given);
+        const both = evaluateStatement(statementFrom({ and: [item, { not: item }] }), given);
         const unknown = evaluateStatement(item, given) === Truth.Unknown;
         expect([either, both]).toEqual(unknown ? [Truth.Unknown, Truth.Unknown] : [Truth.True, Truth.False]);
       }),

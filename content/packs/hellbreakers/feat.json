@@ -199,22 +199,27 @@
       "prerequisiteClauses": [
         {
           "text": "Hellbreaker Dedication",
-          "predicate": ["feat:hellbreaker-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellbreaker-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Devil Lore or Hellknight Lore",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:lore:devil:rank", 2]
-                },
-                {
-                  "gte": ["skill:lore:hellknight:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:devil:rank", 2]
+              },
+              {
+                "gte": ["skill:lore:hellknight:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "archetype": "eee4c7b6-a02f-541b-bb80-56ef169abfe7"
@@ -737,15 +742,21 @@
       "prerequisiteClauses": [
         {
           "text": "Hellbreaker Dedication",
-          "predicate": ["feat:hellbreaker-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellbreaker-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {

@@ -74,11 +74,14 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "lte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -110,16 +113,20 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            },
+            {
               "gte": ["self:level", 20]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Note",
@@ -151,11 +158,14 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -346,7 +356,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["self:condition:prone", "action:trip"]
+        "predicate": {
+          "nodes": ["self:condition:prone", "action:trip"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1144,14 +1157,18 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "lte": ["self:level", 13]
-          },
-          {
-            "not": "item:fist"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:level", 13]
+            },
+            "item:fist",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Note",
@@ -1183,19 +1200,21 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          },
-          {
-            "nor": [
-              {
-                "gte": ["self:level", 20]
-              },
-              "item:fist"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            },
+            {
+              "gte": ["self:level", 20]
+            },
+            "item:fist",
+            {
+              "nor": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Note",
@@ -1227,14 +1246,18 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          },
-          {
-            "not": "item:fist"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            },
+            "item:fist",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1838,7 +1861,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:void"]
+        "predicate": {
+          "nodes": ["option:void"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2876,7 +2902,10 @@
         "override": {
           "damageType": "void"
         },
-        "predicate": ["option:feverish-enzymes"]
+        "predicate": {
+          "nodes": ["option:feverish-enzymes"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3537,7 +3566,10 @@
         "override": {
           "damageType": "void"
         },
-        "predicate": ["option:unarmed"]
+        "predicate": {
+          "nodes": ["option:unarmed"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -3972,7 +4004,10 @@
         "domain": "all",
         "option": "option:ghoul-fully-satiated",
         "toggleable": true,
-        "predicate": ["option:ghoul-satiated"],
+        "predicate": {
+          "nodes": ["option:ghoul-satiated"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fully Satiated"
         }
@@ -4106,7 +4141,10 @@
         "type": "status",
         "value": 5,
         "slug": "speed-satiated",
-        "predicate": ["option:ghoul-satiated"]
+        "predicate": {
+          "nodes": ["option:ghoul-satiated"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -4114,7 +4152,10 @@
         "type": "status",
         "value": 10,
         "slug": "speed-fully-satiated",
-        "predicate": ["option:ghoul-fully-satiated"]
+        "predicate": {
+          "nodes": ["option:ghoul-fully-satiated"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -4632,11 +4673,17 @@
         "override": {
           "damageType": "void"
         },
-        "predicate": ["item:category:unarmed", "item:damage:die:faces:4"]
+        "predicate": {
+          "nodes": ["item:category:unarmed", "item:damage:die:faces:4"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:fist"],
+        "strikes": {
+          "nodes": ["item:base:fist"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "magical"
@@ -4665,7 +4712,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:mode:living"]
+        "predicate": {
+          "nodes": ["target:mode:living"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -5103,19 +5153,27 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:lie", "target:trait:humanoid"]
+        "predicate": {
+          "nodes": ["action:lie", "target:trait:humanoid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "target:trait:humanoid",
-          {
-            "or": ["action:gather-information", "action:make-an-impression"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:humanoid",
+            "action:gather-information",
+            "action:make-an-impression",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -5710,7 +5768,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:necromancy"]
+        "predicate": {
+          "nodes": ["option:necromancy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5852,11 +5913,16 @@
         "type": "circumstance",
         "value": 1,
         "slug": "numb",
-        "predicate": [
-          {
-            "or": ["option:emotion", "option:pain"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:emotion",
+            "option:pain",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -5864,7 +5930,10 @@
         "slug": "numb",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["self:effect:deteriorated"]
+        "predicate": {
+          "nodes": ["self:effect:deteriorated"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5872,12 +5941,17 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          "self:effect:deteriorated",
-          {
-            "or": ["option:emotion", "option:pain"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:deteriorated",
+            "option:emotion",
+            "option:pain",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "GrantItem",
@@ -7116,11 +7190,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:death", "option:possession", "option:manipulate-soul"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:death",
+            "option:possession",
+            "option:manipulate-soul",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "RollOption",
@@ -7573,7 +7653,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["option:ghoul-satiated"]
+        "predicate": {
+          "nodes": ["option:ghoul-satiated"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7720,7 +7803,10 @@
         "selectors": ["skill:religion"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["ritual:create-undead"]
+        "predicate": {
+          "nodes": ["ritual:create-undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7871,13 +7957,16 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          "action:demoralize",
-          "target:mode:undead",
-          {
-            "gt": ["self:level", "target:level"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:demoralize",
+            "target:mode:undead",
+            {
+              "gt": ["self:level", "target:level"]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -9573,11 +9662,14 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "lte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -9608,16 +9700,20 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          },
-          {
-            "not": {
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            },
+            {
               "gte": ["self:level", 20]
+            },
+            {
+              "not": 1
             }
-          }
-        ]
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Note",
@@ -9648,11 +9744,14 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

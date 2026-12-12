@@ -415,11 +415,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:death", "option:possession", "option:manipulate-soul"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:death",
+            "option:possession",
+            "option:manipulate-soul",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "RollOption",
@@ -709,14 +715,20 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:vitality"]
+        "predicate": {
+          "nodes": ["option:vitality"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["inflicts:controlled"]
+        "predicate": {
+          "nodes": ["inflicts:controlled"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -773,7 +785,10 @@
         "key": "Weakness",
         "type": ["vitality"],
         "value": "ceil(@item.level / 2)",
-        "predicate": ["self:mode:undead"]
+        "predicate": {
+          "nodes": ["self:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

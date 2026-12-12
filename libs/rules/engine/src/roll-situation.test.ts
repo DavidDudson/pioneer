@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption, Selector, Slug, Trait } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { LineStatusKind } from './breakdown';
 import { deriveStatistics } from './derive-statistics';
@@ -21,9 +21,9 @@ const inputs = StatisticInputsJson.parse({
 
 const perception = statistic('perception', '10');
 
-const AGAINST_UNDEAD = { predicate: ['target:trait:undead'] };
-const IN_FOREST = { predicate: ['terrain:forest'] };
-const KNOWN_FALSE = { predicate: ['self:effect:rage'] };
+const AGAINST_UNDEAD = { predicate: { nodes: ['target:trait:undead'], roots: [0] } };
+const IN_FOREST = { predicate: { nodes: ['terrain:forest'], roots: [0] } };
+const KNOWN_FALSE = { predicate: { nodes: ['self:effect:rage'], roots: [0] } };
 
 const vsUndead = inPlay({ ...flatModifier('circumstance', 1, ['perception']), ...AGAINST_UNDEAD }, 'bane');
 const forest = inPlay({ ...flatModifier('status', 2, ['perception']), ...IN_FOREST }, 'ranger');
@@ -121,7 +121,10 @@ describe('a situation chosen for a roll', () => {
 });
 
 describe('a roll made against a source', () => {
-  const againstFear = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: ['option:fear'] }, 'courage');
+  const againstFear = inPlay(
+    { ...flatModifier('status', 1, ['perception']), predicate: { nodes: ['option:fear'], roots: [0] } },
+    'courage',
+  );
 
   test('a line reading option:<trait> applies when the source has the trait', () => {
     const value = derivedFor([againstFear], { context: against('fear', 'mental') });
@@ -147,7 +150,10 @@ describe('a roll made against a source', () => {
 
 /** A line that applies to a perception check when `option` is present. */
 const reading = (option: string): RuleInPlay =>
-  inPlay({ ...flatModifier('status', 1, ['perception']), predicate: [option] }, option.replace(':', '-'));
+  inPlay(
+    { ...flatModifier('status', 1, ['perception']), predicate: predicateTable([option]) },
+    option.replace(':', '-'),
+  );
 
 describe('a roll made as a spellshape or a finisher', () => {
   const consecrate = reading('spellshape:consecrate-spell');
@@ -198,7 +204,10 @@ describe('a roll made as a spellshape or a finisher', () => {
 });
 
 describe('a roll made against a kind of attack', () => {
-  const againstMelee = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: ['option:melee'] }, 'brace');
+  const againstMelee = inPlay(
+    { ...flatModifier('status', 1, ['perception']), predicate: { nodes: ['option:melee'], roots: [0] } },
+    'brace',
+  );
 
   test('a line reading option:<delivery> applies when the source arrives that way', () => {
     const value = derivedFor([againstMelee], { context: { traits: [], delivery: [Delivery.Melee, Delivery.Attack] } });

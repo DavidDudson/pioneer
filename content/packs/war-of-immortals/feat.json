@@ -404,7 +404,10 @@
         "flag": "ikon",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:exemplar-ikon"]
+          "filter": {
+            "nodes": ["item:tag:exemplar-ikon"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an ikon."
       },
@@ -858,14 +861,20 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:escape", "option:unarmed"]
+        "predicate": {
+          "nodes": ["action:escape", "option:unarmed"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:acrobatics", "skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -873,7 +882,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "squeeze",
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -882,7 +894,10 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1918,7 +1933,10 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:arc-of-destruction", "item:ranged"]
+        "predicate": {
+          "nodes": ["option:arc-of-destruction", "item:ranged"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2005,31 +2023,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": "floor(@level / 2)",
-        "predicate": ["archfiend-dedication-realm-damage:acid"]
+        "predicate": {
+          "nodes": ["archfiend-dedication-realm-damage:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "floor(@level / 2)",
-        "predicate": ["archfiend-dedication-realm-damage:cold"]
+        "predicate": {
+          "nodes": ["archfiend-dedication-realm-damage:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "floor(@level / 2)",
-        "predicate": ["archfiend-dedication-realm-damage:electricity"]
+        "predicate": {
+          "nodes": ["archfiend-dedication-realm-damage:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "floor(@level / 2)",
-        "predicate": ["archfiend-dedication-realm-damage:fire"]
+        "predicate": {
+          "nodes": ["archfiend-dedication-realm-damage:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["poison"],
         "value": "floor(@level / 2)",
-        "predicate": ["archfiend-dedication-realm-damage:poison"]
+        "predicate": {
+          "nodes": ["archfiend-dedication-realm-damage:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2078,11 +2111,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:breath-of-life"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2204,11 +2243,17 @@
       "prerequisiteClauses": [
         {
           "text": "Ascended Celestial Dedication",
-          "predicate": ["feat:ascended-celestial-dedication"]
+          "predicate": {
+            "nodes": ["feat:ascended-celestial-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Celestial Armaments",
-          "predicate": ["feat:celestial-armaments"]
+          "predicate": {
+            "nodes": ["feat:celestial-armaments"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -2476,7 +2521,10 @@
         "key": "RollTwice",
         "selectors": ["save:will"],
         "keep": "higher",
-        "predicate": ["option:ascended-celestial-will"]
+        "predicate": {
+          "nodes": ["option:ascended-celestial-will"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2615,7 +2663,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:divine"]
+        "predicate": {
+          "nodes": ["item:trait:divine"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2766,13 +2817,16 @@
         "flag": "basic-glory",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:exemplar",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:exemplar",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -3599,7 +3653,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": "@level",
-        "predicate": ["option:blazing-spirit"]
+        "predicate": {
+          "nodes": ["option:blazing-spirit"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3858,11 +3915,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "rage",
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -6568,7 +6631,10 @@
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6751,7 +6817,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beast Lord Dedication",
-          "predicate": ["feat:beast-lord-dedication"]
+          "predicate": {
+            "nodes": ["feat:beast-lord-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have a united companion with a specialization"
@@ -7232,7 +7301,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 2,
-        "predicate": ["option:death-from-above-eternal-legend"]
+        "predicate": {
+          "nodes": ["option:death-from-above-eternal-legend"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -7260,7 +7332,10 @@
             ]
           }
         ],
-        "predicate": ["option:death-from-above-eternal-legend"]
+        "predicate": {
+          "nodes": ["option:death-from-above-eternal-legend"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8179,7 +8254,10 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:destined-victory"]
+        "predicate": {
+          "nodes": ["option:destined-victory"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8614,110 +8692,158 @@
           {
             "value": "air",
             "label": "Air",
-            "predicate": [
-              {
-                "not": "energized-spark:air"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:air",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "energized-spark:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "earth",
             "label": "Earth",
-            "predicate": [
-              {
-                "not": "energized-spark:earth"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:earth",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "energized-spark:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "energized-spark:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "metal",
             "label": "Metal",
-            "predicate": [
-              {
-                "not": "energized-spark:metal"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:metal",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "poison",
             "label": "Poison",
-            "predicate": [
-              {
-                "not": "energized-spark:poison"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:poison",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "energized-spark:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "vitality",
             "label": "Vitality",
-            "predicate": [
-              {
-                "not": "energized-spark:vitality"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:vitality",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "void",
             "label": "Void",
-            "predicate": [
-              {
-                "not": "energized-spark:void"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:void",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "water",
             "label": "Water",
-            "predicate": [
-              {
-                "not": "energized-spark:water"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:water",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "wood",
             "label": "Wood",
-            "predicate": [
-              {
-                "not": "energized-spark:wood"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:wood",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "energized-spark"
@@ -8731,60 +8857,94 @@
           {
             "value": "bludgeoning",
             "label": "Bludgeoning",
-            "predicate": [
-              {
-                "or": ["energized-spark:earth", "energized-spark:water"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:earth",
+                "energized-spark:water",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": ["energized-spark:cold"]
+            "predicate": {
+              "nodes": ["energized-spark:cold"],
+              "roots": [0]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": ["energized-spark:electricity"]
+            "predicate": {
+              "nodes": ["energized-spark:electricity"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["energized-spark:fire"]
+            "predicate": {
+              "nodes": ["energized-spark:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "piercing",
             "label": "Piercing",
-            "predicate": ["energized-spark:wood"]
+            "predicate": {
+              "nodes": ["energized-spark:wood"],
+              "roots": [0]
+            }
           },
           {
             "value": "poison",
             "label": "Poison",
-            "predicate": ["energized-spark:poison"]
+            "predicate": {
+              "nodes": ["energized-spark:poison"],
+              "roots": [0]
+            }
           },
           {
             "value": "slashing",
             "label": "Slashing",
-            "predicate": [
-              {
-                "or": ["energized-spark:air", "energized-spark:metal"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "energized-spark:air",
+                "energized-spark:metal",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": ["energized-spark:sonic"]
+            "predicate": {
+              "nodes": ["energized-spark:sonic"],
+              "roots": [0]
+            }
           },
           {
             "value": "vitality",
             "label": "Vitality",
-            "predicate": ["energized-spark:vitality"]
+            "predicate": {
+              "nodes": ["energized-spark:vitality"],
+              "roots": [0]
+            }
           },
           {
             "value": "void",
             "label": "Void",
-            "predicate": ["energized-spark:void"]
+            "predicate": {
+              "nodes": ["energized-spark:void"],
+              "roots": [0]
+            }
           }
         ],
         "display": {
@@ -9043,7 +9203,10 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["option:burn-out-of-time"],
+        "predicate": {
+          "nodes": ["option:burn-out-of-time"],
+          "roots": [0]
+        },
         "priority": 51
       }
     ],
@@ -9313,7 +9476,10 @@
       "prerequisiteClauses": [
         {
           "text": "Exemplar Dedication",
-          "predicate": ["feat:exemplar-dedication"]
+          "predicate": {
+            "nodes": ["feat:exemplar-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "class granting no more Hit Points per level than 8 + your Constitution modifier"
@@ -9376,15 +9542,21 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Animist Spellcasting",
-          "predicate": ["feat:basic-animist-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-animist-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02"
@@ -9880,11 +10052,14 @@
         "slug": "blood-rage-spell",
         "mode": "override",
         "value": 16,
-        "predicate": [
-          {
-            "gte": ["self:condition:drained", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:condition:drained", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -9911,7 +10086,10 @@
       "prerequisiteClauses": [
         {
           "text": "Surging Blood Magic",
-          "predicate": ["feat:surging-blood-magic"]
+          "predicate": {
+            "nodes": ["feat:surging-blood-magic"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Arcana or Religion, depending on your chosen tradition"
@@ -10025,11 +10203,16 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:lie", "action:sense-motive"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lie",
+            "action:sense-motive",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Sense",
@@ -10223,7 +10406,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": "floor(@level / 2)",
-        "predicate": ["option:faultless-defense"]
+        "predicate": {
+          "nodes": ["option:faultless-defense"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10507,12 +10693,17 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": [
-          "option:fiend-eternal",
-          {
-            "or": ["action:recall-knowledge", "action:gather-information"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fiend-eternal",
+            "action:recall-knowledge",
+            "action:gather-information",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -10698,29 +10889,38 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          "option:finish-their-story",
-          {
-            "lte": ["target:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:finish-their-story",
+            {
+              "lte": ["target:level", 16]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 3,
-        "predicate": ["option:finish-their-story", "target:level:17"]
+        "predicate": {
+          "nodes": ["option:finish-their-story", "target:level:17"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 2,
-        "predicate": [
-          "option:finish-their-story",
-          {
-            "gte": ["target:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:finish-their-story",
+            {
+              "gte": ["target:level", 18]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -11717,11 +11917,16 @@
             "label": "Void"
           }
         ],
-        "predicate": [
-          {
-            "or": ["feat:gird-champion", "feat:pass-vengeful-judgment"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "feat:gird-champion",
+            "feat:pass-vengeful-judgment",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Godling — Domain damage type"
         }
@@ -11953,7 +12158,10 @@
         "selectors": ["strike-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:grudge-strike"]
+        "predicate": {
+          "nodes": ["option:grudge-strike"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -11961,7 +12169,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "void",
-        "predicate": ["option:grudge-strike"]
+        "predicate": {
+          "nodes": ["option:grudge-strike"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -11969,7 +12180,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "vitality",
-        "predicate": ["dice:slug:grudge-strike", "target:negative-healing"]
+        "predicate": {
+          "nodes": ["dice:slug:grudge-strike", "target:negative-healing"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -12898,7 +13112,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:thrown-from-hurl-at-the-horizon"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:thrown-from-hurl-at-the-horizon"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "thrown-15"
@@ -13177,7 +13394,10 @@
       "prerequisiteClauses": [
         {
           "text": "Eternal Legend Dedication",
-          "predicate": ["feat:eternal-legend-dedication"]
+          "predicate": {
+            "nodes": ["feat:eternal-legend-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Fortitude or Reflex saves"
@@ -13625,7 +13845,10 @@
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["option:heaven-rains-an-ending"],
+        "predicate": {
+          "nodes": ["option:heaven-rains-an-ending"],
+          "roots": [0]
+        },
         "priority": 51
       }
     ],
@@ -13710,12 +13933,19 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          "self:effect:relinquish-control",
-          {
-            "or": ["action:grapple", "action:reposition", "action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:relinquish-control",
+            "action:grapple",
+            "action:reposition",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       }
     ],
     "externalIds": {
@@ -13838,7 +14068,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:interrogate"]
+        "predicate": {
+          "nodes": ["option:interrogate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13924,7 +14157,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:repair"]
+        "predicate": {
+          "nodes": ["action:repair"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14093,7 +14329,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14304,56 +14543,83 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          "item:usage:hands:2",
-          "item:damage:die:faces:6",
-          {
-            "not": "item:trait:jousting-d6"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:usage:hands:2",
+            "item:damage:die:faces:6",
+            "item:trait:jousting-d6",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [0, 1, 2, 4]
+        },
         "property": "traits",
         "mode": "add",
         "value": "jousting-d4",
-        "predicate": ["option:jousting-mount"]
+        "predicate": {
+          "nodes": ["option:jousting-mount"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          "item:usage:hands:2",
-          "item:damage:die:faces:8",
-          {
-            "not": "item:trait:jousting-d8"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:usage:hands:2",
+            "item:damage:die:faces:8",
+            "item:trait:jousting-d8",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [0, 1, 2, 4]
+        },
         "property": "traits",
         "mode": "add",
         "value": "jousting-d6",
-        "predicate": ["option:jousting-mount"]
+        "predicate": {
+          "nodes": ["option:jousting-mount"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          "item:usage:hands:2",
-          "item:damage:die:faces:10",
-          {
-            "not": "item:trait:jousting-d10"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:usage:hands:2",
+            "item:damage:die:faces:10",
+            "item:trait:jousting-d10",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [0, 1, 2, 4]
+        },
         "property": "traits",
         "mode": "add",
         "value": "jousting-d8",
-        "predicate": ["option:jousting-mount"]
+        "predicate": {
+          "nodes": ["option:jousting-mount"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:usage:hands:2", "item:damage:die:faces:12"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:usage:hands:2", "item:damage:die:faces:12"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "jousting-d10",
-        "predicate": ["option:jousting-mount"]
+        "predicate": {
+          "nodes": ["option:jousting-mount"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15644,15 +15910,21 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Animist Spellcasting",
-          "predicate": ["feat:expert-animist-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-animist-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "c17093ac-35f9-5171-aa4a-af13961b3c02"
@@ -15835,11 +16107,16 @@
         "selectors": ["perception"],
         "type": "status",
         "value": "ternary(gte(@level, 20), 4, ternary(gte(@level, 12), 3, 2))",
-        "predicate": [
-          {
-            "or": ["action:seek", "check:type:initiative"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            "check:type:initiative",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -16441,7 +16718,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:manifest-will"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:manifest-will"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "multifaceted-will"
@@ -16984,14 +17264,20 @@
       "prerequisiteClauses": [
         {
           "text": "Quick Recognition",
-          "predicate": ["feat:quick-recognition"]
+          "predicate": {
+            "nodes": ["feat:quick-recognition"],
+            "roots": [0]
+          }
         },
         {
           "text": "ability to cast spells from spell slots"
         },
         {
           "text": "Sage's Calling",
-          "predicate": ["feat:sages-calling"]
+          "predicate": {
+            "nodes": ["feat:sages-calling"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -17271,7 +17557,10 @@
       "prerequisiteClauses": [
         {
           "text": "Eternal Legend Dedication",
-          "predicate": ["feat:eternal-legend-dedication"]
+          "predicate": {
+            "nodes": ["feat:eternal-legend-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "greater weapon specialization"
@@ -18517,7 +18806,10 @@
         "diceNumber": 2,
         "dieSize": "d8",
         "damageType": "bleed",
-        "predicate": ["option:pierce-the-eye", "item:ranged"]
+        "predicate": {
+          "nodes": ["option:pierce-the-eye", "item:ranged"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -18626,12 +18918,15 @@
         "diceNumber": 1,
         "dieSize": "d10",
         "damageType": "void",
-        "predicate": [
-          "option:piercing-doom",
-          {
-            "gte": ["self:condition:doomed", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:piercing-doom",
+            {
+              "gte": ["self:condition:doomed", 2]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -18963,7 +19258,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["inflicts:controlled"]
+        "predicate": {
+          "nodes": ["inflicts:controlled"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19885,7 +20183,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:sense-motive", "option:receive-prayers"]
+        "predicate": {
+          "nodes": ["action:sense-motive", "option:receive-prayers"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -20467,7 +20768,10 @@
         "selectors": ["melee-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:release-me"]
+        "predicate": {
+          "nodes": ["option:release-me"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -21111,14 +21415,18 @@
         "slug": "blood-rage-spell",
         "mode": "add",
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:condition:drained", 1]
-          },
-          {
-            "not": "item:surging-blood-magic"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:condition:drained", 1]
+            },
+            "item:surging-blood-magic",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -21475,28 +21783,42 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:tag:exemplar-spirit-damage"],
+        "items": {
+          "nodes": ["item:type:action", "item:tag:exemplar-spirit-damage"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sanctified",
-        "predicate": [
-          {
-            "not": "option:energized-spark"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:energized-spark",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "priority": 121
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:tag:exemplar-spirit-damage"],
+        "items": {
+          "nodes": ["item:type:feat", "item:tag:exemplar-spirit-damage"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sanctified",
-        "predicate": [
-          {
-            "not": "option:energized-spark"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:energized-spark",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "priority": 121
       }
     ],
@@ -21787,7 +22109,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["self:effect:channel-divine-spark"]
+        "predicate": {
+          "nodes": ["self:effect:channel-divine-spark"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -21795,7 +22120,10 @@
         "property": "dice-number",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:fire"]
+        "predicate": {
+          "nodes": ["item:trait:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -21803,12 +22131,18 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          "dice:slug:scouring-spark",
-          {
-            "or": ["target:trait:aberration", "target:trait:fiend", "target:trait:undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "dice:slug:scouring-spark",
+            "target:trait:aberration",
+            "target:trait:fiend",
+            "target:trait:undead",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       },
       {
         "key": "Note",
@@ -21825,24 +22159,30 @@
             ]
           }
         ],
-        "predicate": [
-          "self:effect:channel-divine-spark",
-          {
-            "or": [
-              {
-                "and": [
-                  "action:strike",
-                  {
-                    "or": ["target:trait:aberration", "target:trait:fiend", "target:trait:undead"]
-                  }
-                ]
-              },
-              {
-                "and": ["item:type:spell", "item:trait:fire"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:channel-divine-spark",
+            "action:strike",
+            "target:trait:aberration",
+            "target:trait:fiend",
+            "target:trait:undead",
+            {
+              "or": [2, 3, 4]
+            },
+            {
+              "and": [1, 5]
+            },
+            "item:type:spell",
+            "item:trait:fire",
+            {
+              "and": [7, 8]
+            },
+            {
+              "or": [6, 9]
+            }
+          ],
+          "roots": [0, 10]
+        }
       },
       {
         "key": "Note",
@@ -21872,13 +22212,17 @@
             ]
           }
         ],
-        "predicate": [
-          "self:effect:channel-divine-spark",
-          {
-            "not": "item:trait:reach"
-          },
-          "item:melee"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:channel-divine-spark",
+            "item:trait:reach",
+            {
+              "not": 1
+            },
+            "item:melee"
+          ],
+          "roots": [0, 2, 3]
+        }
       },
       {
         "key": "Note",
@@ -21894,16 +22238,23 @@
             ]
           }
         ],
-        "predicate": [
-          "self:effect:channel-divine-spark",
-          {
-            "not": "item:trait:reach"
-          },
-          "item:melee",
-          {
-            "or": ["origin:trait:aberration", "origin:trait:fiend", "origin:trait:undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:channel-divine-spark",
+            "item:trait:reach",
+            {
+              "not": 1
+            },
+            "item:melee",
+            "origin:trait:aberration",
+            "origin:trait:fiend",
+            "origin:trait:undead",
+            {
+              "or": [4, 5, 6]
+            }
+          ],
+          "roots": [0, 2, 3, 7]
+        }
       }
     ],
     "externalIds": {
@@ -21925,11 +22276,17 @@
       "prerequisiteClauses": [
         {
           "text": "Ascended Celestial Dedication",
-          "predicate": ["feat:ascended-celestial-dedication"]
+          "predicate": {
+            "nodes": ["feat:ascended-celestial-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Channel Divine Spark",
-          "predicate": ["feat:channel-divine-spark"]
+          "predicate": {
+            "nodes": ["feat:channel-divine-spark"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -22053,7 +22410,10 @@
         "flag": "ikon",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:exemplar-ikon"]
+          "filter": {
+            "nodes": ["item:tag:exemplar-ikon"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an ikon."
       },
@@ -23191,12 +23551,15 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": [
-          "option:slay",
-          {
-            "gte": ["target:condition:doomed", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:slay",
+            {
+              "gte": ["target:condition:doomed", 2]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -24214,13 +24577,16 @@
         "flag": "spiritual-awakening",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:animist",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:animist",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -24374,23 +24740,38 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["option:spellshape:spiritual-secret"]
+        "predicate": {
+          "nodes": ["option:spellshape:spiritual-secret"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sanctified",
-        "predicate": ["option:spellshape:spiritual-secret"]
+        "predicate": {
+          "nodes": ["option:spellshape:spiritual-secret"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "spirit",
-        "predicate": ["option:spellshape:spiritual-secret"]
+        "predicate": {
+          "nodes": ["option:spellshape:spiritual-secret"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -24857,7 +25238,10 @@
       "prerequisiteClauses": [
         {
           "text": "Handler's Calling",
-          "predicate": ["feat:handlers-calling"]
+          "predicate": {
+            "nodes": ["feat:handlers-calling"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have an animal companion or pet"
@@ -25393,11 +25777,14 @@
         "slug": "blood-rage-spell",
         "mode": "add",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:condition:drained", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:condition:drained", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -25424,7 +25811,10 @@
       "prerequisiteClauses": [
         {
           "text": "Rising Blood Magic",
-          "predicate": ["feat:rising-blood-magic"]
+          "predicate": {
+            "nodes": ["feat:rising-blood-magic"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Arcana or Religion, depending on your chosen tradition"
@@ -25648,15 +26038,21 @@
       "prerequisiteClauses": [
         {
           "text": "Eternal Legend Dedication",
-          "predicate": ["feat:eternal-legend-dedication"]
+          "predicate": {
+            "nodes": ["feat:eternal-legend-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -27131,11 +27527,17 @@
       "prerequisiteClauses": [
         {
           "text": "Eternal Legend Dedication",
-          "predicate": ["feat:eternal-legend-dedication"]
+          "predicate": {
+            "nodes": ["feat:eternal-legend-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Immovable Object",
-          "predicate": ["feat:immovable-object"]
+          "predicate": {
+            "nodes": ["feat:immovable-object"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -27251,7 +27653,10 @@
       "prerequisiteClauses": [
         {
           "text": "Vindicator Dedication",
-          "predicate": ["feat:vindicator-dedication"]
+          "predicate": {
+            "nodes": ["feat:vindicator-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "warden spells"
@@ -27642,20 +28047,30 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": ["item:group:polearm", "item:group:spear"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:group:polearm",
+            "item:group:spear",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry",
-        "predicate": [
-          {
-            "nor": ["armor:category:heavy", "self:shield:equipped"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:category:heavy",
+            "self:shield:equipped",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -27787,7 +28202,10 @@
         "key": "RollOption",
         "domain": "strike-attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["option:we-are-one"]
+        "predicate": {
+          "nodes": ["option:we-are-one"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -28772,17 +29190,26 @@
       {
         "key": "GrantItem",
         "item": "53cf375b-c3fa-5d92-afde-135a3c001674",
-        "predicate": ["option:ideaform"]
+        "predicate": {
+          "nodes": ["option:ideaform"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["unconscious"],
-        "predicate": ["option:ideaform"]
+        "predicate": {
+          "nodes": ["option:ideaform"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["incorporeal"],
-        "predicate": ["option:ideaform"]
+        "predicate": {
+          "nodes": ["option:ideaform"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

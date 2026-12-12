@@ -332,7 +332,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:demoralize", "option:designated-offender"]
+        "predicate": {
+          "nodes": ["action:demoralize", "option:designated-offender"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -649,11 +652,18 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:perform:act", "action:perform:comedy", "action:perform:oratory", "action:perform:singing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:perform:act",
+            "action:perform:comedy",
+            "action:perform:oratory",
+            "action:perform:singing",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -1015,7 +1025,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:earn-income"]
+        "predicate": {
+          "nodes": ["action:earn-income"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1198,7 +1211,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:trait:haunt"]
+        "predicate": {
+          "nodes": ["target:trait:haunt"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1772,7 +1788,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:grapple", "option:injigos-loving-embrace"]
+        "predicate": {
+          "nodes": ["action:grapple", "option:injigos-loving-embrace"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2211,11 +2230,16 @@
         "type": "item",
         "value": 1,
         "slug": "kinburis-sandals-of-bounding",
-        "predicate": [
-          {
-            "or": ["action:long-jump", "action:high-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:long-jump",
+            "action:high-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2223,7 +2247,10 @@
         "slug": "kinburis-sandals-of-bounding",
         "mode": "add",
         "value": 1,
-        "predicate": ["option:light-footed-bound"]
+        "predicate": {
+          "nodes": ["option:light-footed-bound"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2566,7 +2593,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2642,14 +2672,20 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed", "item:melee"],
+        "strikes": {
+          "nodes": ["item:category:unarmed", "item:melee"],
+          "roots": [0, 1]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed", "item:melee"],
+        "strikes": {
+          "nodes": ["item:category:unarmed", "item:melee"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -3231,7 +3267,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:mental", "option:resolute-mind-wrap-shield-thoughts"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "option:resolute-mind-wrap-shield-thoughts"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3258,7 +3297,10 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": ["item:trait:mental", "option:resolute-mind-wrap-shield-thoughts"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "option:resolute-mind-wrap-shield-thoughts"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3467,7 +3509,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["terrain:forest"]
+        "predicate": {
+          "nodes": ["terrain:forest"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3482,12 +3527,19 @@
         "selectors": ["fortitude-dc"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          "option:root-boots-grip-ground",
-          {
-            "or": ["action:pull", "action:reposition", "action:shove", "option:forced-movement"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:root-boots-grip-ground",
+            "action:pull",
+            "action:reposition",
+            "action:shove",
+            "option:forced-movement",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       }
     ],
     "externalIds": {
@@ -3703,7 +3755,10 @@
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
         "value": 2,
-        "predicate": ["self:trait:unholy"]
+        "predicate": {
+          "nodes": ["self:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3943,14 +3998,20 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:spider-lily-tattoo"]
+        "predicate": {
+          "nodes": ["option:spider-lily-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": -1,
-        "predicate": ["option:spider-lily-tattoo", "action:make-an-impression"]
+        "predicate": {
+          "nodes": ["option:spider-lily-tattoo", "action:make-an-impression"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

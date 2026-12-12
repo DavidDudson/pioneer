@@ -178,8 +178,12 @@ describe('featSlots', () => {
     const { facts, rollOptions } = skillReads(strong.build().document, content).grantsAt(LEVEL_ONE);
 
     expect(rollOptions).toContain(RollOption.parse('attribute:str:mod:2'));
-    expect(evaluatePredicate(Predicate.parse([{ gte: ['attribute:str:mod', 2] }]), facts)).toBe(Truth.True);
-    expect(evaluatePredicate(Predicate.parse([{ gte: ['attribute:str:mod', 3] }]), facts)).toBe(Truth.False);
+    expect(evaluatePredicate(Predicate.parse({ nodes: [{ gte: ['attribute:str:mod', 2] }], roots: [0] }), facts)).toBe(
+      Truth.True,
+    );
+    expect(evaluatePredicate(Predicate.parse({ nodes: [{ gte: ['attribute:str:mod', 3] }], roots: [0] }), facts)).toBe(
+      Truth.False,
+    );
   });
 });
 

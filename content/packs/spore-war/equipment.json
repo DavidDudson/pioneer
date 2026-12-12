@@ -239,7 +239,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -680,7 +683,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -718,21 +724,30 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 4,
-        "predicate": ["anima-robe-heroic-skill:deception"]
+        "predicate": {
+          "nodes": ["anima-robe-heroic-skill:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:occultism"],
         "type": "item",
         "value": 4,
-        "predicate": ["anima-robe-heroic-skill:occultism"]
+        "predicate": {
+          "nodes": ["anima-robe-heroic-skill:occultism"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 4,
-        "predicate": ["anima-robe-heroic-skill:performance"]
+        "predicate": {
+          "nodes": ["anima-robe-heroic-skill:performance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -944,11 +959,17 @@
         "selectors": ["skill:athletics", "skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim", "action:balance"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            "action:balance",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -1117,11 +1138,16 @@
         "selectors": ["skill:diplomacy", "perception-dc"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:lie"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1856,21 +1882,30 @@
         "selectors": ["skill:arcana"],
         "type": "item",
         "value": 4,
-        "predicate": ["guiding-star-orb-heroic-skill:arcana"]
+        "predicate": {
+          "nodes": ["guiding-star-orb-heroic-skill:arcana"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["architecture-lore"],
         "type": "item",
         "value": 4,
-        "predicate": ["guiding-star-orb-heroic-skill:architecture-lore"]
+        "predicate": {
+          "nodes": ["guiding-star-orb-heroic-skill:architecture-lore"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:society"],
         "type": "item",
         "value": 4,
-        "predicate": ["guiding-star-orb-heroic-skill:society"]
+        "predicate": {
+          "nodes": ["guiding-star-orb-heroic-skill:society"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2122,7 +2157,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:perform:story-telling"]
+        "predicate": {
+          "nodes": ["action:perform:story-telling"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2445,19 +2483,28 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["pharasmin-visor:pierce-the-night"]
+        "predicate": {
+          "nodes": ["pharasmin-visor:pierce-the-night"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "1853ffc0-c400-5107-bcde-24728797d4e1",
-        "predicate": ["pharasmin-visor:reveal-the-unseen"]
+        "predicate": {
+          "nodes": ["pharasmin-visor:reveal-the-unseen"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["pharasmin-visor:see-through-death", "item:trait:death"]
+        "predicate": {
+          "nodes": ["pharasmin-visor:see-through-death", "item:trait:death"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2690,7 +2737,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:conceal-an-object"]
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3770,7 +3820,10 @@
         "selectors": ["skill:religion", "lore-skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": ["target:trait:demon"]
+        "predicate": {
+          "nodes": ["target:trait:demon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -107,14 +107,20 @@
         "selectors": ["ac"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:furious-headbutt"]
+        "predicate": {
+          "nodes": ["option:furious-headbutt"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["damage"],
         "type": "untyped",
         "value": "@level",
-        "predicate": ["option:furious-headbutt"]
+        "predicate": {
+          "nodes": ["option:furious-headbutt"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -730,7 +736,10 @@
         "selectors": ["land-speed"],
         "type": "circumstance",
         "value": 10,
-        "predicate": ["option:gallop"]
+        "predicate": {
+          "nodes": ["option:gallop"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -816,7 +825,10 @@
         "selectors": ["skill:athletics"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["action:grapple", "option:clutching-armor"]
+        "predicate": {
+          "nodes": ["action:grapple", "option:clutching-armor"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2312,7 +2324,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:lacquered"],
+        "predicate": {
+          "nodes": ["option:lacquered"],
+          "roots": [0]
+        },
         "display": {
           "label": "Against Effects that Age or Erode the Target"
         }

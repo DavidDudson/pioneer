@@ -31,23 +31,34 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:lie", "action:sense-motive"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lie",
+            "action:sense-motive",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:coerce"]
+        "predicate": {
+          "nodes": ["action:coerce"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["feat:signifers-sight"]
+        "predicate": {
+          "nodes": ["feat:signifers-sight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -21,6 +21,7 @@ import {
   Selector,
   Size,
 } from '@pioneer/rules/sdk';
+import { encodedRule } from '@pioneer/rules/sdk/testing';
 
 import { howlOfTheWildPack, playerCorePack } from '../json-packs';
 import { core } from './core-rules';
@@ -89,7 +90,7 @@ export function formRulesOf(slug: string, rank: number): ReadonlyArray<RuleInPla
     element.key === RuleElementKey.BattleForm
       ? [
           RuleInPlay.parse({
-            element,
+            element: encodedRule(element),
             origin: { hops: [], entry: entry.id, sources: entry.sources },
             rule,
             itemLevel: Level.parse(rank),
@@ -148,7 +149,7 @@ export function effectRulesOf(slug: string, rank: number, pack = PLAYER_CORE_EFF
 
   return entry.rules.map((element, rule) =>
     RuleInPlay.parse({
-      element,
+      element: encodedRule(element),
       origin: { hops: [], entry: entry.id, sources: entry.sources },
       rule,
       itemLevel: Level.parse(rank),

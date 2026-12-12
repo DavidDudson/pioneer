@@ -44,7 +44,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:domain-spirit"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:domain-spirit"],
+        "roots": [0]
+      },
       "archetype": "a551e35f-bca4-5ba6-a479-bdd1e0b56aaf"
     }
   },
@@ -95,7 +98,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:empowered-onslaught"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:empowered-onslaught"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "aura-enhancement"
@@ -117,7 +123,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -183,7 +192,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "free",
         "trigger": [
@@ -249,7 +261,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-involutionist-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-involutionist-dedication"],
+        "roots": [0]
+      },
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
   },
@@ -398,7 +413,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["self:trait:holy"]
+      "prerequisitePredicate": {
+        "nodes": ["self:trait:holy"],
+        "roots": [0]
+      }
     },
     "supersedes": ["6e33f87d-a539-5205-b8a5-301fd4b1efc3"]
   },
@@ -519,7 +537,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -777,7 +798,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:fear-of-god"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:fear-of-god"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two"
       },
@@ -882,7 +906,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "action": {
         "frequency": {
           "max": 1,
@@ -937,7 +964,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -1037,7 +1067,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "action": {
         "frequency": {
           "max": 1,
@@ -1194,7 +1227,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two",
         "frequency": {
@@ -1267,7 +1303,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -1356,7 +1395,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -1475,7 +1517,10 @@
       "prerequisiteClauses": [
         {
           "text": "Mortal Herald Dedication",
-          "predicate": ["feat:mortal-herald-dedication"]
+          "predicate": {
+            "nodes": ["feat:mortal-herald-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "fly Speed of at least 20 feet"
@@ -1543,7 +1588,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "selfEffect": "e7220608-fb77-5a0c-b3be-b545e86916ff"
@@ -1611,7 +1659,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -1678,7 +1729,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "archetype": "a551e35f-bca4-5ba6-a479-bdd1e0b56aaf"
     }
   },
@@ -1757,7 +1811,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two",
         "frequency": {
@@ -1920,7 +1977,10 @@
       {
         "key": "GrantItem",
         "item": "f71d7de3-e812-5b9b-a5b8-873248b692de",
-        "predicate": ["self:has-familiar"]
+        "predicate": {
+          "nodes": ["self:has-familiar"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1939,7 +1999,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "archetype": "a551e35f-bca4-5ba6-a479-bdd1e0b56aaf"
     }
   },
@@ -2028,7 +2091,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:tandem-onslaught"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:tandem-onslaught"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -2202,7 +2268,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -2268,7 +2337,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "maxTakable": 2,
       "archetype": "34a343c2-e4bd-5c74-a948-6b60dd9a7f38"
     }
@@ -2414,7 +2486,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["origin:effect:exalted-reaction-desecrator"]
+        "predicate": {
+          "nodes": ["origin:effect:exalted-reaction-desecrator"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2481,7 +2556,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -2530,7 +2608,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:domain-initiate"]
+      "prerequisitePredicate": {
+        "nodes": ["feat:domain-initiate"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -2584,24 +2665,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:basic-rivethun-spellcasting",
-        {
-          "gte": ["skill:religion:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:basic-rivethun-spellcasting",
+          {
+            "gte": ["skill:religion:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Basic Rivethun Spellcasting",
-          "predicate": ["feat:basic-rivethun-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-rivethun-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
@@ -2642,7 +2732,10 @@
         "type": "status",
         "value": 4,
         "slug": "eyes-of-god-sense-motive",
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2650,7 +2743,10 @@
         "type": "status",
         "value": 4,
         "slug": "eyes-of-god-lie",
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2669,7 +2765,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -2749,24 +2848,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:mortal-herald-dedication",
-        {
-          "gte": ["skill:intimidation:rank", 2]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mortal-herald-dedication",
+          {
+            "gte": ["skill:intimidation:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Mortal Herald Dedication",
-          "predicate": ["feat:mortal-herald-dedication"]
+          "predicate": {
+            "nodes": ["feat:mortal-herald-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -2846,7 +2954,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["self:trait:unholy"]
+      "prerequisitePredicate": {
+        "nodes": ["self:trait:unholy"],
+        "roots": [0]
+      }
     },
     "supersedes": ["89c4cd49-6f2c-50d8-8752-9ca53ccf297c"]
   },
@@ -2910,7 +3021,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "free",
         "trigger": [
@@ -3013,7 +3127,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -3086,7 +3203,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "free",
         "trigger": [
@@ -3286,7 +3406,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:heralds-weapon"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:heralds-weapon"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -3396,7 +3519,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:flash-of-omnipresence"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:flash-of-omnipresence"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -3553,7 +3679,10 @@
       "prerequisiteClauses": [
         {
           "text": "Mortal Herald Dedication",
-          "predicate": ["feat:mortal-herald-dedication"]
+          "predicate": {
+            "nodes": ["feat:mortal-herald-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "fly Speed of at least 20 feet"
@@ -3610,7 +3739,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:harbingers-armament"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:harbingers-armament"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -3682,7 +3814,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:esoteric-spellcasting"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:esoteric-spellcasting"],
+        "roots": [0]
+      },
       "maxTakable": 2,
       "archetype": "34a343c2-e4bd-5c74-a948-6b60dd9a7f38"
     }
@@ -3775,24 +3910,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:mortal-herald-dedication",
-        {
-          "gte": ["skill:diplomacy:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mortal-herald-dedication",
+          {
+            "gte": ["skill:diplomacy:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Mortal Herald Dedication",
-          "predicate": ["feat:mortal-herald-dedication"]
+          "predicate": {
+            "nodes": ["feat:mortal-herald-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Diplomacy",
-          "predicate": [
-            {
-              "gte": ["skill:diplomacy:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:diplomacy:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -3868,7 +4012,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -3923,7 +4070,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -3981,7 +4131,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:shield-the-faithful"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:shield-the-faithful"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -4063,7 +4216,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -4228,7 +4384,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:heralds-weapon"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:heralds-weapon"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two"
       },
@@ -4297,7 +4456,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -4363,24 +4525,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:mortal-herald-dedication",
-        {
-          "gte": ["skill:stealth:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:mortal-herald-dedication",
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Mortal Herald Dedication",
-          "predicate": ["feat:mortal-herald-dedication"]
+          "predicate": {
+            "nodes": ["feat:mortal-herald-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
@@ -4465,7 +4636,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -4554,7 +4728,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -4652,7 +4829,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -4827,7 +5007,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -4923,7 +5106,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -5007,7 +5193,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -5136,24 +5325,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:razmiran-priest-dedication",
-        {
-          "gte": ["skill:crafting:rank", 4]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:razmiran-priest-dedication",
+          {
+            "gte": ["skill:crafting:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Razmiran Priest Dedication",
-          "predicate": ["feat:razmiran-priest-dedication"]
+          "predicate": {
+            "nodes": ["feat:razmiran-priest-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
@@ -5212,7 +5410,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -5280,7 +5481,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -5411,24 +5615,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:razmiran-priest-dedication",
-        {
-          "gte": ["skill:crafting:rank", 2]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:razmiran-priest-dedication",
+          {
+            "gte": ["skill:crafting:rank", 2]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Razmiran Priest Dedication",
-          "predicate": ["feat:razmiran-priest-dedication"]
+          "predicate": {
+            "nodes": ["feat:razmiran-priest-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
@@ -5553,24 +5766,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:razmiran-priest-dedication",
-        {
-          "gte": ["skill:crafting:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:razmiran-priest-dedication",
+          {
+            "gte": ["skill:crafting:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Razmiran Priest Dedication",
-          "predicate": ["feat:razmiran-priest-dedication"]
+          "predicate": {
+            "nodes": ["feat:razmiran-priest-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
@@ -5627,24 +5849,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:expert-rivethun-spellcasting",
-        {
-          "gte": ["skill:religion:rank", 4]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:expert-rivethun-spellcasting",
+          {
+            "gte": ["skill:religion:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Expert Rivethun Spellcasting",
-          "predicate": ["feat:expert-rivethun-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-rivethun-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
@@ -5695,7 +5926,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -5751,7 +5985,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -5822,12 +6059,18 @@
       {
         "key": "ActorTraits",
         "add": ["holy"],
-        "predicate": ["sanctification:holy"]
+        "predicate": {
+          "nodes": ["sanctification:holy"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["unholy"],
-        "predicate": ["sanctification:unholy"]
+        "predicate": {
+          "nodes": ["sanctification:unholy"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -5845,21 +6088,24 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": [
-          {
-            "not": "deity:primary:font:harm"
-          },
-          {
-            "and": [
-              {
-                "gte": ["self:level", 12]
-              },
-              {
-                "lt": ["self:level", 13]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "not": 0
+            },
+            {
+              "gte": ["self:level", 12]
+            },
+            {
+              "lt": ["self:level", 13]
+            },
+            {
+              "and": [2, 3]
+            }
+          ],
+          "roots": [1, 4]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5870,21 +6116,24 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": [
-          {
-            "not": "deity:primary:font:harm"
-          },
-          {
-            "and": [
-              {
-                "gte": ["self:level", 13]
-              },
-              {
-                "lt": ["self:level", 15]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "not": 0
+            },
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "lt": ["self:level", 15]
+            },
+            {
+              "and": [2, 3]
+            }
+          ],
+          "roots": [1, 4]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5895,21 +6144,24 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": [
-          {
-            "not": "deity:primary:font:harm"
-          },
-          {
-            "and": [
-              {
-                "gte": ["self:level", 15]
-              },
-              {
-                "lt": ["self:level", 17]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "not": 0
+            },
+            {
+              "gte": ["self:level", 15]
+            },
+            {
+              "lt": ["self:level", 17]
+            },
+            {
+              "and": [2, 3]
+            }
+          ],
+          "roots": [1, 4]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5920,21 +6172,24 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": [
-          {
-            "not": "deity:primary:font:harm"
-          },
-          {
-            "and": [
-              {
-                "gte": ["self:level", 17]
-              },
-              {
-                "lt": ["self:level", 19]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "not": 0
+            },
+            {
+              "gte": ["self:level", 17]
+            },
+            {
+              "lt": ["self:level", 19]
+            },
+            {
+              "and": [2, 3]
+            }
+          ],
+          "roots": [1, 4]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5945,14 +6200,18 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": [
-          {
-            "not": "deity:primary:font:harm"
-          },
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "not": 0
+            },
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5963,19 +6222,21 @@
             "spell": "1330902b-a95f-54ea-9a07-3764617bd887"
           }
         ],
-        "predicate": [
-          "deity:primary:font:harm",
-          {
-            "and": [
-              {
-                "gte": ["self:level", 12]
-              },
-              {
-                "lt": ["self:level", 13]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "gte": ["self:level", 12]
+            },
+            {
+              "lt": ["self:level", 13]
+            },
+            {
+              "and": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "InnateSpells",
@@ -5986,19 +6247,21 @@
             "spell": "1330902b-a95f-54ea-9a07-3764617bd887"
           }
         ],
-        "predicate": [
-          "deity:primary:font:harm",
-          {
-            "and": [
-              {
-                "gte": ["self:level", 13]
-              },
-              {
-                "lt": ["self:level", 15]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "lt": ["self:level", 15]
+            },
+            {
+              "and": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "InnateSpells",
@@ -6009,19 +6272,21 @@
             "spell": "1330902b-a95f-54ea-9a07-3764617bd887"
           }
         ],
-        "predicate": [
-          "deity:primary:font:harm",
-          {
-            "and": [
-              {
-                "gte": ["self:level", 15]
-              },
-              {
-                "lt": ["self:level", 17]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "gte": ["self:level", 15]
+            },
+            {
+              "lt": ["self:level", 17]
+            },
+            {
+              "and": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "InnateSpells",
@@ -6032,19 +6297,21 @@
             "spell": "1330902b-a95f-54ea-9a07-3764617bd887"
           }
         ],
-        "predicate": [
-          "deity:primary:font:harm",
-          {
-            "and": [
-              {
-                "gte": ["self:level", 17]
-              },
-              {
-                "lt": ["self:level", 19]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "gte": ["self:level", 17]
+            },
+            {
+              "lt": ["self:level", 19]
+            },
+            {
+              "and": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "InnateSpells",
@@ -6055,12 +6322,15 @@
             "spell": "1330902b-a95f-54ea-9a07-3764617bd887"
           }
         ],
-        "predicate": [
-          "deity:primary:font:harm",
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "deity:primary:font:harm",
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6153,19 +6423,31 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:lay-on-hands"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:lay-on-hands"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "vitality",
-        "predicate": ["option:oath-of-the-avenger"]
+        "predicate": {
+          "nodes": ["option:oath-of-the-avenger"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:lay-on-hands"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:lay-on-hands"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "spirit",
-        "predicate": ["option:oath-of-the-avenger"]
+        "predicate": {
+          "nodes": ["option:oath-of-the-avenger"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -6173,7 +6455,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["item:slug:lay-on-hands", "option:oath-of-the-avenger"]
+        "predicate": {
+          "nodes": ["item:slug:lay-on-hands", "option:oath-of-the-avenger"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6245,11 +6530,15 @@
           {
             "value": "celestial",
             "label": "Celestial",
-            "predicate": [
-              {
-                "not": "self:trait:holy"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:trait:holy",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "dragon",
@@ -6258,11 +6547,15 @@
           {
             "value": "fiend",
             "label": "Fiend",
-            "predicate": [
-              {
-                "not": "self:trait:unholy"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:trait:unholy",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "undead",
@@ -6322,7 +6615,10 @@
         "slug": "oath-of-the-slayer",
         "mode": "multiply",
         "value": 2,
-        "predicate": ["option:oath-of-the-slayer-double"]
+        "predicate": {
+          "nodes": ["option:oath-of-the-slayer-double"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -6336,11 +6632,15 @@
           {
             "value": "celestial",
             "label": "Celestial",
-            "predicate": [
-              {
-                "not": "self:trait:holy"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:trait:holy",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "dragon",
@@ -6349,11 +6649,15 @@
           {
             "value": "fiend",
             "label": "Fiend",
-            "predicate": [
-              {
-                "not": "self:trait:unholy"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:trait:unholy",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "undead",
@@ -6473,7 +6777,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-invoker-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-invoker-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -6567,7 +6874,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two",
         "frequency": {
@@ -6698,7 +7008,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "archetype": "34a343c2-e4bd-5c74-a948-6b60dd9a7f38"
     }
   },
@@ -6743,7 +7056,10 @@
         "property": "dice-number",
         "mode": "add",
         "value": 2,
-        "predicate": ["option:palatine-strike"]
+        "predicate": {
+          "nodes": ["option:palatine-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6762,7 +7078,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "archetype": "34a343c2-e4bd-5c74-a948-6b60dd9a7f38"
     }
   },
@@ -6823,11 +7142,17 @@
       "prerequisiteClauses": [
         {
           "text": "Faithful Steed",
-          "predicate": ["feat:faithful-steed"]
+          "predicate": {
+            "nodes": ["feat:faithful-steed"],
+            "roots": [0]
+          }
         },
         {
           "text": "unholy",
-          "predicate": ["self:trait:unholy"]
+          "predicate": {
+            "nodes": ["self:trait:unholy"],
+            "roots": [0]
+          }
         }
       ]
     },
@@ -6912,7 +7237,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:razmiran-priest-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:razmiran-priest-dedication"],
+        "roots": [0]
+      },
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
     }
   },
@@ -7010,30 +7338,39 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "gte": ["skill:crafting:rank", 1]
-        },
-        {
-          "gte": ["skill:deception:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:crafting:rank", 1]
+          },
+          {
+            "gte": ["skill:deception:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "trained in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a758c821-86b4-5ed7-8d75-0b9b9e2e1007"
@@ -7255,7 +7592,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-emissary-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-emissary-dedication"],
+        "roots": [0]
+      },
       "archetype": "a551e35f-bca4-5ba6-a479-bdd1e0b56aaf"
     }
   },
@@ -7356,14 +7696,17 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "gte": ["skill:diplomacy:rank", 1]
-        },
-        {
-          "gte": ["skill:religion:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:diplomacy:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "archetype": "a551e35f-bca4-5ba6-a479-bdd1e0b56aaf"
     }
   },
@@ -7465,14 +7808,17 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "gte": ["skill:athletics:rank", 1]
-        },
-        {
-          "gte": ["skill:religion:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "archetype": "81e1aa36-c4c5-5897-af13-6d4cf9faa6a1"
     }
   },
@@ -7563,14 +7909,17 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "gte": ["skill:nature:rank", 1]
-        },
-        {
-          "gte": ["skill:religion:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:nature:rank", 1]
+          },
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
   },
@@ -7630,7 +7979,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["self:trait:unholy"]
+      "prerequisitePredicate": {
+        "nodes": ["self:trait:unholy"],
+        "roots": [0]
+      }
     },
     "supersedes": ["fc6453c8-4ca3-5268-a8f6-82268fb63e01"]
   },
@@ -7690,7 +8042,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["self:trait:holy"]
+      "prerequisitePredicate": {
+        "nodes": ["self:trait:holy"],
+        "roots": [0]
+      }
     },
     "supersedes": ["42f76c5f-e798-57fd-ad09-8ff8ac2db360"]
   },
@@ -7778,7 +8133,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "frequency": {
@@ -7835,7 +8193,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "archetype": "9d647c89-0686-5a25-921c-87078b3bc13a"
     }
   },
@@ -7915,24 +8276,37 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:spirit-companion",
-        {
-          "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:spirit-companion",
+          "feat:incredible-companion-druid",
+          "feat:incredible-companion-ranger",
+          {
+            "or": [1, 2]
+          }
+        ],
+        "roots": [0, 3]
+      },
       "prerequisiteClauses": [
         {
           "text": "Spirit Companion",
-          "predicate": ["feat:spirit-companion"]
+          "predicate": {
+            "nodes": ["feat:spirit-companion"],
+            "roots": [0]
+          }
         },
         {
           "text": "Incredible Companion",
-          "predicate": [
-            {
-              "or": ["feat:incredible-companion-druid", "feat:incredible-companion-ranger"]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              "feat:incredible-companion-druid",
+              "feat:incredible-companion-ranger",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "maxTakable": 3,
@@ -7984,7 +8358,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:rivethun-involutionist-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:rivethun-involutionist-dedication"],
+        "roots": [0]
+      },
       "archetype": "7f98003d-0b5e-513a-9cda-42f8cff955e8"
     }
   },
@@ -8105,7 +8482,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": "@level",
-        "predicate": ["option:stand-for-the-fallen"]
+        "predicate": {
+          "nodes": ["option:stand-for-the-fallen"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8124,7 +8504,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:mortal-herald-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:mortal-herald-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -8187,7 +8570,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -8236,7 +8622,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:battle-harbinger-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:battle-harbinger-dedication"],
+        "roots": [0]
+      },
       "archetype": "36a49fb8-d583-50f0-b249-0c47f5438957"
     }
   },
@@ -8285,7 +8674,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:palatine-detective-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:palatine-detective-dedication"],
+        "roots": [0]
+      },
       "archetype": "34a343c2-e4bd-5c74-a948-6b60dd9a7f38"
     }
   }

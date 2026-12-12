@@ -1,6 +1,6 @@
 import { Attribute, ContentId, ContentKind } from '@pioneer/rules/sdk';
 import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { LanguageContent } from '../language-content';
 
@@ -42,8 +42,18 @@ const SCHOLAR_LEVEL = 5;
 /** Multilingual's elements: two slots, and one more each at master and at legendary in Society. */
 const MULTILINGUAL_RULES = [
   { key: 'Language', slots: 2, access: 'uncommon' },
-  { key: 'Language', slots: 1, access: 'uncommon', predicate: [{ gte: ['skill:society:rank', MASTER] }] },
-  { key: 'Language', slots: 1, access: 'uncommon', predicate: [{ gte: ['skill:society:rank', LEGENDARY] }] },
+  {
+    key: 'Language',
+    slots: 1,
+    access: 'uncommon',
+    predicate: predicateTable([{ gte: ['skill:society:rank', MASTER] }]),
+  },
+  {
+    key: 'Language',
+    slots: 1,
+    access: 'uncommon',
+    predicate: predicateTable([{ gte: ['skill:society:rank', LEGENDARY] }]),
+  },
 ];
 
 /**
@@ -72,7 +82,13 @@ export function languageFixtures(): ContentPack {
     .withBackground(
       'scholar',
       [ALL],
-      [{ key: 'Language', grant: [languageFixtureId('elven')], predicate: [{ gte: ['self:level', SCHOLAR_LEVEL] }] }],
+      [
+        {
+          key: 'Language',
+          grant: [languageFixtureId('elven')],
+          predicate: predicateTable([{ gte: ['self:level', SCHOLAR_LEVEL] }]),
+        },
+      ],
     )
     .withAncestry('orc', {
       flaws: [Attribute.Intelligence],

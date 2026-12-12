@@ -181,7 +181,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

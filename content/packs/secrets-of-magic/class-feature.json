@@ -266,13 +266,19 @@
         "slug": "catharsis-emotion-love",
         "mode": "override",
         "value": 3,
-        "predicate": ["option:benefit-love-focus"]
+        "predicate": {
+          "nodes": ["option:benefit-love-focus"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:benefit-love-focus",
         "toggleable": true,
-        "predicate": ["self:effect:emotional-fervor", "emotional-catharsis:love"],
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "emotional-catharsis:love"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "You cast a spell to benefit your emotional focus"
         }
@@ -283,7 +289,10 @@
         "type": "status",
         "value": 1,
         "slug": "catharsis-emotion-love",
-        "predicate": ["self:effect:emotional-fervor", "emotional-catharsis:love"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "emotional-catharsis:love"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -291,7 +300,10 @@
         "slug": "frightened",
         "mode": "multiply",
         "value": -1,
-        "predicate": ["self:effect:emotional-fervor", "emotional-catharsis:fear"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "emotional-catharsis:fear"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -299,7 +311,10 @@
         "type": "status",
         "value": 1,
         "slug": "catharsis-emotion-joy",
-        "predicate": ["self:effect:emotional-fervor", "emotional-catharsis:joy"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "emotional-catharsis:joy"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -307,7 +322,10 @@
         "type": "status",
         "value": 1,
         "slug": "catharsis-emotion-joy-emotion",
-        "predicate": ["self:effect:emotional-fervor", "item:trait:emotion", "emotional-catharsis:joy"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "item:trait:emotion", "emotional-catharsis:joy"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -889,7 +907,10 @@
         "slug": "frightened",
         "mode": "multiply",
         "value": -1,
-        "predicate": ["self:effect:emotional-fervor"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1158,14 +1179,20 @@
         "selectors": ["skill:performance"],
         "type": "status",
         "value": 1,
-        "predicate": ["self:effect:emotional-fervor"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["spell-dc", "spell-attack"],
         "type": "status",
         "value": 1,
-        "predicate": ["self:effect:emotional-fervor", "item:trait:emotion"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor", "item:trait:emotion"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1308,14 +1335,20 @@
         "type": "status",
         "value": 1,
         "slug": "catharsis-emotion-love",
-        "predicate": ["self:effect:emotional-fervor"]
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "domain": "all",
         "option": "option:benefit-love-focus",
         "toggleable": true,
-        "predicate": ["self:effect:emotional-fervor"],
+        "predicate": {
+          "nodes": ["self:effect:emotional-fervor"],
+          "roots": [0]
+        },
         "display": {
           "label": "You cast a spell to benefit your emotional focus"
         }
@@ -1326,7 +1359,10 @@
         "slug": "catharsis-emotion-love",
         "mode": "override",
         "value": 3,
-        "predicate": ["option:benefit-love-focus"]
+        "predicate": {
+          "nodes": ["option:benefit-love-focus"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2581,20 +2617,29 @@
         "key": "Proficiency",
         "selector": "skill:acrobatics",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:flame-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:flame-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "8ea77f58-34a0-5c42-b844-bc894bd5e778",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:flame-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:flame-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2738,11 +2783,14 @@
         "key": "GrantItem",
         "item": "9afc6433-5bf8-5462-8c06-82f5449ef03c",
         "flag": "flexible-spellcaster-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3062,7 +3110,10 @@
         "type": "status",
         "value": 5,
         "slug": "laughing-shadow-armored-movement",
-        "predicate": ["self:armored", "self:effect:arcane-cascade"]
+        "predicate": {
+          "nodes": ["self:armored", "self:effect:arcane-cascade"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -3070,12 +3121,16 @@
         "type": "status",
         "value": 10,
         "slug": "laughing-shadow-unarmored-movement",
-        "predicate": [
-          "self:effect:arcane-cascade",
-          {
-            "not": "self:armored"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:arcane-cascade",
+            "self:armored",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3083,12 +3138,15 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 3,
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3096,13 +3154,16 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 5,
-        "predicate": [
-          "feature:weapon-specialization",
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:weapon-specialization",
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3110,13 +3171,16 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 7,
-        "predicate": [
-          "feature:greater-weapon-specialization",
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:greater-weapon-specialization",
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -4214,60 +4278,92 @@
         "domain": "all",
         "option": "option:defend-against-magic",
         "toggleable": true,
-        "predicate": ["self:effect:arcane-cascade"],
+        "predicate": {
+          "nodes": ["self:effect:arcane-cascade"],
+          "roots": [0]
+        },
         "display": {
           "label": "Defending against magic"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:magical", "item:type:spell", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          {
-            "not": "feature:weapon-specialization"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "item:type:spell",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1, 2]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:weapon-specialization",
+            {
+              "not": 6
+            }
+          ],
+          "roots": [3, 4, 5, 7]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:magical", "item:type:spell", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          "feature:weapon-specialization",
-          {
-            "not": "feature:greater-weapon-specialization"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "item:type:spell",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1, 2]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:weapon-specialization",
+            "feature:greater-weapon-specialization",
+            {
+              "not": 7
+            }
+          ],
+          "roots": [3, 4, 5, 6, 8]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["option:magical", "option:spell", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          "feature:greater-weapon-specialization"
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "option:spell",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1, 2]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:greater-weapon-specialization"
+          ],
+          "roots": [3, 4, 5, 6]
+        }
       },
       {
         "key": "GrantItem",
@@ -4660,20 +4756,29 @@
         "key": "Proficiency",
         "selector": "skill:crafting",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:stone-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:stone-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "e1d98573-0746-54ea-bd72-5ab8f0ef4165",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:stone-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:stone-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5265,20 +5370,29 @@
         "key": "Proficiency",
         "selector": "skill:medicine",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:wave-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:wave-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "728a3589-96b1-53c3-9922-82968b7d045d",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:wave-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:wave-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5564,7 +5678,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["option:wellspring-magic"]
+        "predicate": {
+          "nodes": ["option:wellspring-magic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -5582,7 +5699,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["option:wellspring-magic"]
+        "predicate": {
+          "nodes": ["option:wellspring-magic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -5600,17 +5720,23 @@
           }
         ],
         "outcome": ["failure", "criticalFailure"],
-        "predicate": ["option:wellspring-magic"]
+        "predicate": {
+          "nodes": ["option:wellspring-magic"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "9a00d534-3021-58ec-a72d-96890cb55a91",
         "flag": "wellspring-mage-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -19,8 +19,12 @@ const HUMANOID_FORM = [
     prompt: 'Select a form.',
     choices: [
       { value: 'small', label: 'Small Humanoid' },
-      { value: 'large', label: 'Large Humanoid', predicate: [{ gte: ['parent:origin:item:level', 5] }] },
-      { value: 'odd', label: 'Odd Humanoid', predicate: [{ gte: ['self:level', 9] }] },
+      {
+        value: 'large',
+        label: 'Large Humanoid',
+        predicate: { nodes: [{ gte: ['parent:origin:item:level', 5] }], roots: [0] },
+      },
+      { value: 'odd', label: 'Odd Humanoid', predicate: { nodes: [{ gte: ['self:level', 9] }], roots: [0] } },
     ],
   }),
 ];

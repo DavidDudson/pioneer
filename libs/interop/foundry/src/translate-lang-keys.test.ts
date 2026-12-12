@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement, tabledRule } from '@pioneer/rules/sdk';
 
 import { UnresolvedTextReason } from './foundry-lang';
 import type { FoundryLang } from './foundry-release';
@@ -44,14 +44,16 @@ describe('translateRules: lang keys', () => {
     const { entries, envelopes } = translate([feat([choiceSet])], { lang });
 
     expect(entries[0]?.envelope.rules).toEqual([
-      RuleElement.parse({
-        ...choiceSet,
-        prompt: 'Select a skill.',
-        choices: [
-          { value: 'arcana', label: 'Arcana' },
-          { value: 'nature', label: 'Nature' },
-        ],
-      }),
+      RuleElement.parse(
+        tabledRule({
+          ...choiceSet,
+          prompt: 'Select a skill.',
+          choices: [
+            { value: 'arcana', label: 'Arcana' },
+            { value: 'nature', label: 'Nature' },
+          ],
+        }),
+      ),
     ]);
     expect(envelopes.unresolvedText).toEqual([]);
   });
@@ -66,13 +68,15 @@ describe('translateRules: lang keys', () => {
     };
 
     expect(translate([feat([toggle])], { lang }).entries[0]?.envelope.rules).toEqual([
-      RuleElement.parse({
-        key: 'RollOption',
-        option: 'self:hunted-prey',
-        toggleable: true,
-        suboptions: [{ value: 'first', label: 'First' }],
-        display: { label: 'Hunted Prey' },
-      }),
+      RuleElement.parse(
+        tabledRule({
+          key: 'RollOption',
+          option: 'self:hunted-prey',
+          toggleable: true,
+          suboptions: [{ value: 'first', label: 'First' }],
+          display: { label: 'Hunted Prey' },
+        }),
+      ),
     ]);
   });
 
@@ -83,8 +87,8 @@ describe('translateRules: lang keys', () => {
     ];
 
     expect(translate([feat(rules)], { lang }).entries[0]?.envelope.rules).toEqual([
-      RuleElement.parse({ ...modifier, display: { label: 'Playing Lute Song' } }),
-      RuleElement.parse({ ...modifier, display: { hidden: true, label: 'Inspired' } }),
+      RuleElement.parse(tabledRule({ ...modifier, display: { label: 'Playing Lute Song' } })),
+      RuleElement.parse(tabledRule({ ...modifier, display: { hidden: true, label: 'Inspired' } })),
     ]);
   });
 
@@ -98,16 +102,18 @@ describe('translateRules: lang keys', () => {
     const { entries, envelopes } = translate([feat(rules)], { lang });
 
     expect(entries[0]?.envelope.rules).toEqual([
-      RuleElement.parse({
-        key: 'ChoiceSet',
-        flag: 'skill',
-        choices: [
-          { value: 'arcana', label: 'Arcana' },
-          { value: 'nature', label: 'Nature' },
-        ],
-      }),
-      RuleElement.parse(modifier),
-      RuleElement.parse(modifier),
+      RuleElement.parse(
+        tabledRule({
+          key: 'ChoiceSet',
+          flag: 'skill',
+          choices: [
+            { value: 'arcana', label: 'Arcana' },
+            { value: 'nature', label: 'Nature' },
+          ],
+        }),
+      ),
+      RuleElement.parse(tabledRule(modifier)),
+      RuleElement.parse(tabledRule(modifier)),
     ]);
     expect(envelopes.unresolvedText).toEqual([
       { entry, key: 'PF2E.SpecificRule.Prompt.Nope', reason: UnresolvedTextReason.MissingKey },

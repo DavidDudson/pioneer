@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
 import type { MagicTradition } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants } from './class-build';
 import { characterFocus } from './focus-spells';
@@ -45,14 +45,14 @@ const focusEntry = (tradition: string, predicate: ReadonlyArray<JsonValue>): Jso
   tradition,
   attribute: 'cha',
   preparation: 'focus',
-  predicate,
+  predicate: predicateTable(predicate),
 });
 
 const focusSpells = (spell: string, predicate: ReadonlyArray<JsonValue>): JsonObject => ({
   key: 'FocusSpells',
   entry: 'sorcerer-focus',
   spells: [spellId(spell)],
-  predicate,
+  predicate: predicateTable(predicate),
 });
 
 pack
@@ -77,7 +77,7 @@ pack
         flag: 'draconic-exemplar',
         rollOption: 'feat:sorcerer-dedication:draconic',
         choices: ['arcane', 'primal'].map((value) => ({ value, label: value })),
-        predicate: ['feat:sorcerer-dedication:draconic'],
+        predicate: { nodes: ['feat:sorcerer-dedication:draconic'], roots: [0] },
       },
     ],
   })

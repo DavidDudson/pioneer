@@ -254,7 +254,10 @@
       {
         "key": "GrantItem",
         "item": "7903c634-07b8-5ea7-ae20-eea28d41e580",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1923,65 +1926,86 @@
         "key": "GrantItem",
         "item": "0648a7f5-b55f-5746-aaf9-2bd35ddeb847",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "105a5f56-4c0f-56ee-9f22-b0a5761c97ab",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "0f3de710-40f9-5678-9ebb-38d2d053986d",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "b8b088f4-5281-598b-9b34-6386d48158cb",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "c13e0a32-fa40-59c2-93f6-b76392643e6c",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "22fe14b3-4ff7-5c13-8a1b-28ecd465b76e",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:divine-font"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:divine-font"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "override",
         "value": [
@@ -2000,11 +2024,14 @@
         "key": "GrantItem",
         "item": "bdacee24-4321-5d51-abe4-aba27a68215a",
         "flag": "battle-harbinger-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2269,7 +2296,10 @@
       {
         "key": "GrantItem",
         "item": "7903c634-07b8-5ea7-ae20-eea28d41e580",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2479,22 +2509,28 @@
         "selectors": ["ranged-attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "gte": ["self:condition:cursebound", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:condition:cursebound", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10,
-        "predicate": [
-          {
-            "gte": ["self:condition:cursebound", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:condition:cursebound", 4]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2727,13 +2763,19 @@
         "key": "Proficiency",
         "selector": "defense:light",
         "rank": "expert",
-        "predicate": ["feature:divine-defense"]
+        "predicate": {
+          "nodes": ["feature:divine-defense"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": ["feature:divine-defense"]
+        "predicate": {
+          "nodes": ["feature:divine-defense"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2795,7 +2837,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:deity-favored"]
+        "predicate": {
+          "nodes": ["item:deity-favored"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3113,11 +3158,14 @@
         "key": "GrantItem",
         "item": "67a9fb63-d2e4-5e9d-91b3-f5817723117b",
         "flag": "palatine-detective-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

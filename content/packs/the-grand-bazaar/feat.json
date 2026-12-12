@@ -75,7 +75,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:telekinetic-hand"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -89,13 +92,19 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:agile-hand"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:agile-hand"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:agile-hand-penalty",
         "toggleable": true,
-        "predicate": ["option:spell-trickster:agile-hand"],
+        "predicate": {
+          "nodes": ["option:spell-trickster:agile-hand"],
+          "roots": [0]
+        },
         "display": {
           "label": "Thievery with Agile Hand"
         }
@@ -105,12 +114,17 @@
         "selectors": ["skill:thievery"],
         "type": "untyped",
         "value": -2,
-        "predicate": [
-          "option:agile-hand-penalty",
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:agile-hand-penalty",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Note",
@@ -128,12 +142,17 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": [
-          "option:agile-hand-penalty",
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:agile-hand-penalty",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -231,7 +250,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:animate-rope"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:animate-rope"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -254,7 +276,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:animate-net"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:animate-net"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -338,7 +363,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:shield"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:shield"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -352,7 +380,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:barrier-shield"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:barrier-shield"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -544,13 +575,16 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:fireball",
-          {
-            "gte": ["item:level", 6]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:fireball",
+            {
+              "gte": ["item:level", 6]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -564,7 +598,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:choking-smoke"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:choking-smoke"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -638,7 +675,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mirror-image"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mirror-image"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -652,7 +692,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:confounding-image"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:confounding-image"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -711,19 +754,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mending"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mending"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mending"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mending"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:poppet",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -785,7 +840,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:toxic-cloud"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:toxic-cloud"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -799,7 +857,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:directed-poison"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:directed-poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1048,7 +1109,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:telekinetic-hand"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1062,7 +1126,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:forceful-push"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:forceful-push"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1172,7 +1239,10 @@
         "selectors": ["attack", "skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1320,19 +1390,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-stones"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-stones"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:poppet",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1429,7 +1511,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:telekinetic-hand"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:telekinetic-hand"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1443,7 +1528,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:larcenous-hand"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:larcenous-hand"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1663,7 +1751,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mist"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mist"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1677,7 +1768,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:obscured-terrain"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:obscured-terrain"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1882,19 +1976,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:regenerate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regenerate"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:regenerate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regenerate"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:poppet",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2006,7 +2112,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fireball"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fireball"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2029,7 +2138,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:scattered-fire"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:scattered-fire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2167,7 +2279,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:light"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:light"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2190,7 +2305,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:shining-arms"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:shining-arms"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2252,7 +2370,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:illusion", "option:visual"]
+        "predicate": {
+          "nodes": ["option:illusion", "option:visual"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
@@ -2318,7 +2439,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:vampiric-feast"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vampiric-feast"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2332,7 +2456,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:siphoning-touch"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:siphoning-touch"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2414,13 +2541,16 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:fireball",
-          {
-            "gte": ["item:rank", 4]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:fireball",
+            {
+              "gte": ["item:rank", 4]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2434,7 +2564,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:smoldering-explosion"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:smoldering-explosion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2754,7 +2887,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:vampiric-feast"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vampiric-feast"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2768,7 +2904,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:steal-vitality"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:steal-vitality"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2858,7 +2997,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-instrument"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2880,7 +3022,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:summon-ensemble"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:summon-ensemble"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2963,7 +3108,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:wall-of-fire"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:wall-of-fire"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2986,7 +3134,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:surrounding-flames"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:surrounding-flames"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3143,7 +3294,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:black-tentacles"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:black-tentacles"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3183,7 +3337,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:toppling-tentacles"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:toppling-tentacles"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3265,7 +3422,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:sigil"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:sigil"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3279,7 +3439,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:tracing-sigil"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:tracing-sigil"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3362,7 +3525,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:sleep"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:sleep"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3376,7 +3542,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:uneasy-rest"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:uneasy-rest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3600,7 +3769,10 @@
             ]
           }
         ],
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3647,19 +3819,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:enthrall"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:enthrall"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:enthrall"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:enthrall"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:poppet",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3721,7 +3905,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:light"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:light"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3735,7 +3922,10 @@
             ]
           }
         ],
-        "predicate": ["option:spell-trickster:wild-lights"]
+        "predicate": {
+          "nodes": ["option:spell-trickster:wild-lights"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

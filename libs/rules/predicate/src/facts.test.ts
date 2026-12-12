@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { NamespaceKind, Predicate, RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
+import { NamespaceKind, RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
 import type { JsonValue } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateFrom } from '@pioneer/rules/sdk/testing';
 
 import { evaluatePredicate } from './evaluate';
 import { PredicateFacts } from './facts';
@@ -12,7 +12,7 @@ import { Truth } from './truth';
 const options = (...given: ReadonlyArray<string>): Array<RollOption> => given.map((option) => RollOption.parse(option));
 
 const verdict = (predicate: JsonValue, given: PredicateFacts): Truth =>
-  evaluatePredicate(Predicate.parse(predicate), given);
+  evaluatePredicate(predicateFrom(predicate), given);
 
 const ITEM = RollOptionNamespace.parse('item');
 const byNumber = (left: number, right: number): number => left - right;

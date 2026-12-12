@@ -18,8 +18,8 @@ import {
   NO_SPELLS,
 } from './testing';
 
-const LOW_LEVEL = [{ lte: ['self:level', 5] }];
-const FROM_FIFTH = [{ gte: ['self:level', 5] }];
+const LOW_LEVEL = { nodes: [{ lte: ['self:level', 5] }], roots: [0] };
+const FROM_FIFTH = { nodes: [{ gte: ['self:level', 5] }], roots: [0] };
 
 /**
  * An elf whose rule 0 asks only up to 5th level, whose rule 1 asks at every level but offers Stealth only up to 5th

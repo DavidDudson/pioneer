@@ -86,7 +86,13 @@ describe(checkGrants, () => {
       {
         slug: 'fighter',
         name: 'Fighter',
-        rules: [{ key: 'ChoiceSet', flag: 'feat', choices: { kind: 'feat', filter: ['item:trait:wizard'] } }],
+        rules: [
+          {
+            key: 'ChoiceSet',
+            flag: 'feat',
+            choices: { kind: 'feat', filter: { nodes: ['item:trait:wizard'], roots: [0] } },
+          },
+        ],
       },
       { slug: 'sudden-charge', name: 'Sudden Charge', kind: 'feat', rollOptions: ['trait:fighter'], rules: [] },
     ]);
@@ -158,7 +164,13 @@ describe(checkGrants, () => {
       {
         slug: 'steady',
         name: 'Steady',
-        rules: [{ key: 'GrantItem', item: 'shaken', predicate: [{ gte: ['self:condition:frightened', 2] }] }],
+        rules: [
+          {
+            key: 'GrantItem',
+            item: 'shaken',
+            predicate: { nodes: [{ gte: ['self:condition:frightened', 2] }], roots: [0] },
+          },
+        ],
       },
       { slug: 'shaken', name: 'Shaken', rules: [] },
     ]);
@@ -201,7 +213,7 @@ describe(checkGrants, () => {
       {
         slug: 'fighter',
         name: 'Fighter',
-        rules: [{ key: 'GrantItem', item: 'steady', predicate: ['feature:bravery'] }],
+        rules: [{ key: 'GrantItem', item: 'steady', predicate: { nodes: ['feature:bravery'], roots: [0] } }],
       },
       { slug: 'steady', name: 'Steady', rules: [] },
     ]);
@@ -225,7 +237,13 @@ describe(checkGrants, () => {
       {
         slug: 'resolve',
         name: 'Resolve',
-        rules: [{ key: 'GrantItem', item: 'steady', predicate: ['class:fighter', 'feature:bravery'] }],
+        rules: [
+          {
+            key: 'GrantItem',
+            item: 'steady',
+            predicate: { nodes: ['class:fighter', 'feature:bravery'], roots: [0, 1] },
+          },
+        ],
       },
       { slug: 'steady', name: 'Steady', rules: [] },
     ]);

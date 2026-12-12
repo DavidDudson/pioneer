@@ -5,7 +5,6 @@ import {
   ActionCost,
   ContentId,
   Frequency,
-  Predicate,
   RollOption,
   RuleElement,
   TriggerEvent,
@@ -55,7 +54,7 @@ describe('triggered abilities', () => {
   });
 
   test('a predicate must hold for the roll options of the event', () => {
-    const focus = ability({ event: { event: 'cast-spell', predicate: Predicate.parse(['item:trait:focus']) } });
+    const focus = ability({ event: { event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } } });
     const any = ability({ event: { event: 'cast-spell' } });
 
     expect(triggeredAbilities(TriggerEventType.CastSpell, factsOf('item:trait:focus'), [focus, any])).toStrictEqual([

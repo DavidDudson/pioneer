@@ -602,7 +602,10 @@
         "key": "Note",
         "selectors": ["etched-damage"],
         "title": "Astral",
-        "predicate": ["target:possessing"],
+        "predicate": {
+          "nodes": ["target:possessing"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",
@@ -620,7 +623,10 @@
         "selectors": ["etched-damage"],
         "title": "Astral",
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:possessing"],
+        "predicate": {
+          "nodes": ["target:possessing"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",
@@ -728,7 +734,10 @@
         "key": "Note",
         "selectors": ["etched-damage"],
         "title": "Astral",
-        "predicate": ["target:possessing"],
+        "predicate": {
+          "nodes": ["target:possessing"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",
@@ -746,7 +755,10 @@
         "selectors": ["etched-damage"],
         "title": "Astral",
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:possessing"],
+        "predicate": {
+          "nodes": ["target:possessing"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",
@@ -878,7 +890,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "spirit",
-        "predicate": ["target:trait:fiend"]
+        "predicate": {
+          "nodes": ["target:trait:fiend"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -886,7 +901,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "vitality",
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1018,7 +1036,10 @@
         "dieSize": "d4",
         "damageType": "spirit",
         "ignoreResistance": true,
-        "predicate": ["target:trait:fiend"]
+        "predicate": {
+          "nodes": ["target:trait:fiend"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1027,7 +1048,10 @@
         "dieSize": "d4",
         "damageType": "vitality",
         "ignoreResistance": true,
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1570,7 +1594,10 @@
         "mode": "override",
         "value": 60,
         "etched": true,
-        "predicate": ["option:extend-weapon"]
+        "predicate": {
+          "nodes": ["option:extend-weapon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1684,7 +1711,10 @@
         "mode": "override",
         "value": 120,
         "etched": true,
-        "predicate": ["option:extend-weapon"]
+        "predicate": {
+          "nodes": ["option:extend-weapon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5058,11 +5088,16 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5115,11 +5150,16 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5172,11 +5212,16 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -6060,14 +6105,20 @@
         "dieSize": "d6",
         "damageType": "vitality",
         "category": "persistent",
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
         "selectors": ["etched-damage"],
         "title": "Vitalizing",
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:undead"],
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",
@@ -6169,14 +6220,20 @@
         "dieSize": "d6",
         "damageType": "vitality",
         "category": "persistent",
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
         "selectors": ["etched-damage"],
         "title": "Vitalizing (greater)",
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:undead"],
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        },
         "text": [
           {
             "type": "paragraph",

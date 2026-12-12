@@ -74,7 +74,7 @@ export const EXAMPLE_RULE_ELEMENTS = JSON.stringify(
       selectors: ['ac'],
       type: 'circumstance',
       value: 2,
-      predicate: ['self:effect:raise-a-shield'],
+      predicate: { nodes: ['self:effect:raise-a-shield'], roots: [0] },
       display: { label: 'Raise a Shield' },
     },
     {
@@ -82,7 +82,7 @@ export const EXAMPLE_RULE_ELEMENTS = JSON.stringify(
       selectors: ['ac'],
       type: 'circumstance',
       value: 2,
-      predicate: ['terrain:forest'],
+      predicate: { nodes: ['terrain:forest'], roots: [0] },
       display: { label: 'Undergrowth' },
     },
     {
@@ -90,7 +90,7 @@ export const EXAMPLE_RULE_ELEMENTS = JSON.stringify(
       selectors: ['all'],
       type: 'status',
       value: -1,
-      predicate: ['self:condition:frightened'],
+      predicate: { nodes: ['self:condition:frightened'], roots: [0] },
       display: { label: 'Frightened 1' },
     },
   ],

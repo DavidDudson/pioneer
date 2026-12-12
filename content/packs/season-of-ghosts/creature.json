@@ -326,7 +326,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["option:consumed-body", "option:manifest-body", "action:impersonate"]
+              "predicate": {
+                "nodes": ["option:consumed-body", "option:manifest-body", "action:impersonate"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -668,7 +671,10 @@
               "selectors": ["attack-roll"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:acolytes-defense"]
+              "predicate": {
+                "nodes": ["option:acolytes-defense"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -698,7 +704,10 @@
               "selectors": ["perception", "skill-check"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:shrine-bond"]
+              "predicate": {
+                "nodes": ["option:shrine-bond"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1025,16 +1034,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         }
@@ -1146,16 +1157,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -2805,14 +2818,20 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "fire",
-              "predicate": ["option:purifying-flames"]
+              "predicate": {
+                "nodes": ["option:purifying-flames"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["torch-attack"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:purifying-flames"]
+              "predicate": {
+                "nodes": ["option:purifying-flames"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4896,7 +4915,10 @@
               "selectors": ["skill-check"],
               "type": "item",
               "value": 2,
-              "predicate": ["option:manifest-tool"]
+              "predicate": {
+                "nodes": ["option:manifest-tool"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6802,7 +6824,10 @@
             {
               "key": "FastHealing",
               "value": 10,
-              "predicate": ["option:warped-fulu"]
+              "predicate": {
+                "nodes": ["option:warped-fulu"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7494,7 +7519,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:fear"]
+              "predicate": {
+                "nodes": ["option:fear"],
+                "roots": [0]
+              }
             },
             {
               "key": "AdjustDegreeOfSuccess",
@@ -7502,7 +7530,10 @@
               "adjustment": {
                 "success": "one-degree-better"
               },
-              "predicate": ["option:fear"]
+              "predicate": {
+                "nodes": ["option:fear"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8113,7 +8144,10 @@
             {
               "key": "Aura",
               "radius": 10,
-              "predicate": ["option:manifest-false-memories"]
+              "predicate": {
+                "nodes": ["option:manifest-false-memories"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8630,7 +8664,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9059,7 +9096,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["bundle:manifest"]
+              "predicate": {
+                "nodes": ["bundle:manifest"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10374,11 +10414,16 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": [
-                {
-                  "or": ["target:trait:incorporeal", "option:ghost-killer"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "target:trait:incorporeal",
+                  "option:ghost-killer",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "AdjustStrike",
@@ -10508,7 +10553,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:visual"]
+              "predicate": {
+                "nodes": ["option:visual"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10532,7 +10580,10 @@
               "selectors": ["perception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wood-grain-speaker"]
+              "predicate": {
+                "nodes": ["option:wood-grain-speaker"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10556,7 +10607,10 @@
               "selectors": ["willowshore-lore"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:you-know-they-say"]
+              "predicate": {
+                "nodes": ["option:you-know-they-say"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11508,7 +11562,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -11764,7 +11821,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["option:drink-oil"]
+              "predicate": {
+                "nodes": ["option:drink-oil"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12617,7 +12677,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12647,7 +12710,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:impersonate-shape", "action:impersonate"]
+              "predicate": {
+                "nodes": ["option:impersonate-shape", "action:impersonate"],
+                "roots": [0, 1]
+              }
             }
           ]
         }
@@ -12932,7 +12998,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13293,7 +13362,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13654,7 +13726,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14060,7 +14135,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14421,7 +14499,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14782,7 +14863,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15108,7 +15192,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15138,7 +15225,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:impersonate-shape", "action:impersonate"]
+              "predicate": {
+                "nodes": ["option:impersonate-shape", "action:impersonate"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -15594,7 +15684,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15624,7 +15717,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:impersonate-shape", "action:impersonate"]
+              "predicate": {
+                "nodes": ["option:impersonate-shape", "action:impersonate"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -15709,7 +15805,10 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -15905,7 +16004,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:vitality"]
+              "predicate": {
+                "nodes": ["option:vitality"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16242,7 +16344,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:vitality"]
+              "predicate": {
+                "nodes": ["option:vitality"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16704,7 +16809,10 @@
               "selectors": ["tusk-attack"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:boar-charge"]
+              "predicate": {
+                "nodes": ["option:boar-charge"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -17556,7 +17664,10 @@
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "dieSize": "d4",
-              "predicate": ["option:pack-attack"]
+              "predicate": {
+                "nodes": ["option:pack-attack"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -18308,7 +18419,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:darting-legs"]
+              "predicate": {
+                "nodes": ["option:darting-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18604,7 +18718,10 @@
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["option:spider-legs"]
+              "predicate": {
+                "nodes": ["option:spider-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19120,7 +19237,10 @@
               "key": "Aura",
               "radius": 10,
               "traits": ["darkness", "primal"],
-              "predicate": ["option:gleam-theft"]
+              "predicate": {
+                "nodes": ["option:gleam-theft"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19558,7 +19678,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19722,7 +19845,10 @@
               "selector": "reach",
               "mode": "add",
               "value": 10,
-              "predicate": ["item:slug:naginata", "option:change-shape"]
+              "predicate": {
+                "nodes": ["item:slug:naginata", "option:change-shape"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "RollOption",
@@ -19732,7 +19858,10 @@
             {
               "key": "CreatureSize",
               "value": "medium",
-              "predicate": ["option:change-shape"]
+              "predicate": {
+                "nodes": ["option:change-shape"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -22241,7 +22370,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": 4,
-              "predicate": ["self:manifest-armor"]
+              "predicate": {
+                "nodes": ["self:manifest-armor"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -23144,39 +23276,55 @@
             {
               "key": "Immunity",
               "type": ["healing", "nonlethal-attacks"],
-              "predicate": ["option:inhabit-vessel"]
+              "predicate": {
+                "nodes": ["option:inhabit-vessel"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 6,
               "exceptions": ["bludgeoning"],
-              "predicate": ["option:inhabit-vessel"]
+              "predicate": {
+                "nodes": ["option:inhabit-vessel"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 25,
-              "predicate": ["option:inhabit-vessel"]
+              "predicate": {
+                "nodes": ["option:inhabit-vessel"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 25,
-              "predicate": ["option:inhabit-vessel"]
+              "predicate": {
+                "nodes": ["option:inhabit-vessel"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 40,
-              "predicate": [
-                {
-                  "not": "option:inhabit-vessel"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:inhabit-vessel",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -23207,11 +23355,15 @@
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": [
-                {
-                  "not": "option:inhabit-vessel"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:inhabit-vessel",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -26034,7 +26186,10 @@
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": ["self:condition:deafened"]
+              "predicate": {
+                "nodes": ["self:condition:deafened"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26064,7 +26219,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:impersonate-shape", "action:impersonate"]
+              "predicate": {
+                "nodes": ["option:impersonate-shape", "action:impersonate"],
+                "roots": [0, 1]
+              }
             }
           ]
         },

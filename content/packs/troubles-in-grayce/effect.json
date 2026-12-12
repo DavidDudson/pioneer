@@ -98,17 +98,25 @@
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
-        "predicate": [
-          {
-            "or": ["phantom-hands:critical-failure", "phantom-hands:failure"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "phantom-hands:critical-failure",
+            "phantom-hands:failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollTwice",
         "selectors": ["skill-check", "unarmed-attack-roll"],
         "keep": "lower",
-        "predicate": ["phantom-hands:critical-failure", "action:escape"]
+        "predicate": {
+          "nodes": ["phantom-hands:critical-failure", "action:escape"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

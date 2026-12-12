@@ -166,21 +166,29 @@
               "key": "Weakness",
               "type": ["slashing"],
               "value": 5,
-              "predicate": [
-                {
-                  "not": "self:effect:smeltable"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:smeltable",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "Resistance",
               "type": ["electricity"],
               "value": 5,
-              "predicate": [
-                {
-                  "not": "self:effect:smeltable"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:smeltable",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -2692,7 +2700,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3869,7 +3880,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:fear"]
+              "predicate": {
+                "nodes": ["item:trait:fear"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4266,7 +4280,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },

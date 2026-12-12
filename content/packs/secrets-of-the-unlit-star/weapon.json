@@ -90,7 +90,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": ["option:grow-icicles"]
+        "predicate": {
+          "nodes": ["option:grow-icicles"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -164,17 +167,19 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "critical": true,
-        "predicate": [
-          {
-            "or": [
-              "option:hunters-bow-extra-dice",
-              "self:condition:hidden",
-              "self:condition:undetected",
-              "self:condition:unnoticed",
-              "target:condition:blinded"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunters-bow-extra-dice",
+            "self:condition:hidden",
+            "self:condition:undetected",
+            "self:condition:unnoticed",
+            "target:condition:blinded",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {
@@ -445,7 +450,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["option:stoke-flames"]
+        "predicate": {
+          "nodes": ["option:stoke-flames"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

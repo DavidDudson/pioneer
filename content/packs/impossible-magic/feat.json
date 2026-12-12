@@ -1337,19 +1337,25 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "arcane"
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "item:group:brawling",
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:brawling",
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2173,13 +2179,16 @@
         "flag": "basic-death-dealing",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:necromancer",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:necromancer",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2340,13 +2349,16 @@
         "flag": "basic-martial-magic",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:magus",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:magus",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2459,13 +2471,16 @@
         "flag": "basic-rune-magic",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:runesmith",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:runesmith",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2584,16 +2599,20 @@
         "flag": "basic-synergy",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:summoner",
-            {
-              "lte": ["item:level", 2]
-            },
-            {
-              "not": "item:trait:tandem"
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:summoner",
+              {
+                "lte": ["item:level", 2]
+              },
+              "item:trait:tandem",
+              {
+                "not": 3
+              }
+            ],
+            "roots": [0, 1, 2, 4]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2746,7 +2765,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "unarmed-attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3374,13 +3396,19 @@
         "selectors": ["ac"],
         "type": "untyped",
         "value": 2,
-        "predicate": ["option:body-shield"]
+        "predicate": {
+          "nodes": ["option:body-shield"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": "@level",
-        "predicate": ["option:body-shield"]
+        "predicate": {
+          "nodes": ["option:body-shield"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4135,62 +4163,88 @@
           {
             "value": "deception-trained",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception-expert",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:1"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy-trained",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy-expert",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:1"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:1"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "captivator-skill",
-        "predicate": [
-          {
-            "or": [
-              {
-                "lte": ["skill:deception:rank", 1]
-              },
-              {
-                "lte": ["skill:diplomacy:rank", 1]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["skill:deception:rank", 1]
+            },
+            {
+              "lte": ["skill:diplomacy:rank", 1]
+            },
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "trained",
-        "predicate": ["captivator-skill:deception-trained"]
+        "predicate": {
+          "nodes": ["captivator-skill:deception-trained"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "expert",
-        "predicate": ["captivator-skill:deception-expert"]
+        "predicate": {
+          "nodes": ["captivator-skill:deception-expert"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "trained",
-        "predicate": ["captivator-skill:diplomacy-trained"]
+        "predicate": {
+          "nodes": ["captivator-skill:diplomacy-trained"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "expert",
-        "predicate": ["captivator-skill:diplomacy-expert"]
+        "predicate": {
+          "nodes": ["captivator-skill:diplomacy-expert"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -4217,26 +4271,31 @@
       "prerequisiteClauses": [
         {
           "text": "Charisma +2",
-          "predicate": [
-            {
-              "gte": ["attribute:cha:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:cha:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception or Diplomacy",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:deception:rank", 1]
-                },
-                {
-                  "gte": ["skill:diplomacy:rank", 1]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              },
+              {
+                "gte": ["skill:diplomacy:rank", 1]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "archetype": "8f1daf21-1b81-5145-a01e-3a5a30e53959"
@@ -5864,12 +5923,17 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "target:trait:undead",
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:undead",
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -6720,15 +6784,21 @@
       "prerequisiteClauses": [
         {
           "text": "Veil Dancer Dedication",
-          "predicate": ["feat:veil-dancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:veil-dancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Thievery",
-          "predicate": [
-            {
-              "gte": ["skill:thievery:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:thievery:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -7187,20 +7257,26 @@
           {
             "value": "2",
             "label": "Two",
-            "predicate": [
-              {
-                "gte": ["self:level", 10]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 10]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "3",
             "label": "Three",
-            "predicate": [
-              {
-                "gte": ["self:level", 18]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 18]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ]
       }
@@ -9421,15 +9497,21 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Magus Spellcasting",
-          "predicate": ["feat:basic-magus-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-magus-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Arcana",
-          "predicate": [
-            {
-              "gte": ["skill:arcana:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     },
@@ -9483,15 +9565,21 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Necromancer Spellcasting",
-          "predicate": ["feat:basic-necromancer-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-necromancer-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Occultism",
-          "predicate": [
-            {
-              "gte": ["skill:occultism:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "e4e042c6-63d4-542c-b180-90c5d79df898"
@@ -9551,7 +9639,10 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Summoner Spellcasting",
-          "predicate": ["feat:basic-summoner-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-summoner-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in the skill associated with your eidolon's tradition"
@@ -10247,11 +10338,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:tag:living-nexus"],
+        "items": {
+          "nodes": ["item:type:feat", "item:tag:living-nexus"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "force",
-        "predicate": ["option:flexible-nexus"]
+        "predicate": {
+          "nodes": ["option:flexible-nexus"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10624,15 +10721,21 @@
       "prerequisiteClauses": [
         {
           "text": "Prodigal Rune-Singer",
-          "predicate": ["feat:prodigal-rune-singer"]
+          "predicate": {
+            "nodes": ["feat:prodigal-rune-singer"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -11247,19 +11350,28 @@
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": "3",
-        "predicate": ["hardened-chassis-damage-type:bludgeoning"]
+        "predicate": {
+          "nodes": ["hardened-chassis-damage-type:bludgeoning"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": "3",
-        "predicate": ["hardened-chassis-damage-type:piercing"]
+        "predicate": {
+          "nodes": ["hardened-chassis-damage-type:piercing"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["slashing"],
         "value": "3",
-        "predicate": ["hardened-chassis-damage-type:slashing"]
+        "predicate": {
+          "nodes": ["hardened-chassis-damage-type:slashing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12684,12 +12796,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:inspired-memory",
-          {
-            "or": ["action:recall-knowledge", "action:learn-a-spell"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:inspired-memory",
+            "action:recall-knowledge",
+            "action:learn-a-spell",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -13101,7 +13218,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hedge Mage Dedication",
-          "predicate": ["feat:hedge-mage-dedication"]
+          "predicate": {
+            "nodes": ["feat:hedge-mage-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in either Arcana, Nature, Occultism, or Religion"
@@ -13593,24 +13713,26 @@
         },
         {
           "text": "trained in Arcana, Nature, Occultism, or Religion",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:arcana:rank", 1]
-                },
-                {
-                  "gte": ["skill:nature:rank", 1]
-                },
-                {
-                  "gte": ["skill:occultism:rank", 1]
-                },
-                {
-                  "gte": ["skill:religion:rank", 1]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 1]
+              },
+              {
+                "gte": ["skill:nature:rank", 1]
+              },
+              {
+                "gte": ["skill:occultism:rank", 1]
+              },
+              {
+                "gte": ["skill:religion:rank", 1]
+              },
+              {
+                "or": [0, 1, 2, 3]
+              }
+            ],
+            "roots": [4]
+          }
         }
       ],
       "archetype": "07c214b2-2abb-5825-a7b8-ef919ebf88ac"
@@ -14048,7 +14170,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:maguss-analysis"]
+        "predicate": {
+          "nodes": ["option:maguss-analysis"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14333,15 +14458,21 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Magus Spellcasting",
-          "predicate": ["feat:expert-magus-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-magus-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Arcana",
-          "predicate": [
-            {
-              "gte": ["skill:arcana:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     },
@@ -14395,15 +14526,21 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Necromancer Spellcasting",
-          "predicate": ["feat:expert-necromancer-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-necromancer-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Occultism",
-          "predicate": [
-            {
-              "gte": ["skill:occultism:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:occultism:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "e4e042c6-63d4-542c-b180-90c5d79df898"
@@ -14500,7 +14637,10 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Summoner Spellcasting",
-          "predicate": ["feat:expert-summoner-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-summoner-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in the skill associated with your eidolon's tradition"
@@ -15704,14 +15844,20 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["option:spellshape:ostentatious-arrival"],
+        "predicate": {
+          "nodes": ["option:spellshape:ostentatious-arrival"],
+          "roots": [0]
+        },
         "display": {
           "label": "Ostentatious Arrival: Creature Trait."
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:summon"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:summon"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -15734,11 +15880,17 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:ostentatious-arrival"]
+        "predicate": {
+          "nodes": ["option:spellshape:ostentatious-arrival"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:manifest-eidolon"],
+        "items": {
+          "nodes": ["item:type:action", "item:manifest-eidolon"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -15761,7 +15913,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:ostentatious-arrival"]
+        "predicate": {
+          "nodes": ["option:spellshape:ostentatious-arrival"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -15960,7 +16115,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -15974,7 +16132,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:overburdening-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:overburdening-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -16176,11 +16337,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:cast:actions:3", "item:slug:harm"],
+        "items": {
+          "nodes": ["item:type:spell", "item:cast:actions:3", "item:slug:harm"],
+          "roots": [0, 1, 2]
+        },
         "property": "area-size",
         "mode": "upgrade",
         "value": 60,
-        "predicate": ["option:overwhelming-harm"]
+        "predicate": {
+          "nodes": ["option:overwhelming-harm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16641,7 +16808,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16704,7 +16874,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:reclaim-power"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:reclaim-power"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -17035,15 +17208,21 @@
       "prerequisiteClauses": [
         {
           "text": "Rune-Singer",
-          "predicate": ["feat:rune-singer"]
+          "predicate": {
+            "nodes": ["feat:rune-singer"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -17543,7 +17722,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -17557,7 +17739,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:reach-of-the-dead"]
+        "predicate": {
+          "nodes": ["option:spellshape:reach-of-the-dead"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -17956,7 +18141,10 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -3,
-        "predicate": ["option:recharging-flurry-reduced-map", "item:melee", "item:trait:agile"],
+        "predicate": {
+          "nodes": ["option:recharging-flurry-reduced-map", "item:melee", "item:trait:agile"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Recharging Flurry"
         }
@@ -17965,13 +18153,17 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -4,
-        "predicate": [
-          "option:recharging-flurry-reduced-map",
-          "item:melee",
-          {
-            "not": "item:trait:agile"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:recharging-flurry-reduced-map",
+            "item:melee",
+            "item:trait:agile",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "display": {
           "label": "Recharging Flurry"
         }
@@ -18469,37 +18661,55 @@
         "key": "Resistance",
         "type": ["cold", "piercing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:piercing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:piercing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold", "slashing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:slashing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:cold", "reinforced-skeleton-resistance-two:slashing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity", "piercing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:piercing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:piercing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity", "slashing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:slashing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:electricity", "reinforced-skeleton-resistance-two:slashing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "piercing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:piercing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:piercing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "slashing"],
         "value": "floor(@level / 2)",
-        "predicate": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:slashing"]
+        "predicate": {
+          "nodes": ["reinforced-skeleton-resistance-one:fire", "reinforced-skeleton-resistance-two:slashing"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -19014,46 +19224,44 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:rune-ward",
-          "item:type:spell",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:trait:arcane",
-                  {
-                    "gte": ["skill:arcana:rank", 1]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:trait:primal",
-                  {
-                    "gte": ["skill:nature:rank", 1]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:trait:occult",
-                  {
-                    "gte": ["skill:occultism:rank", 1]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:trait:divine",
-                  {
-                    "gte": ["skill:religion:rank", 1]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:rune-ward",
+            "item:type:spell",
+            "item:trait:arcane",
+            {
+              "gte": ["skill:arcana:rank", 1]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:trait:primal",
+            {
+              "gte": ["skill:nature:rank", 1]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:trait:occult",
+            {
+              "gte": ["skill:occultism:rank", 1]
+            },
+            {
+              "and": [8, 9]
+            },
+            "item:trait:divine",
+            {
+              "gte": ["skill:religion:rank", 1]
+            },
+            {
+              "and": [11, 12]
+            },
+            {
+              "or": [4, 7, 10, 13]
+            }
+          ],
+          "roots": [0, 1, 14]
+        }
       }
     ],
     "externalIds": {
@@ -19624,12 +19832,16 @@
       {
         "key": "FastHealing",
         "value": "floor(@level / 2)",
-        "predicate": [
-          "option:sanguine-mastery",
-          {
-            "not": "self:condition:dying"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:sanguine-mastery",
+            "self:condition:dying",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -19764,7 +19976,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:seek-the-hidden-glyphs"]
+        "predicate": {
+          "nodes": ["option:seek-the-hidden-glyphs"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20314,7 +20529,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:focus", "item:trait:necromancer"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:focus", "item:trait:necromancer"],
+          "roots": [0, 1, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -20328,7 +20546,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:skeletal-extension"]
+        "predicate": {
+          "nodes": ["option:spellshape:skeletal-extension"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -20489,12 +20710,18 @@
         "type": "untyped",
         "value": 1,
         "damageType": "fire",
-        "predicate": [
-          "option:target-bears-rune",
-          {
-            "or": ["item:group:hammer", "item:group:knife", "item:group:pick"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:target-bears-rune",
+            "item:group:hammer",
+            "item:group:knife",
+            "item:group:pick",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       }
     ],
     "externalIds": {
@@ -21533,7 +21760,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:magical"]
+        "predicate": {
+          "nodes": ["item:magical"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22936,15 +23166,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:staff"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:staff"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d6",
-        "predicate": ["self:effect:arcane-cascade"]
+        "predicate": {
+          "nodes": ["self:effect:arcane-cascade"],
+          "roots": [0]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:base:staff"]
+        "predicate": {
+          "nodes": ["item:base:staff"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -25528,7 +25767,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -25542,7 +25784,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:reach-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:reach-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -25937,7 +26182,10 @@
         "key": "Resistance",
         "type": ["void"],
         "value": "@level",
-        "predicate": ["option:void-siphon"]
+        "predicate": {
+          "nodes": ["option:void-siphon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -26520,18 +26768,24 @@
         "option": "option:wings-of-bone-and-sinew",
         "toggleable": true,
         "value": true,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["option:wings-of-bone-and-sinew"]
+        "predicate": {
+          "nodes": ["option:wings-of-bone-and-sinew"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

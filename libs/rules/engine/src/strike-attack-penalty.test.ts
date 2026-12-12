@@ -45,14 +45,14 @@ describe('Strike multiple attack penalty from rule elements', () => {
 
   test('one for other rolls, or whose predicate fails, gives nothing', () => {
     const elsewhere = { ...flurry, selectors: ['perception'] };
-    const calm = { ...flurry, predicate: ['self:effect:calm'] };
+    const calm = { ...flurry, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(steps([[elsewhere, 'a']])).toEqual([-5, -10]);
     expect(steps([[calm, 'b']])).toEqual([-5, -10]);
   });
 
   test('one that depends on the situation is conditional until a roll claims it', () => {
-    const hunting = { ...flurry, predicate: ['target:mark:hunted-prey'] };
+    const hunting = { ...flurry, predicate: { nodes: ['target:mark:hunted-prey'], roots: [0] } };
 
     expect(steps([[hunting, 'hunters-edge']])).toEqual([-5, -10]);
     expect(strikeOf([[hunting, 'hunters-edge']])?.conditional).toEqual([ruleIdOf(inPlay(hunting, 'hunters-edge'))]);

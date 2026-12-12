@@ -50,7 +50,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -59,7 +62,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -77,7 +83,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -232,7 +241,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-firearms",
-        "definition": ["item:category:advanced", "item:group:firearm"],
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:firearm"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Firearms"
@@ -258,7 +270,10 @@
       "prerequisiteClauses": [
         {
           "text": "Gunslinger Dedication",
-          "predicate": ["feat:gunslinger-dedication"]
+          "predicate": {
+            "nodes": ["feat:gunslinger-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in any kind of weapon or unarmed attack"
@@ -299,14 +314,22 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-firearms-crossbows",
-        "definition": [
-          "item:category:advanced",
-          {
-            "or": ["item:group:crossbow", "item:group:firearm"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:advanced",
+            "item:group:crossbow",
+            "item:group:firearm",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "value": "@rank.attack.martial-firearms-crossbows",
-        "predicate": ["class:gunslinger"],
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        },
         "priority": 50,
         "display": {
           "label": "Advanced Firearms & Crossbows"
@@ -315,14 +338,22 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-firearms-crossbows",
-        "definition": [
-          "item:category:advanced",
-          {
-            "or": ["item:group:crossbow", "item:group:firearm"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:advanced",
+            "item:group:crossbow",
+            "item:group:firearm",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "simple",
-        "predicate": ["feat:gunslinger-dedication"],
+        "predicate": {
+          "nodes": ["feat:gunslinger-dedication"],
+          "roots": [0]
+        },
         "priority": 15,
         "display": {
           "label": "Advanced Firearms & Crossbows"
@@ -539,29 +570,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:blur", "item:slug:invisiblity"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:blur",
+            "item:slug:invisiblity",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:blur", "item:slug:invisiblity"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:blur",
+            "item:slug:invisiblity",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:automaton",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -697,19 +744,31 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:see-the-unseen"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "enhancement:arcane-eye"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:see-the-unseen"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:see-the-unseen"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:automaton",
-        "predicate": ["spellcasting:innate", "enhancement:arcane-eye"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "enhancement:arcane-eye"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -778,11 +837,16 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 20,
-        "predicate": [
-          {
-            "or": ["locomotion:climb", "enhancement:arcane-locomotion:climb"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "locomotion:climb",
+            "enhancement:arcane-locomotion:climb",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -805,11 +869,16 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 20,
-        "predicate": [
-          {
-            "or": ["locomotion:swim", "enhancement:arcane-locomotion:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "locomotion:swim",
+            "enhancement:arcane-locomotion:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -890,7 +959,10 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["enhancement:arcane-propulsion"]
+        "predicate": {
+          "nodes": ["enhancement:arcane-propulsion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1280,19 +1352,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:translocate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:translocate"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:translocate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:translocate"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:automaton",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1356,7 +1440,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["armament:claw"],
+        "predicate": {
+          "nodes": ["armament:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -1372,7 +1459,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["armament:pincer"],
+        "predicate": {
+          "nodes": ["armament:pincer"],
+          "roots": [0]
+        },
         "display": {
           "label": "Pincer"
         }
@@ -1466,25 +1556,37 @@
         "key": "Proficiency",
         "selector": "skill:arcana",
         "rank": "expert",
-        "predicate": ["enhancement:automaton-lore:arc-expert"]
+        "predicate": {
+          "nodes": ["enhancement:automaton-lore:arc-expert"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:crafting",
         "rank": "expert",
-        "predicate": ["enhancement:automaton-lore:cra-expert"]
+        "predicate": {
+          "nodes": ["enhancement:automaton-lore:cra-expert"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:arcana",
         "rank": "master",
-        "predicate": ["enhancement:automaton-lore:arc-master"]
+        "predicate": {
+          "nodes": ["enhancement:automaton-lore:arc-master"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:crafting",
         "rank": "master",
-        "predicate": ["enhancement:automaton-lore:cra-master"]
+        "predicate": {
+          "nodes": ["enhancement:automaton-lore:cra-master"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1533,19 +1635,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:automaton",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1698,13 +1812,16 @@
         "flag": "basic-breakthrough",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -1816,13 +1933,16 @@
         "flag": "basic-shooting",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2048,18 +2168,20 @@
         },
         {
           "text": "trained in Arcana or Crafting",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:arcana:rank", 1]
-                },
-                {
-                  "gte": ["skill:crafting:rank", 1]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 1]
+              },
+              {
+                "gte": ["skill:crafting:rank", 1]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         },
         {
           "text": "you own a beast gun and have slain the type of creature associated with your beast gun in a fair hunt"
@@ -2166,11 +2288,17 @@
       "prerequisiteClauses": [
         {
           "text": "Bullet Dancer Dedication",
-          "predicate": ["feat:bullet-dancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:bullet-dancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Black Powder Boost",
-          "predicate": ["feat:black-powder-boost"]
+          "predicate": {
+            "nodes": ["feat:black-powder-boost"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -2371,15 +2499,21 @@
       "prerequisiteClauses": [
         {
           "text": "Spellshot Dedication",
-          "predicate": ["feat:spellshot-dedication"]
+          "predicate": {
+            "nodes": ["feat:spellshot-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Arcana",
-          "predicate": [
-            {
-              "gte": ["skill:arcana:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -2607,11 +2741,17 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["option:blast-resistance-adjustment", "inflicts:dazzled", "inflicts:deafened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:blast-resistance-adjustment",
+            "inflicts:dazzled",
+            "inflicts:deafened",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "Resistance",
@@ -2717,7 +2857,10 @@
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:blast-tackle"]
+        "predicate": {
+          "nodes": ["option:blast-tackle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2872,37 +3015,58 @@
           {
             "value": "cold",
             "label": "Chill (Cold)",
-            "predicate": ["offensive-boost:cold"]
+            "predicate": {
+              "nodes": ["offensive-boost:cold"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Ignition (Fire)",
-            "predicate": ["offensive-boost:fire"]
+            "predicate": {
+              "nodes": ["offensive-boost:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "electricity",
             "label": "Jolt (Electricity)",
-            "predicate": ["offensive-boost:electricity"]
+            "predicate": {
+              "nodes": ["offensive-boost:electricity"],
+              "roots": [0]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Momentum (Bludgeoning)",
-            "predicate": ["offensive-boost:bludgeoning"]
+            "predicate": {
+              "nodes": ["offensive-boost:bludgeoning"],
+              "roots": [0]
+            }
           },
           {
             "value": "slashing",
             "label": "Saws (Slashing)",
-            "predicate": ["offensive-boost:slashing"]
+            "predicate": {
+              "nodes": ["offensive-boost:slashing"],
+              "roots": [0]
+            }
           },
           {
             "value": "piercing",
             "label": "Spike (Piercing)",
-            "predicate": ["offensive-boost:piercing"]
+            "predicate": {
+              "nodes": ["offensive-boost:piercing"],
+              "roots": [0]
+            }
           },
           {
             "value": "acid",
             "label": "Vitriol (Acid)",
-            "predicate": ["offensive-boost:acid"]
+            "predicate": {
+              "nodes": ["offensive-boost:acid"],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -2913,65 +3077,93 @@
           {
             "value": "cold",
             "label": "Chill (Cold)",
-            "predicate": [
-              {
-                "not": "offensive-boost:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Ignition (Fire)",
-            "predicate": [
-              {
-                "not": "offensive-boost:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Jolt (Electricity)",
-            "predicate": [
-              {
-                "not": "offensive-boost:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Momentum (Bludgeoning)",
-            "predicate": [
-              {
-                "not": "offensive-boost:bludgeoning"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:bludgeoning",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "slashing",
             "label": "Saws (Slashing)",
-            "predicate": [
-              {
-                "not": "offensive-boost:slashing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:slashing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "piercing",
             "label": "Spike (Piercing)",
-            "predicate": [
-              {
-                "not": "offensive-boost:piercing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:piercing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "acid",
             "label": "Vitriol (Acid)",
-            "predicate": [
-              {
-                "not": "offensive-boost:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select an additional offensive boost",
@@ -2984,65 +3176,93 @@
           {
             "value": "cold",
             "label": "Chill (Cold)",
-            "predicate": [
-              {
-                "not": "offensive-boost:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Ignition (Fire)",
-            "predicate": [
-              {
-                "not": "offensive-boost:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Jolt (Electricity)",
-            "predicate": [
-              {
-                "not": "offensive-boost:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Momentum (Bludgeoning)",
-            "predicate": [
-              {
-                "not": "offensive-boost:bludgeoning"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:bludgeoning",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "slashing",
             "label": "Saws (Slashing)",
-            "predicate": [
-              {
-                "not": "offensive-boost:slashing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:slashing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "piercing",
             "label": "Spike (Piercing)",
-            "predicate": [
-              {
-                "not": "offensive-boost:piercing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:piercing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "acid",
             "label": "Vitriol (Acid)",
-            "predicate": [
-              {
-                "not": "offensive-boost:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "offensive-boost:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select an additional offensive boost",
@@ -3312,22 +3532,25 @@
       {
         "key": "MartialProficiency",
         "slug": "bullet-dancer-dedication",
-        "definition": [
-          {
-            "or": [
-              "item:base:bayonet",
-              "item:base:reinforced-stock",
-              {
-                "and": [
-                  "item:category:martial",
-                  {
-                    "or": ["item:group:firearm", "item:trait:combination"]
-                  }
-                ]
-              }
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:bayonet",
+            "item:base:reinforced-stock",
+            "item:category:martial",
+            "item:group:firearm",
+            "item:trait:combination",
+            {
+              "or": [3, 4]
+            },
+            {
+              "and": [2, 5]
+            },
+            {
+              "or": [0, 1, 6]
+            }
+          ],
+          "roots": [7]
+        },
         "sameAs": "simple"
       }
     ],
@@ -3501,12 +3724,17 @@
         "selectors": ["strike-attack-roll"],
         "type": "untyped",
         "value": -2,
-        "predicate": [
-          "option:bullet-split",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bullet-split",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4054,12 +4282,17 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:dongun-ally",
-          {
-            "or": ["action:gather-information", "action:make-an-impression"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:dongun-ally",
+            "action:gather-information",
+            "action:make-an-impression",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "GrantItem",
@@ -4626,11 +4859,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:magical"]
+        "predicate": {
+          "nodes": ["item:magical"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:sterling-dynamo"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:sterling-dynamo"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "magical"
@@ -4849,15 +5088,21 @@
       "prerequisiteClauses": [
         {
           "text": "Overwatch Dedication",
-          "predicate": ["feat:overwatch-dedication"]
+          "predicate": {
+            "nodes": ["feat:overwatch-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "70daaec0-6aac-536e-8d63-d82c616b9ef1"
@@ -4944,7 +5189,10 @@
       "prerequisiteClauses": [
         {
           "text": "Demolitionist Dedication",
-          "predicate": ["feat:demolitionist-dedication"]
+          "predicate": {
+            "nodes": ["feat:demolitionist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Bomber's field discovery, Directional Bombs, or Expanded Splash"
@@ -5108,15 +5356,21 @@
       "prerequisiteClauses": [
         {
           "text": "Overwatch Dedication",
-          "predicate": ["feat:overwatch-dedication"]
+          "predicate": {
+            "nodes": ["feat:overwatch-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -5710,12 +5964,21 @@
         "selectors": ["crossbow-weapon-group-damage"],
         "slug": "backstabber",
         "suppress": true,
-        "predicate": ["option:crossbow-crack-shot"]
+        "predicate": {
+          "nodes": ["option:crossbow-crack-shot"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:group:crossbow"],
-        "predicate": ["option:crossbow-crack-shot"],
+        "strikes": {
+          "nodes": ["item:group:crossbow"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:crossbow-crack-shot"],
+          "roots": [0]
+        },
         "property": "range-increment",
         "mode": "add",
         "value": 10
@@ -6258,15 +6521,22 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": ["item:group:crossbow", "item:group:firearm"]
-          },
-          {
-            "or": ["item:usage:hands:2", "item:hands-held:2"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:group:crossbow",
+            "item:group:firearm",
+            {
+              "or": [1, 2]
+            },
+            "item:usage:hands:2",
+            "item:hands-held:2",
+            {
+              "or": [4, 5]
+            }
+          ],
+          "roots": [0, 3, 6]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
@@ -6274,7 +6544,10 @@
       {
         "key": "Immunity",
         "type": ["splash"],
-        "predicate": ["self:effect:parry"]
+        "predicate": {
+          "nodes": ["self:effect:parry"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -6286,7 +6559,10 @@
         "slug": "parry-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["parry-bonus-upgrade:yes"]
+        "predicate": {
+          "nodes": ["parry-bonus-upgrade:yes"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7247,14 +7523,20 @@
         "selectors": ["ranged-strike-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:duos-aim"]
+        "predicate": {
+          "nodes": ["option:duos-aim"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["strike-attack-roll"],
         "slug": "kickback",
         "suppress": true,
-        "predicate": ["option:duos-aim"]
+        "predicate": {
+          "nodes": ["option:duos-aim"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -7271,7 +7553,10 @@
             ]
           }
         ],
-        "predicate": ["option:duos-aim", "target:condition:concealed"]
+        "predicate": {
+          "nodes": ["option:duos-aim", "target:condition:concealed"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7350,15 +7635,21 @@
       "prerequisiteClauses": [
         {
           "text": "Gunslinger Dedication",
-          "predicate": ["feat:gunslinger-dedication"]
+          "predicate": {
+            "nodes": ["feat:gunslinger-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "3b44eb15-3493-51a0-97a9-dafbaf690b05"
@@ -7484,15 +7775,21 @@
       "prerequisiteClauses": [
         {
           "text": "Vehicle Mechanic Dedication",
-          "predicate": ["feat:vehicle-mechanic-dedication"]
+          "predicate": {
+            "nodes": ["feat:vehicle-mechanic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
@@ -7746,15 +8043,21 @@
       "prerequisiteClauses": [
         {
           "text": "Vehicle Mechanic Dedication",
-          "predicate": ["feat:vehicle-mechanic-dedication"]
+          "predicate": {
+            "nodes": ["feat:vehicle-mechanic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
@@ -7867,7 +8170,10 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:melee"]
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -7880,11 +8186,15 @@
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": [
-          {
-            "not": "enhancement:enlarged-chassis"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "enhancement:enlarged-chassis",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -8007,15 +8317,21 @@
       "prerequisiteClauses": [
         {
           "text": "Firework Technician Dedication",
-          "predicate": ["feat:firework-technician-dedication"]
+          "predicate": {
+            "nodes": ["feat:firework-technician-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "cf944833-f86c-5dc8-bd0d-f7ff890517a4"
@@ -8209,15 +8525,21 @@
       "prerequisiteClauses": [
         {
           "text": "Demolitionist Dedication",
-          "predicate": ["feat:demolitionist-dedication"]
+          "predicate": {
+            "nodes": ["feat:demolitionist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Engineering Lore",
-          "predicate": [
-            {
-              "gte": ["skill:lore:engineering:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:engineering:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "44778bea-c23c-51af-acf2-3f7a77c984f3"
@@ -8470,16 +8792,20 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-bombs-firearms",
-        "definition": [
-          {
-            "or": [
-              "item:group:bomb",
-              {
-                "and": ["item:group:firearm", "item:category:martial"]
-              }
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:bomb",
+            "item:group:firearm",
+            "item:category:martial",
+            {
+              "and": [1, 2]
+            },
+            {
+              "or": [0, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Bombs & Firearms"
@@ -8488,7 +8814,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-firearms",
-        "definition": ["item:category:advanced", "item:group:firearm"],
+        "definition": {
+          "nodes": ["item:category:advanced", "item:group:firearm"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Firearms"
@@ -8684,7 +9013,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": 1,
         "critical": true,
-        "predicate": ["item:trait:fatal", "item:group:firearm"]
+        "predicate": {
+          "nodes": ["item:trait:fatal", "item:group:firearm"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -8742,15 +9074,21 @@
       "prerequisiteClauses": [
         {
           "text": "Artillerist Dedication",
-          "predicate": ["feat:artillerist-dedication"]
+          "predicate": {
+            "nodes": ["feat:artillerist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a87c6206-e6ed-54b9-92aa-64e0f2972495"
@@ -8830,7 +9168,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:final-shot", "item:group:firearm", "target:range-increment:1"]
+        "predicate": {
+          "nodes": ["option:final-shot", "item:group:firearm", "target:range-increment:1"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -8847,7 +9188,10 @@
             ]
           }
         ],
-        "predicate": ["option:final-shot", "item:group:firearm", "target:range-increment:1"]
+        "predicate": {
+          "nodes": ["option:final-shot", "item:group:firearm", "target:range-increment:1"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -8865,7 +9209,10 @@
           }
         ],
         "outcome": ["failure", "criticalFailure"],
-        "predicate": ["option:final-shot", "item:group:firearm", "target:range-increment:1"]
+        "predicate": {
+          "nodes": ["option:final-shot", "item:group:firearm", "target:range-increment:1"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -9099,21 +9446,30 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:versatile-vial"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "fire"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:versatile-vial"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "acid"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:versatile-vial"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:versatile-vial"],
+          "roots": [0, 1]
+        },
         "property": "damage-type",
         "mode": "override",
         "value": "fire"
@@ -9195,12 +9551,16 @@
         "property": "dice-number",
         "mode": "downgrade",
         "value": 0,
-        "predicate": [
-          {
-            "not": "dice:slug:base"
-          },
-          "option:flesh-wound"
-        ]
+        "predicate": {
+          "nodes": [
+            "dice:slug:base",
+            {
+              "not": 0
+            },
+            "option:flesh-wound"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -9209,18 +9569,25 @@
         "property": "dice-number",
         "mode": "downgrade",
         "value": 1,
-        "predicate": ["option:flesh-wound"]
+        "predicate": {
+          "nodes": ["option:flesh-wound"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ranged-strike-damage"],
         "suppress": true,
-        "predicate": [
-          {
-            "not": "modifier:slug:weapon-specialization"
-          },
-          "option:flesh-wound"
-        ]
+        "predicate": {
+          "nodes": [
+            "modifier:slug:weapon-specialization",
+            {
+              "not": 0
+            },
+            "option:flesh-wound"
+          ],
+          "roots": [1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -9320,15 +9687,21 @@
       "prerequisiteClauses": [
         {
           "text": "Overwatch Dedication",
-          "predicate": ["feat:overwatch-dedication"]
+          "predicate": {
+            "nodes": ["feat:overwatch-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -9444,7 +9817,10 @@
         "selectors": ["ranged-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:forge-blessed-shot"]
+        "predicate": {
+          "nodes": ["option:forge-blessed-shot"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -9461,7 +9837,10 @@
             ]
           }
         ],
-        "predicate": ["option:forge-blessed-shot"]
+        "predicate": {
+          "nodes": ["option:forge-blessed-shot"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9791,15 +10170,21 @@
       "prerequisiteClauses": [
         {
           "text": "Trapsmith Dedication",
-          "predicate": ["feat:trapsmith-dedication"]
+          "predicate": {
+            "nodes": ["feat:trapsmith-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "243457d9-0399-5368-aae2-72a83b865b45"
@@ -10109,37 +10494,51 @@
           {
             "value": "arc-expert",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:1"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "cra-expert",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:1"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "arc-master",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:2"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:2"],
+              "roots": [0]
+            }
           },
           {
             "value": "cra-master",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:2"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:2"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "enhancement:automaton-lore",
-        "predicate": [
-          "enhancement:automaton-lore",
-          {
-            "nor": [
-              "enhancement:automaton-lore:arc-expert",
-              "enhancement:automaton-lore:cra-expert",
-              "enhancement:automaton-lore:arc-master",
-              "enhancement:automaton-lore:cra-master"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "enhancement:automaton-lore",
+            "enhancement:automaton-lore:arc-expert",
+            "enhancement:automaton-lore:cra-expert",
+            "enhancement:automaton-lore:arc-master",
+            "enhancement:automaton-lore:cra-master",
+            {
+              "nor": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -10156,12 +10555,17 @@
         ],
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:magical-resistance",
-        "predicate": [
-          "enhancement:magical-resistance",
-          {
-            "nor": ["enhancement:magical-resistance:all", "enhancement:magical-resistance:increase"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "enhancement:magical-resistance",
+            "enhancement:magical-resistance:all",
+            "enhancement:magical-resistance:increase",
+            {
+              "nor": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -10170,20 +10574,28 @@
           {
             "value": "climb",
             "label": "Gain a climb speed",
-            "predicate": [
-              {
-                "not": "locomotion:climb"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "locomotion:climb",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "swim",
             "label": "Gain a swim speed",
-            "predicate": [
-              {
-                "not": "locomotion:swim"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "locomotion:swim",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "increase",
@@ -10192,7 +10604,10 @@
         ],
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:arcane-locomotion",
-        "predicate": ["enhancement:arcane-locomotion"]
+        "predicate": {
+          "nodes": ["enhancement:arcane-locomotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -10201,142 +10616,208 @@
           {
             "value": "arcane-communication",
             "label": "Arcane Communication",
-            "predicate": [
-              "feat:arcane-communication",
-              {
-                "not": "enhancement:arcane-communication"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-communication",
+                "enhancement:arcane-communication",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-eye",
             "label": "Arcane Eye",
-            "predicate": [
-              "feat:arcane-eye",
-              {
-                "not": "enhancement:arcane-eye"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-eye",
+                "enhancement:arcane-eye",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-armament",
             "label": "Automaton Armament",
-            "predicate": [
-              "feat:automaton-armament",
-              {
-                "not": "enhancement:automaton-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-armament",
+                "enhancement:automaton-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-lore",
             "label": "Automaton Lore",
-            "predicate": [
-              "feat:automaton-lore",
-              {
-                "not": "enhancement:automaton-lore"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-lore",
+                "enhancement:automaton-lore",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "energy-beam",
             "label": "Energy Beam",
-            "predicate": [
-              "feat:energy-beam",
-              {
-                "not": "enhancement:energy-beam"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:energy-beam",
+                "enhancement:energy-beam",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "reinforced-chassis",
             "label": "Reinforced Chassis",
-            "predicate": [
-              "feat:reinforced-chassis",
-              {
-                "not": "enhancement:reinforced-chassis"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:reinforced-chassis",
+                "enhancement:reinforced-chassis",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-locomotion",
             "label": "Arcane Locomotion",
-            "predicate": ["feat:arcane-locomotion"]
+            "predicate": {
+              "nodes": ["feat:arcane-locomotion"],
+              "roots": [0]
+            }
           },
           {
             "value": "astral-blink",
             "label": "Astral Blink",
-            "predicate": ["feat:astral-blink"]
+            "predicate": {
+              "nodes": ["feat:astral-blink"],
+              "roots": [0]
+            }
           },
           {
             "value": "core-rejuvenation",
             "label": "Core Rejuvenation",
-            "predicate": ["feat:core-rejuvenation"]
+            "predicate": {
+              "nodes": ["feat:core-rejuvenation"],
+              "roots": [0]
+            }
           },
           {
             "value": "enlarged-chassis",
             "label": "Enlarged Chassis",
-            "predicate": ["feat:enlarged-chassis"]
+            "predicate": {
+              "nodes": ["feat:enlarged-chassis"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcane-safeguards",
             "label": "Arcane Safeguards",
-            "predicate": [
-              "feat:arcane-safeguards",
-              {
-                "not": "enhancement:arcane-safeguards"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-safeguards",
+                "enhancement:arcane-safeguards",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "integrated-armament",
             "label": "Integrated Armament",
-            "predicate": [
-              "feat:integrated-armament",
-              {
-                "not": "enhancement:integrated-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:integrated-armament",
+                "enhancement:integrated-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "magical-resistance",
             "label": "Magical Resistance",
-            "predicate": [
-              "feat:magical-resistance",
-              {
-                "not": "enhancement:magical-resistance"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:magical-resistance",
+                "enhancement:magical-resistance",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-camouflage",
             "label": "Arcane Camouflage",
-            "predicate": ["feat:arcane-camouflage"]
+            "predicate": {
+              "nodes": ["feat:arcane-camouflage"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcane-propulsion",
             "label": "Arcane Propulsion",
-            "predicate": ["feat:arcane-propulsion"]
+            "predicate": {
+              "nodes": ["feat:arcane-propulsion"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcane-slam",
             "label": "Arcane Slam",
-            "predicate": ["feat:arcane-slam"]
+            "predicate": {
+              "nodes": ["feat:arcane-slam"],
+              "roots": [0]
+            }
           },
           {
             "value": "core-attunement",
             "label": "Core Attunement",
-            "predicate": ["feat:core-attunement"]
+            "predicate": {
+              "nodes": ["feat:core-attunement"],
+              "roots": [0]
+            }
           },
           {
             "value": "lesser-augmentation",
             "label": "Lesser Augmentation",
-            "predicate": ["feat:lesser-augmentation"]
+            "predicate": {
+              "nodes": ["feat:lesser-augmentation"],
+              "roots": [0]
+            }
           },
           {
             "value": "rain-of-bolts",
             "label": "Rain of Bolts",
-            "predicate": ["feat:rain-of-bolts"]
+            "predicate": {
+              "nodes": ["feat:rain-of-bolts"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a feat to augment.",
@@ -10349,97 +10830,136 @@
           {
             "value": "arcane-communication",
             "label": "Arcane Communication",
-            "predicate": [
-              "feat:arcane-communication",
-              {
-                "not": "enhancement:arcane-communication"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-communication",
+                "enhancement:arcane-communication",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-eye",
             "label": "Arcane Eye",
-            "predicate": [
-              "feat:arcane-eye",
-              {
-                "not": "enhancement:arcane-eye"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-eye",
+                "enhancement:arcane-eye",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-armament",
             "label": "Automaton Armament",
-            "predicate": [
-              "feat:automaton-armament",
-              {
-                "not": "enhancement:automaton-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-armament",
+                "enhancement:automaton-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-lore",
             "label": "Automaton Lore",
-            "predicate": [
-              "feat:automaton-lore",
-              {
-                "not": "enhancement:automaton-lore"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-lore",
+                "enhancement:automaton-lore",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "energy-beam",
             "label": "Energy Beam",
-            "predicate": [
-              "feat:energy-beam",
-              {
-                "not": "enhancement:energy-beam"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:energy-beam",
+                "enhancement:energy-beam",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "reinforced-chassis",
             "label": "Reinforced Chassis",
-            "predicate": [
-              "feat:reinforced-chassis",
-              {
-                "not": "enhancement:reinforced-chassis"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:reinforced-chassis",
+                "enhancement:reinforced-chassis",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-safeguards",
             "label": "Arcane Safeguards",
-            "predicate": [
-              "feat:arcane-safeguards",
-              {
-                "not": "enhancement:arcane-safeguards"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-safeguards",
+                "enhancement:arcane-safeguards",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "integrated-armament",
             "label": "Integrated Armament",
-            "predicate": [
-              "feat:integrated-armament",
-              {
-                "not": "enhancement:integrated-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:integrated-armament",
+                "enhancement:integrated-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "magical-resistance",
             "label": "Magical Resistance",
-            "predicate": [
-              "feat:magical-resistance",
-              {
-                "not": "enhancement:magical-resistance"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:magical-resistance",
+                "enhancement:magical-resistance",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           }
         ],
         "prompt": "Select a feat to augment.",
         "rollOption": "enhancement",
-        "predicate": ["enhancement:lesser-augmentation"]
+        "predicate": {
+          "nodes": ["enhancement:lesser-augmentation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10520,7 +11040,10 @@
         "selectors": ["save:fortitude", "save:will"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:grit-and-tenacity"]
+        "predicate": {
+          "nodes": ["option:grit-and-tenacity"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10748,12 +11271,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-firearms-crossbows",
-        "definition": [
-          "item:category:martial",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Firearms & Crossbows"
@@ -10769,12 +11297,16 @@
         "flag": "way",
         "choices": {
           "kind": "class-feature",
-          "filter": [
-            "item:tag:gunslinger-way",
-            {
-              "not": "item:tag:class-archetype"
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:tag:gunslinger-way",
+              "item:tag:class-archetype",
+              {
+                "not": 1
+              }
+            ],
+            "roots": [0, 2]
+          }
         },
         "prompt": "Select a way."
       },
@@ -11212,7 +11744,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:hit-the-dirt", "item:ranged"]
+        "predicate": {
+          "nodes": ["option:hit-the-dirt", "item:ranged"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -11466,15 +12001,21 @@
       "prerequisiteClauses": [
         {
           "text": "Unexpected Sharpshooter Dedication",
-          "predicate": ["feat:unexpected-sharpshooter-dedication"]
+          "predicate": {
+            "nodes": ["feat:unexpected-sharpshooter-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -11905,7 +12446,10 @@
             ]
           }
         ],
-        "predicate": ["self:action:trait:unstable"]
+        "predicate": {
+          "nodes": ["self:action:trait:unstable"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -11923,7 +12467,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:unstable-check"]
+        "predicate": {
+          "nodes": ["option:unstable-check"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -11941,7 +12488,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["option:unstable-check"]
+        "predicate": {
+          "nodes": ["option:unstable-check"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -11953,12 +12503,16 @@
         "flag": "innovation",
         "choices": {
           "kind": "class-feature",
-          "filter": [
-            "item:tag:inventor-innovation",
-            {
-              "not": "item:tag:class-archetype"
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:tag:inventor-innovation",
+              "item:tag:class-archetype",
+              {
+                "not": 1
+              }
+            ],
+            "roots": [0, 2]
+          }
         },
         "prompt": "Select an innovation."
       },
@@ -11970,7 +12524,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:trait:unstable"],
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:unstable"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -11992,18 +12549,25 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "not": "self:effect:unstable-check-failure"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:unstable-check-failure",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Unstable"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:trait:unstable"],
+        "items": {
+          "nodes": ["item:type:action", "item:trait:unstable"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -12025,11 +12589,15 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "not": "self:effect:unstable-check-failure"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:unstable-check-failure",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Unstable"
         }
@@ -12213,7 +12781,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:hit-the-dirt"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:hit-the-dirt"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -12297,27 +12868,42 @@
           {
             "value": "arc-expert",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:1"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "cra-expert",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:1"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "arc-master",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:2"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:2"],
+              "roots": [0]
+            }
           },
           {
             "value": "cra-master",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:2"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:2"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "enhancement:automaton-lore",
-        "predicate": ["enhancement:automaton-lore"]
+        "predicate": {
+          "nodes": ["enhancement:automaton-lore"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -12334,7 +12920,10 @@
         ],
         "prompt": "Select an enhancement.",
         "rollOption": "enhancement:magical-resistance",
-        "predicate": ["enhancement:magical-resistance"]
+        "predicate": {
+          "nodes": ["enhancement:magical-resistance"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -12343,92 +12932,128 @@
           {
             "value": "arcane-communication",
             "label": "Arcane Communication",
-            "predicate": [
-              "feat:arcane-communication",
-              {
-                "not": "enhancement:arcane-communication"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-communication",
+                "enhancement:arcane-communication",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-eye",
             "label": "Arcane Eye",
-            "predicate": [
-              "feat:arcane-eye",
-              {
-                "not": "enhancement:arcane-eye"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-eye",
+                "enhancement:arcane-eye",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-armament",
             "label": "Automaton Armament",
-            "predicate": [
-              "feat:automaton-armament",
-              {
-                "not": "enhancement:automaton-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-armament",
+                "enhancement:automaton-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "automaton-lore",
             "label": "Automaton Lore",
-            "predicate": [
-              "feat:automaton-lore",
-              {
-                "not": "enhancement:automaton-lore"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:automaton-lore",
+                "enhancement:automaton-lore",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "energy-beam",
             "label": "Energy Beam",
-            "predicate": [
-              "feat:energy-beam",
-              {
-                "not": "enhancement:energy-beam"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:energy-beam",
+                "enhancement:energy-beam",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "reinforced-chassis",
             "label": "Reinforced Chassis",
-            "predicate": [
-              "feat:reinforced-chassis",
-              {
-                "not": "enhancement:reinforced-chassis"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:reinforced-chassis",
+                "enhancement:reinforced-chassis",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "arcane-safeguards",
             "label": "Arcane Safeguards",
-            "predicate": [
-              "feat:arcane-safeguards",
-              {
-                "not": "enhancement:arcane-safeguards"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:arcane-safeguards",
+                "enhancement:arcane-safeguards",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "integrated-armament",
             "label": "Integrated Armament",
-            "predicate": [
-              "feat:integrated-armament",
-              {
-                "not": "enhancement:integrated-armament"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:integrated-armament",
+                "enhancement:integrated-armament",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "magical-resistance",
             "label": "Magical Resistance",
-            "predicate": [
-              "feat:magical-resistance",
-              {
-                "not": "enhancement:magical-resistance"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:magical-resistance",
+                "enhancement:magical-resistance",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           }
         ],
         "prompt": "Select a feat to augment.",
@@ -12729,31 +13354,46 @@
         "key": "Resistance",
         "type": ["cold"],
         "value": 5,
-        "predicate": [
-          {
-            "or": ["feat:magical-resistance:cold", "enhancement:magical-resistance:all"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:magical-resistance:cold",
+            "enhancement:magical-resistance:all",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 5,
-        "predicate": [
-          {
-            "or": ["feat:magical-resistance:electricity", "enhancement:magical-resistance:all"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:magical-resistance:electricity",
+            "enhancement:magical-resistance:all",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 5,
-        "predicate": [
-          {
-            "or": ["feat:magical-resistance:sonic", "enhancement:magical-resistance:all"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:magical-resistance:sonic",
+            "enhancement:magical-resistance:all",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -12979,15 +13619,21 @@
       "prerequisiteClauses": [
         {
           "text": "Overwatch Dedication",
-          "predicate": ["feat:overwatch-dedication"]
+          "predicate": {
+            "nodes": ["feat:overwatch-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "70daaec0-6aac-536e-8d63-d82c616b9ef1"
@@ -13119,15 +13765,22 @@
         "key": "RollOption",
         "option": "option:megaton-strike",
         "toggleable": true,
-        "predicate": [
-          {
-            "not": "feature:construct-innovation"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:construct-innovation",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["option:unstable-state", "option:megaton-strike"],
+        "predicate": {
+          "nodes": ["option:unstable-state", "option:megaton-strike"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "unstable"
@@ -13139,7 +13792,10 @@
         "property": "dice-number",
         "mode": "add",
         "value": 1,
-        "predicate": ["option:unstable-state"]
+        "predicate": {
+          "nodes": ["option:unstable-state"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13550,15 +14206,21 @@
       "prerequisiteClauses": [
         {
           "text": "Munitions Crafter",
-          "predicate": ["feat:munitions-crafter"]
+          "predicate": {
+            "nodes": ["feat:munitions-crafter"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -13620,15 +14282,21 @@
       "prerequisiteClauses": [
         {
           "text": "Artillerist Dedication",
-          "predicate": ["feat:artillerist-dedication"]
+          "predicate": {
+            "nodes": ["feat:artillerist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Trained in crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "a87c6206-e6ed-54b9-92aa-64e0f2972495"
@@ -14402,7 +15070,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:offensive-boost"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:offensive-boost"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "persistent-boost"
@@ -14692,13 +15363,18 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          "check:roll:total:natural:19",
-          "item:proficiency:rank:4",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:roll:total:natural:19",
+            "item:proficiency:rank:4",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -14797,19 +15473,25 @@
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "6cad1855-9ee7-5f3e-88f9-f1bc5f6bd145"
@@ -15319,15 +16001,21 @@
       "prerequisiteClauses": [
         {
           "text": "Trapsmith Dedication",
-          "predicate": ["feat:trapsmith-dedication"]
+          "predicate": {
+            "nodes": ["feat:trapsmith-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "243457d9-0399-5368-aae2-72a83b865b45"
@@ -15618,11 +16306,17 @@
       "prerequisiteClauses": [
         {
           "text": "Bullet Dancer Dedication",
-          "predicate": ["feat:bullet-dancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:bullet-dancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Trick Shot",
-          "predicate": ["feat:trick-shot"]
+          "predicate": {
+            "nodes": ["feat:trick-shot"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -16095,19 +16789,28 @@
         "key": "GrantItem",
         "item": "a1bc064b-3ed6-5ff9-9865-f96c187cf442",
         "allowDuplicate": false,
-        "predicate": ["enhancement:reinforced-chassis"]
+        "predicate": {
+          "nodes": ["enhancement:reinforced-chassis"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:slug:reinforced-chassis"],
+        "items": {
+          "nodes": ["item:slug:reinforced-chassis"],
+          "roots": [0]
+        },
         "property": "ac-bonus",
         "mode": "add",
         "value": "ternary(gte(@level, 10), 2, 1)",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -16213,7 +16916,10 @@
         "selectors": ["skill:crafting"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:reverse-engineer"]
+        "predicate": {
+          "nodes": ["action:reverse-engineer"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16866,26 +17572,33 @@
         "type": "circumstance",
         "value": 2,
         "slug": "gaze-find-possessed",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": ["action:sense-motive", "target:trait:possessed"]
-              },
-              {
-                "and": ["target:mode:undead", "target:disguised"]
-              },
-              {
-                "and": [
-                  "action:seek",
-                  {
-                    "or": ["option:haunt", "target:mode:undead"]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-motive",
+            "target:trait:possessed",
+            {
+              "and": [0, 1]
+            },
+            "target:mode:undead",
+            "target:disguised",
+            {
+              "and": [3, 4]
+            },
+            "action:seek",
+            "option:haunt",
+            "target:mode:undead",
+            {
+              "or": [7, 8]
+            },
+            {
+              "and": [6, 9]
+            },
+            {
+              "or": [2, 5, 10]
+            }
+          ],
+          "roots": [11]
+        }
       }
     ],
     "externalIds": {
@@ -17300,15 +18013,21 @@
       "prerequisiteClauses": [
         {
           "text": "Pistol Twirl",
-          "predicate": ["feat:pistol-twirl"]
+          "predicate": {
+            "nodes": ["feat:pistol-twirl"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -17606,7 +18325,10 @@
         "selectors": ["ranged-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:snipers-aim"]
+        "predicate": {
+          "nodes": ["option:snipers-aim"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -17623,14 +18345,20 @@
             ]
           }
         ],
-        "predicate": ["target:condition:concealed"]
+        "predicate": {
+          "nodes": ["target:condition:concealed"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["strike-attack-roll"],
         "slug": "kickback",
         "suppress": true,
-        "predicate": ["option:snipers-aim"]
+        "predicate": {
+          "nodes": ["option:snipers-aim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17723,11 +18451,14 @@
         },
         {
           "text": "trained in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "12012357-b1f5-53aa-a5b6-9a07be6e4482"
@@ -17819,7 +18550,10 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["option:soaring-dynamo"]
+        "predicate": {
+          "nodes": ["option:soaring-dynamo"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18192,7 +18926,10 @@
         "selectors": ["ranged-strike-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:stab-and-blast"]
+        "predicate": {
+          "nodes": ["option:stab-and-blast"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18299,7 +19036,10 @@
         "diceNumber": "ternary(gte(@level, 18), 2, 1)",
         "dieSize": "d12",
         "damageType": "electricity",
-        "predicate": ["option:stasian-smash"]
+        "predicate": {
+          "nodes": ["option:stasian-smash"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -18330,7 +19070,10 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": ["option:stasian-smash"]
+        "predicate": {
+          "nodes": ["option:stasian-smash"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -18361,7 +19104,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["option:stasian-smash"]
+        "predicate": {
+          "nodes": ["option:stasian-smash"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18471,7 +19217,10 @@
           "die": "d8",
           "damageType": "bludgeoning"
         },
-        "predicate": ["feature:dynamo:manual-power"],
+        "predicate": {
+          "nodes": ["feature:dynamo:manual-power"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sterling Dynamo"
         }
@@ -18487,7 +19236,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["feature:dynamo:automatic-power"],
+        "predicate": {
+          "nodes": ["feature:dynamo:automatic-power"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sterling Dynamo"
         }
@@ -18503,7 +19255,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["feature:dynamo:manual-percussive"],
+        "predicate": {
+          "nodes": ["feature:dynamo:manual-percussive"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sterling Dynamo"
         }
@@ -18519,7 +19274,10 @@
           "die": "d4",
           "damageType": "bludgeoning"
         },
-        "predicate": ["feature:dynamo:automatic-percussive"],
+        "predicate": {
+          "nodes": ["feature:dynamo:automatic-percussive"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sterling Dynamo"
         }
@@ -18893,13 +19651,18 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          "option:sword-and-pistol-reach",
-          "item:hands-held:1",
-          {
-            "or": ["item:group:crossbow", "item:group:firearm"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:sword-and-pistol-reach",
+            "item:hands-held:1",
+            "item:group:crossbow",
+            "item:group:firearm",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "Note",
@@ -18917,7 +19680,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["item:hands-held:1"]
+        "predicate": {
+          "nodes": ["item:hands-held:1"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19427,15 +20193,21 @@
       "prerequisiteClauses": [
         {
           "text": "Unexpected Sharpshooter Dedication",
-          "predicate": ["feat:unexpected-sharpshooter-dedication"]
+          "predicate": {
+            "nodes": ["feat:unexpected-sharpshooter-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -19664,7 +20436,10 @@
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:2",
-        "predicate": ["option:triangulate"]
+        "predicate": {
+          "nodes": ["option:triangulate"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -19672,7 +20447,10 @@
         "slug": "range-penalty",
         "mode": "add",
         "value": 1,
-        "predicate": ["option:triangulate"]
+        "predicate": {
+          "nodes": ["option:triangulate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20288,11 +21066,14 @@
       {
         "key": "RollOption",
         "option": "option:ignore-range-penalty",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20429,7 +21210,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["option:grit-and-tenacity"]
+        "predicate": {
+          "nodes": ["option:grit-and-tenacity"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -20438,7 +21222,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["option:grit-and-tenacity"]
+        "predicate": {
+          "nodes": ["option:grit-and-tenacity"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20693,19 +21480,25 @@
       "prerequisiteClauses": [
         {
           "text": "Intelligence +2",
-          "predicate": [
-            {
-              "gte": ["attribute:int:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:int:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "12264d5c-b3f8-57d0-8621-42f48deabcff"
@@ -21131,15 +21924,21 @@
       "prerequisiteClauses": [
         {
           "text": "Overwatch Dedication",
-          "predicate": ["feat:overwatch-dedication"]
+          "predicate": {
+            "nodes": ["feat:overwatch-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Perception",
-          "predicate": [
-            {
-              "gte": ["perception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["perception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "70daaec0-6aac-536e-8d63-d82c616b9ef1"

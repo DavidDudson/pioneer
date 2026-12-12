@@ -1299,11 +1299,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -1319,11 +1324,17 @@
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:crushing-embrace"]
+        "predicate": {
+          "nodes": ["option:crushing-embrace"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["option:crushing-embrace"],
+        "predicate": {
+          "nodes": ["option:crushing-embrace"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "death"
@@ -1480,11 +1491,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -1500,11 +1516,17 @@
         "diceNumber": 5,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:crushing-embrace"]
+        "predicate": {
+          "nodes": ["option:crushing-embrace"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["option:crushing-embrace"],
+        "predicate": {
+          "nodes": ["option:crushing-embrace"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "death"
@@ -1760,7 +1782,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:vernais-ire"]
+        "predicate": {
+          "nodes": ["option:vernais-ire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2013,7 +2038,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:vernais-ire"]
+        "predicate": {
+          "nodes": ["option:vernais-ire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2328,7 +2356,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:vernais-ire"]
+        "predicate": {
+          "nodes": ["option:vernais-ire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

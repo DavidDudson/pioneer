@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
-import { Predicate } from '@pioneer/rules/sdk';
 import type { JsonValue } from '@pioneer/rules/sdk';
+import { predicateFrom } from '@pioneer/rules/sdk/testing';
 
 import { predicateOptions } from './options';
 
 function optionsOf(predicate: JsonValue): ReadonlyArray<string> {
-  return [...predicateOptions(Predicate.parse(predicate))].toSorted();
+  return [...predicateOptions(predicateFrom(predicate))].toSorted();
 }
 
 describe('predicateOptions', () => {

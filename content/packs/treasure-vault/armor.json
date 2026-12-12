@@ -584,7 +584,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2719,7 +2722,10 @@
         "selectors": ["strike-attack-roll", "skill-check", "perception", "saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:devils-bargain"]
+        "predicate": {
+          "nodes": ["option:devils-bargain"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2882,7 +2888,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:dragon-turtle-plate", "item:melee"]
+        "predicate": {
+          "nodes": ["option:dragon-turtle-plate", "item:melee"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5973,7 +5982,10 @@
         "selectors": ["save:reflex"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:antenna-disarm"]
+        "predicate": {
+          "nodes": ["action:antenna-disarm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6629,14 +6641,20 @@
         "type": "circumstance",
         "value": -1,
         "slug": "trollhound-vest-penalty",
-        "predicate": ["target:trait:troll"]
+        "predicate": {
+          "nodes": ["target:trait:troll"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression", "option:troll-plagued-community"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "option:troll-plagued-community"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6822,11 +6840,16 @@
         "selectors": ["save:reflex"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:swarming-bites", "action:swarming-stings"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:swarming-bites",
+            "action:swarming-stings",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

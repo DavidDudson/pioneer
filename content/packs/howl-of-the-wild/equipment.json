@@ -242,7 +242,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["lighting:bright-light"]
+        "predicate": {
+          "nodes": ["lighting:bright-light"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -373,7 +376,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:command-an-animal", "option:animal-call"]
+        "predicate": {
+          "nodes": ["action:command-an-animal", "option:animal-call"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -532,7 +538,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -644,12 +653,17 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": -4,
-        "predicate": [
-          "option:bioluminescent-stripes",
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bioluminescent-stripes",
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1231,11 +1245,16 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1350,11 +1369,16 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1688,7 +1712,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1866,11 +1893,16 @@
         "type": "item",
         "value": 1,
         "slug": "whip-tail-balance-or-climb",
-        "predicate": [
-          {
-            "or": ["action:balance", "action:climb"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:balance",
+            "action:climb",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1878,7 +1910,10 @@
         "type": "item",
         "value": 2,
         "slug": "whip-tail-grapple",
-        "predicate": ["action:grapple"]
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2254,7 +2289,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:subsist", "option:field-guide", "proficiency:untrained"]
+        "predicate": {
+          "nodes": ["action:subsist", "option:field-guide", "proficiency:untrained"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -2837,7 +2875,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:seek", "option:high-contrast-goggles"]
+        "predicate": {
+          "nodes": ["action:seek", "option:high-contrast-goggles"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2906,7 +2947,10 @@
         "selector": "speed:land",
         "mode": "override",
         "value": "min(20, @stat.speed.swim)",
-        "predicate": ["option:in-the-chair"]
+        "predicate": {
+          "nodes": ["option:in-the-chair"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3028,7 +3072,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": -2,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -3050,7 +3097,10 @@
         "diceNumber": 4,
         "dieSize": "d6",
         "damageType": "mental",
-        "predicate": ["option:illusory-thrash"]
+        "predicate": {
+          "nodes": ["option:illusory-thrash"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3257,11 +3307,17 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:detection", "item:trait:revelation", "item:trait:scrying"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:detection",
+            "item:trait:revelation",
+            "item:trait:scrying",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -3974,7 +4030,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:grapple", "option:superior-catch-pole"]
+        "predicate": {
+          "nodes": ["action:grapple", "option:superior-catch-pole"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4043,7 +4102,10 @@
         "selector": "speed:land",
         "mode": "override",
         "value": "min(20, @stat.speed.swim)",
-        "predicate": ["option:in-the-chair"]
+        "predicate": {
+          "nodes": ["option:in-the-chair"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4401,12 +4463,17 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "item:trait:ingested",
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:ingested",
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4542,11 +4609,16 @@
         "selectors": ["skill:athletics", "skill:acrobatics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:balance", "action:climb"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:balance",
+            "action:climb",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

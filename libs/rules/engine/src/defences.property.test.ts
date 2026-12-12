@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import { array, assert, constantFrom, integer, oneof, property, record, shuffledSubarray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
@@ -51,7 +51,9 @@ const defenceSpec: Arbitrary<DefenceSpec> = record({
 function rules(specs: ReadonlyArray<DefenceSpec>): Array<RuleInPlay> {
   return specs.map(({ key, type, value, predicate }, index) =>
     inPlay(
-      predicate === undefined ? { key, type: [type], value } : { key, type: [type], value, predicate },
+      predicate === undefined
+        ? { key, type: [type], value }
+        : { key, type: [type], value, predicate: predicateTable(predicate) },
       `defence-${index}`,
     ),
   );

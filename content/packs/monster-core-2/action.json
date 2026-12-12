@@ -91,7 +91,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:wind-up"]
+        "predicate": {
+          "nodes": ["option:wind-up"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -824,7 +827,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "spirit",
-        "predicate": ["option:fiendish-lunge"]
+        "predicate": {
+          "nodes": ["option:fiendish-lunge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1254,11 +1260,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:dominate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:dominate"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "visual",
-        "predicate": ["spellcasting:tradition:divine", "spellcasting:category:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:tradition:divine", "spellcasting:category:innate"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2286,7 +2298,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:trip", "self:condition:prone"]
+        "predicate": {
+          "nodes": ["action:trip", "self:condition:prone"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

@@ -126,8 +126,16 @@ describe('heightened variants', () => {
     key: 'BattleForm',
     form: { speeds: { land: 40, fly: 100 }, resistances: [{ type: 'fire', value: 10 }] },
     variants: [
-      { predicate: ['dragon-form:brine'], speeds: { swim: 60 }, resistances: [{ type: 'bludgeoning', value: 10 }] },
-      { predicate: ['dragon-form:magma'], speeds: { burrow: 20 }, resistances: [{ type: 'fire', value: 15 }] },
+      {
+        predicate: { nodes: ['dragon-form:brine'], roots: [0] },
+        speeds: { swim: 60 },
+        resistances: [{ type: 'bludgeoning', value: 10 }],
+      },
+      {
+        predicate: { nodes: ['dragon-form:magma'], roots: [0] },
+        speeds: { burrow: 20 },
+        resistances: [{ type: 'fire', value: 15 }],
+      },
     ],
   });
 

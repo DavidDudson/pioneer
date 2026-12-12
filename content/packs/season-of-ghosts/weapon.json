@@ -1054,7 +1054,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "slashing",
-        "predicate": ["option:lumber-lords-axe-fungus-plant"]
+        "predicate": {
+          "nodes": ["option:lumber-lords-axe-fungus-plant"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1376,12 +1379,17 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "action:make-an-impression",
-          {
-            "or": ["target:trait:spirit", "target:trait:psychopomp"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "target:trait:spirit",
+            "target:trait:psychopomp",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1791,7 +1799,10 @@
         "dieSize": "d6",
         "damageType": "mental",
         "category": "persistent",
-        "predicate": ["target:trait:nindoru"]
+        "predicate": {
+          "nodes": ["target:trait:nindoru"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1927,7 +1938,10 @@
         "dieSize": "d6",
         "damageType": "mental",
         "category": "persistent",
-        "predicate": ["target:trait:nindoru"]
+        "predicate": {
+          "nodes": ["target:trait:nindoru"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2063,7 +2077,10 @@
         "dieSize": "d6",
         "damageType": "mental",
         "category": "persistent",
-        "predicate": ["target:trait:nindoru"]
+        "predicate": {
+          "nodes": ["target:trait:nindoru"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

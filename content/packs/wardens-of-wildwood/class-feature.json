@@ -325,20 +325,29 @@
         "key": "Proficiency",
         "selector": "skill:crafting",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5c409002-1396-5a85-9e82-44b526e643ab",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:leaf-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:leaf-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -346,27 +355,37 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          },
-          {
-            "not": "feat:druid-dedication:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:leaf-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "druid-focus",
         "spells": ["3a58c6de-a5f2-5276-9f44-4ccb246152c5"],
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          },
-          {
-            "not": "feat:druid-dedication:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:leaf-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -483,11 +502,16 @@
         "key": "RollOption",
         "option": "option:rotting-rage",
         "toggleable": true,
-        "predicate": [
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Rotting Rage"
         }
@@ -498,13 +522,16 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          "class:barbarian",
-          "option:rotting-rage",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "option:rotting-rage",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -512,23 +539,38 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 18,
-        "predicate": ["class:barbarian", "feature:greater-weapon-specialization", "option:rotting-rage"]
+        "predicate": {
+          "nodes": ["class:barbarian", "feature:greater-weapon-specialization", "option:rotting-rage"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:rage"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:rage"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "primal",
-        "predicate": ["option:rotting-rage"]
+        "predicate": {
+          "nodes": ["option:rotting-rage"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:rage"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:rage"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "poison",
-        "predicate": ["option:rotting-rage"]
+        "predicate": {
+          "nodes": ["option:rotting-rage"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -872,7 +914,10 @@
         "key": "Weakness",
         "type": ["fire"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -880,7 +925,10 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 6,
-        "predicate": ["option:wooden-rage"]
+        "predicate": {
+          "nodes": ["option:wooden-rage"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -888,13 +936,16 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          "class:barbarian",
-          "option:wooden-rage",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "option:wooden-rage",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -902,14 +953,20 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 18,
-        "predicate": ["class:barbarian", "feature:greater-weapon-specialization", "option:wooden-rage"]
+        "predicate": {
+          "nodes": ["class:barbarian", "feature:greater-weapon-specialization", "option:wooden-rage"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["land-speed"],
         "type": "untyped",
         "value": -10,
-        "predicate": ["option:wooden-rage"]
+        "predicate": {
+          "nodes": ["option:wooden-rage"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1052,20 +1109,29 @@
         "key": "Proficiency",
         "selector": "skill:intimidation",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5c409002-1396-5a85-9e82-44b526e643ab",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:leaf-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:leaf-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

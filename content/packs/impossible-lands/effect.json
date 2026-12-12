@@ -286,11 +286,16 @@
         "slug": "goo-grenade-penalty",
         "mode": "downgrade",
         "value": -10,
-        "predicate": [
-          {
-            "or": ["goo-grenade:goo-grenade-greater", "goo-grenade:goo-grenade-major"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "goo-grenade:goo-grenade-greater",
+            "goo-grenade:goo-grenade-major",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -299,58 +304,70 @@
           {
             "value": "17a3f03b-4f45-5199-ac53-a29027af08d4",
             "label": "Goo Grenade (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:goo-grenade-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:goo-grenade-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "eb4a2ea3-a1b7-5573-868c-ab345c5203d3",
             "label": "Goo Grenade (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:goo-grenade-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:goo-grenade-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "bc86d2d0-ca8c-54c0-8fbe-2f9b1b2568b0",
             "label": "Goo Grenade (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:goo-grenade-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:goo-grenade-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "07262892-076c-5277-b3dd-e31854edeb0b",
             "label": "Goo Grenade (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:goo-grenade-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:goo-grenade-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -649,7 +666,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1091,33 +1111,48 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed"],
+        "strikes": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed"],
+        "strikes": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "earth"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed"],
-        "predicate": [
-          {
-            "gte": ["parent:level", 9]
-          }
-        ],
+        "strikes": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["parent:level", 9]
+            }
+          ],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "adamantine"
@@ -1268,19 +1303,28 @@
         "key": "Resistance",
         "type": ["fire"],
         "value": "max(5, floor(@level / 2))",
-        "predicate": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:fire"]
+        "predicate": {
+          "nodes": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": "max(5, floor(@level / 2))",
-        "predicate": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:void"]
+        "predicate": {
+          "nodes": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:void"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "max(5, floor(@level / 2))",
-        "predicate": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:cold"]
+        "predicate": {
+          "nodes": ["stance-masquerade-of-seasons-stance-masquerade-of-seasons:cold"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

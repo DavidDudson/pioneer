@@ -114,7 +114,13 @@ describe('authorized rune', () => {
     const rules: ModifierInputs = {
       rules: [
         inPlay(
-          { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'striking', mode: 'override', value: 2 },
+          {
+            key: 'ItemAlteration',
+            items: { nodes: ['item:type:weapon'], roots: [0] },
+            property: 'striking',
+            mode: 'override',
+            value: 2,
+          },
           'striking',
         ),
       ],

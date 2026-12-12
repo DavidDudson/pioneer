@@ -175,11 +175,16 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["option:emotion", "option:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:emotion",
+            "option:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

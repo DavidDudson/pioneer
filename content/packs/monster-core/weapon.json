@@ -253,7 +253,10 @@
         "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
-        "predicate": ["target:trait:plant"],
+        "predicate": {
+          "nodes": ["target:trait:plant"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. plants"
         }

@@ -1,14 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
-import type { ContentEntry, SpellEffectEntry } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RollOption, spellEffectId } from '@pioneer/rules/sdk';
+import type { ContentEntry, Predicate, SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { packEntries } from './testing/pack-entries';
 
 /** An effect a spell offers under a predicate. */
-const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
+const Conditional = z.strictObject({
+  effect: ContentId,
+  predicate: z.custom<Predicate>((value) => Array.isArray(value)),
+});
 
 /** The spells and effects of the player-core pack, read from their JSON files. */
 async function spellAndEffectEntries(): Promise<ReadonlyArray<ContentEntry>> {

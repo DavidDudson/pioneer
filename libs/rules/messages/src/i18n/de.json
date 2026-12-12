@@ -8,7 +8,8 @@
       "namespaceConflict": "Das Paket {pack} macht {namespace} bereits {kind, select, known {bekannt: Eine fehlende Option ist falsch} other {situationsabhängig: Eine fehlende Option ist unbekannt}}. Geben Sie ihm dieselbe Art oder verwenden Sie einen anderen Namensraum."
     },
     "predicate": {
-      "tooDeep": "Prädikate dürfen höchstens {maximum} Ebenen tief verschachtelt sein."
+      "tooDeep": "Prädikate dürfen höchstens {maximum} Ebenen tief verschachtelt sein.",
+      "table": "Jeder Knoten eines Prädikats muss genau einmal verwendet werden, von einem späteren Knoten oder von roots, und darf nur frühere Knoten nennen."
     },
     "source": {
       "aonUrl": "Verlinken Sie einen einzelnen Eintrag auf 2e.aonprd.com, zum Beispiel https://2e.aonprd.com/Feats.aspx?ID=1.",

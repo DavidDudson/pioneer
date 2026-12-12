@@ -163,7 +163,10 @@
       {
         "key": "GrantItem",
         "item": "5413b7bf-ed32-5869-af41-0ddcbc388003",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

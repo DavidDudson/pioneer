@@ -1,14 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, Predicate, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
+import type { Predicate } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { coreNamespaces } from './testing/fighter';
 import { packEntries } from './testing/pack-entries';
 
 /** An effect a form is offered with a predicate. */
-const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
+const Conditional = z.strictObject({ effect: ContentId, predicate: z.custom<Predicate>(Array.isArray) });
 
 /** Mwangi Expanse's Change Shape action, which the kitsune ancestry feature grants. */
 const CHANGE_FORM = ContentId.parse('e114f41a-9129-5b91-b7d2-f88e152b9c0c');

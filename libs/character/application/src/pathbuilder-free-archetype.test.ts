@@ -14,7 +14,7 @@ import {
   VariantRuleId,
   VariantStructure,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent, predicateTable } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { InMemoryCharacterRepository } from './in-memory-character-repository';
@@ -27,14 +27,17 @@ const clock = fixedClock('2026-10-07T10:00:00Z');
 /** Free Archetype's feat slot at `level`, as the core rules pack writes it. */
 function freeArchetypeSlot(level: number): Array<JsonObject> {
   const flag = `free-archetype-${level}`;
-  const predicate = [{ gte: ['self:level', level] }];
+  const predicate = predicateTable([{ gte: ['self:level', level] }]);
 
   return [
     {
       key: 'ChoiceSet',
       flag,
       prompt: 'Free archetype feat',
-      choices: { kind: 'feat', filter: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }] },
+      choices: {
+        kind: 'feat',
+        filter: { nodes: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+      },
       predicate,
     },
     { key: 'GrantItem', item: { choice: flag }, predicate },

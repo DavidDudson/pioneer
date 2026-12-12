@@ -40,14 +40,20 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:deception"]
+        "predicate": {
+          "nodes": ["option:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -174,7 +180,10 @@
             ]
           }
         ],
-        "predicate": ["action:climb", "option:natural-stone"]
+        "predicate": {
+          "nodes": ["action:climb", "option:natural-stone"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -191,7 +200,10 @@
             ]
           }
         ],
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -200,7 +212,10 @@
           "success": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -309,7 +324,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -428,7 +446,10 @@
         "selectors": ["land-speed"],
         "type": "untyped",
         "value": 5,
-        "predicate": ["hands-free:2"]
+        "predicate": {
+          "nodes": ["hands-free:2"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -474,7 +495,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -523,7 +547,10 @@
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["option:on-all-fours"]
+        "predicate": {
+          "nodes": ["option:on-all-fours"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -563,7 +590,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:beak"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:beak"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d8"
@@ -610,7 +640,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -659,17 +692,21 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "item:trait:sleep",
-              "inflicts:paralyzed",
-              {
-                "and": ["action:breath-weapon", "origin:trait:dragon"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:sleep",
+            "inflicts:paralyzed",
+            "action:breath-weapon",
+            "origin:trait:dragon",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [0, 1, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {
@@ -715,7 +752,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -818,37 +858,55 @@
         "key": "Resistance",
         "type": ["cold"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:cold"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:electricity"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:fire"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:sonic"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:sonic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:acid"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["poison"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["elementheart-kobold-element:poison"]
+        "predicate": {
+          "nodes": ["elementheart-kobold-element:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1019,11 +1077,17 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "action:reposition"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "action:reposition",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -1083,7 +1147,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "target:previously-smelled"],
+        "predicate": {
+          "nodes": ["action:track", "target:previously-smelled"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Hunting Catfolk (Track smelled creatures)"
         }
@@ -1155,11 +1222,16 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["item:trait:curse", "item:trait:misfortune"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:misfortune",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1255,7 +1327,10 @@
         "selectors": ["skill:occultism"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:recall-knowledge", "target:not-from-universe"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "target:not-from-universe"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1321,12 +1396,15 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:seek",
-          {
-            "lte": ["target:distance", 30]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            {
+              "lte": ["target:distance", 30]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1375,19 +1453,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:vitality-lash"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vitality-lash"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:vitality-lash"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:vitality-lash"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:tengu",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1600,11 +1690,16 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["target:trait:goblin", "action:coerce"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:goblin",
+            "action:coerce",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1697,22 +1792,32 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1839,12 +1944,15 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:seek",
-          {
-            "lte": ["target:distance", 30]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            {
+              "lte": ["target:distance", 30]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2172,11 +2280,18 @@
         "selectors": ["fortitude-dc", "reflex-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:disarm", "action:shove", "action:trip", "action:reposition"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disarm",
+            "action:shove",
+            "action:trip",
+            "action:reposition",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -2184,12 +2299,17 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          "action:climb",
-          {
-            "or": ["terrain:forest", "terrain:foliage"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "terrain:forest",
+            "terrain:foliage",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2348,7 +2468,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "sweetbreath-kholo",
-        "predicate": ["action:make-an-impression", "option:sweet-breath"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "option:sweet-breath"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2443,11 +2566,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2588,7 +2716,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:coloration-matches"]
+        "predicate": {
+          "nodes": ["option:coloration-matches"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2755,7 +2886,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3016,28 +3150,45 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:auditory",
-          {
-            "or": ["action:impersonate", "action:create-a-diversion"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:auditory",
+            "action:impersonate",
+            "action:create-a-diversion",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:figment"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:figment"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:figment"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:figment"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:kholo",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

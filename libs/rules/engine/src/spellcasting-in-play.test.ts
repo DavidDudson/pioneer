@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption, SLOT_COUNT_MAX } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, plain, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { spellcastingInPlay } from './spellcasting-in-play';
@@ -36,10 +36,14 @@ const poolSpells = (fields: PoolSpellsFields, extra: JsonObject = {}): RuleJson 
 
 /** A divine font's spell, while the font picked is `option`. */
 const fontSpell = (spell: string, option: string): RuleJson =>
-  poolSpells({ entry: 'cleric', pool: 'divine-font', spells: [spell] }, { predicate: [option] });
+  poolSpells({ entry: 'cleric', pool: 'divine-font', spells: [spell] }, { predicate: predicateTable([option]) });
 
 /** The cleric's `DeitySpells`, while `predicate` holds. */
-const deitySpells = (predicate: string): RuleJson => ({ key: 'DeitySpells', entry: 'cleric', predicate: [predicate] });
+const deitySpells = (predicate: string): RuleJson => ({
+  key: 'DeitySpells',
+  entry: 'cleric',
+  predicate: predicateTable([predicate]),
+});
 
 function entriesOf(
   placed: ReadonlyArray<readonly [RuleJson, string]>,
@@ -81,7 +85,7 @@ describe('spellcastingInPlay', () => {
 
   test('two elements with one slug are one entry, the first one in play', () => {
     const entries = entriesOf([
-      [entry('witch', 'occult', { predicate: ['feature:resentment'] }), 'resentment'],
+      [entry('witch', 'occult', { predicate: predicateTable(['feature:resentment']) }), 'resentment'],
       [entry('witch', 'primal'), 'wilding-steward'],
       [entry('witch', 'divine'), 'faiths-flamekeeper'],
     ]);
@@ -92,8 +96,8 @@ describe('spellcastingInPlay', () => {
   test('an entry whose predicate fails or depends on the situation gives none', () => {
     const entries = entriesOf(
       [
-        [entry('wizard', 'arcane', { predicate: ['class:wizard'] }), 'wizard-dedication'],
-        [entry('bard', 'occult', { predicate: ['terrain:forest'] }), 'bard-dedication'],
+        [entry('wizard', 'arcane', { predicate: predicateTable(['class:wizard']) }), 'wizard-dedication'],
+        [entry('bard', 'occult', { predicate: predicateTable(['terrain:forest']) }), 'bard-dedication'],
       ],
       ['class:cleric'],
     );
@@ -145,8 +149,8 @@ const slots = (
 /** Two first-rank slots for the wizard, from its class. */
 const WIZARD_TWO_FIRST: readonly [RuleJson, string] = [slots('wizard', [1, 2]), 'wizard-spellcasting'];
 
-const AT_THIRD = { predicate: [{ gte: ['self:level', 3] }] };
-const AT_FIFTH = { predicate: [{ gte: ['self:level', 5] }] };
+const AT_THIRD = { predicate: predicateTable([{ gte: ['self:level', 3] }]) };
+const AT_FIFTH = { predicate: predicateTable([{ gte: ['self:level', 5] }]) };
 
 describe('spellcastingInPlay slots', () => {
   test('counts add up per rank, cantrips apart, lowest rank first, for the elements whose predicates hold', () => {
@@ -156,7 +160,7 @@ describe('spellcastingInPlay slots', () => {
         [slots('wizard', [2, 2], AT_THIRD), 'wizard-spellcasting'],
         [slots('wizard', ['cantrip', 5]), 'wizard-spellcasting'],
         WIZARD_TWO_FIRST,
-        [slots('wizard', [1, 1], { predicate: [{ gte: ['self:level', 2] }] }), 'wizard-spellcasting'],
+        [slots('wizard', [1, 1], { predicate: predicateTable([{ gte: ['self:level', 2] }]) }), 'wizard-spellcasting'],
         [slots('wizard', [3, 2], AT_FIFTH), 'wizard-spellcasting'],
       ],
       ['self:level:3'],
@@ -291,7 +295,12 @@ describe('spellcastingInPlay slots', () => {
 
   test('a spontaneous entry a signature spells element names has signature spells, while the element holds', () => {
     const bard = entry('bard', 'occult', { attribute: 'cha', preparation: 'spontaneous' });
-    const signatures = { key: 'SignatureSpells', entry: 'bard', predicate: ['feature:signature-spells'] };
+
+    const signatures = {
+      key: 'SignatureSpells',
+      entry: 'bard',
+      predicate: predicateTable(['feature:signature-spells']),
+    };
 
     const placed: Array<readonly [RuleJson, string]> = [
       [bard, 'bard-spellcasting'],

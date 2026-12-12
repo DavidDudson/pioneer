@@ -218,7 +218,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -244,7 +247,10 @@
             ]
           }
         ],
-        "predicate": ["option:concentrate"]
+        "predicate": {
+          "nodes": ["option:concentrate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -427,7 +433,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -565,11 +574,14 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -5,
-        "predicate": [
-          {
-            "lte": ["self:size", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:size", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1028,7 +1040,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -1,
-        "predicate": ["item:trait:electricity", "item:type:spell"]
+        "predicate": {
+          "nodes": ["item:trait:electricity", "item:type:spell"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1119,11 +1134,17 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "nor": ["item:bulk:light", "item:bulk:negligible", "item:category:unarmed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:bulk:light",
+            "item:bulk:negligible",
+            "item:category:unarmed",
+            {
+              "nor": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -1592,11 +1613,16 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:sonic", "option:auditory"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:sonic",
+            "option:auditory",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Harmonizing Aura"
         }
@@ -1606,7 +1632,10 @@
         "selectors": ["damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:sonic"],
+        "predicate": {
+          "nodes": ["option:sonic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Harmonizing Aura"
         }
@@ -1654,11 +1683,16 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": -1,
-        "predicate": [
-          {
-            "or": ["option:sonic", "option:auditory"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:sonic",
+            "option:auditory",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Harmonizing Aura"
         }
@@ -1668,7 +1702,10 @@
         "selectors": ["damage"],
         "type": "status",
         "value": -2,
-        "predicate": ["option:sonic"],
+        "predicate": {
+          "nodes": ["option:sonic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Harmonizing Aura"
         }
@@ -1716,7 +1753,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["action:sense-direction"],
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        },
         "display": {
           "label": "To Avoid Getting Lost"
         }
@@ -1772,7 +1812,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": "@item.value - 1",
         "dieSize": "d6",
-        "predicate": ["option:focused-assault"]
+        "predicate": {
+          "nodes": ["option:focused-assault"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1821,7 +1864,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": ["item:trait:disease"]
+        "predicate": {
+          "nodes": ["item:trait:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2055,43 +2101,62 @@
           {
             "value": "destruction",
             "label": "Rune of Destruction",
-            "predicate": [
-              {
-                "not": "option:invoke-rune-pride"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:invoke-rune-pride",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "flames",
             "label": "Rune of Flames",
-            "predicate": [
-              {
-                "not": "option:invoke-rune-pride"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:invoke-rune-pride",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "pride",
             "label": "Rune of Pride",
-            "predicate": ["option:invoke-rune-pride"]
+            "predicate": {
+              "nodes": ["option:invoke-rune-pride"],
+              "roots": [0]
+            }
           },
           {
             "value": "smiting",
             "label": "Rune of Smiting",
-            "predicate": [
-              {
-                "not": "option:invoke-rune-pride"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:invoke-rune-pride",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "space",
             "label": "Rune of Space",
-            "predicate": [
-              {
-                "not": "option:invoke-rune-pride"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:invoke-rune-pride",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a rune.",
@@ -2143,7 +2208,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2480,7 +2548,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": "(@item.value - 1) * 2",
         "dieSize": "d6",
-        "predicate": ["option:focused-assault"]
+        "predicate": {
+          "nodes": ["option:focused-assault"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2659,7 +2730,10 @@
           "success": "to-failure",
           "criticalSuccess": "to-failure"
         },
-        "predicate": ["item:damage:type:bleed"]
+        "predicate": {
+          "nodes": ["item:damage:type:bleed"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -3096,12 +3170,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:action",
-          {
-            "or": ["item:trait:concentrate", "item:trait:manipulate"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:action",
+            "item:trait:concentrate",
+            "item:trait:manipulate",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3127,12 +3206,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:feat",
-          {
-            "or": ["item:trait:concentrate", "item:trait:manipulate"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:feat",
+            "item:trait:concentrate",
+            "item:trait:manipulate",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3158,12 +3242,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:trait:concentrate", "item:trait:manipulate"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:concentrate",
+            "item:trait:manipulate",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3240,7 +3329,10 @@
         "type": "item",
         "value": 3,
         "slug": "sylvan-wine-fear",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3375,12 +3467,16 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "not": "item:trait:subtle"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:subtle",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3450,7 +3546,10 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["origin:trait:unholy"]
+        "predicate": {
+          "nodes": ["origin:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3626,11 +3725,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["option:death", "option:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:death",
+            "option:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3694,7 +3798,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

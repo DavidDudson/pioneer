@@ -63,15 +63,21 @@
         },
         {
           "text": "Quick Disguise",
-          "predicate": ["feat:quick-disguise"]
+          "predicate": {
+            "nodes": ["feat:quick-disguise"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "2d1b989a-80e7-597a-b25f-7441f7417e45"
@@ -149,11 +155,14 @@
         },
         {
           "text": "master in Theater Lore",
-          "predicate": [
-            {
-              "gte": ["skill:lore:theater:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:theater:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "2d1b989a-80e7-597a-b25f-7441f7417e45"
@@ -462,15 +471,21 @@
       "prerequisiteClauses": [
         {
           "text": "Gladiator Dedication",
-          "predicate": ["feat:gladiator-dedication"]
+          "predicate": {
+            "nodes": ["feat:gladiator-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -692,14 +707,23 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["option:acrobatics", "option:intimidation", "option:performance"]
-          },
-          {
-            "or": ["terrain:arena", "terrain:stage", "terrain:crowd"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:acrobatics",
+            "option:intimidation",
+            "option:performance",
+            {
+              "or": [0, 1, 2]
+            },
+            "terrain:arena",
+            "terrain:stage",
+            "terrain:crowd",
+            {
+              "or": [4, 5, 6]
+            }
+          ],
+          "roots": [3, 7]
+        }
       }
     ],
     "externalIds": {
@@ -1031,15 +1055,21 @@
       "prerequisiteClauses": [
         {
           "text": "Dandy Dedication",
-          "predicate": ["feat:dandy-dedication"]
+          "predicate": {
+            "nodes": ["feat:dandy-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "54526bd4-8bd7-5e1c-a68f-dca95255e2f2"
@@ -1135,15 +1165,21 @@
       "prerequisiteClauses": [
         {
           "text": "Celebrity Dedication",
-          "predicate": ["feat:celebrity-dedication"]
+          "predicate": {
+            "nodes": ["feat:celebrity-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1254,11 +1290,14 @@
         },
         {
           "text": "legendary in Acrobatics",
-          "predicate": [
-            {
-              "gte": ["skill:acrobatics:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1384,11 +1423,14 @@
         },
         {
           "text": "legendary in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1465,11 +1507,17 @@
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": "ternary(gte(@rank.skill.acrobatics, 4), 2, 1)",
-        "predicate": [
-          {
-            "or": ["action:perform:dance", "action:perform:opera", "action:perform:act"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:perform:dance",
+            "action:perform:opera",
+            "action:perform:act",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

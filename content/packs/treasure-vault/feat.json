@@ -547,7 +547,10 @@
           "criticalFailure": "to-success",
           "failure": "to-success"
         },
-        "predicate": ["option:cold"]
+        "predicate": {
+          "nodes": ["option:cold"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -590,7 +593,10 @@
         "key": "FastHealing",
         "value": 5,
         "type": "fast-healing",
-        "predicate": ["self:effect:ursine-avenger-form"]
+        "predicate": {
+          "nodes": ["self:effect:ursine-avenger-form"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -665,15 +671,21 @@
       "prerequisiteClauses": [
         {
           "text": "Tattoo Artist",
-          "predicate": ["feat:tattoo-artist"]
+          "predicate": {
+            "nodes": ["feat:tattoo-artist"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -859,17 +871,26 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["self:effect:ursine-avenger-form"]
+        "predicate": {
+          "nodes": ["self:effect:ursine-avenger-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": ["self:effect:ursine-avenger-form"]
+        "predicate": {
+          "nodes": ["self:effect:ursine-avenger-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry", "self:effect:ursine-avenger-form"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry", "self:effect:ursine-avenger-form"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1103,7 +1124,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:winters-embrace"],
+        "predicate": {
+          "nodes": ["option:winters-embrace"],
+          "roots": [0]
+        },
         "display": {
           "label": "Winter's Embrace (Dazzled)"
         }

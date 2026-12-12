@@ -530,7 +530,10 @@ export {
   PREDICATE_DEPTH_MAX,
   PredicateNumber,
   PredicateStatement,
+  predicateOf,
 } from './predicate';
+
+export { flattenPredicate, tabledRule } from './predicate-table';
 
 export { RollOption, RollOptionTail } from './roll-option';
 

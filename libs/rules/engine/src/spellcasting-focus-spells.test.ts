@@ -59,8 +59,11 @@ describe('spellcastingInPlay: focus spells', () => {
   test('a focus spells element gives its spells only while it holds', () => {
     const placed: Array<readonly [RuleJson, string]> = [
       [clericFocus, 'domain-initiate'],
-      [focusSpells([HEALERS_BLESSING], { predicate: ['domain-initiate:healing'] }), 'domain-initiate'],
-      [focusSpells([FIRE_RAY], { predicate: ['domain-initiate:fire'] }), 'domain-initiate'],
+      [
+        focusSpells([HEALERS_BLESSING], { predicate: { nodes: ['domain-initiate:healing'], roots: [0] } }),
+        'domain-initiate',
+      ],
+      [focusSpells([FIRE_RAY], { predicate: { nodes: ['domain-initiate:fire'], roots: [0] } }), 'domain-initiate'],
     ];
 
     expect(entriesOf(placed, ['domain-initiate:fire'])[0]?.focusSpells.map(String)).toStrictEqual([FIRE_RAY]);

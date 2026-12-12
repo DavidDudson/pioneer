@@ -4527,11 +4527,17 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:subsist", "action:track", "action:cover-tracks"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:subsist",
+            "action:track",
+            "action:cover-tracks",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -4787,11 +4793,17 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:subsist", "action:track", "action:cover-tracks"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:subsist",
+            "action:track",
+            "action:cover-tracks",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -5091,11 +5103,17 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:subsist", "action:track", "action:cover-tracks"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:subsist",
+            "action:track",
+            "action:cover-tracks",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -5444,11 +5462,17 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:subsist", "action:track", "action:cover-tracks"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:subsist",
+            "action:track",
+            "action:cover-tracks",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

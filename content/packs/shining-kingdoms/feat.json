@@ -342,12 +342,17 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "armor:equipped",
-          {
-            "or": ["armor:category:medium", "armor:category:heavy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:equipped",
+            "armor:category:medium",
+            "armor:category:heavy",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -410,7 +415,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "spirit",
-        "predicate": ["option:blessed-sentinel"]
+        "predicate": {
+          "nodes": ["option:blessed-sentinel"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -419,15 +427,24 @@
         "property": "dice-number",
         "mode": "add",
         "value": 1,
-        "predicate": ["option:blessed-sentinel", "target:trait:fiend"]
+        "predicate": {
+          "nodes": ["option:blessed-sentinel", "target:trait:fiend"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "holy",
-        "predicate": ["option:blessed-sentinel"]
+        "predicate": {
+          "nodes": ["option:blessed-sentinel"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -799,15 +816,21 @@
       "prerequisiteClauses": [
         {
           "text": "Eagle Knight Dedication",
-          "predicate": ["feat:eagle-knight-dedication"]
+          "predicate": {
+            "nodes": ["feat:eagle-knight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Diplomacy",
-          "predicate": [
-            {
-              "gte": ["skill:diplomacy:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:diplomacy:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1321,13 +1344,16 @@
         "key": "RollOption",
         "domain": "attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": [
-          "encounter:round:1",
-          {
-            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-          },
-          "self:participant:initiative:stat:diplomacy"
-        ]
+        "predicate": {
+          "nodes": [
+            "encounter:round:1",
+            {
+              "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+            },
+            "self:participant:initiative:stat:diplomacy"
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1574,11 +1600,16 @@
         "selectors": ["land-speed"],
         "type": "status",
         "value": 10,
-        "predicate": [
-          {
-            "or": ["armor:category:unarmored", "armor:category:light"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:category:unarmored",
+            "armor:category:light",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1667,15 +1698,21 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Prophet Spellcasting",
-          "predicate": ["feat:basic-prophet-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-prophet-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Society",
-          "predicate": [
-            {
-              "gte": ["skill:society:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
@@ -2136,7 +2173,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:fortunes-favor"]
+        "predicate": {
+          "nodes": ["option:fortunes-favor"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2357,7 +2397,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:guarded-mind"]
+        "predicate": {
+          "nodes": ["option:guarded-mind"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2443,13 +2486,19 @@
         "selectors": ["ac"],
         "type": "untyped",
         "value": -1,
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:guards-fury-adjacent",
         "toggleable": true,
-        "predicate": ["self:effect:rage"],
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        },
         "display": {
           "label": "Guard's Fury — Adjacent to designated ally"
         }
@@ -2460,7 +2509,10 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["option:guards-fury-adjacent"]
+        "predicate": {
+          "nodes": ["option:guards-fury-adjacent"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2482,7 +2534,10 @@
       "prerequisiteClauses": [
         {
           "text": "Ulfen Guard Dedication",
-          "predicate": ["feat:ulfen-guard-dedication"]
+          "predicate": {
+            "nodes": ["feat:ulfen-guard-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you can't already use the Rage action"
@@ -2892,7 +2947,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:reactive-strike"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:reactive-strike"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2927,11 +2985,17 @@
       "prerequisiteClauses": [
         {
           "text": "Commitment to Justice",
-          "predicate": ["feat:commitment-to-justice"]
+          "predicate": {
+            "nodes": ["feat:commitment-to-justice"],
+            "roots": [0]
+          }
         },
         {
           "text": "Reactive Strike",
-          "predicate": ["feat:reactive-strike"]
+          "predicate": {
+            "nodes": ["feat:reactive-strike"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "9733bdf2-5edb-5f68-b4fd-86ababb14e84"
@@ -2993,15 +3057,21 @@
       "prerequisiteClauses": [
         {
           "text": "master in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Impressive Performance",
-          "predicate": ["feat:impressive-performance"]
+          "predicate": {
+            "nodes": ["feat:impressive-performance"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -3155,7 +3225,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:lethal-edge"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:lethal-edge"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3420,7 +3493,10 @@
         "selectors": ["strike-attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:lead-by-example"]
+        "predicate": {
+          "nodes": ["option:lead-by-example"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3682,11 +3758,14 @@
         },
         {
           "text": "trained in Performance",
-          "predicate": [
-            {
-              "gte": ["skill:performance:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:performance:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "097e9e69-92c2-5c09-879a-62cd87e46d5d"
@@ -3939,15 +4018,21 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Prophet Spellcasting",
-          "predicate": ["feat:expert-prophet-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-prophet-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Society",
-          "predicate": [
-            {
-              "gte": ["skill:society:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
@@ -4195,7 +4280,10 @@
         "key": "RollOption",
         "domain": "strike-attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["option:opportune-opening"]
+        "predicate": {
+          "nodes": ["option:opportune-opening"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4474,22 +4562,28 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Mercantile Lore and Society",
-          "predicate": [
-            {
-              "gte": ["skill:lore:mercantile:rank", 1]
-            },
-            {
-              "gte": ["skill:society:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:mercantile:rank", 1]
+              },
+              {
+                "gte": ["skill:society:rank", 1]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         {
           "text": "Charisma +2",
-          "predicate": [
-            {
-              "gte": ["attribute:cha:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:cha:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "13175df9-a27d-5811-b842-d4dc0169f425"
@@ -4682,7 +4776,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": "1",
         "critical": true,
-        "predicate": ["target:trait:fiend"]
+        "predicate": {
+          "nodes": ["target:trait:fiend"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4932,14 +5029,20 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:smile-at-failure"]
+        "predicate": {
+          "nodes": ["option:smile-at-failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:smile-at-failure", "action:make-an-impression"]
+        "predicate": {
+          "nodes": ["option:smile-at-failure", "action:make-an-impression"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5023,11 +5126,15 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "not": "target:condition:persistent-damage:spirit"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:persistent-damage:spirit",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -5327,7 +5434,10 @@
         "type": "untyped",
         "value": 1,
         "damageType": "spirit",
-        "predicate": ["check:outcome:success"]
+        "predicate": {
+          "nodes": ["check:outcome:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -5500,11 +5610,17 @@
         "key": "Resistance",
         "type": ["mental"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["option:stalwart-chant"]
+        "predicate": {
+          "nodes": ["option:stalwart-chant"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:stalwart-song"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:stalwart-song"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5602,24 +5718,31 @@
         "key": "RollOption",
         "option": "option:stalwart-song",
         "toggleable": true,
-        "predicate": ["self:effect:tenacious-stance"]
+        "predicate": {
+          "nodes": ["self:effect:tenacious-stance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:stalwart-song",
-          {
-            "or": [
-              "item:trait:fear",
-              {
-                "and": ["item:trait:mental", "feat:stalwart-chant"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:stalwart-song",
+            "item:trait:fear",
+            "item:trait:mental",
+            "feat:stalwart-chant",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [1, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       }
     ],
     "externalIds": {
@@ -6086,15 +6209,21 @@
       "prerequisiteClauses": [
         {
           "text": "Eagle Knight Dedication",
-          "predicate": ["feat:eagle-knight-dedication"]
+          "predicate": {
+            "nodes": ["feat:eagle-knight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -6377,23 +6506,32 @@
       "prerequisiteClauses": [
         {
           "text": "master in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Survival",
-          "predicate": [
-            {
-              "gte": ["skill:survival:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:survival:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Terrain Stalker",
-          "predicate": ["feat:terrain-stalker"]
+          "predicate": {
+            "nodes": ["feat:terrain-stalker"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -6792,7 +6930,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:against-fiends"]
+        "predicate": {
+          "nodes": ["option:against-fiends"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

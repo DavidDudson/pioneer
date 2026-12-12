@@ -2,8 +2,8 @@ import * as z from 'zod';
 
 import type { EntrySlug, PackId } from './content-id';
 import { ContentKind } from './content-kind';
-import { ContentPack, ContentPackManifest } from './content-pack';
-import type { ContentPackSchema, PackAncestry, PackCreature, PackStatistic } from './content-pack';
+import { ContentPack, ContentPackManifest, ContentPackSchema } from './content-pack';
+import type { PackAncestry, PackCreature, PackStatistic } from './content-pack';
 import type { JsonValue } from './json-bounds';
 import { ProficiencyBonusTable } from './proficiency';
 import { RollOptionNamespaces } from './roll-option-namespace';
@@ -117,7 +117,7 @@ export function packContentsFromFiles(packFile: JsonValue, entryFiles: ReadonlyA
  * become the definitions it holds today.
  */
 export function contentPackFromContents(contents: PackContents): ContentPack {
-  return ContentPack.define(packParts(contents));
+  return ContentPack.define(z.encode(ContentPackSchema, packParts(contents)));
 }
 
 /**

@@ -209,21 +209,30 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 25,
-        "predicate": ["werecreature:werebat", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:werebat", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 25,
-        "predicate": ["werecreature:werecrocodile", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:werecrocodile", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 45,
-        "predicate": ["werecreature:wereshark", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -295,7 +304,10 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": ["animal-feature:jaws"]
+        "predicate": {
+          "nodes": ["animal-feature:jaws"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -304,7 +316,10 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": ["animal-feature:claw"]
+        "predicate": {
+          "nodes": ["animal-feature:claw"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -356,19 +371,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-animal"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-animal"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-animal"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-animal"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:awakened-animal",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -454,7 +481,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "weremoose"
@@ -611,29 +641,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:create-water",
+            "item:slug:hydraulic-push",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:create-water", "item:slug:hydraulic-push"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:create-water",
+            "item:slug:hydraulic-push",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:merfolk",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -790,20 +836,24 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-athamaru-weapons",
-        "definition": [
-          {
-            "or": [
-              {
-                "and": ["item:trait:athamaru", "item:category:martial"]
-              },
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:athamaru",
+            "item:category:martial",
+            {
+              "and": [0, 1]
+            },
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [2, 3, 4, 5, 6, 7]
+            }
+          ],
+          "roots": [8]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Athamaru Weapons"
@@ -812,7 +862,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-athamaru-weapons",
-        "definition": ["item:trait:athamaru", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:athamaru", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Athamaru Weapons"
@@ -820,21 +873,23 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": [
-              "item:trait:athamaru",
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:trait:athamaru",
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [1, 2, 3, 4, 5, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -1204,7 +1259,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "werebear"
@@ -1311,7 +1369,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "beastkin"
@@ -1416,7 +1477,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion that's Large or greater"
@@ -1504,7 +1568,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       }
@@ -1558,7 +1625,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with wings"
@@ -2081,20 +2151,24 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-centaur-weapons",
-        "definition": [
-          {
-            "or": [
-              {
-                "and": ["item:trait:centaur", "item:category:martial"]
-              },
-              "item:base:lance",
-              "item:base:longbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:shortbow"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:centaur",
+            "item:category:martial",
+            {
+              "and": [0, 1]
+            },
+            "item:base:lance",
+            "item:base:longbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:shortbow",
+            {
+              "or": [2, 3, 4, 5, 6, 7]
+            }
+          ],
+          "roots": [8]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Centaur Weapons"
@@ -2102,21 +2176,23 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": [
-              "item:trait:centaur",
-              "item:base:lance",
-              "item:base:longbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:shortbow"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:trait:centaur",
+            "item:base:lance",
+            "item:base:longbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:shortbow",
+            {
+              "or": [1, 2, 3, 4, 5, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -2208,7 +2284,10 @@
         "selectors": ["skill:survival"],
         "type": "untyped",
         "value": 1,
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2266,15 +2345,23 @@
       "prerequisiteClauses": [
         {
           "text": "zoophonia muse",
-          "predicate": ["feature:zoophonia"]
+          "predicate": {
+            "nodes": ["feature:zoophonia"],
+            "roots": [0]
+          }
         },
         {
           "text": "mature animal companion",
-          "predicate": [
-            {
-              "or": ["feat:mature-animal-companion-druid", "feat:mature-animal-companion-ranger"]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              "feat:mature-animal-companion-druid",
+              "feat:mature-animal-companion-ranger",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -2609,7 +2696,10 @@
         "key": "GrantItem",
         "item": "c39e8218-bcf7-5657-aeba-362c8c4b5a37",
         "allowDuplicate": false,
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2665,11 +2755,17 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:lie", "action:sense-motive", "action:impersonate"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lie",
+            "action:sense-motive",
+            "action:impersonate",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2829,7 +2925,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:coral-detoxification"]
+        "predicate": {
+          "nodes": ["option:coral-detoxification"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3117,7 +3216,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3184,12 +3286,16 @@
         "selectors": ["unarmed-attack-roll"],
         "type": "untyped",
         "value": -2,
-        "predicate": [
-          "option:cornered-animal",
-          {
-            "not": "item:trait:agile"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:cornered-animal",
+            "item:trait:agile",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -3594,7 +3700,10 @@
         "selectors": ["jaws-attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:death-roll", "target:condition:grabbed"]
+        "predicate": {
+          "nodes": ["option:death-roll", "target:condition:grabbed"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3616,7 +3725,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "werecrocodile"
@@ -3772,7 +3884,10 @@
         "key": "GrantItem",
         "item": "65f76828-951a-591f-babe-c47919ddce74",
         "allowDuplicate": false,
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3881,19 +3996,28 @@
         "key": "RollOption",
         "option": "option:dire-growth",
         "toggleable": true,
-        "predicate": ["change-shape:animal"]
+        "predicate": {
+          "nodes": ["change-shape:animal"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["change-shape:animal", "option:dire-growth"]
+        "predicate": {
+          "nodes": ["change-shape:animal", "option:dire-growth"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["melee-strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["change-shape:animal", "option:dire-growth"]
+        "predicate": {
+          "nodes": ["change-shape:animal", "option:dire-growth"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "CreatureSize",
@@ -3902,7 +4026,10 @@
         "reach": {
           "override": 10
         },
-        "predicate": ["change-shape:animal", "option:dire-growth"]
+        "predicate": {
+          "nodes": ["change-shape:animal", "option:dire-growth"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3924,7 +4051,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape is not Small"
@@ -3971,7 +4101,10 @@
         "slug": "range-penalty",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:group:bow"]
+        "predicate": {
+          "nodes": ["item:group:bow"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4243,7 +4376,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4303,7 +4439,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "werebat"
@@ -4468,7 +4607,10 @@
         "diceNumber": 1,
         "dieSize": "d12",
         "damageType": "electricity",
-        "predicate": ["option:electrogenesis", "item:category:unarmed"]
+        "predicate": {
+          "nodes": ["option:electrogenesis", "item:category:unarmed"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4490,7 +4632,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have seen a creature deal electricity damage with an unarmed Strike or have identified a creature capable of dealing electricity damage with an unarmed Strike in combat"
@@ -4644,7 +4789,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have deactivated a creature's regeneration for at least 1 round or have identified a creature with regeneration in combat"
@@ -4702,29 +4850,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:feet-to-fins",
+            "item:slug:water-breathing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:feet-to-fins", "item:slug:water-breathing"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:feet-to-fins",
+            "item:slug:water-breathing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:athamaru",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5024,19 +5188,27 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:unusual-stonework"]
+        "predicate": {
+          "nodes": ["option:unusual-stonework"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:athletics", "skill:thievery"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:force-open", "action:disable-a-device"]
-          },
-          "option:stonework"
-        ]
+        "predicate": {
+          "nodes": [
+            "action:force-open",
+            "action:disable-a-device",
+            {
+              "or": [0, 1]
+            },
+            "option:stonework"
+          ],
+          "roots": [2, 3]
+        }
       }
     ],
     "externalIds": {
@@ -5252,7 +5424,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "weretiger"
@@ -5306,19 +5481,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mask-of-terror"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mask-of-terror"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mask-of-terror"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:awakened-animal",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5490,7 +5677,10 @@
         "selectors": ["jaws-attack"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:feeding-frenzy"]
+        "predicate": {
+          "nodes": ["option:feeding-frenzy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5512,7 +5702,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "wereshark"
@@ -5722,7 +5915,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape grants a fangs or jaws unarmed attack"
@@ -5824,7 +6020,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you were not afflicted with the curse of the werecreature"
@@ -5969,7 +6168,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape grants a claw unarmed attack"
@@ -6026,20 +6228,30 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": [
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": [
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -6126,7 +6338,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape grants an antler, horn, or tusk unarmed attack"
@@ -6231,7 +6446,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with antlers, head, or horn unarmed attack"
@@ -6319,7 +6537,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have encountered a creature who has kept fighting or dealt damage after being reduced to 0 Hit Points (such as via death throes or Ferocity) or have identified a creature with such an ability in combat"
@@ -6489,7 +6710,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:fierce-grasp"]
+        "predicate": {
+          "nodes": ["option:fierce-grasp"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6649,14 +6873,20 @@
       {
         "key": "FastHealing",
         "value": 5,
-        "predicate": [
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          },
-          {
-            "not": "self:effect:force-of-nature-silver-damage"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            },
+            "self:effect:force-of-nature-silver-damage",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [2, 4]
+        }
       }
     ],
     "externalIds": {
@@ -6946,7 +7176,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "bleed",
-        "predicate": ["option:goring-charge"]
+        "predicate": {
+          "nodes": ["option:goring-charge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6993,7 +7226,10 @@
         "selectors": ["skill:medicine"],
         "type": "circumstance",
         "value": "ternary(gte(@rank.skill.medicine, 3), 2, 1)",
-        "predicate": ["action:implant-graft"]
+        "predicate": {
+          "nodes": ["action:implant-graft"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7067,82 +7303,114 @@
           {
             "value": "digging-wedge",
             "label": "Digging Wedge",
-            "predicate": [
-              "heritage:breaker-surki",
-              {
-                "not": "evolution:digging-wedge"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:breaker-surki",
+                "evolution:digging-wedge",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "claw-spikes",
             "label": "Grounding Claw Spikes",
-            "predicate": [
-              "heritage:breaker-surki",
-              {
-                "not": "evolution:claw-spikes"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:breaker-surki",
+                "evolution:claw-spikes",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "glowing-wings",
             "label": "Glowing Wings",
-            "predicate": [
-              "heritage:elytron-surki",
-              {
-                "not": "evolution:glowing-wings"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:elytron-surki",
+                "evolution:glowing-wings",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "resonating-membranes",
             "label": "Resonating Membranes",
-            "predicate": [
-              "heritage:elytron-surki",
-              {
-                "not": "evolution:resonating-membranes"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:elytron-surki",
+                "evolution:resonating-membranes",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "strengthened-carapace",
             "label": "Strengthened Carapace",
-            "predicate": [
-              "heritage:hardshell-surki",
-              {
-                "not": "evolution:strengthened-carapace"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:hardshell-surki",
+                "evolution:strengthened-carapace",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "dampening-field",
             "label": "Dampening Field",
-            "predicate": [
-              "heritage:hardshell-surki",
-              {
-                "not": "evolution:dampening-field"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:hardshell-surki",
+                "evolution:dampening-field",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "lantern-beam",
             "label": "Lantern Beam",
-            "predicate": [
-              "heritage:lantern-surki",
-              {
-                "not": "evolution:lantern-beam"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:lantern-surki",
+                "evolution:lantern-beam",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "lantern-strobe",
             "label": "Lantern Strobe",
-            "predicate": [
-              "heritage:lantern-surki",
-              {
-                "not": "evolution:lantern-strobe"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "heritage:lantern-surki",
+                "evolution:lantern-strobe",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           }
         ],
         "prompt": "Select an evolution",
@@ -7235,12 +7503,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:trait:air", "item:trait:electricity"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:air",
+            "item:trait:electricity",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -7254,7 +7527,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:gusting-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:gusting-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -7783,19 +8059,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:quandary"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:quandary"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:quandary"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:quandary"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:minotaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7845,7 +8133,10 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:olfactory", "inflicts:sickened"]
+        "predicate": {
+          "nodes": ["item:trait:olfactory", "inflicts:sickened"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -8036,19 +8327,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:ventriloquism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:ventriloquism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:minotaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8247,15 +8550,21 @@
       "prerequisiteClauses": [
         {
           "text": "Thlipit Contestant Dedication",
-          "predicate": ["feat:thlipit-contestant-dedication"]
+          "predicate": {
+            "nodes": ["feat:thlipit-contestant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Athletics",
-          "predicate": [
-            {
-              "gte": ["skill:athletics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -8309,7 +8618,10 @@
         "flag": "heritage",
         "choices": {
           "kind": "heritage",
-          "filter": ["item:ancestry:awakened-animal"]
+          "filter": {
+            "nodes": ["item:ancestry:awakened-animal"],
+            "roots": [0]
+          }
         },
         "prompt": "Choose an awakened animal heritage"
       },
@@ -8451,15 +8763,21 @@
       "prerequisiteClauses": [
         {
           "text": "Thlipit Contestant Dedication",
-          "predicate": ["feat:thlipit-contestant-dedication"]
+          "predicate": {
+            "nodes": ["feat:thlipit-contestant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Athletics",
-          "predicate": [
-            {
-              "gte": ["skill:athletics:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -8595,19 +8913,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:heroism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:heroism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:heroism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:heroism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8718,20 +9048,24 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-merfolk-weapons",
-        "definition": [
-          {
-            "or": [
-              {
-                "and": ["item:trait:merfolk", "item:category:martial"]
-              },
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:merfolk",
+            "item:category:martial",
+            {
+              "and": [0, 1]
+            },
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [2, 3, 4, 5, 6, 7]
+            }
+          ],
+          "roots": [8]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Merfolk Weapons"
@@ -8740,7 +9074,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-merfolk-weapons",
-        "definition": ["item:trait:merfolk", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:merfolk", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Merfolk Weapons"
@@ -8748,21 +9085,23 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": [
-              "item:trait:merfolk",
-              "item:base:crossbow",
-              "item:base:heavy-crossbow",
-              "item:base:longspear",
-              "item:base:spear",
-              "item:base:trident"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:trait:merfolk",
+            "item:base:crossbow",
+            "item:base:heavy-crossbow",
+            "item:base:longspear",
+            "item:base:spear",
+            "item:base:trident",
+            {
+              "or": [1, 2, 3, 4, 5, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -8920,11 +9259,18 @@
       {
         "key": "MartialProficiency",
         "slug": "minotaur-weapons",
-        "definition": [
-          {
-            "or": ["item:base:battle-axe", "item:base:falchion", "item:base:glaive", "item:base:greataxe"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:battle-axe",
+            "item:base:falchion",
+            "item:base:glaive",
+            "item:base:greataxe",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Minotaur Weapons"
@@ -8932,14 +9278,21 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": ["item:base:battle-axe", "item:base:falchion", "item:base:glaive", "item:base:greataxe"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:base:battle-axe",
+            "item:base:falchion",
+            "item:base:glaive",
+            "item:base:greataxe",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       }
     ],
     "externalIds": {
@@ -8980,19 +9333,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:breath-of-life"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:breath-of-life"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:breath-of-life"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9331,7 +9696,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      },
       "action": {
         "cost": "three"
       }
@@ -9497,11 +9865,16 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -9588,32 +9961,47 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["natural-senses:darkvision"]
+        "predicate": {
+          "nodes": ["natural-senses:darkvision"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": ["natural-senses:low-light-vision"]
+        "predicate": {
+          "nodes": ["natural-senses:low-light-vision"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
         "range": 10,
-        "predicate": ["natural-senses:echolocation"]
+        "predicate": {
+          "nodes": ["natural-senses:echolocation"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["natural-senses:scent"]
+        "predicate": {
+          "nodes": ["natural-senses:scent"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "367b9fa7-8944-5208-9949-9457984b7c59",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["natural-senses:tremorsense"]
+        "predicate": {
+          "nodes": ["natural-senses:tremorsense"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9708,7 +10096,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with an agile or finesse unarmed attack"
@@ -9798,19 +10189,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:regeneration"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regeneration"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:regeneration"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:regeneration"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:surki",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9880,7 +10283,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:emit-defensive-odor"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -9948,16 +10354,18 @@
         "selectors": ["all"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "check:statistic:deception",
-              "check:statistic:diplomacy",
-              "check:statistic:intimidation",
-              "check:statistic:performance"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:statistic:deception",
+            "check:statistic:diplomacy",
+            "check:statistic:intimidation",
+            "check:statistic:performance",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -10083,7 +10491,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:emit-defensive-odor"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -10210,13 +10621,19 @@
         "key": "GrantItem",
         "item": "430e3401-bc93-5ab6-9789-3302e6eeefcc",
         "allowDuplicate": false,
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "29f4ee56-1863-5a7c-9bdc-58b9562a5247",
         "allowDuplicate": false,
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10279,7 +10696,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "category": "precision",
-        "predicate": ["option:pack-attack"]
+        "predicate": {
+          "nodes": ["option:pack-attack"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10301,7 +10721,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "werewolf"
@@ -10437,7 +10860,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -10623,7 +11049,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:emit-defensive-odor"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:emit-defensive-odor"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -10775,7 +11204,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have attempted a saving throw against a creature's petrifying gaze or a similar ability or have identified a creature with such an ability in combat"
@@ -10857,7 +11289,10 @@
         "selectors": ["attack-roll", "skill-check", "saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:phantom-charm"]
+        "predicate": {
+          "nodes": ["option:phantom-charm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11059,7 +11494,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "wererat"
@@ -11518,7 +11956,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have seen a creature use an ability that lets them Stride and Strike as a single action (such as Pounce) or have identified a creature with such an ability in combat"
@@ -11589,7 +12030,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape has a land Speed only"
@@ -11632,7 +12076,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:lash"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:lash"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sweep"
@@ -11691,18 +12138,26 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:force-open"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:force-open",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["inflicts:fatigued"]
+        "predicate": {
+          "nodes": ["inflicts:fatigued"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -11710,7 +12165,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11908,7 +12366,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -11916,7 +12377,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12547,7 +13011,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have seen a creature use Rend or have identified a creature that has Rend in combat"
@@ -12712,7 +13179,10 @@
         "diceNumber": "ternary(gte(@level, 12), 2, 1)",
         "dieSize": "d6",
         "damageType": "bleed",
-        "predicate": ["option:rip-and-tear"]
+        "predicate": {
+          "nodes": ["option:rip-and-tear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12971,7 +13441,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have been targeted by a creature's auditory ability that affects an area or have identified a creature with an auditory ability that affects an area"
@@ -13057,7 +13530,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with a foot, hoof, or talon unarmed attack"
@@ -13145,7 +13621,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "wereboar"
@@ -13213,11 +13692,16 @@
         "type": ["slashing"],
         "value": "floor(@level / 2)",
         "exceptions": ["silver"],
-        "predicate": [
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -13448,29 +13932,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:aqueous-orb",
+            "item:slug:control-water",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:aqueous-orb", "item:slug:control-water"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:aqueous-orb",
+            "item:slug:control-water",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:merfolk",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13563,7 +14063,10 @@
         "flag": "heritage",
         "choices": {
           "kind": "heritage",
-          "filter": ["item:ancestry:surki"]
+          "filter": {
+            "nodes": ["item:ancestry:surki"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a surki heritage"
       },
@@ -13666,7 +14169,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape has a swim Speed"
@@ -13786,15 +14292,21 @@
       "prerequisiteClauses": [
         {
           "text": "expert in Athletics",
-          "predicate": [
-            {
-              "gte": ["skill:athletics:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Friendly Nudge",
-          "predicate": ["feat:friendly-nudge"]
+          "predicate": {
+            "nodes": ["feat:friendly-nudge"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -13944,7 +14456,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with a jaws or fangs unarmed attack"
@@ -14006,19 +14521,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:claim-curse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:claim-curse"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:claim-curse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:claim-curse"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:minotaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14382,7 +14909,10 @@
       "prerequisiteClauses": [
         {
           "text": "Thlipit Contestant Dedication",
-          "predicate": ["feat:thlipit-contestant-dedication"]
+          "predicate": {
+            "nodes": ["feat:thlipit-contestant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "unarmed attack with your tongue"
@@ -14795,7 +15325,10 @@
       {
         "key": "GrantItem",
         "item": "8d2da30e-a019-568e-84bb-f5df1a9a9048",
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14853,55 +15386,87 @@
           {
             "value": "faithspeaker",
             "label": "Divine",
-            "predicate": [
-              {
-                "not": "option:greenspeaker"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:greenspeaker",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "greenspeaker",
             "label": "Primal",
-            "predicate": [
-              {
-                "not": "option:faithspeaker"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "option:faithspeaker",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "centaur-speaker"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:bless"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:bless"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:faithspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fleet-step"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fleet-step"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:greenspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:bless"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:bless"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:faithspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fleet-step"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fleet-step"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:greenspeaker"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -14920,7 +15485,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -14954,55 +15522,87 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:share-life", "item:slug:status"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:share-life",
+            "item:slug:status",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:faithspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:entangling-flora",
+            "item:slug:environmental-endurance",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:greenspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:share-life", "item:slug:status"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:share-life",
+            "item:slug:status",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate", "centaur-speaker:faithspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:faithspeaker"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:entangling-flora", "item:slug:environmental-endurance"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:entangling-flora",
+            "item:slug:environmental-endurance",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:centaur",
-        "predicate": ["spellcasting:innate", "centaur-speaker:greenspeaker"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "centaur-speaker:greenspeaker"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -15063,7 +15663,10 @@
       {
         "key": "GrantItem",
         "item": "dbbc10bf-11ea-5610-8fbd-6aca77e6e6a9",
-        "predicate": ["feat:ostilli-host-dedication"]
+        "predicate": {
+          "nodes": ["feat:ostilli-host-dedication"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15718,8 +16321,14 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:ranged"],
-        "predicate": ["option:starshot-arrow"],
+        "strikes": {
+          "nodes": ["item:ranged"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:starshot-arrow"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -15740,7 +16349,10 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": ["option:starshot-arrow"]
+        "predicate": {
+          "nodes": ["option:starshot-arrow"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16024,16 +16636,23 @@
         "selectors": ["fly-speed"],
         "type": "untyped",
         "value": 10,
-        "predicate": [
-          "option:take-flight",
-          {
-            "not": "feat:full-flight"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:take-flight",
+            "feat:full-flight",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:take-flight"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:take-flight"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -16152,7 +16771,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -16517,7 +17139,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with a tail unarmed attack"
@@ -16711,7 +17336,10 @@
       "prerequisiteClauses": [
         {
           "text": "Thlipit Contestant Dedication",
-          "predicate": ["feat:thlipit-contestant-dedication"]
+          "predicate": {
+            "nodes": ["feat:thlipit-contestant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "unarmed attack with your tail"
@@ -16784,18 +17412,25 @@
         "key": "RollOption",
         "option": "option:take-flight",
         "toggleable": true,
-        "predicate": [
-          {
-            "not": "feat:full-flight"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:full-flight",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["option:take-flight"]
+        "predicate": {
+          "nodes": ["option:take-flight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17254,7 +17889,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you were afflicted with the curse of the werecreature"
@@ -17634,101 +18272,145 @@
           {
             "value": "antler",
             "label": "Antler",
-            "predicate": [
-              {
-                "not": "animal-attack:antler"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:antler",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "beak",
             "label": "Beak",
-            "predicate": [
-              {
-                "not": "animal-attack:beak"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:beak",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "claw",
             "label": "Claw",
-            "predicate": [
-              {
-                "not": "animal-attack:claw"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:claw",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fangs",
             "label": "Fangs",
-            "predicate": [
-              {
-                "not": "animal-attack:fangs"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:fangs",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fist",
             "label": "Fist",
-            "predicate": [
-              {
-                "not": "animal-attack:fist"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:fist",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "horn",
             "label": "Horn",
-            "predicate": [
-              {
-                "not": "animal-attack:horn"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:horn",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "jaws",
             "label": "Jaws",
-            "predicate": [
-              {
-                "not": "animal-attack:jaws"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:jaws",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "tail",
             "label": "Tail",
-            "predicate": [
-              {
-                "not": "animal-attack:tail"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:tail",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "talon",
             "label": "Talon",
-            "predicate": [
-              {
-                "not": "animal-attack:talon"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:talon",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "tongue",
             "label": "Tongue",
-            "predicate": [
-              {
-                "not": "animal-attack:tongue"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:tongue",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "wing",
             "label": "Wing",
-            "predicate": [
-              {
-                "not": "animal-attack:wing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "animal-attack:wing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select an unarmed attack.",
@@ -17745,7 +18427,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:antler"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:antler"],
+          "roots": [0]
+        },
         "display": {
           "label": "Antler"
         }
@@ -17761,7 +18446,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:beak"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:beak"],
+          "roots": [0]
+        },
         "display": {
           "label": "Beak"
         }
@@ -17777,7 +18465,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["tooth-and-claw:claw"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -17793,7 +18484,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:fangs"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:fangs"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fangs"
         }
@@ -17801,7 +18495,10 @@
       {
         "key": "Strike",
         "fist": true,
-        "predicate": ["tooth-and-claw:fist"]
+        "predicate": {
+          "nodes": ["tooth-and-claw:fist"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -17814,7 +18511,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:horn"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:horn"],
+          "roots": [0]
+        },
         "display": {
           "label": "Horn"
         }
@@ -17830,7 +18530,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:jaws"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -17846,7 +18549,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["tooth-and-claw:tail"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:tail"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tail"
         }
@@ -17862,7 +18568,10 @@
           "die": "d4",
           "damageType": "piercing"
         },
-        "predicate": ["tooth-and-claw:talon"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:talon"],
+          "roots": [0]
+        },
         "display": {
           "label": "Talon"
         }
@@ -17878,7 +18587,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["tooth-and-claw:tongue"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:tongue"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tongue"
         }
@@ -17894,7 +18606,10 @@
           "die": "d4",
           "damageType": "bludgeoning"
         },
-        "predicate": ["tooth-and-claw:wing"],
+        "predicate": {
+          "nodes": ["tooth-and-claw:wing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Wing"
         }
@@ -18317,7 +19032,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have seen a creature use Trample or have identified a creature with Trample in combat"
@@ -18593,22 +19311,27 @@
       "prerequisiteClauses": [
         {
           "text": "Fascinated by Society",
-          "predicate": ["feat:fascinated-by-society"]
+          "predicate": {
+            "nodes": ["feat:fascinated-by-society"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Society or Survival",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:society:rank", 2]
-                },
-                {
-                  "gte": ["skill:survival:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 2]
+              },
+              {
+                "gte": ["skill:survival:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -18714,52 +19437,75 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "not": "versatile-mutation:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "versatile-mutation:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "versatile-mutation:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "versatile-mutation:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "versatile-mutation:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a damage type.",
         "rollOption": "versatile-mutation",
-        "predicate": ["versatile-mutation-taken:1"],
+        "predicate": {
+          "nodes": ["versatile-mutation-taken:1"],
+          "roots": [0]
+        },
         "priority": 90
       },
       {
@@ -18769,52 +19515,75 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "not": "versatile-mutation:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "versatile-mutation:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "versatile-mutation:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "versatile-mutation:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "versatile-mutation:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a damage type.",
         "rollOption": "versatile-mutation",
-        "predicate": ["versatile-mutation-taken:2"],
+        "predicate": {
+          "nodes": ["versatile-mutation-taken:2"],
+          "roots": [0]
+        },
         "priority": 95
       },
       {
@@ -18824,52 +19593,75 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "not": "versatile-mutation:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "versatile-mutation:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "versatile-mutation:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "versatile-mutation:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "versatile-mutation:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "versatile-mutation:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a damage type.",
         "rollOption": "versatile-mutation",
-        "predicate": ["versatile-mutation-taken:2"]
+        "predicate": {
+          "nodes": ["versatile-mutation-taken:2"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -18880,12 +19672,15 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "gte": ["self:level", 8]
-              },
-              "versatile-mutation:acid"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 8]
+                },
+                "versatile-mutation:acid"
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "bludgeoning",
@@ -18894,32 +19689,41 @@
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "gte": ["self:level", 8]
-              },
-              "versatile-mutation:cold"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 8]
+                },
+                "versatile-mutation:cold"
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "gte": ["self:level", 8]
-              },
-              "versatile-mutation-second:electricity"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 8]
+                },
+                "versatile-mutation-second:electricity"
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "gte": ["self:level", 8]
-              },
-              "versatile-mutation:fire"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 8]
+                },
+                "versatile-mutation:fire"
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "piercing",
@@ -18928,12 +19732,15 @@
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "gte": ["self:level", 8]
-              },
-              "versatile-mutation:sonic"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 8]
+                },
+                "versatile-mutation:sonic"
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "slashing",
@@ -19085,7 +19892,10 @@
       "prerequisiteClauses": [
         {
           "text": "Beastmaster Dedication",
-          "predicate": ["feat:beastmaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:beastmaster-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "animal companion with a claw, fist, pincer, or talon unarmed attack"
@@ -19360,7 +20170,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:change-shape"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:change-shape"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "primal"
@@ -19370,38 +20183,54 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 15,
-        "predicate": [
-          "werecreature:werebat",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "werecreature:werebat",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 15,
-        "predicate": [
-          "werecreature:werecrocodile",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "werecreature:werecrocodile",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 25,
-        "predicate": ["werecreature:wereshark", "change-shape:hybrid"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:hybrid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 35,
-        "predicate": ["werecreature:wereshark", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Strike",
@@ -19414,12 +20243,17 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          "werecreature:werebat",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werebat",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Fangs"
         }
@@ -19435,14 +20269,21 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werebear", "werecreature:weretiger"]
-          },
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werebear",
+            "werecreature:weretiger",
+            {
+              "or": [0, 1]
+            },
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -19458,14 +20299,21 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werebear", "werecreature:weretiger"]
-          },
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werebear",
+            "werecreature:weretiger",
+            {
+              "or": [0, 1]
+            },
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        },
         "display": {
           "label": "Claw"
         }
@@ -19481,12 +20329,17 @@
           "die": "d8",
           "damageType": "slashing"
         },
-        "predicate": [
-          "werecreature:wereboar",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:wereboar",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Tusk"
         }
@@ -19502,14 +20355,21 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werecrocodile", "werecreature:wereshark"]
-          },
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werecrocodile",
+            "werecreature:wereshark",
+            {
+              "or": [0, 1]
+            },
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -19525,12 +20385,17 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          "werecreature:weremoose",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:weremoose",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Antler"
         }
@@ -19546,12 +20411,17 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": [
-          "werecreature:wererat",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:wererat",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -19567,12 +20437,17 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": [
-          "werecreature:wererat",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:wererat",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Claw"
         }
@@ -19588,12 +20463,17 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          "werecreature:werewolf",
-          {
-            "or": ["change-shape:hybrid", "change-shape:animal"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werewolf",
+            "change-shape:hybrid",
+            "change-shape:animal",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -19601,27 +20481,40 @@
       {
         "key": "CreatureSize",
         "value": "small",
-        "predicate": ["werecreature:wererat", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wererat", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["amphibious"],
-        "predicate": ["werecreature:wereshark", "change-shape:hybrid"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:hybrid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["aquatic"],
-        "predicate": ["werecreature:wereshark", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["silver"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "not": "feat:beastkin-resilience"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:beastkin-resilience",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -19693,15 +20586,21 @@
       "prerequisiteClauses": [
         {
           "text": "Clawdancer Dedication",
-          "predicate": ["feat:clawdancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:clawdancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Acrobatics",
-          "predicate": [
-            {
-              "gte": ["skill:acrobatics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -19889,13 +20788,18 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "action:make-an-impression",
-          "target:trait:animal",
-          {
-            "or": ["feat:animal-empathy", "feat:animal-empathy-ranger"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "target:trait:animal",
+            "feat:animal-empathy",
+            "feat:animal-empathy-ranger",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -19917,7 +20821,10 @@
       "prerequisiteClauses": [
         {
           "text": "Wild Mimic Dedication",
-          "predicate": ["feat:wild-mimic-dedication"]
+          "predicate": {
+            "nodes": ["feat:wild-mimic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Animal Empathy or the ability to speak with a type of animal"
@@ -20101,7 +21008,10 @@
         "key": "RollOption",
         "option": "wild-witchs-armaments:nails",
         "toggleable": true,
-        "predicate": ["witchs-armaments:nails"],
+        "predicate": {
+          "nodes": ["witchs-armaments:nails"],
+          "roots": [0]
+        },
         "display": {
           "label": "You hit the same enemy with two consecutive nail strikes"
         }
@@ -20111,7 +21021,10 @@
         "selectors": ["unarmed-damage"],
         "type": "untyped",
         "value": "floor(@level / 2)",
-        "predicate": ["wild-witchs-armaments:nails", "item:slug:eldritch-nails", "item:tag:witchs-armaments"]
+        "predicate": {
+          "nodes": ["wild-witchs-armaments:nails", "item:slug:eldritch-nails", "item:tag:witchs-armaments"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Note",
@@ -20140,7 +21053,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["witchs-armaments:teeth", "item:slug:iron-teeth", "item:tag:witchs-armaments"]
+        "predicate": {
+          "nodes": ["witchs-armaments:teeth", "item:slug:iron-teeth", "item:tag:witchs-armaments"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -20342,7 +21258,10 @@
         "selectors": ["fly-speed"],
         "type": "untyped",
         "value": 5,
-        "predicate": ["option:winged-warrior-dedication-fly-bonus"]
+        "predicate": {
+          "nodes": ["option:winged-warrior-dedication-fly-bonus"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20412,7 +21331,10 @@
       "prerequisiteClauses": [
         {
           "text": "Werecreature Dedication",
-          "predicate": ["feat:werecreature-dedication"]
+          "predicate": {
+            "nodes": ["feat:werecreature-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "your animal shape has a fly Speed"
@@ -20462,11 +21384,16 @@
         "key": "RollOption",
         "option": "option:seek-disguise",
         "toggleable": true,
-        "predicate": [
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Seek to determine if a creature is disguised"
         }
@@ -20476,12 +21403,17 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 60,
-        "predicate": [
-          "feat:feral-senses",
-          {
-            "or": ["change-shape:animal", "change-shape:hybrid"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:feral-senses",
+            "change-shape:animal",
+            "change-shape:hybrid",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Sense",
@@ -20494,7 +21426,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:seek-disguise"]
+        "predicate": {
+          "nodes": ["option:seek-disguise"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20559,7 +21494,10 @@
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -20614,7 +21552,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -20679,7 +21620,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:zoophonia"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:zoophonia"],
+        "roots": [0]
+      },
       "action": {
         "cost": "free",
         "requirementsText": [

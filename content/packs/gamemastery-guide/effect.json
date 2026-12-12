@@ -812,7 +812,10 @@
         "selectors": ["attack", "strike-damage"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:guiding-words-target"]
+        "predicate": {
+          "nodes": ["option:guiding-words-target"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -868,7 +871,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -966,7 +972,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

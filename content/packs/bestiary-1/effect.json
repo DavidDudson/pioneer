@@ -331,7 +331,10 @@
         "selectors": ["attack", "saving-throw", "skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["self:trait:evil"]
+        "predicate": {
+          "nodes": ["self:trait:evil"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -558,7 +561,10 @@
       {
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-        "predicate": ["fiddle:critical-failure"]
+        "predicate": {
+          "nodes": ["fiddle:critical-failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -700,7 +706,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:crushing-despair"],
+        "predicate": {
+          "nodes": ["option:crushing-despair"],
+          "roots": [0]
+        },
         "display": {
           "label": "Lantern of Hope (vs Wave of Despair)"
         }
@@ -762,7 +771,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 3,
-        "predicate": ["option:crushing-despair"],
+        "predicate": {
+          "nodes": ["option:crushing-despair"],
+          "roots": [0]
+        },
         "display": {
           "label": "Lantern of Hope (vs Crushing Despair)"
         }
@@ -912,11 +924,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["option:disease", "action:retch"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "action:retch",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

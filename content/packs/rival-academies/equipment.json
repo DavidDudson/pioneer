@@ -953,23 +953,28 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "check:statistic:acrobatics",
-                  {
-                    "or": ["action:balance", "action:tumble-through"]
-                  }
-                ]
-              },
-              {
-                "and": ["check:statistic:performance", "action:perform:dance"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:statistic:acrobatics",
+            "action:balance",
+            "action:tumble-through",
+            {
+              "or": [1, 2]
+            },
+            {
+              "and": [0, 3]
+            },
+            "check:statistic:performance",
+            "action:perform:dance",
+            {
+              "and": [5, 6]
+            },
+            {
+              "or": [4, 7]
+            }
+          ],
+          "roots": [8]
+        }
       }
     ],
     "externalIds": {
@@ -1454,7 +1459,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:weapon-of-false-illusions"]
+        "predicate": {
+          "nodes": ["option:weapon-of-false-illusions"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1723,11 +1731,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:disarm"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:disarm",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

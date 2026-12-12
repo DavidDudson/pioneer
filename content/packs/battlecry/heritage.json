@@ -57,7 +57,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:track", "target:trait:animal"]
+        "predicate": {
+          "nodes": ["action:track", "target:trait:animal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -247,7 +250,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:seek", "option:secret-doors-or-traps"]
+        "predicate": {
+          "nodes": ["action:seek", "option:secret-doors-or-traps"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

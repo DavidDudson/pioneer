@@ -20,7 +20,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:magical"]
+        "predicate": {
+          "nodes": ["item:magical"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -132,7 +135,10 @@
         "key": "RollOption",
         "domain": "strike-attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["option:aquatic-ambush"]
+        "predicate": {
+          "nodes": ["option:aquatic-ambush"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2690,11 +2696,15 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "not": "item:category:unarmed"
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            "item:category:unarmed",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "frost"
@@ -3621,7 +3631,10 @@
             "effect": "1591e88e-b8fd-5fe6-9a1c-7da073be95ad",
             "affects": "all",
             "includesSelf": false,
-            "predicate": ["target:mode:living"],
+            "predicate": {
+              "nodes": ["target:mode:living"],
+              "roots": [0]
+            },
             "events": ["enter"]
           }
         ]
@@ -3864,7 +3877,10 @@
       {
         "key": "CreatureSize",
         "value": "small",
-        "predicate": ["change-shape:humanoid-small"]
+        "predicate": {
+          "nodes": ["change-shape:humanoid-small"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

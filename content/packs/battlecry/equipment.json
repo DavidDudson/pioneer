@@ -512,18 +512,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 10,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:arcane-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:arcane-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["option:magical-commanders-banner:arcane-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:arcane-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -536,7 +543,10 @@
             "label": "Arcane Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -680,18 +690,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 20,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:arcane-standard-greater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:arcane-standard-greater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["option:magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:arcane-standard-greater", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -704,7 +721,10 @@
             "label": "Arcane Standard (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -832,7 +852,10 @@
         "type": "item",
         "value": 1,
         "slug": "atlas-arcane-bonus",
-        "predicate": ["option:atlas-arcane", "action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["option:atlas-arcane", "action:recall-knowledge"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -970,18 +993,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 14,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-creeping-death-greater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-creeping-death-greater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 14,
-        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-creeping-death-greater", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -994,7 +1024,10 @@
             "label": "Banner of Creeping Death (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1135,18 +1168,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 4,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-creeping-death-lesser"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-creeping-death-lesser",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 4,
-        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-creeping-death-lesser", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1159,7 +1199,10 @@
             "label": "Banner of Creeping Death (Lesser)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1300,18 +1343,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 19,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-creeping-death-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-creeping-death-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 19,
-        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-creeping-death-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1324,7 +1374,10 @@
             "label": "Banner of Creeping Death (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1465,18 +1518,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 9,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-creeping-death-moderate"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-creeping-death-moderate",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 9,
-        "predicate": ["option:magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-creeping-death-moderate", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1489,7 +1549,10 @@
             "label": "Banner of Creeping Death (Moderate)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1621,18 +1684,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 8,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-piercing-shards"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-piercing-shards",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 8,
-        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-piercing-shards", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1645,7 +1715,10 @@
             "label": "Banner of Piercing Shards"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1777,18 +1850,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 13,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-piercing-shards-greater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-piercing-shards-greater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 13,
-        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-piercing-shards-greater", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1801,7 +1881,10 @@
             "label": "Banner of Piercing Shards (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -1933,18 +2016,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 18,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-piercing-shards-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-piercing-shards-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["option:magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-piercing-shards-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -1957,7 +2047,10 @@
             "label": "Banner of Piercing Shards (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2028,11 +2121,15 @@
             "affects": "allies"
           }
         ],
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-the-restful"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-the-restful",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
@@ -2045,7 +2142,10 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["option:magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-the-restful", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -2058,7 +2158,10 @@
             "label": "Banner of the Restful"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2120,7 +2223,10 @@
             "label": "Banner of the Restful (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2182,7 +2288,10 @@
             "label": "Banner of the Restful (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2319,18 +2428,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 20,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:banner-of-the-rising-star"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:banner-of-the-rising-star",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["option:magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:banner-of-the-rising-star", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -2343,7 +2459,10 @@
             "label": "Banner of the Rising Star"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2641,18 +2760,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 14,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:beacon-of-the-wilds"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:beacon-of-the-wilds",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 14,
-        "predicate": ["option:magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:beacon-of-the-wilds", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -2665,7 +2791,10 @@
             "label": "Beacon of the Wilds"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -2738,7 +2867,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2862,7 +2994,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:bellows-pipes"]
+        "predicate": {
+          "nodes": ["option:bellows-pipes"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3022,7 +3157,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:benthic-drums"]
+        "predicate": {
+          "nodes": ["option:benthic-drums"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3174,7 +3312,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:blakenshipper"]
+        "predicate": {
+          "nodes": ["option:blakenshipper"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3257,11 +3398,15 @@
             "affects": "allies"
           }
         ],
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:blazing-banner"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:blazing-banner",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
@@ -3274,7 +3419,10 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["option:magical-commanders-banner:blazing-banner", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:blazing-banner", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -3287,7 +3435,10 @@
             "label": "Blazing Banner"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -3349,7 +3500,10 @@
             "label": "Blazing Banner (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -3411,7 +3565,10 @@
             "label": "Blazing Banner (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -3689,7 +3846,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:booming-bell"]
+        "predicate": {
+          "nodes": ["option:booming-bell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3932,7 +4092,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:forced-movement"]
+        "predicate": {
+          "nodes": ["option:forced-movement"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4906,7 +5069,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:core-bugle"]
+        "predicate": {
+          "nodes": ["option:core-bugle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5096,18 +5262,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 3,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:dawnfire-beacon"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:dawnfire-beacon",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 3,
-        "predicate": ["option:magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:dawnfire-beacon", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -5120,7 +5293,10 @@
             "label": "Dawnfire Beacon"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -5189,11 +5365,15 @@
             "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
           }
         ],
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:dawnfire-beacon-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:dawnfire-beacon-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
@@ -5205,7 +5385,10 @@
             "effect": "aa5e24f0-a5d2-53d4-b155-772d2e68889e"
           }
         ],
-        "predicate": ["option:magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:dawnfire-beacon-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -5218,7 +5401,10 @@
             "label": "Dawnfire Beacon (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -5557,7 +5743,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6054,7 +6243,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:fife-of-the-faithful"]
+        "predicate": {
+          "nodes": ["option:fife-of-the-faithful"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6418,18 +6610,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 10,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:flag-of-the-stronghold"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:flag-of-the-stronghold",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:flag-of-the-stronghold", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -6442,7 +6641,10 @@
             "label": "Flag of the Stronghold"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -6497,18 +6699,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 20,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:flag-of-the-stronghold-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:flag-of-the-stronghold-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["option:magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:flag-of-the-stronghold-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -6521,7 +6730,10 @@
             "label": "Flag of the Stronghold (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -6630,21 +6842,24 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "item:trait:olfactory",
-              {
-                "and": [
-                  "item:trait:inhaled",
-                  {
-                    "or": ["item:trait:disease", "item:trait:poison"]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:olfactory",
+            "item:trait:inhaled",
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [2, 3]
+            },
+            {
+              "and": [1, 4]
+            },
+            {
+              "or": [0, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -6814,22 +7029,32 @@
         "selectors": ["fortitude-dc"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:forced-movement", "option:golden-greaves"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:forced-movement",
+            "option:golden-greaves",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["reflex-dc"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["inflicts:prone", "option:golden-greaves"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:prone",
+            "option:golden-greaves",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7003,11 +7228,17 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:grapple", "action:reposition"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:grapple",
+            "action:reposition",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -7218,11 +7449,15 @@
             "affects": "allies"
           }
         ],
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:hexwise-banner"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:hexwise-banner",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
@@ -7235,7 +7470,10 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["option:magical-commanders-banner:hexwise-banner", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:hexwise-banner", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -7248,7 +7486,10 @@
             "label": "Hexwise Banner"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -7318,7 +7559,10 @@
             "label": "Hexwise Banner (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -7583,7 +7827,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:horn-of-the-archon"]
+        "predicate": {
+          "nodes": ["option:horn-of-the-archon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8551,11 +8798,15 @@
             "affects": "allies"
           }
         ],
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:knaves-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:knaves-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
@@ -8568,7 +8819,10 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["option:magical-commanders-banner:knaves-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:knaves-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -8581,7 +8835,10 @@
             "label": "Knave's Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -8651,7 +8908,10 @@
             "label": "Knave's Standard (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -8721,7 +8981,10 @@
             "label": "Knave's Standard (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -8861,7 +9124,10 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:lieutenants-sash"]
+        "predicate": {
+          "nodes": ["option:lieutenants-sash"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9007,7 +9273,10 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": 5,
-        "predicate": ["self:condition:fleeing"]
+        "predicate": {
+          "nodes": ["self:condition:fleeing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9167,11 +9436,18 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:force-open", "action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:force-open",
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -9259,11 +9535,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:fear", "item:trait:mental"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:fear",
+            "item:trait:mental",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -9636,7 +9917,10 @@
         "selectors": ["damage"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["self:flanking"]
+        "predicate": {
+          "nodes": ["self:flanking"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9749,7 +10033,10 @@
         "selectors": ["skill:diplomacy", "skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:marshals-baton"]
+        "predicate": {
+          "nodes": ["option:marshals-baton"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9896,7 +10183,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:medics-armband"]
+        "predicate": {
+          "nodes": ["option:medics-armband"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10067,18 +10357,26 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:medics-armband"]
+        "predicate": {
+          "nodes": ["option:medics-armband"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:administer-first-aid", "action:treat-wounds"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:administer-first-aid",
+            "action:treat-wounds",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -10206,11 +10504,16 @@
         "selectors": ["perception-dc"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -10334,7 +10637,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:magical", "item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:magical", "item:trait:mental"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10942,18 +11248,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 18,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:quickened-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:quickened-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["option:magical-commanders-banner:quickened-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:quickened-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -10966,7 +11279,10 @@
             "label": "Quickened Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -11921,7 +12237,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:semaphore-of-slanders"]
+        "predicate": {
+          "nodes": ["option:semaphore-of-slanders"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12041,7 +12360,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -12270,7 +12592,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:sinous-recorder"]
+        "predicate": {
+          "nodes": ["option:sinous-recorder"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12609,7 +12934,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:snare-of-speed"]
+        "predicate": {
+          "nodes": ["option:snare-of-speed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12918,18 +13246,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 7,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:stalwarts-banner"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:stalwarts-banner",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 7,
-        "predicate": ["option:magical-commanders-banner:stalwarts-banner", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:stalwarts-banner", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -12942,7 +13277,10 @@
             "label": "Stalwart's Banner"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13077,18 +13415,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 12,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:stalwarts-banner-greater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:stalwarts-banner-greater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 12,
-        "predicate": ["option:magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:stalwarts-banner-greater", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13101,7 +13446,10 @@
             "label": "Stalwart's Banner (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13236,18 +13584,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 17,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:stalwarts-banner-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:stalwarts-banner-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 17,
-        "predicate": ["option:magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:stalwarts-banner-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13260,7 +13615,10 @@
             "label": "Stalwart's Banner (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13378,18 +13736,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 11,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:standard-of-the-sure-footed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:standard-of-the-sure-footed",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 11,
-        "predicate": ["option:magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:standard-of-the-sure-footed", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13402,7 +13767,10 @@
             "label": "Standard of the Sure-Footed"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13467,18 +13835,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 10,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:standard-of-the-true-ally"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:standard-of-the-true-ally",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["option:magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:standard-of-the-true-ally", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13491,7 +13866,10 @@
             "label": "Standard of the True Ally"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13796,18 +14174,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 12,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:swift-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:swift-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 12,
-        "predicate": ["option:magical-commanders-banner:swift-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:swift-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13820,7 +14205,10 @@
             "label": "Swift Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13884,18 +14272,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 15,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:swift-standard-greater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:swift-standard-greater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 15,
-        "predicate": ["option:magical-commanders-banner:swift-standard-greater", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:swift-standard-greater", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13908,7 +14303,10 @@
             "label": "Swift Standard (Greater)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -13972,18 +14370,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 18,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:swift-standard-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:swift-standard-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["option:magical-commanders-banner:swift-standard-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:swift-standard-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -13996,7 +14401,10 @@
             "label": "Swift Standard (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -14174,18 +14582,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 10,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:timepiece-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:timepiece-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 10,
-        "predicate": ["option:magical-commanders-banner:timepiece-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:timepiece-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -14198,7 +14613,10 @@
             "label": "Timepiece Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -14262,18 +14680,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 20,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:timepiece-standard-major"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:timepiece-standard-major",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 20,
-        "predicate": ["option:magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:timepiece-standard-major", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -14286,7 +14711,10 @@
             "label": "Timepiece Standard (Major)"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -14514,7 +14942,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:timpani-of-panic"]
+        "predicate": {
+          "nodes": ["option:timpani-of-panic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14647,18 +15078,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 7,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:titans-standard"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:titans-standard",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 7,
-        "predicate": ["option:magical-commanders-banner:titans-standard", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:titans-standard", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -14671,7 +15109,10 @@
             "label": "Titan's Standard"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -14869,7 +15310,10 @@
         "selectors": ["ac"],
         "type": "untyped",
         "value": 1,
-        "predicate": ["option:hunker-down"]
+        "predicate": {
+          "nodes": ["option:hunker-down"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14985,7 +15429,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:underbrush-cloak"]
+        "predicate": {
+          "nodes": ["option:underbrush-cloak"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15047,18 +15494,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 4,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:vandals-banner"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:vandals-banner",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 4,
-        "predicate": ["option:magical-commanders-banner:vandals-banner", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:vandals-banner", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -15071,7 +15525,10 @@
             "label": "Vandal's Banner"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }
@@ -15617,7 +16074,10 @@
         "selectors": ["perception-dc"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15765,7 +16225,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:wyvern-nafir"]
+        "predicate": {
+          "nodes": ["option:wyvern-nafir"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15888,18 +16351,25 @@
         "key": "Aura",
         "radius": 30,
         "level": 18,
-        "predicate": [
-          {
-            "not": "option:magical-commanders-banner:zealous-banner"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical-commanders-banner:zealous-banner",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Aura",
         "slug": "commanders-banner",
         "radius": 30,
         "level": 18,
-        "predicate": ["option:magical-commanders-banner:zealous-banner", "option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:magical-commanders-banner:zealous-banner", "option:commanders-banner"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -15912,7 +16382,10 @@
             "label": "Zealous Banner"
           }
         ],
-        "predicate": ["feature:commanders-banner"],
+        "predicate": {
+          "nodes": ["feature:commanders-banner"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magical Commander's Banner"
         }

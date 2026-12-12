@@ -10,7 +10,7 @@ import {
   skillFixtures,
 } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, ContentRegistry, Proficiency } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { PathbuilderName } from './import-kind';
 import { placeSkills } from './skill-placement';
@@ -38,7 +38,7 @@ naturalPack
         choices: NATURAL_SKILLS.map((skill) => ({
           value: skill,
           label: skill.replace(/^./u, (letter) => letter.toUpperCase()),
-          predicate: [`skill:${skill}:rank:0`],
+          predicate: predicateTable([`skill:${skill}:rank:0`]),
         })),
       },
     ],

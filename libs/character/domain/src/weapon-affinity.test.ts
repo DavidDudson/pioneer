@@ -18,7 +18,7 @@ const pack = new ContentPackBuilder()
     rules: [
       {
         key: 'MartialProficiency',
-        definition: ['item:category:martial'],
+        definition: { nodes: ['item:category:martial'], roots: [0] },
         display: { label: 'Martial' },
         sameAs: 'simple',
         slug: 'martial',
@@ -29,7 +29,10 @@ const pack = new ContentPackBuilder()
     rules: [
       {
         key: 'MartialProficiency',
-        definition: ['item:category:martial', { or: ['item:group:polearm', 'item:group:spear'] }],
+        definition: {
+          nodes: ['item:category:martial', 'item:group:polearm', 'item:group:spear', { or: [1, 2] }],
+          roots: [0, 3],
+        },
         display: { label: 'Martial Polearms and Spears' },
         sameAs: 'simple',
         slug: 'martial-polearms-and-spears',

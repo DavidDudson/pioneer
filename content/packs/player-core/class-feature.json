@@ -259,11 +259,16 @@
       {
         "key": "GrantItem",
         "item": "1e5127e6-1837-5f6f-b0bf-cdb3a48aea89",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:animal-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:animal-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -271,37 +276,51 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:animal-order"
-          },
-          {
-            "not": "feat:druid-dedication:animal-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:animal-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:animal-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "druid-focus",
         "spells": ["cec5d01b-a4d4-5eb5-9d47-20069a964fac"],
-        "predicate": [
-          {
-            "not": "feat:order-explorer:animal-order"
-          },
-          {
-            "not": "feat:druid-dedication:animal-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:animal-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:animal-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:athletics",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:animal-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:animal-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -397,7 +416,10 @@
         "flag": "arcane-school",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:wizard-arcane-school"]
+          "filter": {
+            "nodes": ["item:tag:wizard-arcane-school"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an arcane school."
       },
@@ -495,7 +517,10 @@
         "flag": "arcane-thesis",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:wizard-arcane-thesis"]
+          "filter": {
+            "nodes": ["item:tag:wizard-arcane-thesis"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an arcane thesis."
       },
@@ -717,19 +742,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -748,198 +782,252 @@
         "entry": "bard",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "bard",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1077,7 +1165,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:perception"]
+        "predicate": {
+          "nodes": ["option:perception"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1131,7 +1222,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1242,70 +1336,72 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "feature:cloistered-cleric",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feature:warpriest",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:cloistered-cleric",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [0, 1]
+            },
+            "feature:warpriest",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "feature:cloistered-cleric",
-                  {
-                    "gte": ["self:level", 15]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "feature:warpriest",
-                  {
-                    "gte": ["self:level", 19]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:cloistered-cleric",
+            {
+              "gte": ["self:level", 15]
+            },
+            {
+              "and": [0, 1]
+            },
+            "feature:warpriest",
+            {
+              "gte": ["self:level", 19]
+            },
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": [
-          {
-            "and": [
-              "feature:cloistered-cleric",
-              {
-                "gte": ["self:level", 19]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:cloistered-cleric",
+            {
+              "gte": ["self:level", 19]
+            },
+            {
+              "and": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellSlots",
@@ -1324,198 +1420,252 @@
         "entry": "cleric",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "cleric",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1848,7 +1998,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:speed-penalty", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:speed-penalty", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1879,7 +2032,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:enfeebled", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:enfeebled", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1923,7 +2079,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:bloody", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:bloody", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1954,7 +2113,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:clumsy", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:clumsy", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2055,7 +2217,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:critical", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:critical", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2086,7 +2251,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:off-guard", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:off-guard", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2117,7 +2285,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:precision-damage", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:precision-damage", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2148,7 +2319,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:prevent-flanking", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:prevent-flanking", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2179,7 +2353,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:prevent-reactions", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:prevent-reactions", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2210,7 +2387,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:prevent-step", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:prevent-step", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2241,7 +2421,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:reduce-cover", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:reduce-cover", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2272,7 +2455,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:stupefied", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:stupefied", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2303,7 +2489,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:weakness", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:weakness", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2334,7 +2523,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:weakness-heartless", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:weakness-heartless", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2365,7 +2557,10 @@
             ]
           }
         ],
-        "predicate": ["debilitation:frightened", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["debilitation:frightened", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2510,29 +2705,44 @@
           {
             "value": "holy",
             "label": "Holy",
-            "predicate": [
-              {
-                "or": ["deity:primary:sanctification:can:holy", "deity:primary:sanctification:must:holy"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "deity:primary:sanctification:can:holy",
+                "deity:primary:sanctification:must:holy",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "unholy",
             "label": "Unholy",
-            "predicate": [
-              {
-                "or": ["deity:primary:sanctification:can:unholy", "deity:primary:sanctification:must:unholy"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "deity:primary:sanctification:can:unholy",
+                "deity:primary:sanctification:must:unholy",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "none",
             "label": "None",
-            "predicate": [
-              {
-                "nor": ["deity:primary:sanctification:must:holy", "deity:primary:sanctification:must:unholy"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "deity:primary:sanctification:must:holy",
+                "deity:primary:sanctification:must:unholy",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "prompt": "Select a sanctification.",
@@ -2545,82 +2755,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["deity:primary:skill:acrobatics"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:acrobatics"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["deity:primary:skill:arcana"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:arcana"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["deity:primary:skill:athletics"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:athletics"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["deity:primary:skill:crafting"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:crafting"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["deity:primary:skill:deception"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:deception"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["deity:primary:skill:diplomacy"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:diplomacy"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["deity:primary:skill:intimidation"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:intimidation"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["deity:primary:skill:medicine"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:medicine"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["deity:primary:skill:nature"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:nature"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["deity:primary:skill:occultism"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:occultism"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["deity:primary:skill:performance"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:performance"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["deity:primary:skill:religion"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:religion"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["deity:primary:skill:society"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:society"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["deity:primary:skill:stealth"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:stealth"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["deity:primary:skill:survival"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:survival"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["deity:primary:skill:thievery"]
+            "predicate": {
+              "nodes": ["deity:primary:skill:thievery"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a divine skill.",
@@ -2630,123 +2888,186 @@
         "key": "Proficiency",
         "selector": "skill:acrobatics",
         "rank": "trained",
-        "predicate": ["divine-skill:acrobatics"]
+        "predicate": {
+          "nodes": ["divine-skill:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:arcana",
         "rank": "trained",
-        "predicate": ["divine-skill:arcana"]
+        "predicate": {
+          "nodes": ["divine-skill:arcana"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:athletics",
         "rank": "trained",
-        "predicate": ["divine-skill:athletics"]
+        "predicate": {
+          "nodes": ["divine-skill:athletics"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:crafting",
         "rank": "trained",
-        "predicate": ["divine-skill:crafting"]
+        "predicate": {
+          "nodes": ["divine-skill:crafting"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "trained",
-        "predicate": ["divine-skill:deception"]
+        "predicate": {
+          "nodes": ["divine-skill:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "trained",
-        "predicate": ["divine-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["divine-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:intimidation",
         "rank": "trained",
-        "predicate": ["divine-skill:intimidation"]
+        "predicate": {
+          "nodes": ["divine-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:medicine",
         "rank": "trained",
-        "predicate": ["divine-skill:medicine"]
+        "predicate": {
+          "nodes": ["divine-skill:medicine"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:nature",
         "rank": "trained",
-        "predicate": ["divine-skill:nature"]
+        "predicate": {
+          "nodes": ["divine-skill:nature"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:occultism",
         "rank": "trained",
-        "predicate": ["divine-skill:occultism"]
+        "predicate": {
+          "nodes": ["divine-skill:occultism"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:performance",
         "rank": "trained",
-        "predicate": ["divine-skill:performance"]
+        "predicate": {
+          "nodes": ["divine-skill:performance"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:religion",
         "rank": "trained",
-        "predicate": ["divine-skill:religion"]
+        "predicate": {
+          "nodes": ["divine-skill:religion"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:society",
         "rank": "trained",
-        "predicate": ["divine-skill:society"]
+        "predicate": {
+          "nodes": ["divine-skill:society"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:stealth",
         "rank": "trained",
-        "predicate": ["divine-skill:stealth"]
+        "predicate": {
+          "nodes": ["divine-skill:stealth"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:survival",
         "rank": "trained",
-        "predicate": ["divine-skill:survival"]
+        "predicate": {
+          "nodes": ["divine-skill:survival"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:thievery",
         "rank": "trained",
-        "predicate": ["divine-skill:thievery"]
+        "predicate": {
+          "nodes": ["divine-skill:thievery"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "attack:favored-weapon",
         "rank": "trained",
-        "predicate": ["class:cleric"]
+        "predicate": {
+          "nodes": ["class:cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "DeitySpells",
         "entry": "cleric",
-        "predicate": ["class:cleric"]
+        "predicate": {
+          "nodes": ["class:cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["holy"],
-        "predicate": ["sanctification:holy"]
+        "predicate": {
+          "nodes": ["sanctification:holy"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["unholy"],
-        "predicate": ["sanctification:unholy"]
+        "predicate": {
+          "nodes": ["sanctification:unholy"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
         "fist": true,
-        "predicate": ["deity:primary:favored-weapon:fist"]
+        "predicate": {
+          "nodes": ["deity:primary:favored-weapon:fist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2962,12 +3283,18 @@
           {
             "value": "heal",
             "label": "Healing",
-            "predicate": ["deity:primary:font:heal"]
+            "predicate": {
+              "nodes": ["deity:primary:font:heal"],
+              "roots": [0]
+            }
           },
           {
             "value": "harm",
             "label": "Harmful",
-            "predicate": ["deity:primary:font:harm"]
+            "predicate": {
+              "nodes": ["deity:primary:font:harm"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a Divine Font.",
@@ -2986,11 +3313,14 @@
         "rank": "highest",
         "value": 1,
         "pool": "divine-font",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -2998,25 +3328,34 @@
         "rank": "highest",
         "value": 1,
         "pool": "divine-font",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
         "entry": "cleric",
         "pool": "divine-font",
         "spells": ["949e0a89-f44b-598d-8adb-3d9d31db900e"],
-        "predicate": ["divine-font:heal"]
+        "predicate": {
+          "nodes": ["divine-font:heal"],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
         "entry": "cleric",
         "pool": "divine-font",
         "spells": ["1330902b-a95f-54ea-9a07-3764617bd887"],
-        "predicate": ["divine-font:harm"]
+        "predicate": {
+          "nodes": ["divine-font:harm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3084,7 +3423,10 @@
         "flag": "doctrine",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:cleric-doctrine"]
+          "filter": {
+            "nodes": ["item:tag:cleric-doctrine"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a doctrine."
       },
@@ -3149,7 +3491,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:speed-penalty", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:speed-penalty", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3165,7 +3510,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:enfeebled", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:enfeebled", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3181,7 +3529,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:frightened", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:frightened", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3210,7 +3561,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:bloody", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:bloody", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3226,7 +3580,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:clumsy", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:clumsy", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3312,7 +3669,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:critical", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:critical", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3328,7 +3688,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:off-guard", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:off-guard", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3344,7 +3707,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:precision-damage", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:precision-damage", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3360,7 +3726,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:prevent-flanking", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:prevent-flanking", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3376,7 +3745,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:speed-penalty", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:speed-penalty", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3392,7 +3764,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:prevent-step", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:prevent-step", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3408,7 +3783,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:reduce-cover", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:reduce-cover", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3424,7 +3802,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:stupefied", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:stupefied", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3440,7 +3821,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:weakness", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:weakness", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -3456,7 +3840,10 @@
             ]
           }
         ],
-        "predicate": ["second-debilitation:weakness-heartless", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["second-debilitation:weakness-heartless", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3566,19 +3953,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -3597,198 +3993,252 @@
         "entry": "druid",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "druid",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4011,7 +4461,10 @@
         "flag": "druidic-order",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:druid-order"]
+          "filter": {
+            "nodes": ["item:tag:druid-order"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a druidic order."
       },
@@ -4469,19 +4922,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -4642,12 +5104,18 @@
       {
         "key": "GrantItem",
         "item": "3094544c-ebbb-538b-9281-28aa546ed805",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "18a90f60-1221-56c3-8839-9bb833a2b5c3",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4805,11 +5273,14 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4877,12 +5348,18 @@
       {
         "key": "GrantItem",
         "item": "8d135d23-e339-5cfa-9dfc-1f69d299dbbd",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "557e5e59-f70f-5425-a1c4-ce2cdc17099c",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5031,12 +5508,18 @@
       {
         "key": "GrantItem",
         "item": "01bccd1e-341a-5e65-afd2-806bff6c77db",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "663e3e43-67a9-5b9c-bbc3-8de585de2c57",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5167,23 +5650,29 @@
         "key": "Proficiency",
         "selector": "defense:light",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          },
-          "feature:divine-defense"
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            "feature:divine-defense"
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          },
-          "feature:divine-defense"
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            "feature:divine-defense"
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5222,18 +5711,25 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -2,
-        "predicate": ["item:trait:agile", "target:mark:hunted-prey"]
+        "predicate": {
+          "nodes": ["item:trait:agile", "target:mark:hunted-prey"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -3,
-        "predicate": [
-          "target:mark:hunted-prey",
-          {
-            "not": "item:trait:agile"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:hunted-prey",
+            "item:trait:agile",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -5389,12 +5885,18 @@
       {
         "key": "GrantItem",
         "item": "02e4f8f8-91f3-507c-b925-7e76f61571c0",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "384198f5-fa8a-5570-8dff-e9c35d2f0d0b",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5446,7 +5948,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:deity-favored"]
+        "predicate": {
+          "nodes": ["item:deity-favored"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5540,7 +6045,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5603,7 +6111,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5666,7 +6177,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5844,13 +6358,19 @@
         "key": "FocusSpells",
         "entry": "witch-focus",
         "spells": ["9cbd7bd3-7a60-5eeb-baab-2ee8ecafdb17"],
-        "predicate": ["hex-spells:patrons-puppet"]
+        "predicate": {
+          "nodes": ["hex-spells:patrons-puppet"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "witch-focus",
         "spells": ["54390530-8f4f-534f-8666-ccd613945013"],
-        "predicate": ["hex-spells:phase-familiar"]
+        "predicate": {
+          "nodes": ["hex-spells:phase-familiar"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5975,7 +6495,10 @@
         "flag": "hunters-edge",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:ranger-hunters-edge"]
+          "filter": {
+            "nodes": ["item:tag:ranger-hunters-edge"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a hunter's edge."
       },
@@ -6181,11 +6704,16 @@
       {
         "key": "GrantItem",
         "item": "5c409002-1396-5a85-9e82-44b526e643ab",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:leaf-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:leaf-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -6193,37 +6721,51 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          },
-          {
-            "not": "feat:druid-dedication:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:leaf-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "druid-focus",
         "spells": ["3a58c6de-a5f2-5276-9f44-4ccb246152c5"],
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          },
-          {
-            "not": "feat:druid-dedication:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:leaf-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:diplomacy",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -7638,40 +8180,57 @@
         "selectors": ["perception", "survival"],
         "mode": "upgrade",
         "value": 4,
-        "predicate": [
-          {
-            "gte": ["perception:rank", 3]
-          },
-          {
-            "or": ["bonus:slug:hunt-prey-seek", "bonus:slug:hunt-prey-track"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["perception:rank", 3]
+            },
+            "bonus:slug:hunt-prey-seek",
+            "bonus:slug:hunt-prey-track",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:3",
-        "predicate": [
-          "target:mark:hunted-prey",
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:hunted-prey",
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "1a1a896c-2369-54ab-a206-a58b456f07cf",
-        "predicate": ["feature:flurry"]
+        "predicate": {
+          "nodes": ["feature:flurry"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f997f89e-dd3a-5733-9939-550453f88720",
-        "predicate": ["feature:outwit"]
+        "predicate": {
+          "nodes": ["feature:outwit"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "a92117b3-0102-5967-83ee-3b45b294b6b6",
-        "predicate": ["feature:precision"]
+        "predicate": {
+          "nodes": ["feature:precision"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -7682,7 +8241,10 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feat:initiate-warden"]
+        "predicate": {
+          "nodes": ["feat:initiate-warden"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7721,15 +8283,19 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -2,
-        "predicate": [
-          "target:mark:hunted-prey",
-          {
-            "gte": ["item:proficiency:rank", 3]
-          },
-          {
-            "not": "item:trait:agile"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:mark:hunted-prey",
+            {
+              "gte": ["item:proficiency:rank", 3]
+            },
+            "item:trait:agile",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "display": {
           "label": "Flurry"
         }
@@ -7738,13 +8304,16 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -1,
-        "predicate": [
-          "item:trait:agile",
-          "target:mark:hunted-prey",
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "item:trait:agile",
+            "target:mark:hunted-prey",
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Flurry"
         }
@@ -7788,11 +8357,16 @@
         "slug": "outwit",
         "mode": "upgrade",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["proficiency:master", "proficiency:legendary"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "proficiency:master",
+            "proficiency:legendary",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7800,44 +8374,42 @@
         "slug": "outwit",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "armor:category:light",
-                  {
-                    "gte": ["defense:light:rank", 3]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "armor:category:medium",
-                  {
-                    "gte": ["defense:medium:rank", 3]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "armor:category:heavy",
-                  {
-                    "gte": ["defense:heavy:rank", 3]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "armor:category:unarmored",
-                  {
-                    "gte": ["defense:unarmored:rank", 3]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:category:light",
+            {
+              "gte": ["defense:light:rank", 3]
+            },
+            {
+              "and": [0, 1]
+            },
+            "armor:category:medium",
+            {
+              "gte": ["defense:medium:rank", 3]
+            },
+            {
+              "and": [3, 4]
+            },
+            "armor:category:heavy",
+            {
+              "gte": ["defense:heavy:rank", 3]
+            },
+            {
+              "and": [6, 7]
+            },
+            "armor:category:unarmored",
+            {
+              "gte": ["defense:unarmored:rank", 3]
+            },
+            {
+              "and": [9, 10]
+            },
+            {
+              "or": [2, 5, 8, 11]
+            }
+          ],
+          "roots": [12]
+        }
       }
     ],
     "externalIds": {
@@ -7888,7 +8460,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": "ternary(gte(@level, 19), 2, 1)",
-        "predicate": ["option:precision-hunters-edge:second-hit"]
+        "predicate": {
+          "nodes": ["option:precision-hunters-edge:second-hit"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -7897,7 +8472,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": 1,
-        "predicate": ["option:precision-hunters-edge:third-hit"]
+        "predicate": {
+          "nodes": ["option:precision-hunters-edge:third-hit"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -7912,11 +8490,14 @@
           {
             "value": "third-hit",
             "label": "Third",
-            "predicate": [
-              {
-                "gte": ["self:level", 19]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 19]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "display": {
@@ -8306,7 +8887,10 @@
         "flag": "muse",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:bard-muse"]
+          "filter": {
+            "nodes": ["item:tag:bard-muse"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a muse."
       },
@@ -8456,24 +9040,29 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              "check:statistic:deception",
-              "check:statistic:intimidation",
-              "check:statistic:stealth",
-              "action:recall-knowledge"
-            ]
-          },
-          "target:mark:hunted-prey"
-        ]
+        "predicate": {
+          "nodes": [
+            "check:statistic:deception",
+            "check:statistic:intimidation",
+            "check:statistic:stealth",
+            "action:recall-knowledge",
+            {
+              "or": [0, 1, 2, 3]
+            },
+            "target:mark:hunted-prey"
+          ],
+          "roots": [4, 5]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:mark:hunted-prey"]
+        "predicate": {
+          "nodes": ["origin:mark:hunted-prey"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8533,7 +9122,10 @@
         "flag": "patron",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:witch-patron"]
+          "filter": {
+            "nodes": ["item:tag:witch-patron"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a patron."
       },
@@ -9004,7 +9596,10 @@
         "diceNumber": "ternary(lt(@level, 11), 1, ternary(lt(@level, 19), 2, 3))",
         "dieSize": "d8",
         "category": "precision",
-        "predicate": ["option:precision-hunters-edge", "target:mark:hunted-prey"]
+        "predicate": {
+          "nodes": ["option:precision-hunters-edge", "target:mark:hunted-prey"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -9135,11 +9730,16 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": [
-          {
-            "or": ["feat:initiate-warden", "feature:vindicator"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:initiate-warden",
+            "feature:vindicator",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -9191,12 +9791,18 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "target:mark:hunted-prey",
-          {
-            "or": ["item:category:simple", "item:category:martial", "item:category:unarmed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:hunted-prey",
+            "item:category:simple",
+            "item:category:martial",
+            "item:category:unarmed",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       }
     ],
     "externalIds": {
@@ -9454,7 +10060,10 @@
         "flag": "rogues-racket",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:rogue-racket"]
+          "filter": {
+            "nodes": ["item:tag:rogue-racket"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a racket."
       },
@@ -9537,51 +10146,63 @@
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": ["feature:light-armor-expertise"]
+        "predicate": {
+          "nodes": ["feature:light-armor-expertise"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "master",
-        "predicate": ["feature:light-armor-mastery"]
+        "predicate": {
+          "nodes": ["feature:light-armor-mastery"],
+          "roots": [0]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "item:tag:sneak-attack",
-          "target:condition:off-guard",
-          {
-            "not": "item:category:unarmed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:tag:sneak-attack",
+            "target:condition:off-guard",
+            "item:category:unarmed",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:category:simple",
-                  {
-                    "lte": ["item:damage:die:faces", 8]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  {
-                    "or": ["item:category:martial", "item:category:advanced"]
-                  },
-                  {
-                    "lte": ["item:damage:die:faces", 6]
-                  }
-                ]
-              }
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:category:simple",
+            {
+              "lte": ["item:damage:die:faces", 8]
+            },
+            {
+              "and": [1, 2]
+            },
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "or": [4, 5]
+            },
+            {
+              "lte": ["item:damage:die:faces", 6]
+            },
+            {
+              "and": [6, 7]
+            },
+            {
+              "or": [3, 8]
+            }
+          ],
+          "roots": [0, 9]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "sneak-attack"
@@ -9972,11 +10593,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -9984,11 +10608,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -9996,11 +10623,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10008,11 +10638,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10020,11 +10653,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10032,11 +10668,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10044,11 +10683,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10056,11 +10698,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -10106,7 +10751,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["3f3de6f5-5b7a-5a5c-b47b-6b15138bbc41"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10485,11 +11133,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10497,11 +11148,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10509,11 +11163,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10521,11 +11178,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10533,11 +11193,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10545,11 +11208,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10557,11 +11223,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -10569,11 +11238,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -10618,7 +11290,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["20f9fee2-1e2d-516d-bff4-2dc24e57a384"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10997,11 +11672,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11009,11 +11687,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11021,11 +11702,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11033,11 +11717,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11045,11 +11732,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11057,11 +11747,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11069,11 +11762,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11081,11 +11777,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -11130,7 +11829,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["63b28b3f-4f01-5a15-9d13-9295e5c417c0"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11509,11 +12211,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11521,11 +12226,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11533,11 +12241,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11545,11 +12256,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11557,11 +12271,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11569,11 +12286,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11581,11 +12301,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -11593,11 +12316,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -11642,7 +12368,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["f4704f21-7b09-5b7f-8db2-24db5456969e"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12021,11 +12750,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12033,11 +12765,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12045,11 +12780,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12057,11 +12795,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12069,11 +12810,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12081,11 +12825,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12093,11 +12840,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12105,11 +12855,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -12154,7 +12907,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["4091ca06-3975-5b7f-8afa-c2ce76dc74b1"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12533,11 +13289,14 @@
         "rank": 2,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12545,11 +13304,14 @@
         "rank": 3,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12557,11 +13319,14 @@
         "rank": 4,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12569,11 +13334,14 @@
         "rank": 5,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12581,11 +13349,14 @@
         "rank": 6,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12593,11 +13364,14 @@
         "rank": 7,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12605,11 +13379,14 @@
         "rank": 8,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -12617,11 +13394,14 @@
         "rank": 9,
         "value": 1,
         "pool": "curriculum",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "PoolSpells",
@@ -12666,7 +13446,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["f8dc55ba-da0e-51cb-be53-3efb18fb4fab"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12776,7 +13559,10 @@
         "key": "FocusSpells",
         "entry": "wizard-focus",
         "spells": ["b21f8430-9c22-58f6-81ab-77b75b231db8"],
-        "predicate": ["feat:advanced-school-spell"]
+        "predicate": {
+          "nodes": ["feat:advanced-school-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12873,7 +13659,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -12891,7 +13680,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12962,12 +13754,18 @@
       {
         "key": "GrantItem",
         "item": "281fa16b-978a-5417-b6df-c4755dadcd4e",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "2da25522-53aa-572d-8a71-fcf05c0ccede",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13308,19 +14106,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -13393,23 +14200,25 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": [
-              "item:trait:agile",
-              "item:trait:finesse",
-              {
-                "and": [
-                  "item:ranged",
-                  {
-                    "not": "item:thrown-melee"
-                  }
-                ]
-              }
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:trait:agile",
+            "item:trait:finesse",
+            "item:ranged",
+            "item:thrown-melee",
+            {
+              "not": 4
+            },
+            {
+              "and": [3, 5]
+            },
+            {
+              "or": [1, 2, 6]
+            }
+          ],
+          "roots": [0, 7]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "sneak-attack"
@@ -13906,19 +14715,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14141,19 +14959,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14275,11 +15102,16 @@
         "key": "GrantItem",
         "item": "d625bfb4-22b6-5560-beb2-b5e107b41233",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:storm-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:storm-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14287,37 +15119,51 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:storm-order"
-          },
-          {
-            "not": "feat:druid-dedication:storm-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:storm-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:storm-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "druid-focus",
         "spells": ["61f84b31-8da0-5b2f-89a8-9ae353d08524"],
-        "predicate": [
-          {
-            "not": "feat:order-explorer:storm-order"
-          },
-          {
-            "not": "feat:druid-dedication:storm-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:storm-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:storm-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:acrobatics",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:storm-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:storm-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -14366,15 +15212,20 @@
         "key": "RollOption",
         "domain": "attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": [
-          "encounter:round:1",
-          {
-            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-          },
-          {
-            "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "encounter:round:1",
+            {
+              "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+            },
+            "self:participant:initiative:stat:deception",
+            "self:participant:initiative:stat:stealth",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -14577,19 +15428,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14726,19 +15586,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14883,12 +15752,18 @@
       {
         "key": "GrantItem",
         "item": "cff1c9a4-2335-5fab-a390-39ec88ca587f",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "8092ca68-c354-5f1a-9e25-30a5cc3db2ba",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14983,7 +15858,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:deity-favored"]
+        "predicate": {
+          "nodes": ["item:deity-favored"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15157,11 +16035,16 @@
       {
         "key": "GrantItem",
         "item": "30623ecd-f9c7-55a7-8958-ff337c086a83",
-        "predicate": [
-          {
-            "or": ["class:druid", "feat:order-explorer:untamed-order"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:druid",
+            "feat:order-explorer:untamed-order",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -15169,37 +16052,51 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:untamed-order"
-          },
-          {
-            "not": "feat:druid-dedication:untamed-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:untamed-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:untamed-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "druid-focus",
         "spells": ["a57b5d2f-8af8-51d0-8819-828f863e14f3"],
-        "predicate": [
-          {
-            "not": "feat:order-explorer:untamed-order"
-          },
-          {
-            "not": "feat:druid-dedication:untamed-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:untamed-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:untamed-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:intimidation",
         "rank": "trained",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:untamed-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:untamed-order",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -15854,32 +16751,38 @@
         "key": "Proficiency",
         "selector": "attack:martial",
         "rank": "expert",
-        "predicate": [
-          {
-            "or": [
-              "class:champion",
-              "class:exemplar",
-              "class:guardian",
-              "class:investigator",
-              "class:magus",
-              "class:runesmith",
-              "class:swashbuckler",
-              "class:thaumaturge"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "class:exemplar",
+            "class:guardian",
+            "class:investigator",
+            "class:magus",
+            "class:runesmith",
+            "class:swashbuckler",
+            "class:thaumaturge",
+            {
+              "or": [0, 1, 2, 3, 4, 5, 6, 7]
+            }
+          ],
+          "roots": [8]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          "class:swashbuckler",
-          {
-            "not": "item:category:unarmed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "class:swashbuckler",
+            "item:category:unarmed",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -16001,12 +16904,17 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "or": ["item:trait:agile", "item:trait:finesse"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            "item:trait:agile",
+            "item:trait:finesse",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -16177,19 +17085,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -16989,198 +17906,252 @@
         "entry": "witch",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17350,19 +18321,28 @@
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "expert",
-        "predicate": ["feature:expert-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:expert-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "master",
-        "predicate": ["feature:master-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:master-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "spellcasting",
         "rank": "legendary",
-        "predicate": ["feature:legendary-spellcaster"]
+        "predicate": {
+          "nodes": ["feature:legendary-spellcaster"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -17381,198 +18361,252 @@
         "entry": "wizard",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "wizard",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

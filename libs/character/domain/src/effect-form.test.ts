@@ -16,7 +16,7 @@ installRulesFakes();
 const PLANT = entry('plant-form', [
   {
     key: 'BattleForm',
-    predicate: ['plant-form:arboreal'],
+    predicate: { nodes: ['plant-form:arboreal'], roots: [0] },
     form: { tempHP: '10' },
     brackets: [{ start: 5, tempHP: '12' }],
   },

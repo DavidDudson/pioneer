@@ -69,7 +69,7 @@ describe('liftedRestrictions', () => {
   });
 
   test('ignores a lift whose predicate does not hold, and holds one whose predicate does', () => {
-    const gated = lift('speech', { predicate: ['self:trait:aquatic'] });
+    const gated = lift('speech', { predicate: { nodes: ['self:trait:aquatic'], roots: [0] } });
 
     expect(liftedBy([[gated, 'a']])).toEqual([]);
     expect(liftedBy([[gated, 'a']], ['self:trait:aquatic'])).toHaveLength(1);

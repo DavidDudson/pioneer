@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { DEITY_SLOT } from './character-slots';
 import { characterGrants } from './class-build';
@@ -23,7 +23,7 @@ function focusEntry(slug: string, tradition = 'divine'): JsonObject {
 function knows(entry: string, ids: ReadonlyArray<string>, predicate?: ReadonlyArray<string>): JsonObject {
   const element = { key: 'FocusSpells', entry, spells: ids };
 
-  return predicate === undefined ? element : { ...element, predicate };
+  return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 }
 
 /** What a character's focus spells come to, with `registry`'s content. */
@@ -70,7 +70,9 @@ clerics
         choices: DOMAIN_SPELLS.map(([domain]) => ({
           value: domain,
           label: domain,
-          predicate: [{ or: [`deity:primary:domain:${domain}`, `deity:primary:alternate-domain:${domain}`] }],
+          predicate: predicateTable([
+            { or: [`deity:primary:domain:${domain}`, `deity:primary:alternate-domain:${domain}`] },
+          ]),
         })),
       },
       ...DOMAIN_SPELLS.map(([domain, spell]) => knows('cleric-focus', [spellId(spell)], [`domain-initiate:${domain}`])),
@@ -159,7 +161,9 @@ twice
         choices: DOMAIN_SPELLS.map(([domain]) => ({
           value: domain,
           label: domain,
-          predicate: [{ or: [`deity:primary:domain:${domain}`, `deity:primary:alternate-domain:${domain}`] }],
+          predicate: predicateTable([
+            { or: [`deity:primary:domain:${domain}`, `deity:primary:alternate-domain:${domain}`] },
+          ]),
         })),
       },
       ...DOMAIN_SPELLS.map(([domain, spell]) =>
@@ -305,8 +309,18 @@ vessels
     rules: [
       focusEntry('animist-focus'),
       knows('animist-focus', [vessels.idOf(ContentKind.Spell, 'traveling-workshop')]),
-      { key: 'FocusPool', entry: 'animist-focus', value: 1, predicate: [{ gte: ['self:level', 7] }] },
-      { key: 'FocusPool', entry: 'animist-focus', value: 3, predicate: [{ gte: ['self:level', 15] }] },
+      {
+        key: 'FocusPool',
+        entry: 'animist-focus',
+        value: 1,
+        predicate: { nodes: [{ gte: ['self:level', 7] }], roots: [0] },
+      },
+      {
+        key: 'FocusPool',
+        entry: 'animist-focus',
+        value: 3,
+        predicate: { nodes: [{ gte: ['self:level', 15] }], roots: [0] },
+      },
     ],
   })
   .withClass('animist', ['wis'], {

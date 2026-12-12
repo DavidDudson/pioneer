@@ -60,7 +60,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 3,
-        "predicate": ["option:dancing-dodge"]
+        "predicate": {
+          "nodes": ["option:dancing-dodge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -247,7 +250,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "acid",
-        "predicate": ["nemesis-additional-damage-damage:acid"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -255,7 +261,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": ["nemesis-additional-damage-damage:cold"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -263,7 +272,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "electricity",
-        "predicate": ["nemesis-additional-damage-damage:electricity"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -271,7 +283,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["nemesis-additional-damage-damage:fire"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -279,7 +294,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "poison",
-        "predicate": ["nemesis-additional-damage-damage:poison"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -287,7 +305,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "sonic",
-        "predicate": ["nemesis-additional-damage-damage:sonic"]
+        "predicate": {
+          "nodes": ["nemesis-additional-damage-damage:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -618,11 +639,15 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "not": "nemesis-immunity:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "nemesis-immunity:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "bleed",
@@ -631,20 +656,28 @@
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "nemesis-immunity:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "nemesis-immunity:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "nemesis-immunity:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "nemesis-immunity:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "emotion",
@@ -653,11 +686,15 @@
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "nemesis-immunity:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "nemesis-immunity:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "force",
@@ -678,11 +715,15 @@
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "nemesis-immunity:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "nemesis-immunity:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "spirit",
@@ -699,67 +740,106 @@
       {
         "key": "Immunity",
         "type": ["acid"],
-        "predicate": ["nemesis-immunity-immunity-two:acid"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["bleed"],
-        "predicate": ["nemesis-immunity-immunity-two:bleed"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:bleed"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["cold"],
-        "predicate": ["nemesis-immunity-immunity-two:cold"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["electricity"],
-        "predicate": ["nemesis-immunity-immunity-two:electricity"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["emotion"],
-        "predicate": ["nemesis-immunity-immunity-two:emotion"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["fire"],
-        "predicate": ["nemesis-immunity-immunity-two:fire"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["force"],
-        "predicate": ["nemesis-immunity-immunity-two:force"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:force"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["paralyzed"],
-        "predicate": ["nemesis-immunity-immunity-two:paralyzed"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:paralyzed"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["poison"],
-        "predicate": ["nemesis-immunity-immunity-two:poison"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["precision"],
-        "predicate": ["nemesis-immunity-immunity-two:precision"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:precision"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["sonic"],
-        "predicate": ["nemesis-immunity-immunity-two:sonic"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:sonic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["spirit"],
-        "predicate": ["nemesis-immunity-immunity-two:spirit"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:spirit"],
+          "roots": [0]
+        }
       },
       {
         "key": "Immunity",
         "type": ["void"],
-        "predicate": ["nemesis-immunity-immunity-two:void"]
+        "predicate": {
+          "nodes": ["nemesis-immunity-immunity-two:void"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1118,7 +1198,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:auditory"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:auditory"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1132,7 +1215,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:pitch-perfect-projection"]
+        "predicate": {
+          "nodes": ["option:spellshape:pitch-perfect-projection"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1240,7 +1326,10 @@
         "selectors": ["skill:deception"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:reactive-falsehood"]
+        "predicate": {
+          "nodes": ["option:reactive-falsehood"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

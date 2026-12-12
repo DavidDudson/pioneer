@@ -60,14 +60,20 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:mental", "effect-art-collector-art-collector:1"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "effect-art-collector-art-collector:1"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:trait:mental", "effect-art-collector-art-collector:2"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "effect-art-collector-art-collector:2"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -200,7 +206,10 @@
         "key": "Resistance",
         "type": ["bleed"],
         "value": 2,
-        "predicate": ["blooded-by-the-dead:bolster-the-blood"]
+        "predicate": {
+          "nodes": ["blooded-by-the-dead:bolster-the-blood"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -208,13 +217,18 @@
         "type": "untyped",
         "value": 2,
         "damageType": "piercing",
-        "predicate": [
-          {
-            "or": ["target:trait:vampire", "option:blood-drinker"]
-          },
-          "blooded-by-the-dead:bolster-the-fury",
-          "item:damage:type:piercing"
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:vampire",
+            "option:blood-drinker",
+            {
+              "or": [0, 1]
+            },
+            "blooded-by-the-dead:bolster-the-fury",
+            "item:damage:type:piercing"
+          ],
+          "roots": [2, 3, 4]
+        }
       },
       {
         "key": "Note",
@@ -231,14 +245,20 @@
             ]
           }
         ],
-        "predicate": ["blooded-by-the-dead:bolster-the-fury", "item:trait:incapacitation"]
+        "predicate": {
+          "nodes": ["blooded-by-the-dead:bolster-the-fury", "item:trait:incapacitation"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will"],
         "type": "untyped",
         "value": 2,
-        "predicate": ["blooded-by-the-dead:bolster-the-mind", "item:slug:dominate", "origin:trait:vampire"]
+        "predicate": {
+          "nodes": ["blooded-by-the-dead:bolster-the-mind", "item:slug:dominate", "origin:trait:vampire"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -317,44 +337,53 @@
           {
             "value": "1bb21bfe-740c-5fa0-895c-6bf108eaad4b",
             "label": "Soulheart",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soulheart",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soulheart",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "4e5d3224-83eb-55df-9ab8-1781f58ccddb",
             "label": "Soulheart (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soulheart-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soulheart-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "6beb933d-8651-577d-9224-37b7118a1500",
             "label": "Soulheart (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soulheart-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soulheart-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -433,7 +462,10 @@
         "type": "untyped",
         "value": 2,
         "damageType": "spirit",
-        "predicate": ["option:bonebloom-rose-temp-hp", "target:mode:undead"]
+        "predicate": {
+          "nodes": ["option:bonebloom-rose-temp-hp", "target:mode:undead"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -481,7 +513,10 @@
         "selectors": ["damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["target:mark:bully-the-bully"]
+        "predicate": {
+          "nodes": ["target:mark:bully-the-bully"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -546,11 +581,17 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": -4,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:bullying-command"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:bullying-command"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -639,7 +680,10 @@
         "selectors": ["saving-throw"],
         "mode": "multiply",
         "value": 2,
-        "predicate": ["item:trait:fear"],
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        },
         "priority": 50
       },
       {
@@ -649,30 +693,36 @@
           {
             "value": "1e02b8f5-93d1-5d33-8081-07910b077fcc",
             "label": "Commander's Signet",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:commanders-signet",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:commanders-signet",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "a469efea-ba85-57d2-b001-b070d6c5e49d",
             "label": "General's Signet",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:generals-signet",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:generals-signet",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -905,13 +955,19 @@
         "key": "Weakness",
         "type": ["void"],
         "value": 5,
-        "predicate": ["effect-pallid-curse-failure-pallid-curse:5"]
+        "predicate": {
+          "nodes": ["effect-pallid-curse-failure-pallid-curse:5"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["void"],
         "value": 10,
-        "predicate": ["effect-pallid-curse-failure-pallid-curse:10"]
+        "predicate": {
+          "nodes": ["effect-pallid-curse-failure-pallid-curse:10"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1031,11 +1087,17 @@
         "selectors": ["skill:deception", "skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:lie", "action:perform:singing", "option:vocal-performance"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lie",
+            "action:perform:singing",
+            "option:vocal-performance",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1043,7 +1105,10 @@
         "slug": "poets-fritter",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["poets-fritter:poets-fritter-moderate"]
+        "predicate": {
+          "nodes": ["poets-fritter:poets-fritter-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1051,25 +1116,37 @@
         "slug": "poets-fritter",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["poets-fritter:poets-fritter-greater"]
+        "predicate": {
+          "nodes": ["poets-fritter:poets-fritter-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["mental"],
         "value": 5,
-        "predicate": ["poets-fritter:poets-fritter-lesser"]
+        "predicate": {
+          "nodes": ["poets-fritter:poets-fritter-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["mental"],
         "value": 10,
-        "predicate": ["poets-fritter:poets-fritter-moderate"]
+        "predicate": {
+          "nodes": ["poets-fritter:poets-fritter-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["mental"],
         "value": 15,
-        "predicate": ["poets-fritter:poets-fritter-greater"]
+        "predicate": {
+          "nodes": ["poets-fritter:poets-fritter-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1078,44 +1155,53 @@
           {
             "value": "8772c44d-7c6d-59f0-97ac-6db998902a12",
             "label": "Poet's Fritter (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poets-fritter-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poets-fritter-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "8060be7b-c59f-5b51-bdc5-44c3ce3e6336",
             "label": "Poet's Fritter (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poets-fritter-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poets-fritter-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "f727c03b-23b5-5ce2-9459-c1bb89219284",
             "label": "Poet's Fritter (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poets-fritter-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poets-fritter-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1187,7 +1273,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -1195,12 +1284,15 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          "item:trait:fear",
-          {
-            "gte": ["option:sheriffs-blessing", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:fear",
+            {
+              "gte": ["option:sheriffs-blessing", 2]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1320,14 +1412,20 @@
       {
         "key": "Immunity",
         "type": ["fear-effects"],
-        "predicate": ["velicarns-cursed-coin:heads"]
+        "predicate": {
+          "nodes": ["velicarns-cursed-coin:heads"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "item",
         "value": -2,
-        "predicate": ["velicarns-cursed-coin:tails", "item:trait:fear"]
+        "predicate": {
+          "nodes": ["velicarns-cursed-coin:tails", "item:trait:fear"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1381,7 +1479,10 @@
         "selectors": ["saving-throw"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

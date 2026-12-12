@@ -743,7 +743,10 @@
       "prerequisiteClauses": [
         {
           "text": "Godling Dedication",
-          "predicate": ["feat:godling-dedication"]
+          "predicate": {
+            "nodes": ["feat:godling-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "hero-god accomplishment"
@@ -1096,7 +1099,10 @@
       "prerequisiteClauses": [
         {
           "text": "Godling Dedication",
-          "predicate": ["feat:godling-dedication"]
+          "predicate": {
+            "nodes": ["feat:godling-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "hero-god accomplishment"
@@ -1190,12 +1196,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          "item:trait:incapacitation",
-          {
-            "or": ["item:slug:planar-tether", "item:slug:banishment"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:incapacitation",
+            "item:slug:planar-tether",
+            "item:slug:banishment",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1217,7 +1228,10 @@
       "prerequisiteClauses": [
         {
           "text": "Godling Dedication",
-          "predicate": ["feat:godling-dedication"]
+          "predicate": {
+            "nodes": ["feat:godling-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "hero-god accomplishment"

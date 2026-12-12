@@ -97,7 +97,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:poison", "option:ongoing-poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison", "option:ongoing-poison"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -213,58 +216,70 @@
           {
             "value": "electricity",
             "label": "Air",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:air"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:air",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Earth",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:earth"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:earth",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:fire"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:fire",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "cold",
             "label": "Water",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:water"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:water",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select a damage type.",
@@ -272,35 +287,59 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "air",
-        "predicate": ["elemental-assault:electricity"]
+        "predicate": {
+          "nodes": ["elemental-assault:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "earth",
-        "predicate": ["elemental-assault:bludgeoning"]
+        "predicate": {
+          "nodes": ["elemental-assault:bludgeoning"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "fire",
-        "predicate": ["elemental-assault:fire"]
+        "predicate": {
+          "nodes": ["elemental-assault:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["elemental-assault:cold"]
+        "predicate": {
+          "nodes": ["elemental-assault:cold"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -363,76 +402,96 @@
           {
             "value": "air",
             "label": "Air",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:air"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:air",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "feat:dualborn"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "feat:dualborn"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "earth",
             "label": "Earth",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:earth"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:earth",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:fire"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:fire",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "water",
             "label": "Water",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "feat:dualborn"
-                  },
-                  "dualborn:water"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "feat:dualborn",
+                {
+                  "not": 0
+                },
+                "dualborn:water",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an element."
@@ -546,14 +605,18 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "lte": ["item:range-increment", 10]
-          },
-          {
-            "not": "item:category:unarmed"
-          }
-        ],
+        "strikes": {
+          "nodes": [
+            {
+              "lte": ["item:range-increment", 10]
+            },
+            "item:category:unarmed",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "property": "range-increment",
         "mode": "add",
         "value": 10
@@ -618,7 +681,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": "@level"
@@ -698,7 +764,10 @@
         "selectors": ["saving-throw", "skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:night-time", "option:can-see-stars"]
+        "predicate": {
+          "nodes": ["option:night-time", "option:can-see-stars"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -890,23 +959,31 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": [
-          {
-            "not": "feat:fully-flighted"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:fully-flighted",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 10,
-        "predicate": [
-          "feat:fledgling-flight",
-          {
-            "not": "feat:fully-flighted"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:fledgling-flight",
+            "feat:fully-flighted",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1027,27 +1104,42 @@
           {
             "value": "claw",
             "label": "Claw",
-            "predicate": ["living-weapon:claw"]
+            "predicate": {
+              "nodes": ["living-weapon:claw"],
+              "roots": [0]
+            }
           },
           {
             "value": "horn",
             "label": "Horn",
-            "predicate": ["living-weapon:horn"]
+            "predicate": {
+              "nodes": ["living-weapon:horn"],
+              "roots": [0]
+            }
           },
           {
             "value": "jaws",
             "label": "Jaws",
-            "predicate": ["living-weapon:jaws"]
+            "predicate": {
+              "nodes": ["living-weapon:jaws"],
+              "roots": [0]
+            }
           },
           {
             "value": "tusk",
             "label": "Tusk",
-            "predicate": ["living-weapon:tusk"]
+            "predicate": {
+              "nodes": ["living-weapon:tusk"],
+              "roots": [0]
+            }
           },
           {
             "value": "tail",
             "label": "Tail",
-            "predicate": ["living-weapon:tail"]
+            "predicate": {
+              "nodes": ["living-weapon:tail"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select one of your living weapons.",
@@ -1612,11 +1704,15 @@
           "canSpeak": false,
           "hasHands": false
         },
-        "predicate": [
-          {
-            "not": "self:heritage:frozen-wind-kitsune"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:heritage:frozen-wind-kitsune",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "DamageDice",
@@ -1624,12 +1720,16 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "fire",
-        "predicate": [
-          "option:unarmed",
-          {
-            "not": "self:heritage:frozen-wind-kitsune"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:unarmed",
+            "self:heritage:frozen-wind-kitsune",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "BattleForm",
@@ -1701,7 +1801,10 @@
           "canSpeak": false,
           "hasHands": false
         },
-        "predicate": ["self:heritage:frozen-wind-kitsune"]
+        "predicate": {
+          "nodes": ["self:heritage:frozen-wind-kitsune"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1709,26 +1812,36 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "cold",
-        "predicate": ["option:unarmed", "self:heritage:frozen-wind-kitsune"]
+        "predicate": {
+          "nodes": ["option:unarmed", "self:heritage:frozen-wind-kitsune"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["spell-damage"],
         "diceNumber": 1,
         "damageType": "fire",
-        "predicate": [
-          "option:fire",
-          {
-            "not": "self:heritage:frozen-wind-kitsune"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fire",
+            "self:heritage:frozen-wind-kitsune",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["spell-damage"],
         "diceNumber": 1,
         "damageType": "fire",
-        "predicate": ["option:cold", "self:heritage:frozen-wind-kitsune"]
+        "predicate": {
+          "nodes": ["option:cold", "self:heritage:frozen-wind-kitsune"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1843,11 +1956,17 @@
         "slug": "striking-retribution",
         "mode": "add",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:mark:striking-retribution", "target:tag:alghollthu", "target:tag:alghollthu-servant"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:striking-retribution",
+            "target:tag:alghollthu",
+            "target:tag:alghollthu-servant",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

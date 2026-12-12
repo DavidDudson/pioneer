@@ -109,7 +109,10 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:a-moment-unending"]
+        "predicate": {
+          "nodes": ["option:a-moment-unending"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -484,7 +487,10 @@
         "selectors": ["skill:athletics", "skill:acrobatics", "unarmed-attack-roll"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:escape", "option:break-free"]
+        "predicate": {
+          "nodes": ["action:escape", "option:break-free"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1402,25 +1408,35 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["option:flowing-spirit-strike", "item:tag:physical-ikon:gleaming-blade"]
+        "predicate": {
+          "nodes": ["option:flowing-spirit-strike", "item:tag:physical-ikon:gleaming-blade"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "untyped",
         "value": -2,
-        "predicate": [
-          "flowing-spirit-strike:second-strike",
-          "item:tag:physical-ikon:gleaming-blade",
-          {
-            "not": "option:agile"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "flowing-spirit-strike:second-strike",
+            "item:tag:physical-ikon:gleaming-blade",
+            "option:agile",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:exemplar-spirit-damage",
-        "predicate": ["option:flowing-spirit-strike"]
+        "predicate": {
+          "nodes": ["option:flowing-spirit-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1523,7 +1539,10 @@
         "slug": "titans-breaker-immanence",
         "mode": "override",
         "value": "ternary(gte(@level, 18), 8, ternary(gte(@level, 10), 6, 4))",
-        "predicate": ["option:fracture-mountains"]
+        "predicate": {
+          "nodes": ["option:fracture-mountains"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1946,7 +1965,10 @@
         "key": "RollOption",
         "domain": "weapon-attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["option:liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"]
+        "predicate": {
+          "nodes": ["option:liars-hidden-blade", "item:tag:physical-ikon:shadow-sheath"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2254,7 +2276,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:mythic-deadly-striker"]
+        "predicate": {
+          "nodes": ["option:mythic-deadly-striker"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2775,7 +2800,10 @@
         "type": "untyped",
         "value": 4,
         "slug": "mythic-skill-bonus",
-        "predicate": ["option:mythic-skill"]
+        "predicate": {
+          "nodes": ["option:mythic-skill"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

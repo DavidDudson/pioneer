@@ -83,7 +83,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "aura-forte-saving-throw-bonus",
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -156,12 +159,18 @@
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
         "value": 3,
-        "predicate": ["lighting:bright-light"]
+        "predicate": {
+          "nodes": ["lighting:bright-light"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
-        "predicate": ["lighting:bright-light"]
+        "predicate": {
+          "nodes": ["lighting:bright-light"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -301,7 +310,10 @@
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 20,
-        "predicate": ["self:trait:unholy"]
+        "predicate": {
+          "nodes": ["self:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -533,7 +545,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "target:mark:stalk-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "target:mark:stalk-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek Hunted Prey"
         }
@@ -543,7 +558,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "target:mark:stalk-prey"],
+        "predicate": {
+          "nodes": ["action:track", "target:mark:stalk-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track Hunted Prey"
         }
@@ -942,7 +960,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "unholy"
@@ -1006,7 +1027,10 @@
         "type": "status",
         "value": 2,
         "slug": "infernal-supervision-holy-bonus",
-        "predicate": ["target:holy"]
+        "predicate": {
+          "nodes": ["target:holy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1108,7 +1132,10 @@
         "selectors": ["spell-damage"],
         "type": "untyped",
         "value": "@item.level",
-        "predicate": ["item:trait:shadow"]
+        "predicate": {
+          "nodes": ["item:trait:shadow"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
@@ -1162,7 +1189,10 @@
         "type": "untyped",
         "value": 1,
         "slug": "turnip-lantern",
-        "predicate": ["origin:trait:unholy"]
+        "predicate": {
+          "nodes": ["origin:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

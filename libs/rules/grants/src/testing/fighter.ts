@@ -1,5 +1,6 @@
 import { ContentKind } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import type { GrantEntry } from '../grant-entry';
@@ -42,7 +43,7 @@ const FEATURE_LEVELS: ReadonlyArray<readonly [string, number]> = Object.entries(
 /** `GrantItem` of `slug` from `level` on. */
 const atLevel = (slug: string, level: number): RuleJson => ({
   ...grantOf(slug),
-  predicate: [{ gte: ['self:level', level] }],
+  predicate: predicateTable([{ gte: ['self:level', level] }]),
 });
 
 /** A class feat slot at `level`: a fighter feat of the character's level or lower, granted once picked. */
@@ -54,8 +55,11 @@ function classFeatSlot(level: number): ReadonlyArray<object> {
       key: 'ChoiceSet',
       flag,
       prompt: 'Fighter feat',
-      predicate: [{ gte: ['self:level', level] }],
-      choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+      predicate: predicateTable([{ gte: ['self:level', level] }]),
+      choices: {
+        kind: 'feat',
+        filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+      },
     },
     { key: 'GrantItem', item: { choice: flag } },
   ];
@@ -109,8 +113,8 @@ const FIGHTER_FEATS = {
 
 /** Grants on fighter feats that read other feats: Sudden Leap needs Sudden Charge, Shield Warden the Shield Block feat. */
 const FEAT_GRANTS: ReadonlyMap<string, RuleJson> = new Map([
-  ['sudden-leap', { ...grantOf('leaping-charge'), predicate: ['feat:sudden-charge'] }],
-  ['shield-warden', { ...grantOf('warden-stance'), predicate: ['feat:shield-block'] }],
+  ['sudden-leap', { ...grantOf('leaping-charge'), predicate: { nodes: ['feat:sudden-charge'], roots: [0] } }],
+  ['shield-warden', { ...grantOf('warden-stance'), predicate: { nodes: ['feat:shield-block'], roots: [0] } }],
 ]);
 
 function fighterFeat(slug: string, level: string): GrantEntry {

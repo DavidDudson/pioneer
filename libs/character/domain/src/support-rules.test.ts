@@ -31,7 +31,7 @@ const pack = new ContentPackBuilder().withItem(ContentKind.CompanionSpecies, 'ap
         key: 'HitEffect',
         selectors: ['strike-damage'],
         effect: { kind: 'condition', condition: 'frightened', value: 1 },
-        predicate: ['target:in-companion-reach'],
+        predicate: { nodes: ['target:in-companion-reach'], roots: [0] },
       },
     ],
   },

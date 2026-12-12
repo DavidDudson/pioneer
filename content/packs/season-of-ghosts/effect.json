@@ -49,7 +49,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -111,7 +114,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "poison",
-        "predicate": ["item:category:unarmed"]
+        "predicate": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -119,7 +125,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "void",
-        "predicate": ["item:category:unarmed"]
+        "predicate": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -448,7 +457,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["check:type:initiative"]
+        "predicate": {
+          "nodes": ["check:type:initiative"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -566,18 +578,25 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:mental", "self:type:character"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "self:type:character"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["mental"],
         "value": 3,
-        "predicate": [
-          "self:mode:living",
-          {
-            "not": "self:trait:nindoru"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:mode:living",
+            "self:trait:nindoru",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -833,27 +852,43 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 1,
-        "predicate": ["ghost-scarf:fortitude", "origin:trait:incorporeal", "origin:trait:undead"]
+        "predicate": {
+          "nodes": ["ghost-scarf:fortitude", "origin:trait:incorporeal", "origin:trait:undead"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": [
-            "item:equipped",
-            {
-              "not": "item:rune:property:ghost-touch"
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:equipped",
+              "item:rune:property:ghost-touch",
+              {
+                "not": 1
+              }
+            ],
+            "roots": [0, 2]
+          }
         },
         "prompt": "Select a weapon.",
-        "predicate": ["ghost-scarf:ghost-touch"]
+        "predicate": {
+          "nodes": ["ghost-scarf:ghost-touch"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:weapon"],
-        "predicate": ["ghost-scarf:ghost-touch"],
+        "strikes": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["ghost-scarf:ghost-touch"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -957,41 +992,64 @@
           {
             "value": "armored",
             "label": "Armored",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "attack-of-opportunity",
             "label": "Attack of Opportunity",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "commander",
             "label": "Commander",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "elemental-attack",
             "label": "Elemental Attack",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "shield-carrier",
             "label": "Shield Carrier",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "sneak-attack",
             "label": "Sneak Attack",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "weapon-perk",
             "label": "Weapon Perk",
-            "predicate": [
-              {
-                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "noppera-bo-impersonator:martial",
+                "noppera-bo-impersonator:skilled",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "prompt": "Select an Impersonated Ability",
@@ -1002,7 +1060,10 @@
         "selectors": ["ac"],
         "type": "untyped",
         "value": 2,
-        "predicate": ["impersonated-ability:armored"],
+        "predicate": {
+          "nodes": ["impersonated-ability:armored"],
+          "roots": [0]
+        },
         "display": {
           "label": "Armored"
         }
@@ -1011,7 +1072,10 @@
         "key": "GrantItem",
         "item": "87978b08-889b-55d3-bccf-c1fe98c5fbaf",
         "allowDuplicate": false,
-        "predicate": ["impersonated-ability:elemental-attack"]
+        "predicate": {
+          "nodes": ["impersonated-ability:elemental-attack"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1020,168 +1084,279 @@
           {
             "value": "agile",
             "label": "Agile",
-            "predicate": [
-              {
-                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "noppera-bo-impersonator:martial",
+                "noppera-bo-impersonator:skilled",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "backstabber",
             "label": "Backstabber",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "deadly-d8",
             "label": "Deadly d8",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "disarm",
             "label": "Disarm",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "finesse",
             "label": "Finesse",
-            "predicate": ["noppera-bo-impersonator:skilled"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:skilled"],
+              "roots": [0]
+            }
           },
           {
             "value": "forceful",
             "label": "Forceful",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "parry",
             "label": "Parry",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "reach",
             "label": "Reach",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "shove",
             "label": "Shove",
-            "predicate": ["noppera-bo-impersonator:martial"]
+            "predicate": {
+              "nodes": ["noppera-bo-impersonator:martial"],
+              "roots": [0]
+            }
           },
           {
             "value": "sweep",
             "label": "Sweep",
-            "predicate": [
-              {
-                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "noppera-bo-impersonator:martial",
+                "noppera-bo-impersonator:skilled",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "trip",
             "label": "Trip",
-            "predicate": [
-              {
-                "or": ["noppera-bo-impersonator:martial", "noppera-bo-impersonator:skilled"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "noppera-bo-impersonator:martial",
+                "noppera-bo-impersonator:skilled",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "prompt": "Select a Weapon Perk",
         "rollOption": "effect-impersonated-ability-perk",
-        "predicate": ["impersonated-ability:weapon-perk"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "agile",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:agile"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:agile"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "backstabber",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:backstabber"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:backstabber"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d8",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:deadly-d8"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:deadly-d8"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "disarm",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:disarm"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:disarm"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "finesse",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:finesse"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:finesse"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "forceful",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:forceful"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:forceful"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:parry"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:parry"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "reach",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:reach"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:reach"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "shove",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:shove"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:shove"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sweep",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:sweep"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:sweep"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "trip",
-        "predicate": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:trip"]
+        "predicate": {
+          "nodes": ["impersonated-ability:weapon-perk", "effect-impersonated-ability-perk:trip"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "8417e881-821c-55bd-be3c-6441eb69987a",
         "allowDuplicate": false,
-        "predicate": ["impersonated-ability:sneak-attack"]
+        "predicate": {
+          "nodes": ["impersonated-ability:sneak-attack"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1294,7 +1469,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": ["item:trait:mental", "origin:trait:nindoru"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "origin:trait:nindoru"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1362,7 +1540,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:sleep"]
+        "predicate": {
+          "nodes": ["item:trait:sleep"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1423,11 +1604,16 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1943,13 +2129,19 @@
         "type": "item",
         "value": 1,
         "slug": "peace-in-dreams-tea-bonus",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:asleep",
         "toggleable": true,
-        "predicate": ["peace-in-dreams-tea:tea-ceremony"],
+        "predicate": {
+          "nodes": ["peace-in-dreams-tea:tea-ceremony"],
+          "roots": [0]
+        },
         "display": {
           "label": "Asleep"
         }
@@ -1960,7 +2152,10 @@
         "slug": "peace-in-dreams-tea-bonus",
         "mode": "override",
         "value": 2,
-        "predicate": ["option:asleep", "peace-in-dreams-tea:tea-ceremony"]
+        "predicate": {
+          "nodes": ["option:asleep", "peace-in-dreams-tea:tea-ceremony"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2379,7 +2574,10 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["option:root-boots-wooden-surface"]
+        "predicate": {
+          "nodes": ["option:root-boots-wooden-surface"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2440,7 +2638,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["origin:mark:skyfang-crystal-seek-the-unholy"]
+        "predicate": {
+          "nodes": ["origin:mark:skyfang-crystal-seek-the-unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3028,18 +3229,28 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison", "option:sleep", "inflicts:paralyzed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            "option:sleep",
+            "inflicts:paralyzed",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "minor-power-one",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:minor-spirit-power"]
+          "filter": {
+            "nodes": ["item:tag:minor-spirit-power"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a minor spirit power"
       },
@@ -3054,7 +3265,10 @@
         "flag": "minor-power-two",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:minor-spirit-power"]
+          "filter": {
+            "nodes": ["item:tag:minor-spirit-power"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a minor spirit power"
       },
@@ -3069,7 +3283,10 @@
         "flag": "major-power",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:major-spirit-power"]
+          "filter": {
+            "nodes": ["item:tag:major-spirit-power"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a major spirit power"
       },
@@ -3148,7 +3365,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:seek", "target:trait:incorporeal"]
+        "predicate": {
+          "nodes": ["action:seek", "target:trait:incorporeal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3212,11 +3432,16 @@
         "adjustment": {
           "all": "one-degree-worse"
         },
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3439,14 +3664,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:thundering-fury-dadao"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:thundering-fury-dadao"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "agile"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:thundering-fury-dadao"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:thundering-fury-dadao"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "forceful"
@@ -3533,16 +3764,28 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:lumber-lords-axe"],
-        "predicate": ["effect-transformative-polish-material:adamantine"],
+        "strikes": {
+          "nodes": ["item:slug:lumber-lords-axe"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-transformative-polish-material:adamantine"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "adamantine"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:lumber-lords-axe"],
-        "predicate": ["effect-transformative-polish-material:dawnsilver"],
+        "strikes": {
+          "nodes": ["item:slug:lumber-lords-axe"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-transformative-polish-material:dawnsilver"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "dawnsilver"
@@ -3617,7 +3860,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:ugly-cutes-gift"],
+        "strikes": {
+          "nodes": ["item:slug:ugly-cutes-gift"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -3690,7 +3936,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:vashus-ninth-life"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:vashus-ninth-life"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
@@ -3965,7 +4214,10 @@
         "type": "status",
         "value": 1,
         "slug": "sweetest-solstace-fear",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -3973,7 +4225,10 @@
         "type": "status",
         "value": 1,
         "slug": "sweetest-solstace-emotion",
-        "predicate": ["option:emotion", "sweetest-solstace:critical-success"]
+        "predicate": {
+          "nodes": ["option:emotion", "sweetest-solstace:critical-success"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

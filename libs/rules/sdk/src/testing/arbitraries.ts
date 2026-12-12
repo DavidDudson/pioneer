@@ -25,6 +25,7 @@ import type { Arbitrary } from 'fast-check';
 import { TriggerEventType } from '../action';
 import { Attribute } from '../attribute';
 import { knownReference } from '../formula-reference';
+import { flattenPredicate } from '../predicate-table';
 import { withOptional } from './json-arbitraries';
 import type { JsonObject, JsonValue } from './json-value';
 
@@ -58,7 +59,11 @@ const STATEMENT_DEPTH_MAX = 4;
 const LIST_OPERATORS = ['and', 'or', 'xor', 'nand', 'nor', 'iff'] as const;
 const COMPARISON_OPERATORS = ['eq', 'gt', 'gte', 'lt', 'lte'] as const;
 
-const operand: Arbitrary<string | number> = oneof(rollOptionText, double({ noNaN: true, noDefaultInfinity: true }));
+const operand: Arbitrary<string | number> = oneof(
+  rollOptionText,
+  // Adding zero turns -0 into 0: JSON has no negative zero, so a stored table cannot keep it.
+  double({ noNaN: true, noDefaultInfinity: true }).map((value) => value + 0),
+);
 
 /**
  * Valid predicate statements in Foundry's JSON shape, as plain JSON (unparsed), covering every
@@ -83,8 +88,15 @@ export const predicateStatementJson: Arbitrary<JsonValue> = letrec<{ statement: 
   };
 }).statement;
 
-/** A valid whole predicate, as plain JSON. */
-export const predicateJson: Arbitrary<JsonValue> = array(predicateStatementJson, { maxLength: PREDICATE_LENGTH_MAX });
+/** A valid whole predicate in Foundry's nested spelling, as plain JSON. */
+export const predicateTreeJson: Arbitrary<JsonValue> = array(predicateStatementJson, {
+  maxLength: PREDICATE_LENGTH_MAX,
+});
+
+/** A valid whole predicate, as the table it is stored as. */
+export const predicateJson: Arbitrary<JsonValue> = predicateTreeJson.map(
+  (tree): JsonValue => flattenPredicate(tree) ?? { nodes: [], roots: [] },
+);
 
 const AT = TextPosition.parse(1);
 const SMALL_NUMBER_MAX = 20;

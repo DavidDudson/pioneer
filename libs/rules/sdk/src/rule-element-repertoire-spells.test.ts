@@ -30,7 +30,7 @@ const examples: Array<object> = [
     key: 'RepertoireSpells',
     entry: 'sorcerer',
     spells: [{ rank: 2, spell: FEAR }],
-    predicate: ['draconic-exemplar:diabolic'],
+    predicate: { nodes: ['draconic-exemplar:diabolic'], roots: [0] },
   },
 ];
 

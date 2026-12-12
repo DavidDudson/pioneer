@@ -109,7 +109,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [],
+        "items": {
+          "nodes": [],
+          "roots": []
+        },
         "etched": true,
         "property": "potency",
         "mode": "upgrade",
@@ -510,7 +513,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [],
+        "items": {
+          "nodes": [],
+          "roots": []
+        },
         "etched": true,
         "property": "potency",
         "mode": "upgrade",

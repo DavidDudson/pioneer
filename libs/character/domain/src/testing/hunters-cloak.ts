@@ -16,14 +16,14 @@ export const HUNTERS_CLOAK: MagicItemFields & { readonly kind: ContentKind } = {
       selectors: ['perception'],
       type: 'circumstance',
       value: 1,
-      predicate: ['target:trait:undead'],
+      predicate: { nodes: ['target:trait:undead'], roots: [0] },
     },
     {
       key: 'FlatModifier',
       selectors: ['perception'],
       type: 'status',
       value: 2,
-      predicate: ['self:effect:hunters-focus'],
+      predicate: { nodes: ['self:effect:hunters-focus'], roots: [0] },
     },
   ],
 };

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { DamageAmount, FundamentalRune, RuneType } from '@pioneer/rules/sdk';
+import { DamageAmount, FundamentalRune, Predicate, RuneType } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { equippedRules } from './equipped';
@@ -86,14 +86,19 @@ describe('bane runes', () => {
         selectors: ['etched-damage'],
         diceNumber: 1,
         dieSize: 'd6',
-        predicate: [{ or: ['target:trait:dragon'] }],
+        predicate: Predicate.parse({ nodes: ['target:trait:dragon', { or: [0] }], roots: [1] }),
       },
     ]);
   });
 
   test('reach both traits for the fungus and plant choice', () => {
     expect(rulesOfSword(energyRune(RuneFixture.Bane, 'fungus-plant'))).toMatchObject([
-      { predicate: [{ or: ['target:trait:fungus', 'target:trait:plant'] }] },
+      {
+        predicate: Predicate.parse({
+          nodes: ['target:trait:fungus', 'target:trait:plant', { or: [0, 1] }],
+          roots: [2],
+        }),
+      },
     ]);
   });
 

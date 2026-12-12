@@ -624,7 +624,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:create-a-diversion", "option:crimson-bluff"]
+        "predicate": {
+          "nodes": ["action:create-a-diversion", "option:crimson-bluff"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

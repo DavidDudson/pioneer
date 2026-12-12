@@ -36,7 +36,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:vine"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:vine"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "reach-15"
@@ -102,13 +105,19 @@
         "key": "Weakness",
         "type": ["all"],
         "value": 3,
-        "predicate": ["effect-aggravating-aura-weakness:3"]
+        "predicate": {
+          "nodes": ["effect-aggravating-aura-weakness:3"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["all"],
         "value": 5,
-        "predicate": ["effect-aggravating-aura-weakness:5"]
+        "predicate": {
+          "nodes": ["effect-aggravating-aura-weakness:5"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -175,11 +184,17 @@
         "selectors": ["skill:acrobatics", "skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:balance", "action:long-jump", "action:high-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:balance",
+            "action:long-jump",
+            "action:high-jump",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -255,19 +270,28 @@
         "key": "Resistance",
         "type": ["precision"],
         "value": 2,
-        "predicate": ["clay-sphere:clay-sphere"]
+        "predicate": {
+          "nodes": ["clay-sphere:clay-sphere"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["precision"],
         "value": 5,
-        "predicate": ["clay-sphere:clay-sphere-greater"]
+        "predicate": {
+          "nodes": ["clay-sphere:clay-sphere-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["precision"],
         "value": 10,
-        "predicate": ["clay-sphere:clay-sphere-major"]
+        "predicate": {
+          "nodes": ["clay-sphere:clay-sphere-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -275,11 +299,16 @@
         "type": "item",
         "value": 1,
         "slug": "clay-sphere-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:morph", "item:trait:polymorph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:morph",
+            "item:trait:polymorph",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -287,7 +316,10 @@
         "slug": "clay-sphere-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["clay-sphere:clay-sphere-greater"]
+        "predicate": {
+          "nodes": ["clay-sphere:clay-sphere-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -295,7 +327,10 @@
         "slug": "clay-sphere-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["clay-sphere:clay-sphere-major"]
+        "predicate": {
+          "nodes": ["clay-sphere:clay-sphere-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -304,44 +339,53 @@
           {
             "value": "17e75e93-b9d7-5f4c-81ff-a74997817a90",
             "label": "Clay Sphere",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clay-sphere",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clay-sphere",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "970b4b7e-6b7f-586c-a54d-700159629ce2",
             "label": "Clay Sphere (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clay-sphere-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clay-sphere-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "dcc19d30-2db5-5f9a-ae7b-7b70c2a99c78",
             "label": "Clay Sphere (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clay-sphere-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clay-sphere-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -589,7 +633,10 @@
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "suppress": true,
-        "predicate": ["bonus:type:item"]
+        "predicate": {
+          "nodes": ["bonus:type:item"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -649,14 +696,20 @@
         "selectors": ["attack", "damage", "saving-throw"],
         "type": "status",
         "value": "ternary(lte(@level, 2), 2, 1)",
-        "predicate": ["self:trait:animal"]
+        "predicate": {
+          "nodes": ["self:trait:animal"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["inline-dc"],
         "type": "status",
         "value": "ternary(lte(@level, 2), 2, 1)",
-        "predicate": ["self:trait:animal", "self:trait:swarm", "option:damaging-effect"]
+        "predicate": {
+          "nodes": ["self:trait:animal", "self:trait:swarm", "option:damaging-effect"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -850,25 +903,37 @@
         "key": "Weakness",
         "type": ["acid", "fire", "slashing"],
         "value": 1,
-        "predicate": ["inflammation-flask:inflammation-flask-lesser"]
+        "predicate": {
+          "nodes": ["inflammation-flask:inflammation-flask-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["acid", "fire", "slashing"],
         "value": 2,
-        "predicate": ["inflammation-flask:inflammation-flask-moderate"]
+        "predicate": {
+          "nodes": ["inflammation-flask:inflammation-flask-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["acid", "fire", "slashing"],
         "value": 3,
-        "predicate": ["inflammation-flask:inflammation-flask-greater"]
+        "predicate": {
+          "nodes": ["inflammation-flask:inflammation-flask-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["acid", "fire", "slashing"],
         "value": 4,
-        "predicate": ["inflammation-flask:inflammation-flask-major"]
+        "predicate": {
+          "nodes": ["inflammation-flask:inflammation-flask-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -877,58 +942,70 @@
           {
             "value": "a89b013f-b5fc-5b27-9a76-4f6ec8b03701",
             "label": "Inflammation Flask (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:inflammation-flask-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:inflammation-flask-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ef0c2511-8239-5cc8-b567-310a1dbf85a6",
             "label": "Inflammation Flask (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:inflammation-flask-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:inflammation-flask-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "92b37069-beb3-580d-87fe-7bd31c5c60dc",
             "label": "Inflammation Flask (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:inflammation-flask-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:inflammation-flask-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3102302a-3ca9-550d-a702-9d2370fb2cb4",
             "label": "Inflammation Flask (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:inflammation-flask-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:inflammation-flask-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1158,14 +1235,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:acid-grip"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:acid-grip"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "acid"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:acid-grip"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:acid-grip"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "fungus"
@@ -1176,7 +1259,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "void",
-        "predicate": ["damage:type:acid", "item:slug:acid-grip"]
+        "predicate": {
+          "nodes": ["damage:type:acid", "item:slug:acid-grip"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

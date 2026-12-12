@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { CompanionKind, CompanionTier } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { resolveGrants } from './resolve-grants';
 import { entry, grantOf, inputsOf, picked } from './testing/builders';
@@ -50,7 +51,7 @@ describe('the companion facts', () => {
   });
 
   test('are what a grant predicate reads', () => {
-    const feature = entry('familiar-feat', [{ ...grantOf('trained'), predicate: [FAMILIAR_OPTION] }]);
+    const feature = entry('familiar-feat', [{ ...grantOf('trained'), predicate: predicateTable([FAMILIAR_OPTION]) }]);
     const trained = entry('trained');
 
     const items = (companions: ReadonlyArray<CompanionKind> | undefined): ReadonlyArray<string> =>

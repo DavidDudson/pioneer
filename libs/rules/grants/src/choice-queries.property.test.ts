@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { Predicate, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { RollOption } from '@pioneer/rules/sdk';
+import type { JsonValue } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES, predicateFrom, predicateTable } from '@pioneer/rules/sdk/testing';
 import { array, assert, constantFrom, integer, property, record, shuffledSubarray, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
@@ -23,7 +24,7 @@ const LEVELS = [1, 3] as const;
 const SITUATION = ['terrain:forest'] as const;
 
 /** One statement of a filter, over the candidate's options, the character's level or the situation. */
-const statement: Arbitrary<unknown> = constantFrom<unknown>(
+const statement: Arbitrary<JsonValue> = constantFrom<JsonValue>(
   ...TRAITS.map((trait) => `item:trait:${trait}`),
   { not: 'item:trait:general' },
   { lte: ['item:level', 'self:level'] },
@@ -44,7 +45,7 @@ const candidate = (index: number): Arbitrary<GrantEntry> =>
 
 interface Drawn {
   readonly feats: ReadonlyArray<GrantEntry>;
-  readonly filter: ReadonlyArray<unknown>;
+  readonly filter: ReadonlyArray<JsonValue>;
   readonly level: number;
   readonly situation: ReadonlyArray<string>;
 }
@@ -65,7 +66,9 @@ const factsOf = (options: ReadonlyArray<string>): PredicateFacts =>
   );
 
 function resolve({ feats, filter, level, situation }: Drawn): GrantResolution {
-  const asker = entry('asker', [{ key: 'ChoiceSet', flag: 'pick', choices: { kind: 'feat', filter } }]);
+  const asker = entry('asker', [
+    { key: 'ChoiceSet', flag: 'pick', choices: { kind: 'feat', filter: predicateTable(filter) } },
+  ]);
 
   return resolveGrants(inputsOf({ entries: [asker, ...feats], roots: [picked('asker')], level, situation }));
 }
@@ -78,7 +81,7 @@ function truthFor(candidateFeat: GrantEntry, { filter, level, situation }: Drawn
   const own = candidateFeat.rollOptions.map((option) => `item:${option}`);
   const character = [`self:level:${level}`, 'feature:asker', ...situation];
 
-  return evaluatePredicate(Predicate.parse(filter), factsOf([...character, ...own]));
+  return evaluatePredicate(predicateFrom(filter), factsOf([...character, ...own]));
 }
 
 describe('choice query properties', () => {

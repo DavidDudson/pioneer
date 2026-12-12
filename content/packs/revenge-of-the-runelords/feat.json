@@ -464,7 +464,10 @@
       "prerequisiteClauses": [
         {
           "text": "Avenging Runelord Dedication",
-          "predicate": ["feat:avenging-runelord-dedication"]
+          "predicate": {
+            "nodes": ["feat:avenging-runelord-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert proficiency in a spear or polearm"
@@ -898,12 +901,17 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-runelord-weapons",
-        "definition": [
-          "item:category:advanced",
-          {
-            "or": ["item:group:polearm", "item:group:spear"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:advanced",
+            "item:group:polearm",
+            "item:group:spear",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Martial Polearms & Spears"
@@ -912,12 +920,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-polearms-spears",
-        "definition": [
-          "item:category:martial",
-          {
-            "or": ["item:group:polearm", "item:group:spear"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:group:polearm",
+            "item:group:spear",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Polearms & Spears"
@@ -3823,7 +3836,10 @@
       "prerequisiteClauses": [
         {
           "text": "Heroic Scion Dedication",
-          "predicate": ["feat:heroic-scion-dedication"]
+          "predicate": {
+            "nodes": ["feat:heroic-scion-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "familiar or nimble or savage animal companion"
@@ -4165,12 +4181,15 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "gte": ["item:cast:actions", 2]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            {
+              "gte": ["item:cast:actions", 2]
+            }
+          ],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [

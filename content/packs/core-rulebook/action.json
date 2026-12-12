@@ -1119,12 +1119,20 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:call-on-ancient-blood",
-          {
-            "or": ["option:magical", "option:arcane", "option:divine", "option:primal", "option:occult"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:call-on-ancient-blood",
+            "option:magical",
+            "option:arcane",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            {
+              "or": [1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       },
       {
         "key": "RollOption",
@@ -3398,7 +3406,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:disarm", "target:effect:disarm-success"]
+        "predicate": {
+          "nodes": ["action:disarm", "target:effect:disarm-success"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6575,7 +6586,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek hunted prey"
         }
@@ -6585,7 +6599,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:track", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track hunted prey"
         }
@@ -6594,7 +6611,10 @@
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:2",
-        "predicate": ["option:hunted-prey"]
+        "predicate": {
+          "nodes": ["option:hunted-prey"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8528,7 +8548,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:nimble-dodge"]
+        "predicate": {
+          "nodes": ["option:nimble-dodge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9443,19 +9466,24 @@
         "type": "untyped",
         "value": 2,
         "slug": "rage",
-        "predicate": [
-          "self:effect:rage",
-          {
-            "or": [
-              {
-                "not": "item:ranged"
-              },
-              {
-                "and": ["feat:raging-thrower", "item:thrown"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "item:ranged",
+            {
+              "not": 1
+            },
+            "feat:raging-thrower",
+            "item:thrown",
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -9463,7 +9491,10 @@
         "slug": "rage",
         "mode": "multiply",
         "value": 0.5,
-        "predicate": ["item:trait:agile"],
+        "predicate": {
+          "nodes": ["item:trait:agile"],
+          "roots": [0]
+        },
         "priority": 95
       },
       {
@@ -9472,7 +9503,10 @@
         "type": "untyped",
         "value": -1,
         "slug": "rage",
-        "predicate": ["self:effect:rage"]
+        "predicate": {
+          "nodes": ["self:effect:rage"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

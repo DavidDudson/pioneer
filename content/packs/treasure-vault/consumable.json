@@ -48791,72 +48791,113 @@
           {
             "value": "fire",
             "label": "Red (Fire)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:fire", "chromatic-armor-second:fire", "chromatic-armor-third:fire"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:fire",
+                "chromatic-armor-second:fire",
+                "chromatic-armor-third:fire",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "acid",
             "label": "Orange (Acid)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:acid", "chromatic-armor-second:acid", "chromatic-armor-third:acid"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:acid",
+                "chromatic-armor-second:acid",
+                "chromatic-armor-third:acid",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "electricity",
             "label": "Yellow (Electricity)",
-            "predicate": [
-              {
-                "or": [
-                  "chromatic-armor-first:electricity",
-                  "chromatic-armor-second:electricity",
-                  "chromatic-armor-third:electricity"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:electricity",
+                "chromatic-armor-second:electricity",
+                "chromatic-armor-third:electricity",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "poison",
             "label": "Green (Poison)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:poison", "chromatic-armor-second:poison", "chromatic-armor-third:poison"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:poison",
+                "chromatic-armor-second:poison",
+                "chromatic-armor-third:poison",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "sonic",
             "label": "Blue (Sonic)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:sonic", "chromatic-armor-second:sonic", "chromatic-armor-third:sonic"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:sonic",
+                "chromatic-armor-second:sonic",
+                "chromatic-armor-third:sonic",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "mental",
             "label": "Indigo (Mental)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:mental", "chromatic-armor-second:mental", "chromatic-armor-third:mental"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:mental",
+                "chromatic-armor-second:mental",
+                "chromatic-armor-third:mental",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "force",
             "label": "Violet (Force)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:force", "chromatic-armor-second:force", "chromatic-armor-third:force"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:force",
+                "chromatic-armor-second:force",
+                "chromatic-armor-third:force",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
-        "predicate": ["self:effect:chromatic-armor"],
+        "predicate": {
+          "nodes": ["self:effect:chromatic-armor"],
+          "roots": [0]
+        },
         "display": {
           "label": "Chromatic Burst"
         }
@@ -49115,72 +49156,113 @@
           {
             "value": "fire",
             "label": "Red (Fire)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:fire", "chromatic-armor-second:fire", "chromatic-armor-third:fire"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:fire",
+                "chromatic-armor-second:fire",
+                "chromatic-armor-third:fire",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "acid",
             "label": "Orange (Acid)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:acid", "chromatic-armor-second:acid", "chromatic-armor-third:acid"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:acid",
+                "chromatic-armor-second:acid",
+                "chromatic-armor-third:acid",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "electricity",
             "label": "Yellow (Electricity)",
-            "predicate": [
-              {
-                "or": [
-                  "chromatic-armor-first:electricity",
-                  "chromatic-armor-second:electricity",
-                  "chromatic-armor-third:electricity"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:electricity",
+                "chromatic-armor-second:electricity",
+                "chromatic-armor-third:electricity",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "poison",
             "label": "Green (Poison)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:poison", "chromatic-armor-second:poison", "chromatic-armor-third:poison"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:poison",
+                "chromatic-armor-second:poison",
+                "chromatic-armor-third:poison",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "sonic",
             "label": "Blue (Sonic)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:sonic", "chromatic-armor-second:sonic", "chromatic-armor-third:sonic"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:sonic",
+                "chromatic-armor-second:sonic",
+                "chromatic-armor-third:sonic",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "mental",
             "label": "Indigo (Mental)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:mental", "chromatic-armor-second:mental", "chromatic-armor-third:mental"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:mental",
+                "chromatic-armor-second:mental",
+                "chromatic-armor-third:mental",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "force",
             "label": "Violet (Force)",
-            "predicate": [
-              {
-                "or": ["chromatic-armor-first:force", "chromatic-armor-second:force", "chromatic-armor-third:force"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "chromatic-armor-first:force",
+                "chromatic-armor-second:force",
+                "chromatic-armor-third:force",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
-        "predicate": ["self:effect:chromatic-armor"],
+        "predicate": {
+          "nodes": ["self:effect:chromatic-armor"],
+          "roots": [0]
+        },
         "display": {
           "label": "Chromatic Burst"
         }

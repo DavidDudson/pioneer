@@ -49,7 +49,7 @@ describe('Strike critical effects from rule elements', () => {
 
   test('a CriticalEffect for other rolls, or whose predicate fails, is not on the Strike', () => {
     const elsewhere = { ...frost, selectors: ['perception'] };
-    const calm = { ...frost, predicate: ['self:effect:calm'] };
+    const calm = { ...frost, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(
       strikeOf([
@@ -82,7 +82,7 @@ describe('Strike critical range from rule elements', () => {
 
   test('a CriticalRange for other rolls, or whose predicate fails, is not on the Strike', () => {
     const elsewhere = { ...keen, selectors: ['perception'] };
-    const calm = { ...keen, predicate: ['self:effect:calm'] };
+    const calm = { ...keen, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(
       strikeOf([

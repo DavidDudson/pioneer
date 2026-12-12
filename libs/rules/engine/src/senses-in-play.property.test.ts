@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentId, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
-import type { JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
+import type { PredicateTableJson, RuleJson } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import { array, assert, boolean, constantFrom, integer, option, property, record } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
@@ -47,7 +47,7 @@ interface SenseFields extends RuleJson {
   sense: ContentId;
   acuity?: string;
   range?: number;
-  predicate?: ReadonlyArray<JsonValue>;
+  predicate?: PredicateTableJson;
 }
 
 function rulesOf(elements: ReadonlyArray<Placed>): Array<RuleInPlay> {
@@ -63,7 +63,7 @@ function rulesOf(elements: ReadonlyArray<Placed>): Array<RuleInPlay> {
     }
 
     if (gated) {
-      element.predicate = AT_FIFTH;
+      element.predicate = predicateTable(AT_FIFTH);
     }
 
     return inPlay(element, 'feature', { rule });

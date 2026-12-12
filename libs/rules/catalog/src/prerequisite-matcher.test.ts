@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKey, ContentKind, ContentText, Predicate, RichText, RollOption } from '@pioneer/rules/sdk';
+import type { Predicate } from '@pioneer/rules/sdk';
+import { ContentKey, ContentKind, ContentText, RichText, RollOption } from '@pioneer/rules/sdk';
+import { predicateFrom } from '@pioneer/rules/sdk/testing';
 import type * as z from 'zod';
 
 import { prerequisiteMatches, readPrerequisites } from './prerequisite-matcher';
@@ -52,7 +54,7 @@ const NAMES: PrerequisiteNames = {
 };
 
 const read = (words: string): Predicate | undefined => readPrerequisites(prose(words), NAMES).predicate;
-const predicate = (statements: z.core.util.JSONType): Predicate => Predicate.parse(statements);
+const predicate = (statements: z.core.util.JSONType): Predicate => predicateFrom(statements);
 
 describe('prerequisite matcher', () => {
   test.each([
@@ -212,7 +214,7 @@ describe('prerequisite matches', () => {
       entry('Corrected', 'feat', {
         category: 'class',
         prerequisites: prose('Shield Block'),
-        prerequisitePredicate: ['feat:other'],
+        prerequisitePredicate: { nodes: ['feat:other'], roots: [0] },
       }),
       entry('Unparsed', 'feat', { category: 'class', prerequisites: prose('a construct companion') }),
     ];
@@ -232,7 +234,7 @@ describe('prerequisite matches', () => {
       entry('Corrected', 'feat', {
         category: 'class',
         prerequisites: prose('Shield Block; a construct companion'),
-        prerequisitePredicate: ['feat:other'],
+        prerequisitePredicate: { nodes: ['feat:other'], roots: [0] },
       }),
     ];
 

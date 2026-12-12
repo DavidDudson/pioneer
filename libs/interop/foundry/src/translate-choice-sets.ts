@@ -1,4 +1,4 @@
-import { ContentKind, RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentKind, RuleElement, RuleElementKey, tabledRule } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { resolveUuid } from './entry-references';
@@ -294,7 +294,7 @@ export function isUnread(element: RuleElement, plain: unknown, reads: (flag: str
     return false;
   }
 
-  return !RuleElement.safeParse(plain).success && !reads(String(element.flag));
+  return !RuleElement.safeParse(tabledRule(plain)).success && !reads(String(element.flag));
 }
 
 /** The flag a raw `ChoiceSet` stores its pick under, as Foundry writes it; none for any other element or a flag it lacks. */

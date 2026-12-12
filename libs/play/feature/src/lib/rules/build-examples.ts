@@ -10,7 +10,7 @@ import {
   PackId,
 } from '@pioneer/rules/sdk';
 
-import { paragraph } from './example-json';
+import { paragraph, predicateJson } from './example-json';
 import type { JsonObject } from './example-json';
 
 const PLAYER_CORE = PackId.parse('player-core');
@@ -79,8 +79,11 @@ function fighterFeat(level: number): JsonObject {
   return {
     key: 'ChoiceSet',
     flag: `class-feat-${level}`,
-    choices: { kind: ContentKind.Feat, filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
-    predicate: [{ gte: ['self:level', level] }],
+    choices: {
+      kind: ContentKind.Feat,
+      filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+    },
+    predicate: predicateJson([{ gte: ['self:level', level] }]),
   };
 }
 
@@ -108,7 +111,7 @@ export const fighter = {
     {
       key: 'GrantItem',
       item: playerCoreId('class-feature:bravery'),
-      predicate: [{ gte: ['self:level', BRAVERY_LEVEL] }],
+      predicate: predicateJson([{ gte: ['self:level', BRAVERY_LEVEL] }]),
     },
   ],
   data: {
@@ -139,7 +142,7 @@ export const keenEyes = {
       selectors: ['perception'],
       type: 'circumstance',
       value: 2,
-      predicate: ['action:seek', { or: ['target:condition:hidden', 'target:condition:undetected'] }],
+      predicate: predicateJson(['action:seek', { or: ['target:condition:hidden', 'target:condition:undetected'] }]),
     },
   ],
   data: {},

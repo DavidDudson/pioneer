@@ -77,7 +77,13 @@ describe('animated weapons', () => {
     const rules: ModifierInputs = {
       rules: [
         inPlay(
-          { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'potency', mode: 'override', value: 0 },
+          {
+            key: 'ItemAlteration',
+            items: { nodes: ['item:type:weapon'], roots: [0] },
+            property: 'potency',
+            mode: 'override',
+            value: 0,
+          },
           'potency',
         ),
       ],
@@ -93,7 +99,13 @@ describe('animated weapons', () => {
     const rules: ModifierInputs = {
       rules: [
         inPlay(
-          { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'potency', mode: 'override', value: 0 },
+          {
+            key: 'ItemAlteration',
+            items: { nodes: ['item:type:weapon'], roots: [0] },
+            property: 'potency',
+            mode: 'override',
+            value: 0,
+          },
           'potency',
         ),
         inPlay({ key: 'FlatModifier', selectors: ['strike-attack-roll'], type: 'potency', value: 2 }, 'level-potency'),

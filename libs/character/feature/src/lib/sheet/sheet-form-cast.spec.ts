@@ -34,7 +34,7 @@ const pack = effects
   .withSpell('untamed-form', {
     rank: 1,
     traditions: [],
-    effects: [apeId, { effect: plantId, predicate: ['feat:plant-shape'] }],
+    effects: [apeId, { effect: plantId, predicate: { nodes: ['feat:plant-shape'], roots: [0] } }],
   })
   .withSpell('untamed-shift', { rank: 1, traditions: [], effects: [apeId], shiftsForm: true })
   .withSpell('shape-cantrip', { rank: 1, traditions: [], traits: ['cantrip'], effects: [apeId] })

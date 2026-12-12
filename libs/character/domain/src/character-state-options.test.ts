@@ -4,7 +4,7 @@ import type { RuleInPlay } from '@pioneer/rules/engine';
 import { flatModifier, inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { HitPoints, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonValue } from '@pioneer/rules/sdk/testing';
 
 import { handsFreeOptions, hitPercentOptions, readsHitPercent, withHitPercent } from './character-state-options';
@@ -26,7 +26,7 @@ const percentLeft = (damage: number, max: number): ReadonlyArray<string> =>
   strings(hitPercentOptions(damaged(damage), HitPoints.parse(max)));
 
 const reading = (predicate: ReadonlyArray<JsonValue>): RuleInPlay =>
-  inPlay({ ...flatModifier('status', 2, ['damage']), predicate }, 'desperate-wrath');
+  inPlay({ ...flatModifier('status', 2, ['damage']), predicate: predicateTable(predicate) }, 'desperate-wrath');
 
 describe('handsFreeOptions', () => {
   test('two free hands when nothing is held', () => {

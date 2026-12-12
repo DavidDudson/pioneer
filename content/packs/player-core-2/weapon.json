@@ -1775,7 +1775,10 @@
         "key": "GrantItem",
         "item": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
         "value": 2,
-        "predicate": ["self:trait:unholy"]
+        "predicate": {
+          "nodes": ["self:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5742,18 +5745,26 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:subsist"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:subsist",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6049,18 +6060,26 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:subsist"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:subsist",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6428,18 +6447,26 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:subsist"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:subsist",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6899,18 +6926,26 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:subsist"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:subsist",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

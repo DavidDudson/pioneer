@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { FormulaMessage } from '@pioneer/rules/formula';
 import { PredicateFacts, SummaryKind } from '@pioneer/rules/predicate';
-import { RollOption, Selector } from '@pioneer/rules/sdk';
+import { Predicate, RollOption, Selector } from '@pioneer/rules/sdk';
 import type { StatisticDefinition } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
@@ -68,7 +68,12 @@ function adjust(fields: JsonObject, entry: string): RuleInPlay {
 describe('modifiers', () => {
   test('the AC stack: item bonus, conditional shield, frightened, a suppressed status bonus, untyped bonuses', () => {
     const armor = inPlay(flatModifier('item', 1, ['ac']), 'breastplate');
-    const shield = inPlay({ ...flatModifier('circumstance', 2, ['ac']), predicate: ['terrain:forest'] }, 'shield');
+
+    const shield = inPlay(
+      { ...flatModifier('circumstance', 2, ['ac']), predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'shield',
+    );
+
     const frightened = inPlay(flatModifier('status', -1, ['all']), 'frightened');
     const lowerStatus = inPlay(flatModifier('status', 1, ['ac']), 'bless');
     const higherStatus = inPlay(flatModifier('status', 2, ['dex-based']), 'heroism');
@@ -80,7 +85,7 @@ describe('modifiers', () => {
     expect(lineOf(value, armor)?.status).toStrictEqual({ kind: LineStatusKind.Applied });
     expect(lineOf(value, shield)?.status).toMatchObject({
       kind: LineStatusKind.Conditional,
-      when: ['terrain:forest'],
+      when: Predicate.parse({ nodes: ['terrain:forest'], roots: [0] }),
       summary: { kind: SummaryKind.Phrase },
     });
     expect(lineOf(value, frightened)).toMatchObject({ value: -1, status: { kind: LineStatusKind.Applied } });
@@ -110,7 +115,7 @@ describe('modifiers', () => {
 
   test('a known false predicate is inactive', () => {
     const raised = inPlay(
-      { ...flatModifier('circumstance', 2, ['ac']), predicate: ['self:effect:raise-a-shield'] },
+      { ...flatModifier('circumstance', 2, ['ac']), predicate: { nodes: ['self:effect:raise-a-shield'], roots: [0] } },
       'x',
     );
 
@@ -166,7 +171,7 @@ describe('modifiers', () => {
 
 /** A modifier on AC that holds only in a forest, so it is conditional on the sheet. */
 function forestOnly(type: string, value: number, entry: string): RuleInPlay {
-  return inPlay({ ...flatModifier(type, value, ['ac']), predicate: ['terrain:forest'] }, entry);
+  return inPlay({ ...flatModifier(type, value, ['ac']), predicate: { nodes: ['terrain:forest'], roots: [0] } }, entry);
 }
 
 describe('conditional lines against applied ones', () => {
@@ -209,9 +214,21 @@ describe('conditional lines against applied ones', () => {
   test('a line an adjustment waiting on the situation could change is not beaten, nor is its rival', () => {
     const cover = inPlay({ ...flatModifier('circumstance', 2, ['ac']), slug: 'cover' }, 'cover');
     const smaller = forestOnly('circumstance', 1, 'smaller');
-    const removesCover = adjust({ suppress: true, predicate: ['terrain:forest'] }, 'removes-cover');
-    const raisesAny = adjust({ slug: undefined, mode: 'add', value: 2, predicate: ['terrain:forest'] }, 'raises-any');
-    const removesOther = adjust({ slug: 'other', suppress: true, predicate: ['terrain:forest'] }, 'removes-other');
+
+    const removesCover = adjust(
+      { suppress: true, predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'removes-cover',
+    );
+
+    const raisesAny = adjust(
+      { slug: undefined, mode: 'add', value: 2, predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'raises-any',
+    );
+
+    const removesOther = adjust(
+      { slug: 'other', suppress: true, predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'removes-other',
+    );
 
     const beatenBy = (rules: ReadonlyArray<RuleInPlay>): LineStatus | undefined =>
       lineOf(derived(rules), smaller)?.status;
@@ -226,7 +243,7 @@ describe('conditional lines against applied ones', () => {
     const larger = forestOnly('circumstance', 3, 'larger');
 
     const inactive = inPlay(
-      { ...flatModifier('circumstance', 3, ['ac']), predicate: ['self:effect:rage'] },
+      { ...flatModifier('circumstance', 3, ['ac']), predicate: { nodes: ['self:effect:rage'], roots: [0] } },
       'inactive',
     );
 
@@ -273,7 +290,11 @@ describe('AdjustModifier', () => {
   });
 
   test('an adjustment runs only while its predicate is known to hold', () => {
-    const situational = adjust({ mode: 'add', value: 1, predicate: ['terrain:forest'] }, 'forest');
+    const situational = adjust(
+      { mode: 'add', value: 1, predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'forest',
+    );
+
     expect(lineOf(derived([sneaky, situational]), sneaky)).toMatchObject({ value: 3 });
     const inForest = derived([sneaky, situational], facts('terrain:forest'));
     expect(lineOf(inForest, sneaky)).toMatchObject({ value: 4 });

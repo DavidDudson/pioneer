@@ -1110,31 +1110,33 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:shield",
-              "item:slug:tangle-vine",
-              "item:slug:schadenfreude",
-              "item:slug:enfeeble",
-              "item:slug:dispel-magic",
-              "item:slug:stupefy",
-              "item:slug:earthbind",
-              "item:slug:thief-of-fortune",
-              "item:slug:containment",
-              "item:slug:outcasts-curse",
-              "item:slug:banishment",
-              "item:slug:grisly-growths",
-              "item:slug:cursed-metamorphosis",
-              "item:slug:spellwrack",
-              "item:slug:duplicate-foe",
-              "item:slug:planar-seal",
-              "item:slug:quandary",
-              "item:slug:detonate-magic"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:shield",
+            "item:slug:tangle-vine",
+            "item:slug:schadenfreude",
+            "item:slug:enfeeble",
+            "item:slug:dispel-magic",
+            "item:slug:stupefy",
+            "item:slug:earthbind",
+            "item:slug:thief-of-fortune",
+            "item:slug:containment",
+            "item:slug:outcasts-curse",
+            "item:slug:banishment",
+            "item:slug:grisly-growths",
+            "item:slug:cursed-metamorphosis",
+            "item:slug:spellwrack",
+            "item:slug:duplicate-foe",
+            "item:slug:planar-seal",
+            "item:slug:quandary",
+            "item:slug:detonate-magic",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            }
+          ],
+          "roots": [0, 19]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -1487,31 +1489,33 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:caustic-blast",
-              "item:slug:void-warp",
-              "item:slug:grim-tendrils",
-              "item:slug:summon-undead",
-              "item:slug:create-food",
-              "item:slug:ghoulish-cravings",
-              "item:slug:rouse-skeletons",
-              "item:slug:vampiric-feast",
-              "item:slug:seal-fate",
-              "item:slug:vampiric-maiden",
-              "item:slug:corrosive-muck",
-              "item:slug:slither",
-              "item:slug:disintegrate",
-              "item:slug:vampiric-exsanguination",
-              "item:slug:devouring-void",
-              "item:slug:eclipse-burst",
-              "item:slug:desiccate",
-              "item:slug:massacre"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:caustic-blast",
+            "item:slug:void-warp",
+            "item:slug:grim-tendrils",
+            "item:slug:summon-undead",
+            "item:slug:create-food",
+            "item:slug:ghoulish-cravings",
+            "item:slug:rouse-skeletons",
+            "item:slug:vampiric-feast",
+            "item:slug:seal-fate",
+            "item:slug:vampiric-maiden",
+            "item:slug:corrosive-muck",
+            "item:slug:slither",
+            "item:slug:disintegrate",
+            "item:slug:vampiric-exsanguination",
+            "item:slug:devouring-void",
+            "item:slug:eclipse-burst",
+            "item:slug:desiccate",
+            "item:slug:massacre",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            }
+          ],
+          "roots": [0, 19]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -1864,31 +1868,33 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:live-wire",
-              "item:slug:read-aura",
-              "item:slug:ant-haul",
-              "item:slug:leaden-steps",
-              "item:slug:enlarge",
-              "item:slug:phantasmal-treasure",
-              "item:slug:one-with-stone",
-              "item:slug:shrink-item",
-              "item:slug:aerial-form",
-              "item:slug:shape-stone",
-              "item:slug:elemental-form",
-              "item:slug:impaling-spike",
-              "item:slug:dragon-form",
-              "item:slug:petrify",
-              "item:slug:chrysopoetic-curse",
-              "item:slug:lifewood-cage",
-              "item:slug:monstrosity-form",
-              "item:slug:metamorphosis"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:live-wire",
+            "item:slug:read-aura",
+            "item:slug:ant-haul",
+            "item:slug:leaden-steps",
+            "item:slug:enlarge",
+            "item:slug:phantasmal-treasure",
+            "item:slug:one-with-stone",
+            "item:slug:shrink-item",
+            "item:slug:aerial-form",
+            "item:slug:shape-stone",
+            "item:slug:elemental-form",
+            "item:slug:impaling-spike",
+            "item:slug:dragon-form",
+            "item:slug:petrify",
+            "item:slug:chrysopoetic-curse",
+            "item:slug:lifewood-cage",
+            "item:slug:monstrosity-form",
+            "item:slug:metamorphosis",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            }
+          ],
+          "roots": [0, 19]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -2341,31 +2347,33 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:daze",
-              "item:slug:message",
-              "item:slug:charm",
-              "item:slug:command",
-              "item:slug:charitable-urge",
-              "item:slug:stupefy",
-              "item:slug:dream-message",
-              "item:slug:enthrall",
-              "item:slug:confusion",
-              "item:slug:suggestion",
-              "item:slug:mind-probe",
-              "item:slug:subconscious-suggestion",
-              "item:slug:dominate",
-              "item:slug:never-mind",
-              "item:slug:loves-sacrifice",
-              "item:slug:warp-mind",
-              "item:slug:uncontrollable-dance",
-              "item:slug:telepathic-demand"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:daze",
+            "item:slug:message",
+            "item:slug:charm",
+            "item:slug:command",
+            "item:slug:charitable-urge",
+            "item:slug:stupefy",
+            "item:slug:dream-message",
+            "item:slug:enthrall",
+            "item:slug:confusion",
+            "item:slug:suggestion",
+            "item:slug:mind-probe",
+            "item:slug:subconscious-suggestion",
+            "item:slug:dominate",
+            "item:slug:never-mind",
+            "item:slug:loves-sacrifice",
+            "item:slug:warp-mind",
+            "item:slug:uncontrollable-dance",
+            "item:slug:telepathic-demand",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            }
+          ],
+          "roots": [0, 19]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -2702,29 +2710,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:bullhorn",
-              "item:slug:figment",
-              "item:slug:dizzying-colors",
-              "item:slug:illusory-disguise",
-              "item:slug:illusory-creature",
-              "item:slug:invisibility",
-              "item:slug:blindness",
-              "item:slug:levitate",
-              "item:slug:mirage",
-              "item:slug:vision-of-death",
-              "item:slug:cloak-of-colors",
-              "item:slug:phantasmal-calamity",
-              "item:slug:mask-of-terror",
-              "item:slug:project-image",
-              "item:slug:confusing-colors",
-              "item:slug:overwhelming-presence"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:bullhorn",
+            "item:slug:figment",
+            "item:slug:dizzying-colors",
+            "item:slug:illusory-disguise",
+            "item:slug:illusory-creature",
+            "item:slug:invisibility",
+            "item:slug:blindness",
+            "item:slug:levitate",
+            "item:slug:mirage",
+            "item:slug:vision-of-death",
+            "item:slug:cloak-of-colors",
+            "item:slug:phantasmal-calamity",
+            "item:slug:mask-of-terror",
+            "item:slug:project-image",
+            "item:slug:confusing-colors",
+            "item:slug:overwhelming-presence",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+            }
+          ],
+          "roots": [0, 17]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -3133,42 +3143,44 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:water-walk",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:aqueous-orb",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:unfettered-movement",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:water-walk",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:aqueous-orb",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:unfettered-movement",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -3361,21 +3373,29 @@
         "key": "GrantItem",
         "item": "801a5233-8eec-598f-a033-4f07708fa116",
         "flag": "runelord-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "MartialProficiency",
         "slug": "martial-polearms-spears",
-        "definition": [
-          "item:category:martial",
-          {
-            "or": ["item:group:polearm", "item:group:spear"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:group:polearm",
+            "item:group:spear",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Polearms & Spears"
@@ -3383,7 +3403,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:arcane-bond"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:arcane-bond"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -4324,35 +4347,37 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:tag:runelord-sin-spell",
-              "item:slug:detect-magic",
-              "item:slug:sigil",
-              "item:slug:mystic-armor",
-              "item:slug:runic-body",
-              "item:slug:runic-weapon",
-              "item:slug:sure-strike",
-              "item:slug:darkvision",
-              "item:slug:see-the-unseen",
-              "item:slug:clairaudience",
-              "item:slug:veil-of-privacy",
-              "item:slug:clairvoyance",
-              "item:slug:fly",
-              "item:slug:mind-probe",
-              "item:slug:sending",
-              "item:slug:scrying",
-              "item:slug:truesight",
-              "item:slug:contingency",
-              "item:slug:spell-riposte",
-              "item:slug:unrelenting-observation",
-              "item:slug:seize-soul",
-              "item:slug:foresight"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:tag:runelord-sin-spell",
+            "item:slug:detect-magic",
+            "item:slug:sigil",
+            "item:slug:mystic-armor",
+            "item:slug:runic-body",
+            "item:slug:runic-weapon",
+            "item:slug:sure-strike",
+            "item:slug:darkvision",
+            "item:slug:see-the-unseen",
+            "item:slug:clairaudience",
+            "item:slug:veil-of-privacy",
+            "item:slug:clairvoyance",
+            "item:slug:fly",
+            "item:slug:mind-probe",
+            "item:slug:sending",
+            "item:slug:scrying",
+            "item:slug:truesight",
+            "item:slug:contingency",
+            "item:slug:spell-riposte",
+            "item:slug:unrelenting-observation",
+            "item:slug:seize-soul",
+            "item:slug:foresight",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+            }
+          ],
+          "roots": [0, 23]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-curriculum-spell",
@@ -5081,30 +5106,32 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:telekinetic-hand",
-              "item:slug:telekinetic-projectile",
-              "item:slug:sleep",
-              "item:slug:enfeeble",
-              "item:slug:ghostly-carrier",
-              "item:slug:summon-elemental",
-              "item:slug:cozy-cabin",
-              "item:slug:slow",
-              "item:slug:dull-ambition",
-              "item:slug:translocate",
-              "item:slug:summon-dragon",
-              "item:slug:telekinetic-haul",
-              "item:slug:collective-transposition",
-              "item:slug:indolent-haze",
-              "item:slug:planar-palace",
-              "item:slug:quandary",
-              "item:slug:resplendent-mansion"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:telekinetic-hand",
+            "item:slug:telekinetic-projectile",
+            "item:slug:sleep",
+            "item:slug:enfeeble",
+            "item:slug:ghostly-carrier",
+            "item:slug:summon-elemental",
+            "item:slug:cozy-cabin",
+            "item:slug:slow",
+            "item:slug:dull-ambition",
+            "item:slug:translocate",
+            "item:slug:summon-dragon",
+            "item:slug:telekinetic-haul",
+            "item:slug:collective-transposition",
+            "item:slug:indolent-haze",
+            "item:slug:planar-palace",
+            "item:slug:quandary",
+            "item:slug:resplendent-mansion",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+            }
+          ],
+          "roots": [0, 18]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",
@@ -5977,31 +6004,33 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": [
-              "item:slug:frostbite",
-              "item:slug:ignition",
-              "item:slug:force-barrage",
-              "item:slug:thunderstrike",
-              "item:slug:blistering-invective",
-              "item:slug:floating-flame",
-              "item:slug:fireball",
-              "item:slug:lightning-bolt",
-              "item:slug:ice-storm",
-              "item:slug:wall-of-fire",
-              "item:slug:howling-blizzard",
-              "item:slug:wall-of-ice",
-              "item:slug:blinding-fury",
-              "item:slug:disintegrate",
-              "item:slug:eclipse-burst",
-              "item:slug:fiery-body",
-              "item:slug:earthquake",
-              "item:slug:falling-stars"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:frostbite",
+            "item:slug:ignition",
+            "item:slug:force-barrage",
+            "item:slug:thunderstrike",
+            "item:slug:blistering-invective",
+            "item:slug:floating-flame",
+            "item:slug:fireball",
+            "item:slug:lightning-bolt",
+            "item:slug:ice-storm",
+            "item:slug:wall-of-fire",
+            "item:slug:howling-blizzard",
+            "item:slug:wall-of-ice",
+            "item:slug:blinding-fury",
+            "item:slug:disintegrate",
+            "item:slug:eclipse-burst",
+            "item:slug:fiery-body",
+            "item:slug:earthquake",
+            "item:slug:falling-stars",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+            }
+          ],
+          "roots": [0, 19]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "runelord-sin-spell",

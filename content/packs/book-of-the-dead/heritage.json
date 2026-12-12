@@ -150,7 +150,10 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": ["ancestry:skeleton:monstrous:claw"],
+        "predicate": {
+          "nodes": ["ancestry:skeleton:monstrous:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -166,7 +169,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["ancestry:skeleton:monstrous:horn"],
+        "predicate": {
+          "nodes": ["ancestry:skeleton:monstrous:horn"],
+          "roots": [0]
+        },
         "display": {
           "label": "Horn"
         }
@@ -182,7 +188,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["ancestry:skeleton:monstrous:tail"],
+        "predicate": {
+          "nodes": ["ancestry:skeleton:monstrous:tail"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tail"
         }
@@ -198,7 +207,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["ancestry:skeleton:monstrous:wing"],
+        "predicate": {
+          "nodes": ["ancestry:skeleton:monstrous:wing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Wing"
         }

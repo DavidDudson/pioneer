@@ -1,6 +1,5 @@
-import { RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentId } from '@pioneer/rules/sdk';
-import type * as z from 'zod';
+import { RuleElementKey } from '@pioneer/rules/sdk';
+import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
 
 import { NO_REFERENCES } from './entry-references';
 import type { EntryReferences } from './entry-references';
@@ -8,6 +7,8 @@ import { fromFoundryFormula } from './foundry-formula';
 import { isLangKey, isUnresolved, localize } from './foundry-lang';
 import type { LangValues, UnresolvedKey, UnresolvedText } from './foundry-lang';
 import type { FoundryLang } from './foundry-release';
+import { parseRuleElement } from './kind-data-gaps';
+import type { ParsedRule } from './kind-data-gaps';
 import { withActiveEffect } from './translate-active-effects';
 import { withCreatureRule, withFormSpeedBrackets } from './translate-battle-form';
 import type { FoundrySenses } from './translate-battle-form';
@@ -221,14 +222,12 @@ function prepareRule(
 function declaredFlags(prepared: ReadonlyArray<PreparedRule>): ReadonlySet<string> {
   return new Set(
     prepared.flatMap(({ chosen }) => {
-      const element = RuleElement.safeParse(chosen);
+      const element = parseRuleElement(chosen);
 
       return element.success && element.data.key === RuleElementKey.ChoiceSet ? [String(element.data.flag)] : [];
     }),
   );
 }
-
-type Parsed = z.ZodSafeParseResult<RuleElement>;
 
 /** The flags (as the translated element spells them) of the `ChoiceSet`s whose pick an element in `failed` reads. */
 function strandedFlags(prepared: ReadonlyArray<PreparedRule>, kept: ReadonlyArray<boolean>): ReadonlySet<string> {
@@ -237,7 +236,7 @@ function strandedFlags(prepared: ReadonlyArray<PreparedRule>, kept: ReadonlyArra
   return new Set(
     prepared.flatMap(({ raw, chosen }, index) => {
       const foundry = foundryFlagOf(raw);
-      const element = RuleElement.safeParse(chosen);
+      const element = parseRuleElement(chosen);
 
       const stranded =
         kept[index] === true && foundry !== undefined && failed.some((each) => readsPick(each.raw, foundry));
@@ -296,7 +295,7 @@ function partition(
 function settle(
   entry: ContentId,
   prepared: ReadonlyArray<PreparedRule>,
-  parsed: ReadonlyArray<Parsed>,
+  parsed: ReadonlyArray<ParsedRule>,
 ): Pick<RuleTranslation, 'rules' | 'untranslated'> {
   const reads = (flag: string): boolean =>
     parsed.some(
@@ -344,7 +343,7 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const declared = declaredFlags(prepared);
 
   const parsed = prepared.map(({ chosen }) =>
-    RuleElement.safeParse(withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared)),
+    parseRuleElement(withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared)),
   );
 
   return {

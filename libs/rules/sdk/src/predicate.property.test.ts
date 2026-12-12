@@ -1,14 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
 import { assert, constantFrom, integer, jsonValue, property, string } from 'fast-check';
+import * as z from 'zod';
 
-import type { JsonValue } from './json-bounds';
 import { Origin } from './origin';
 import { Predicate, PREDICATE_DEPTH_MAX, PredicateStatement } from './predicate';
+import type { PredicateTableJson, TableJson } from './predicate-table';
 import { RollOption } from './roll-option';
 import { Domain, Selector, SlotKey } from './selector';
 import { SourceRef } from './source-ref';
-import { keyPathText, predicateJson, predicateStatementJson, rollOptionText } from './testing';
+import { keyPathText, predicateStatementJson, predicateTable, predicateTreeJson, rollOptionText } from './testing';
 import type { JsonObject } from './testing';
 
 const OPERATORS: ReadonlySet<string> = new Set([
@@ -30,14 +31,15 @@ const OPERATORS: ReadonlySet<string> = new Set([
 
 const SCHEMAS = [Predicate, PredicateStatement, Selector, Domain, SlotKey, RollOption, SourceRef, Origin];
 
-function nestedArrays(depth: number): JsonValue {
-  let value: JsonValue = 'a:b';
+/** `depth` negations of one roll option, as a table: each node names the one before it. */
+function negations(depth: number): PredicateTableJson {
+  const nodes: Array<TableJson> = ['a:b'];
 
   for (let level = 0; level < depth; level += 1) {
-    value = [value];
+    nodes.push({ not: level });
   }
 
-  return value;
+  return { nodes, roots: [depth] };
 }
 
 describe('rules schemas (properties)', () => {
@@ -60,11 +62,13 @@ describe('rules schemas (properties)', () => {
     );
   });
 
-  test('valid predicates parse to themselves (parse is the identity on valid JSON)', () => {
+  test('a valid predicate reads to its tree and encodes back to its table', () => {
     assert(
-      property(predicateJson, (json) => {
-        const parsed: unknown = Predicate.parse(json);
-        expect(parsed).toStrictEqual(json);
+      property(predicateTreeJson, (tree) => {
+        const table = predicateTable(tree);
+        const parsed: unknown = Predicate.parse(table);
+        expect(parsed).toStrictEqual(tree);
+        expect(z.encode(Predicate, Predicate.parse(table))).toStrictEqual(table);
       }),
     );
   });
@@ -75,7 +79,15 @@ describe('rules schemas (properties)', () => {
         predicateStatementJson.filter((statement): statement is JsonObject => statement instanceof Object),
         string({ minLength: 1 }).filter((key) => !OPERATORS.has(key)),
         (statement, key) => {
-          expect(PredicateStatement.safeParse({ ...statement, [key]: 'a:b' }).success).toBe(false);
+          const { nodes, roots } = predicateTable([statement]);
+          const root = nodes.at(-1);
+
+          const keyed =
+            root instanceof Object && !Array.isArray(root)
+              ? [...nodes.slice(0, -1), Object.fromEntries([...Object.entries(root), [key, 'a:b']])]
+              : nodes;
+
+          expect(PredicateStatement.safeParse({ nodes: keyed, roots }).success).toBe(false);
         },
       ),
     );
@@ -92,11 +104,8 @@ describe('rules schemas (properties)', () => {
   test('any nesting depth is measured without throwing; past the limit it is rejected', () => {
     assert(
       property(integer({ min: 0, max: 5000 }), (depth) => {
-        const result = Predicate.safeParse(nestedArrays(depth));
-
-        if (depth >= PREDICATE_DEPTH_MAX) {
-          expect(result.success).toBe(false);
-        }
+        // The roots array is one level and each negation another.
+        expect(Predicate.safeParse(negations(depth)).success).toBe(depth + 1 <= PREDICATE_DEPTH_MAX);
       }),
     );
   });

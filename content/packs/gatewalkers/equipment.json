@@ -163,7 +163,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:identify-celestial-body"]
+        "predicate": {
+          "nodes": ["option:identify-celestial-body"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1270,7 +1273,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:identify-celestial-body"]
+        "predicate": {
+          "nodes": ["option:identify-celestial-body"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3600,7 +3606,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:identify-celestial-body"]
+        "predicate": {
+          "nodes": ["option:identify-celestial-body"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

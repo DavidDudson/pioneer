@@ -790,7 +790,10 @@
         "key": "Resistance",
         "type": ["mental"],
         "value": 5,
-        "predicate": ["self:effect:raise-a-shield"]
+        "predicate": {
+          "nodes": ["self:effect:raise-a-shield"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

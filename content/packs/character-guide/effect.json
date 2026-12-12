@@ -147,21 +147,30 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.deception, 4), 6, ternary(gte(@rank.skill.deception, 3), 4, 2))",
-        "predicate": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:deception"]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:deception"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.diplomacy, 4), 6, ternary(gte(@rank.skill.diplomacy, 3), 4, 2))",
-        "predicate": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:diplomacy"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.intimidation, 4), 6, ternary(gte(@rank.skill.intimidation, 3), 4, 2))",
-        "predicate": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:intimidation"]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-skill:intimidation"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -261,24 +270,30 @@
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.deception, 4), 6, ternary(gte(@rank.skill.deception, 3), 4, 2))",
-        "predicate": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-critical-success-skill:deception"]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-critical-success-skill:deception"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.diplomacy, 4), 6, ternary(gte(@rank.skill.diplomacy, 3), 4, 2))",
-        "predicate": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-critical-success-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-critical-success-skill:diplomacy"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["strike-damage"],
         "type": "status",
         "value": "ternary(gte(@rank.skill.intimidation, 4), 6, ternary(gte(@rank.skill.intimidation, 3), 4, 2))",
-        "predicate": [
-          "target:mark:boasters-challenge",
-          "effect-boaster-s-challenge-critical-success-skill:intimidation"
-        ]
+        "predicate": {
+          "nodes": ["target:mark:boasters-challenge", "effect-boaster-s-challenge-critical-success-skill:intimidation"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -359,19 +374,27 @@
         "selectors": ["attack", "saving-throw", "skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          "option:call-upon-the-brightness",
-          {
-            "or": ["effect-brightness-seeker-brightness-seeker:1", "effect-brightness-seeker-brightness-seeker:1"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:call-upon-the-brightness",
+            "effect-brightness-seeker-brightness-seeker:1",
+            "effect-brightness-seeker-brightness-seeker:1",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack", "saving-throw", "skill-check"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:call-upon-the-brightness", "effect-brightness-seeker-brightness-seeker:2"]
+        "predicate": {
+          "nodes": ["option:call-upon-the-brightness", "effect-brightness-seeker-brightness-seeker:2"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -447,7 +470,10 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:area-effect"]
+        "predicate": {
+          "nodes": ["option:area-effect"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -668,82 +694,117 @@
           {
             "value": "deadly-d6",
             "label": "Deadly d6",
-            "predicate": [
-              {
-                "not": "inventive-offensive:deadly-d6"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:deadly-d6",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "disarm",
             "label": "Disarm",
-            "predicate": [
-              {
-                "not": "inventive-offensive:disarm"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:disarm",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "nonlethal",
             "label": "Nonlethal",
-            "predicate": [
-              {
-                "not": "inventive-offensive:nonlethal"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:nonlethal",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "shove",
             "label": "Shove",
-            "predicate": [
-              {
-                "not": "inventive-offensive:shove"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:shove",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "trip",
             "label": "Trip",
-            "predicate": [
-              {
-                "not": "inventive-offensive:trip"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:trip",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "versatile-b",
             "label": "Versatile B",
-            "predicate": [
-              {
-                "not": "inventive-offensive:versatile-b"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:versatile-b",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "versatile-p",
             "label": "Versatile P",
-            "predicate": [
-              {
-                "not": "inventive-offensive:versatile-p"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:versatile-p",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "versatile-s",
             "label": "Versatile S",
-            "predicate": [
-              {
-                "not": "inventive-offensive:versatile-s"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "inventive-offensive:versatile-s",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "effect-inventive-offensive-inventive-offensive-second-trait",
-        "predicate": [
-          {
-            "gte": ["skill:crafting:rank", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["skill:crafting:rank", 4]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -815,11 +876,16 @@
         "type": "item",
         "value": 2,
         "slug": "lastwall-soup-bonus",
-        "predicate": [
-          {
-            "or": ["target:mode:undead", "origin:mode:undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mode:undead",
+            "origin:mode:undead",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -827,7 +893,10 @@
         "slug": "lastwall-soup-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["lastwall-soup:lastwall-soup-improved"]
+        "predicate": {
+          "nodes": ["lastwall-soup:lastwall-soup-improved"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -835,12 +904,18 @@
         "slug": "lastwall-soup-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["lastwall-soup:lastwall-soup-greater"]
+        "predicate": {
+          "nodes": ["lastwall-soup:lastwall-soup-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": 10,
-        "predicate": ["lastwall-soup:lastwall-soup-greater"]
+        "predicate": {
+          "nodes": ["lastwall-soup:lastwall-soup-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1073,7 +1148,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:hands-held:2"],
+        "items": {
+          "nodes": ["item:type:shield", "item:hands-held:2"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 2

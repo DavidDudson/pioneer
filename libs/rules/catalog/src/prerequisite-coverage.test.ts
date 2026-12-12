@@ -31,13 +31,19 @@ function feat(name: string, data: JsonObject = {}): ContentEntry {
 describe('prerequisite coverage', () => {
   test('counts feats with prerequisites and lists those without a predicate', () => {
     const entries = [
-      feat('shield-warden', { prerequisites: prose('Shield Block'), prerequisitePredicate: ['feat:shield-block'] }),
+      feat('shield-warden', {
+        prerequisites: prose('Shield Block'),
+        prerequisitePredicate: { nodes: ['feat:shield-block'], roots: [0] },
+      }),
       feat('mature-companion', {
         prerequisites: prose('an animal companion'),
-        prerequisitePredicate: ['self:companion:animal-companion'],
+        prerequisitePredicate: { nodes: ['self:companion:animal-companion'], roots: [0] },
       }),
       feat('follower', { prerequisites: prose('a construct companion') }),
-      feat('acrobat', { prerequisites: prose('a familiar'), prerequisitePredicate: ['self:companion:familiar'] }),
+      feat('acrobat', {
+        prerequisites: prose('a familiar'),
+        prerequisitePredicate: { nodes: ['self:companion:familiar'], roots: [0] },
+      }),
       feat('toughness'),
     ];
 

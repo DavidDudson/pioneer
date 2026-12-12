@@ -376,82 +376,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["skill:acrobatics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:0"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["skill:athletics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:athletics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:0"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["skill:intimidation:rank:0"]
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["skill:medicine:rank:0"]
+            "predicate": {
+              "nodes": ["skill:medicine:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["skill:nature:rank:0"]
+            "predicate": {
+              "nodes": ["skill:nature:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["skill:occultism:rank:0"]
+            "predicate": {
+              "nodes": ["skill:occultism:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["skill:performance:rank:0"]
+            "predicate": {
+              "nodes": ["skill:performance:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["skill:religion:rank:0"]
+            "predicate": {
+              "nodes": ["skill:religion:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["skill:society:rank:0"]
+            "predicate": {
+              "nodes": ["skill:society:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["skill:stealth:rank:0"]
+            "predicate": {
+              "nodes": ["skill:stealth:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["skill:survival:rank:0"]
+            "predicate": {
+              "nodes": ["skill:survival:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill."
@@ -683,49 +731,73 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:acid"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:cold"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:electricity"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:fire"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["force"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:force"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:force"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:void"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:void"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["vitality"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:vitality"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:vitality"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["energy-scarred-background-energy-scarred:sonic"]
+        "predicate": {
+          "nodes": ["energy-scarred-background-energy-scarred:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1062,12 +1134,18 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry", "background:magical-experiment:enhanced-senses"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry", "background:magical-experiment:enhanced-senses"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": ["background:magical-experiment:enhanced-senses"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1094,7 +1172,10 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["background:magical-experiment:resistant-skin"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1118,7 +1199,10 @@
           }
         ],
         "rollOption": "background:magical-experiment:enhanced-senses",
-        "predicate": ["background:magical-experiment:enhanced-senses"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1145,35 +1229,50 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["background:magical-experiment:resistant-skin"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["background:magical-experiment:enhanced-senses:scent"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses:scent"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "367b9fa7-8944-5208-9949-9457984b7c59",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["background:magical-experiment:enhanced-senses:tremorsense"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses:tremorsense"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "c8883485-32c8-5422-b7ed-a58f2b160eae",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["background:magical-experiment:enhanced-senses:thoughtsense"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses:thoughtsense"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "178d6a64-6bb6-5607-bfaf-4d39f0df5857",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["background:magical-experiment:enhanced-senses:wavesense"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:enhanced-senses:wavesense"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -1211,7 +1310,10 @@
           }
         ],
         "rollOption": "magical-experiment-energy1",
-        "predicate": ["background:magical-experiment:resistant-skin"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1239,67 +1341,100 @@
           }
         ],
         "rollOption": "magical-experiment-energy2",
-        "predicate": ["background:magical-experiment:resistant-skin"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:acid"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:acid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:cold"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:cold"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:electricity"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:electricity"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:fire"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:fire"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:sonic"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy1:sonic"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:acid"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:acid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:cold"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:cold"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:electricity"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:electricity"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:fire"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:fire"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "max(1, floor(@level / 2))",
-        "predicate": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:sonic"]
+        "predicate": {
+          "nodes": ["background:magical-experiment:resistant-skin", "magical-experiment-energy2:sonic"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

@@ -123,7 +123,10 @@
         "flag": "ancient-elf",
         "choices": {
           "kind": "feat",
-          "filter": ["item:category:class", "item:trait:dedication", "item:trait:multiclass"]
+          "filter": {
+            "nodes": ["item:category:class", "item:trait:dedication", "item:trait:multiclass"],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a multiclass dedication feat."
       },
@@ -405,7 +408,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:coloration-matches"]
+        "predicate": {
+          "nodes": ["option:coloration-matches"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -451,7 +457,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -554,11 +563,16 @@
           }
         ],
         "outcome": ["criticalSuccess", "success"],
-        "predicate": [
-          {
-            "or": ["origin:trait:undead", "option:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:trait:undead",
+            "option:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -567,11 +581,16 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["origin:trait:undead", "option:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:trait:undead",
+            "option:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -906,7 +925,10 @@
         "selectors": ["perception-dc"],
         "type": "untyped",
         "value": 4,
-        "predicate": ["action:steal", "option:gourd-head"]
+        "predicate": {
+          "nodes": ["action:steal", "option:gourd-head"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -957,11 +979,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:death", "item:trait:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Resistance",
@@ -1011,7 +1038,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1064,7 +1094,10 @@
         "selectors": ["healing-received"],
         "type": "untyped",
         "value": "@level",
-        "predicate": ["action:treat-wounds"]
+        "predicate": {
+          "nodes": ["action:treat-wounds"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1183,12 +1216,17 @@
         "type": "circumstance",
         "value": 2,
         "slug": "irongut-save-bonus",
-        "predicate": [
-          "item:trait:ingested",
-          {
-            "or": ["inflicts:sickened", "item:type:affliction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:ingested",
+            "inflicts:sickened",
+            "item:type:affliction",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -1196,21 +1234,33 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          "item:trait:ingested",
-          {
-            "or": ["inflicts:sickened", "item:type:affliction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:ingested",
+            "inflicts:sickened",
+            "item:type:affliction",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:consumable",
-          {
-            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:consumable",
+            "item:tag:alchemical-food",
+            "item:trait:elixir",
+            "item:trait:ingested",
+            "item:trait:potion",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1224,7 +1274,10 @@
             ]
           }
         ],
-        "predicate": ["self:condition:sickened"],
+        "predicate": {
+          "nodes": ["self:condition:sickened"],
+          "roots": [0]
+        },
         "priority": 121
       }
     ],
@@ -1406,7 +1459,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1513,18 +1569,26 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1661,11 +1725,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "action:reposition"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "action:reposition",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "vs. Shove or Trip"
         }
@@ -1675,7 +1745,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["inflicts:prone"],
+        "predicate": {
+          "nodes": ["inflicts:prone"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. Prone effects"
         }
@@ -1754,11 +1827,19 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "action:reposition", "inflicts:prone", "option:forced-movement"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "action:reposition",
+            "inflicts:prone",
+            "option:forced-movement",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        },
         "display": {
           "label": "vs. Shove or Trip"
         }
@@ -1885,27 +1966,44 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:identify-magic", "action:decipher-writing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:identify-magic",
+            "action:decipher-writing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:detect-magic"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:detect-magic"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:elf",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1964,12 +2062,15 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:seek",
-          {
-            "lte": ["target:distance", 30]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            {
+              "lte": ["target:distance", 30]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2107,7 +2208,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2269,7 +2373,10 @@
         "flag": "versatile-heritage",
         "choices": {
           "kind": "feat",
-          "filter": ["item:level:1", "item:trait:general"]
+          "filter": {
+            "nodes": ["item:level:1", "item:trait:general"],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Select a 1st-level general feat."
       },
@@ -2330,7 +2437,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2458,15 +2568,20 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:condition:undetected", "target:condition:hidden"]
-          },
-          {
-            "lte": ["target:distance", 30]
-          },
-          "target:audible"
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:undetected",
+            "target:condition:hidden",
+            {
+              "or": [0, 1]
+            },
+            {
+              "lte": ["target:distance", 30]
+            },
+            "target:audible"
+          ],
+          "roots": [2, 3, 4]
+        }
       }
     ],
     "externalIds": {

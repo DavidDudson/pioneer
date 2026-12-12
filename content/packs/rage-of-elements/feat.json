@@ -33,7 +33,10 @@
         "flag": "element-one",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:kineticist-kinetic-gate"]
+          "filter": {
+            "nodes": ["item:tag:kineticist-kinetic-gate"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an element.",
         "rollOption": "kinetic-gate:second-element"
@@ -1583,11 +1586,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "fire",
-        "predicate": ["option:spellshape:burning-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:burning-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1624,7 +1633,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "fire is in your elemental philosophy"
@@ -3283,11 +3295,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["option:spellshape:dousing-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:dousing-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3324,7 +3342,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "water is in your elemental philosophy"
@@ -3622,90 +3643,135 @@
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 20,
-        "predicate": [
-          {
-            "or": ["kinetic-gate:earth", "kinetic-gate:water", "kinetic-gate:wood"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "kinetic-gate:earth",
+            "kinetic-gate:water",
+            "kinetic-gate:wood",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 80,
-        "predicate": ["kinetic-gate:air"]
+        "predicate": {
+          "nodes": ["kinetic-gate:air"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:burrow",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["kinetic-gate:earth"]
+        "predicate": {
+          "nodes": ["kinetic-gate:earth"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 50,
-        "predicate": ["kinetic-gate:fire"]
+        "predicate": {
+          "nodes": ["kinetic-gate:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 40,
-        "predicate": ["kinetic-gate:metal"]
+        "predicate": {
+          "nodes": ["kinetic-gate:metal"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["kinetic-gate:metal"]
+        "predicate": {
+          "nodes": ["kinetic-gate:metal"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 60,
-        "predicate": ["kinetic-gate:water"]
+        "predicate": {
+          "nodes": ["kinetic-gate:water"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["kinetic-gate:wood"]
+        "predicate": {
+          "nodes": ["kinetic-gate:wood"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "earth"],
-        "predicate": ["kinetic-gate:earth"]
+        "predicate": {
+          "nodes": ["kinetic-gate:earth"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "fire"],
-        "predicate": ["kinetic-gate:fire"]
+        "predicate": {
+          "nodes": ["kinetic-gate:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "metal"],
-        "predicate": ["kinetic-gate:metal"]
+        "predicate": {
+          "nodes": ["kinetic-gate:metal"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "water"],
-        "predicate": ["kinetic-gate:water"]
+        "predicate": {
+          "nodes": ["kinetic-gate:water"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "wood"],
-        "predicate": ["kinetic-gate:wood"]
+        "predicate": {
+          "nodes": ["kinetic-gate:wood"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["elemental", "air"],
-        "predicate": ["kinetic-gate:air"]
+        "predicate": {
+          "nodes": ["kinetic-gate:air"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -3731,7 +3797,10 @@
       "prerequisiteClauses": [
         {
           "text": "Nourishing Gate",
-          "predicate": ["feat:nourishing-gate"]
+          "predicate": {
+            "nodes": ["feat:nourishing-gate"],
+            "roots": [0]
+          }
         },
         {
           "text": "exactly one kinetic element"
@@ -3928,76 +3997,117 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": ["elemental-instinct:water"]
+            "predicate": {
+              "nodes": ["elemental-instinct:water"],
+              "roots": [0]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Bludgeoning",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:earth", "elemental-instinct:water", "elemental-instinct:wood"]
-              },
-              {
-                "not": "elemental-instinct:damage:bludgeoning"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:earth",
+                "elemental-instinct:water",
+                "elemental-instinct:wood",
+                {
+                  "or": [0, 1, 2]
+                },
+                "elemental-instinct:damage:bludgeoning",
+                {
+                  "not": 4
+                }
+              ],
+              "roots": [3, 5]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:water", "elemental-instinct:air", "elemental-instinct:fire"]
-              },
-              {
-                "not": "elemental-instinct:damage:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:water",
+                "elemental-instinct:air",
+                "elemental-instinct:fire",
+                {
+                  "or": [0, 1, 2]
+                },
+                "elemental-instinct:damage:cold",
+                {
+                  "not": 4
+                }
+              ],
+              "roots": [3, 5]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:air", "elemental-instinct:metal"]
-              },
-              {
-                "not": "elemental-instinct:damage:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:air",
+                "elemental-instinct:metal",
+                {
+                  "or": [0, 1]
+                },
+                "elemental-instinct:damage:electricity",
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [2, 4]
+            }
           },
           {
             "value": "piercing",
             "label": "Piercing",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:earth", "elemental-instinct:metal", "elemental-instinct:wood"]
-              },
-              {
-                "not": "elemental-instinct:damage:piercing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:earth",
+                "elemental-instinct:metal",
+                "elemental-instinct:wood",
+                {
+                  "or": [0, 1, 2]
+                },
+                "elemental-instinct:damage:piercing",
+                {
+                  "not": 4
+                }
+              ],
+              "roots": [3, 5]
+            }
           },
           {
             "value": "poison",
             "label": "Poison",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:wood", "elemental-instinct:earth"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:wood",
+                "elemental-instinct:earth",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "slashing",
             "label": "Slashing",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:air", "elemental-instinct:metal"]
-              },
-              {
-                "not": "elemental-instinct:damage:slashing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:air",
+                "elemental-instinct:metal",
+                {
+                  "or": [0, 1]
+                },
+                "elemental-instinct:damage:slashing",
+                {
+                  "not": 3
+                }
+              ],
+              "roots": [2, 4]
+            }
           }
         ],
         "prompt": "Select a damage type.",
@@ -4012,62 +4122,96 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": ["elemental-instinct:evolution:acid"]
+            "predicate": {
+              "nodes": ["elemental-instinct:evolution:acid"],
+              "roots": [0]
+            }
           },
           {
             "value": "bludgeoning",
             "label": "Bludgeoning",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:damage:bludgeoning", "elemental-instinct:evolution:bludgeoning"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:damage:bludgeoning",
+                "elemental-instinct:evolution:bludgeoning",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:damage:cold", "elemental-instinct:evolution:cold"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:damage:cold",
+                "elemental-instinct:evolution:cold",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:damage:electricity", "elemental-instinct:evolution:electricity"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:damage:electricity",
+                "elemental-instinct:evolution:electricity",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["elemental-instinct:damage:fire"]
+            "predicate": {
+              "nodes": ["elemental-instinct:damage:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "piercing",
             "label": "Piercing",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:damage:piercing", "elemental-instinct:evolution:piercing"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:damage:piercing",
+                "elemental-instinct:evolution:piercing",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "poison",
             "label": "Poison",
-            "predicate": ["elemental-instinct:evolution:poison"]
+            "predicate": {
+              "nodes": ["elemental-instinct:evolution:poison"],
+              "roots": [0]
+            }
           },
           {
             "value": "slashing",
             "label": "Slashing",
-            "predicate": [
-              {
-                "or": ["elemental-instinct:damage:slashing", "elemental-instinct:evolution:slashing"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elemental-instinct:damage:slashing",
+                "elemental-instinct:evolution:slashing",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "display": {
@@ -4377,11 +4521,17 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Familiar",
-          "predicate": ["feat:familiar"]
+          "predicate": {
+            "nodes": ["feat:familiar"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -4784,29 +4934,41 @@
           {
             "value": "air",
             "label": "Air",
-            "predicate": [
-              {
-                "not": "elementalist:inner-sea-elementalism"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elementalist:inner-sea-elementalism",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "metal",
             "label": "Metal",
-            "predicate": [
-              {
-                "not": "elementalist:elemental-cycle"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elementalist:elemental-cycle",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "wood",
             "label": "Wood",
-            "predicate": [
-              {
-                "not": "elementalist:elemental-cycle"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "elementalist:elemental-cycle",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select an element.",
@@ -5811,11 +5973,14 @@
         "key": "GrantItem",
         "item": "6da557f7-550b-5b33-890f-47f75d6e5650",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["skill:society:rank", 1]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["skill:society:rank", 1]
+            }
+          ],
+          "roots": [0]
+        },
         "priority": 99
       }
     ],
@@ -6013,11 +6178,17 @@
         "selectors": ["save:fortitude", "save:reflex", "save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:plant", "option:poison", "option:wood"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:plant",
+            "option:poison",
+            "option:wood",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -6026,7 +6197,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6067,11 +6241,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "wood",
-        "predicate": ["option:spellshape:growth-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:growth-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -6108,7 +6288,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "wood is in your elemental philosophy"
@@ -7411,7 +7594,10 @@
         "flag": "element-one",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:kineticist-kinetic-gate"]
+          "filter": {
+            "nodes": ["item:tag:kineticist-kinetic-gate"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an element.",
         "rollOption": "kinetic-gate:first-element"
@@ -7509,16 +7695,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:enangling-flora", "item:slug:one-with-plants"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:enangling-flora",
+            "item:slug:one-with-plants",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8503,22 +8697,29 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": [
-          {
-            "or": [
-              "item:slug:magnetic-attraction",
-              "item:slug:magnetic-repulsion",
-              {
-                "and": ["feat:gildedsoul", "item:slug:enthrall"]
-              }
-            ]
-          },
-          "spellcasting:innate"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:magnetic-attraction",
+            "item:slug:magnetic-repulsion",
+            "feat:gildedsoul",
+            "item:slug:enthrall",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [0, 1, 4]
+            },
+            "spellcasting:innate"
+          ],
+          "roots": [5, 6]
+        }
       }
     ],
     "externalIds": {
@@ -8570,11 +8771,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:poison", "option:sleep", "inflicts:paralyzed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:sleep",
+            "inflicts:paralyzed",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -8878,54 +9085,70 @@
           {
             "value": "adamantine",
             "label": "Adamantine",
-            "predicate": [
-              {
-                "gte": ["self:level", 13]
-              },
-              {
-                "not": "precious-alloys:adamantine"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 13]
+                },
+                "precious-alloys:adamantine",
+                {
+                  "not": 1
+                }
+              ],
+              "roots": [0, 2]
+            }
           },
           {
             "value": "cold-iron",
             "label": "Cold Iron",
-            "predicate": [
-              {
-                "not": "precious-alloys:cold-iron"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "precious-alloys:cold-iron",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "silver",
             "label": "Silver",
-            "predicate": [
-              {
-                "not": "precious-alloys:silver"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "precious-alloys:silver",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "precious-alloys",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  {
-                    "gte": ["self:level", 13]
-                  },
-                  {
-                    "not": "precious-alloys:adamantine"
-                  }
-                ]
-              },
-              {
-                "nand": ["precious-alloys:cold-iron", "precious-alloys:silver"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            "precious-alloys:adamantine",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "precious-alloys:cold-iron",
+            "precious-alloys:silver",
+            {
+              "nand": [4, 5]
+            },
+            {
+              "or": [3, 6]
+            }
+          ],
+          "roots": [7]
+        }
       }
     ],
     "externalIds": {
@@ -10107,11 +10330,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "sonic",
-        "predicate": ["option:spellshape:reverberating-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:reverberating-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -10148,7 +10377,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "metal is in your elemental philosophy"
@@ -10453,11 +10685,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "earth",
-        "predicate": ["option:spellshape:rockslide-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:rockslide-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -10494,7 +10732,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "earth is in your elemental philosophy"
@@ -11781,11 +12022,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:tangle-vine"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:tangle-vine"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12146,11 +12393,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-elemental"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-elemental"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12199,11 +12452,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-elemental"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-elemental"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13843,30 +14102,50 @@
         "selectors": ["cha-skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": ["target:trait:elemental", "target:trait:air", "kinetic-gate:air"]
-              },
-              {
-                "and": ["target:trait:elemental", "target:trait:fire", "kinetic-gate:fire"]
-              },
-              {
-                "and": ["target:trait:elemental", "target:trait:earth", "kinetic-gate:earth"]
-              },
-              {
-                "and": ["target:trait:elemental", "target:trait:metal", "kinetic-gate:metal"]
-              },
-              {
-                "and": ["target:trait:elemental", "target:trait:water", "kinetic-gate:water"]
-              },
-              {
-                "and": ["target:trait:elemental", "target:trait:wood", "kinetic-gate:wood"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:elemental",
+            "target:trait:air",
+            "kinetic-gate:air",
+            {
+              "and": [0, 1, 2]
+            },
+            "target:trait:elemental",
+            "target:trait:fire",
+            "kinetic-gate:fire",
+            {
+              "and": [4, 5, 6]
+            },
+            "target:trait:elemental",
+            "target:trait:earth",
+            "kinetic-gate:earth",
+            {
+              "and": [8, 9, 10]
+            },
+            "target:trait:elemental",
+            "target:trait:metal",
+            "kinetic-gate:metal",
+            {
+              "and": [12, 13, 14]
+            },
+            "target:trait:elemental",
+            "target:trait:water",
+            "kinetic-gate:water",
+            {
+              "and": [16, 17, 18]
+            },
+            "target:trait:elemental",
+            "target:trait:wood",
+            "kinetic-gate:wood",
+            {
+              "and": [20, 21, 22]
+            },
+            {
+              "or": [3, 7, 11, 15, 19, 23]
+            }
+          ],
+          "roots": [24]
+        }
       }
     ],
     "externalIds": {
@@ -14231,7 +14510,10 @@
             "label": "Sweep"
           }
         ],
-        "predicate": ["self:effect:weapon-infusion"],
+        "predicate": {
+          "nodes": ["self:effect:weapon-infusion"],
+          "roots": [0]
+        },
         "display": {
           "label": "Melee Infusion"
         }
@@ -14255,7 +14537,10 @@
             "label": "20 ft., Thrown"
           }
         ],
-        "predicate": ["self:effect:weapon-infusion"],
+        "predicate": {
+          "nodes": ["self:effect:weapon-infusion"],
+          "roots": [0]
+        },
         "display": {
           "label": "Ranged Infusion"
         }
@@ -14801,11 +15086,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "air",
-        "predicate": ["option:spellshape:wind-tossed-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:wind-tossed-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -14842,7 +15133,10 @@
       "prerequisiteClauses": [
         {
           "text": "Elementalist Dedication",
-          "predicate": ["feat:elementalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:elementalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "air is in your elemental philosophy"
@@ -15346,11 +15640,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mantle-of-the-unwavering-heart"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mantle-of-the-unwavering-heart"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

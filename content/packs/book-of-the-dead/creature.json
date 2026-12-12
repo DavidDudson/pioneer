@@ -4049,7 +4049,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:crumbling-form"]
+              "predicate": {
+                "nodes": ["option:crumbling-form"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5323,7 +5326,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:heretics-smite"]
+              "predicate": {
+                "nodes": ["option:heretics-smite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5798,7 +5804,10 @@
           "rules": [
             {
               "key": "AdjustStrike",
-              "strikes": ["item:slug:machete"],
+              "strikes": {
+                "nodes": ["item:slug:machete"],
+                "roots": [0]
+              },
               "property": "property-runes",
               "mode": "add",
               "value": "fearsome"
@@ -5844,7 +5853,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:heretics-smite"]
+              "predicate": {
+                "nodes": ["option:heretics-smite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7352,15 +7364,24 @@
               "diceNumber": 4,
               "dieSize": "d6",
               "damageType": "void",
-              "predicate": ["charge-chain:damage"]
+              "predicate": {
+                "nodes": ["charge-chain:damage"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:spiked-chain"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:spiked-chain"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-120",
-              "predicate": ["charge-chain:reach"]
+              "predicate": {
+                "nodes": ["charge-chain:reach"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -7968,7 +7989,10 @@
               "selectors": ["ac", "saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:power-of-the-haunt"]
+              "predicate": {
+                "nodes": ["option:power-of-the-haunt"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -7976,7 +8000,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "void",
-              "predicate": ["option:power-of-the-haunt"]
+              "predicate": {
+                "nodes": ["option:power-of-the-haunt"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -9348,7 +9375,10 @@
               "selectors": ["damage"],
               "type": "status",
               "value": 4,
-              "predicate": ["option:warriors-mask"],
+              "predicate": {
+                "nodes": ["option:warriors-mask"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Frenzy"
               }
@@ -9358,7 +9388,10 @@
               "selectors": ["ac"],
               "type": "status",
               "value": -4,
-              "predicate": ["option:warriors-mask"],
+              "predicate": {
+                "nodes": ["option:warriors-mask"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Frenzy"
               }
@@ -9368,7 +9401,10 @@
               "selectors": ["save:reflex"],
               "type": "status",
               "value": -4,
-              "predicate": ["option:warriors-mask"],
+              "predicate": {
+                "nodes": ["option:warriors-mask"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Frenzy"
               }
@@ -10113,7 +10149,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "void",
-              "predicate": ["option:whispering-scythe"]
+              "predicate": {
+                "nodes": ["option:whispering-scythe"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -10803,7 +10842,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:vitality"]
+              "predicate": {
+                "nodes": ["option:vitality"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10979,7 +11021,10 @@
               "selectors": ["attack"],
               "type": "circumstance",
               "value": -2,
-              "predicate": ["option:servitor-attack"]
+              "predicate": {
+                "nodes": ["option:servitor-attack"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -11673,7 +11718,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13467,7 +13515,10 @@
               "key": "Resistance",
               "type": ["piercing", "slashing"],
               "value": 5,
-              "predicate": ["option:osseous-defense"]
+              "predicate": {
+                "nodes": ["option:osseous-defense"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -13475,7 +13526,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": ["option:osseous-defense"]
+              "predicate": {
+                "nodes": ["option:osseous-defense"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -14647,7 +14701,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["option:voice-imitation"]
+              "predicate": {
+                "nodes": ["option:voice-imitation"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15446,7 +15503,10 @@
             {
               "key": "FastHealing",
               "value": 10,
-              "predicate": ["option:warped-fulu"]
+              "predicate": {
+                "nodes": ["option:warped-fulu"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15894,18 +15954,27 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["stance-of-death:cloudless-void"],
+              "predicate": {
+                "nodes": ["stance-of-death:cloudless-void"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Cloudless Void Stance"
               }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:claw"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:claw"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach",
-              "predicate": ["stance-of-death:cloudless-void"]
+              "predicate": {
+                "nodes": ["stance-of-death:cloudless-void"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -15913,7 +15982,10 @@
               "diceNumber": 1,
               "dieSize": "d10",
               "damageType": "bleed",
-              "predicate": ["stance-of-death:sundered-veins"],
+              "predicate": {
+                "nodes": ["stance-of-death:sundered-veins"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Sundered Veins Stance"
               }
@@ -15934,7 +16006,10 @@
                 }
               ],
               "outcome": ["criticalSuccess"],
-              "predicate": ["stance-of-death:sundered-veins"]
+              "predicate": {
+                "nodes": ["stance-of-death:sundered-veins"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16233,7 +16308,10 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -16449,7 +16527,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16673,12 +16754,18 @@
               "key": "Resistance",
               "type": ["physical"],
               "value": 10,
-              "predicate": ["option:sand-form"]
+              "predicate": {
+                "nodes": ["option:sand-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:sand-form"]
+              "predicate": {
+                "nodes": ["option:sand-form"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17374,7 +17461,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17845,7 +17935,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": -2,
-              "predicate": ["option:curse"]
+              "predicate": {
+                "nodes": ["option:curse"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18422,7 +18515,10 @@
               "selectors": ["all"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:undying-vendetta"]
+              "predicate": {
+                "nodes": ["option:undying-vendetta"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18472,15 +18568,20 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": [
-                "item:flintlock-pistol",
-                {
-                  "not": "option:target-never-killed"
-                },
-                {
-                  "not": "option:target-murdered-pale-stranger"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:flintlock-pistol",
+                  "option:target-never-killed",
+                  {
+                    "not": 1
+                  },
+                  "option:target-murdered-pale-stranger",
+                  {
+                    "not": 3
+                  }
+                ],
+                "roots": [0, 2, 4]
+              }
             },
             {
               "key": "DamageDice",
@@ -18488,7 +18589,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["item:flintlock-pistol", "option:target-murdered-pale-stranger"]
+              "predicate": {
+                "nodes": ["item:flintlock-pistol", "option:target-murdered-pale-stranger"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "RollOption",
@@ -19865,7 +19969,10 @@
             {
               "key": "FastHealing",
               "value": 10,
-              "predicate": ["option:warped-fulu"]
+              "predicate": {
+                "nodes": ["option:warped-fulu"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20528,7 +20635,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20907,7 +21017,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["action:lie", "option:voice-of-the-soul"]
+              "predicate": {
+                "nodes": ["action:lie", "option:voice-of-the-soul"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -21012,12 +21125,18 @@
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": ["option:ghostly-swoop"]
+              "predicate": {
+                "nodes": ["option:ghostly-swoop"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:ghostly-swoop"]
+              "predicate": {
+                "nodes": ["option:ghostly-swoop"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -22143,7 +22262,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:vitality"]
+              "predicate": {
+                "nodes": ["option:vitality"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -22915,7 +23037,10 @@
               "selectors": ["damage"],
               "diceNumber": 1,
               "dieSize": "d4",
-              "predicate": ["option:betray-the-pack"]
+              "predicate": {
+                "nodes": ["option:betray-the-pack"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -24593,7 +24718,10 @@
               "selectors": ["all"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:undying-vendetta"]
+              "predicate": {
+                "nodes": ["option:undying-vendetta"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25456,12 +25584,18 @@
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": ["option:ghostly-swoop"]
+              "predicate": {
+                "nodes": ["option:ghostly-swoop"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:ghostly-swoop"]
+              "predicate": {
+                "nodes": ["option:ghostly-swoop"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25486,7 +25620,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27864,7 +28001,10 @@
               "diceNumber": 1,
               "dieSize": "d8",
               "category": "precision",
-              "predicate": ["option:anticipatory-attack", "target:condition:stupefied"]
+              "predicate": {
+                "nodes": ["option:anticipatory-attack", "target:condition:stupefied"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -29104,46 +29244,66 @@
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": [
-                {
-                  "not": "option:possess-tree"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:possess-tree",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 30,
-              "predicate": [
-                {
-                  "not": "option:possess-tree"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:possess-tree",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "CreatureSize",
               "value": "huge",
-              "predicate": ["option:possess-tree"]
+              "predicate": {
+                "nodes": ["option:possess-tree"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["bludgeoning", "piercing"],
               "value": 5,
-              "predicate": ["option:possess-tree"]
+              "predicate": {
+                "nodes": ["option:possess-tree"],
+                "roots": [0]
+              }
             },
             {
               "key": "Weakness",
               "type": ["fire"],
               "value": 10,
-              "predicate": ["option:possess-tree"]
+              "predicate": {
+                "nodes": ["option:possess-tree"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 20,
-              "predicate": ["option:possess-tree"]
+              "predicate": {
+                "nodes": ["option:possess-tree"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -29835,7 +29995,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },

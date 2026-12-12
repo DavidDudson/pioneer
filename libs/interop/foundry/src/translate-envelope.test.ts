@@ -10,6 +10,7 @@ import {
   ExternalId,
   PackId,
   RuleElement,
+  tabledRule,
   Trait,
 } from '@pioneer/rules/sdk';
 
@@ -252,7 +253,7 @@ describe('translateEnvelopes: rule elements', () => {
   test('keeps elements RuleElement reads and reports the rest with entry, key and raw JSON', () => {
     const { entries, untranslatedRules } = translateOne({ rules: [pioneerRule, foundryRule, unknownKey, 'x'] });
 
-    expect(entries[0]?.envelope.rules).toEqual([RuleElement.parse(pioneerRule)]);
+    expect(entries[0]?.envelope.rules).toEqual([RuleElement.parse(tabledRule(pioneerRule))]);
     expect(untranslatedRules).toEqual([
       { entry: toughnessId, key: 'FlatModifier', raw: foundryRule },
       { entry: toughnessId, key: 'ActiveEffectLike', raw: unknownKey },
@@ -263,7 +264,9 @@ describe('translateEnvelopes: rule elements', () => {
   test('translates Foundry reference paths in a formula value', () => {
     const element = { key: 'FlatModifier', selectors: ['ac'], type: 'untyped', value: '@actor.level' };
 
-    expect(envelopeOf({ rules: [element] })?.rules).toEqual([RuleElement.parse({ ...element, value: '@level' })]);
+    expect(envelopeOf({ rules: [element] })?.rules).toEqual([
+      RuleElement.parse(tabledRule({ ...element, value: '@level' })),
+    ]);
   });
 
   test('imports the entry without any rule elements when none translate', () => {

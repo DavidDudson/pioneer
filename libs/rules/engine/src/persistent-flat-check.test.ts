@@ -66,7 +66,7 @@ describe('PersistentFlatCheck', () => {
   });
 
   test('a check whose predicate fails is left out, and one that holds applies', () => {
-    const gated = inPlay(check({ predicate: ['self:effect:rage'] }), 'quenching');
+    const gated = inPlay(check({ predicate: { nodes: ['self:effect:rage'], roots: [0] } }), 'quenching');
 
     expect(checks([gated])).toStrictEqual([]);
     expect(checks([gated], factsRaging).map(({ status }) => status.kind)).toStrictEqual([DefenceStatusKind.Applied]);

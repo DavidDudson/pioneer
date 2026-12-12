@@ -847,7 +847,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["self:low-light-vision:from-ancestry"]
+        "predicate": {
+          "nodes": ["self:low-light-vision:from-ancestry"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",

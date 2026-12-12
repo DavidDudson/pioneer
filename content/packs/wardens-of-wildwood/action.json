@@ -52,7 +52,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:unwavering-resilience"]
+        "predicate": {
+          "nodes": ["option:unwavering-resilience"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -357,7 +360,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "bleed",
-        "predicate": ["option:tap-planar-gate"]
+        "predicate": {
+          "nodes": ["option:tap-planar-gate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

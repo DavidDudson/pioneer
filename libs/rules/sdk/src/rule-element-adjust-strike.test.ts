@@ -4,17 +4,35 @@ import { RuleElement } from './rule-element';
 
 const valid: Array<object> = [
   { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'holy' },
-  { key: 'AdjustStrike', property: 'traits', mode: 'remove', value: 'thrown-10', strikes: ['item:ranged'] },
-  { key: 'AdjustStrike', property: 'materials', mode: 'add', value: 'silver', strikes: ['item:slug:longsword'] },
+  {
+    key: 'AdjustStrike',
+    property: 'traits',
+    mode: 'remove',
+    value: 'thrown-10',
+    strikes: { nodes: ['item:ranged'], roots: [0] },
+  },
+  {
+    key: 'AdjustStrike',
+    property: 'materials',
+    mode: 'add',
+    value: 'silver',
+    strikes: { nodes: ['item:slug:longsword'], roots: [0] },
+  },
   {
     key: 'AdjustStrike',
     property: 'property-runes',
     mode: 'add',
     value: 'ghost-touch',
-    strikes: ['item:deity-favored'],
-    predicate: ['self:trait:holy'],
+    strikes: { nodes: ['item:deity-favored'], roots: [0] },
+    predicate: { nodes: ['self:trait:holy'], roots: [0] },
   },
-  { key: 'AdjustStrike', property: 'range-increment', mode: 'multiply', value: 2, strikes: ['item:thrown'] },
+  {
+    key: 'AdjustStrike',
+    property: 'range-increment',
+    mode: 'multiply',
+    value: 2,
+    strikes: { nodes: ['item:thrown'], roots: [0] },
+  },
 ];
 
 describe('AdjustStrike', () => {
@@ -42,12 +60,12 @@ describe('AdjustStrike', () => {
 });
 
 describe('CriticalSpecialization', () => {
-  test.each([{ key: 'CriticalSpecialization' }, { key: 'CriticalSpecialization', predicate: ['item:group:sword'] }])(
-    'parses %j',
-    (element) => {
-      expect(RuleElement.safeParse(element).success).toBe(true);
-    },
-  );
+  test.each([
+    { key: 'CriticalSpecialization' },
+    { key: 'CriticalSpecialization', predicate: { nodes: ['item:group:sword'], roots: [0] } },
+  ])('parses %j', (element) => {
+    expect(RuleElement.safeParse(element).success).toBe(true);
+  });
 
   test('has no other fields', () => {
     expect(RuleElement.safeParse({ key: 'CriticalSpecialization', unknown: true }).success).toBe(false);

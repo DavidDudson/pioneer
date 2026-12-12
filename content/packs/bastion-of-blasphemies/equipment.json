@@ -193,14 +193,20 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:coerce"]
+        "predicate": {
+          "nodes": ["action:coerce"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -319,7 +325,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": -1,
-        "predicate": ["item:trait:curse"]
+        "predicate": {
+          "nodes": ["item:trait:curse"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -474,14 +483,20 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:coerce"]
+        "predicate": {
+          "nodes": ["action:coerce"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -787,7 +802,10 @@
         "selectors": ["skill:deception", "skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -919,14 +937,20 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:create-a-diversion"]
+        "predicate": {
+          "nodes": ["action:create-a-diversion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:palm-an-object"]
+        "predicate": {
+          "nodes": ["action:palm-an-object"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

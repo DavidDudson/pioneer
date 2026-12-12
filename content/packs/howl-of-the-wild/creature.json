@@ -711,7 +711,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": ["option:reactive-strike-horn", "target:condition:fleeing"]
+              "predicate": {
+                "nodes": ["option:reactive-strike-horn", "target:condition:fleeing"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -816,7 +819,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": ["option:goring-charge"]
+              "predicate": {
+                "nodes": ["option:goring-charge"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1494,7 +1500,10 @@
               "dieSize": "d6",
               "damageType": "bleed",
               "critical": true,
-              "predicate": ["option:razor-edged-flight"]
+              "predicate": {
+                "nodes": ["option:razor-edged-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1907,7 +1916,10 @@
               "selectors": ["saving-throw"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["item:type:spell", "option:spell-reflection"]
+              "predicate": {
+                "nodes": ["item:type:spell", "option:spell-reflection"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -1951,7 +1963,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:arrange-scales"]
+              "predicate": {
+                "nodes": ["option:arrange-scales"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2410,7 +2425,10 @@
               "diceNumber": 2,
               "dieSize": "d4",
               "damageType": "poison",
-              "predicate": ["option:full-bloom"]
+              "predicate": {
+                "nodes": ["option:full-bloom"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2442,7 +2460,10 @@
               "diceNumber": 2,
               "dieSize": "d12",
               "damageType": "bludgeoning",
-              "predicate": ["option:goring-charge"]
+              "predicate": {
+                "nodes": ["option:goring-charge"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2819,7 +2840,10 @@
               "selectors": ["horn-damage"],
               "diceNumber": 1,
               "dieSize": "d12",
-              "predicate": ["option:powerful-charge"]
+              "predicate": {
+                "nodes": ["option:powerful-charge"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2844,7 +2868,10 @@
               "diceNumber": 1,
               "dieSize": "d8",
               "damageType": "bleed",
-              "predicate": ["target:condition:prone"]
+              "predicate": {
+                "nodes": ["target:condition:prone"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4549,7 +4576,10 @@
               "diceNumber": 4,
               "dieSize": "d8",
               "damageType": "poison",
-              "predicate": ["option:scorpion-sting", "target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["option:scorpion-sting", "target:condition:off-guard"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -5268,7 +5298,10 @@
               "key": "RollOption",
               "option": "option:boiling",
               "toggleable": true,
-              "predicate": ["option:kettle-up"],
+              "predicate": {
+                "nodes": ["option:kettle-up"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Kettle Up - Boiling"
               }
@@ -5579,7 +5612,10 @@
               "key": "Resistance",
               "type": ["physical"],
               "value": 5,
-              "predicate": ["option:ghost-stance"]
+              "predicate": {
+                "nodes": ["option:ghost-stance"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6442,18 +6478,27 @@
             {
               "key": "GrantItem",
               "item": "e1a78dad-4887-518e-9120-e58b7009ebfd",
-              "predicate": ["option:tun-state"]
+              "predicate": {
+                "nodes": ["option:tun-state"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["all"],
               "value": 20,
-              "predicate": ["option:tun-state"]
+              "predicate": {
+                "nodes": ["option:tun-state"],
+                "roots": [0]
+              }
             },
             {
               "key": "FastHealing",
               "value": 5,
-              "predicate": ["tun-state:rehydrating"]
+              "predicate": {
+                "nodes": ["tun-state:rehydrating"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6809,11 +6854,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-10",
-              "predicate": ["option:lunging-bite"]
+              "predicate": {
+                "nodes": ["option:lunging-bite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7079,7 +7130,10 @@
               "selectors": ["attack-roll"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:three-head-strike"]
+              "predicate": {
+                "nodes": ["option:three-head-strike"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -9153,7 +9207,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:flexible-dodge"]
+              "predicate": {
+                "nodes": ["option:flexible-dodge"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9335,7 +9392,10 @@
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["option:wheels-up"]
+              "predicate": {
+                "nodes": ["option:wheels-up"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -9562,7 +9622,10 @@
               "diceNumber": 1,
               "dieSize": "d10",
               "damageType": "bleed",
-              "predicate": ["option:impaling-charge"]
+              "predicate": {
+                "nodes": ["option:impaling-charge"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10262,7 +10325,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["option:sparking-shell"]
+              "predicate": {
+                "nodes": ["option:sparking-shell"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageAlteration",
@@ -10270,15 +10336,24 @@
               "property": "dice-number",
               "mode": "add",
               "value": 4,
-              "predicate": ["item:slug:shell-shock", "option:sparking-shell"]
+              "predicate": {
+                "nodes": ["item:slug:shell-shock", "option:sparking-shell"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:shell-shock"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:shell-shock"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "remove",
               "value": "nonlethal",
-              "predicate": ["option:sparking-shell"]
+              "predicate": {
+                "nodes": ["option:sparking-shell"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -10680,7 +10755,10 @@
               "adjustment": {
                 "criticalFailure": "one-degree-better"
               },
-              "predicate": ["action:climb"]
+              "predicate": {
+                "nodes": ["action:climb"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11415,7 +11493,10 @@
               "selectors": ["land-speed"],
               "type": "circumstance",
               "value": 5,
-              "predicate": ["option:glide"]
+              "predicate": {
+                "nodes": ["option:glide"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12236,23 +12317,33 @@
               "selectors": ["hp"],
               "type": "untyped",
               "value": 14,
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["attack-roll", "damage"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["incorporeal", "spirit"],
-              "predicate": [
-                {
-                  "not": "option:bond-with-mortal"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:bond-with-mortal",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "DamageDice",
@@ -12260,7 +12351,10 @@
               "override": {
                 "damageType": "piercing"
               },
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12356,7 +12450,10 @@
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "dieSize": "d8",
-              "predicate": ["option:pack-attack"]
+              "predicate": {
+                "nodes": ["option:pack-attack"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12599,20 +12696,29 @@
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:mist-form"]
+              "predicate": {
+                "nodes": ["option:mist-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 10,
-              "predicate": ["option:mist-form"]
+              "predicate": {
+                "nodes": ["option:mist-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 10,
-              "predicate": ["option:mist-form"]
+              "predicate": {
+                "nodes": ["option:mist-form"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12906,7 +13012,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:head-on"]
+              "predicate": {
+                "nodes": ["option:head-on"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12935,7 +13044,10 @@
               "key": "DamageDice",
               "selectors": ["bone-crest-damage"],
               "diceNumber": 1,
-              "predicate": ["option:hammerhead"]
+              "predicate": {
+                "nodes": ["option:hammerhead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14501,11 +14613,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-60",
-              "predicate": ["option:towering-bite"]
+              "predicate": {
+                "nodes": ["option:towering-bite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15474,7 +15592,10 @@
               "key": "Resistance",
               "type": ["physical"],
               "value": 5,
-              "predicate": ["option:flickering-dash"]
+              "predicate": {
+                "nodes": ["option:flickering-dash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15819,7 +15940,10 @@
               "key": "Aura",
               "radius": 15,
               "traits": ["poison"],
-              "predicate": ["option:crowned-royalty"]
+              "predicate": {
+                "nodes": ["option:crowned-royalty"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19714,7 +19838,10 @@
               "selectors": ["jaws-damage"],
               "diceNumber": 1,
               "dieSize": "d6",
-              "predicate": ["option:stone-feast"]
+              "predicate": {
+                "nodes": ["option:stone-feast"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -19914,7 +20041,10 @@
             {
               "key": "GrantItem",
               "item": "3d9defdb-7a92-5ba7-817e-e95b3811cf7f",
-              "predicate": ["option:self-petrify"]
+              "predicate": {
+                "nodes": ["option:self-petrify"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19961,7 +20091,10 @@
               "selectors": ["land-speed"],
               "type": "circumstance",
               "value": 20,
-              "predicate": ["option:shove-and-run"]
+              "predicate": {
+                "nodes": ["option:shove-and-run"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20024,7 +20157,10 @@
               "selectors": ["land-speed"],
               "type": "circumstance",
               "value": 20,
-              "predicate": ["option:stone-bolt"]
+              "predicate": {
+                "nodes": ["option:stone-bolt"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -20592,23 +20728,33 @@
               "selectors": ["hp"],
               "type": "untyped",
               "value": 28,
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["attack-roll", "damage"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["incorporeal", "spirit"],
-              "predicate": [
-                {
-                  "not": "option:bond-with-mortal"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:bond-with-mortal",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "DamageDice",
@@ -20616,7 +20762,10 @@
               "override": {
                 "damageType": "piercing"
               },
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -20624,7 +20773,10 @@
               "override": {
                 "damageType": "slashing"
               },
-              "predicate": ["option:bond-with-mortal"]
+              "predicate": {
+                "nodes": ["option:bond-with-mortal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21397,7 +21549,10 @@
               "selectors": ["bill-attack"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["option:fast-sweep"]
+              "predicate": {
+                "nodes": ["option:fast-sweep"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -23817,7 +23972,10 @@
               "key": "Aura",
               "radius": 10,
               "traits": ["light", "visual"],
-              "predicate": ["option:reflective-skin"]
+              "predicate": {
+                "nodes": ["option:reflective-skin"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24582,7 +24740,10 @@
               "selectors": ["saving-throw"],
               "type": "untyped",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24669,7 +24830,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:magmatic-reflex"]
+              "predicate": {
+                "nodes": ["option:magmatic-reflex"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25158,7 +25322,10 @@
               "selectors": ["saving-throw"],
               "type": "untyped",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25415,7 +25582,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -25715,7 +25885,10 @@
               "selectors": ["saving-throw"],
               "type": "untyped",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26247,7 +26420,10 @@
               "selectors": ["saving-throw"],
               "type": "untyped",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26711,7 +26887,10 @@
             {
               "key": "CreatureSize",
               "value": "medium",
-              "predicate": ["change-shape:humanoid"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27108,44 +27287,64 @@
             {
               "key": "CreatureSize",
               "value": "medium",
-              "predicate": ["change-shape:humanoid"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["amphibious"],
               "remove": [],
-              "predicate": ["change-shape:hybrid"]
+              "predicate": {
+                "nodes": ["change-shape:hybrid"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["aquatic"],
               "remove": [],
-              "predicate": ["change-shape:animal"]
+              "predicate": {
+                "nodes": ["change-shape:animal"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 25,
-              "predicate": [
-                {
-                  "or": ["change-shape:humanoid", "change-shape:hybrid"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:humanoid",
+                  "change-shape:hybrid",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:swim",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["change-shape:animal"]
+              "predicate": {
+                "nodes": ["change-shape:animal"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:swim",
               "mode": "upgrade",
               "value": 25,
-              "predicate": ["change-shape:hybrid"]
+              "predicate": {
+                "nodes": ["change-shape:hybrid"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27274,7 +27473,10 @@
               "dieSize": "d4",
               "damageType": "bleed",
               "critical": false,
-              "predicate": ["option:fish-fork", "check:outcome:critical-success"]
+              "predicate": {
+                "nodes": ["option:fish-fork", "check:outcome:critical-success"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "RollOption",

@@ -37,7 +37,7 @@ interface FreeActionJson extends JsonObject {
 
 const free = (words: string): FreeActionJson => ({ cost: 'free', trigger: prose(words) });
 const TURN_START = { event: 'turn-start' };
-const FOCUS = { event: 'cast-spell', predicate: ['item:trait:focus'] };
+const FOCUS = { event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } };
 
 /** The file after the pass, with matches read from its own entries. */
 function enrich(file: ReadonlyArray<object>): ReadonlyArray<unknown> | undefined {

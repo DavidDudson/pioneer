@@ -94,8 +94,8 @@ describe('proficiency bonuses', () => {
   });
 
   test('applies only while its predicate holds; unknown counts as not holding', () => {
-    const gated = replacing(FLAT_TEN, 'gated', { predicate: ['self:effect:test'] });
-    const situational = replacing(FLAT_TEN, 'situational', { predicate: ['terrain:forest'] });
+    const gated = replacing(FLAT_TEN, 'gated', { predicate: { nodes: ['self:effect:test'], roots: [0] } });
+    const situational = replacing(FLAT_TEN, 'situational', { predicate: { nodes: ['terrain:forest'], roots: [0] } });
     expect(total(derived([gated]), 'perception')).toBe(1);
     expect(total(derived([gated], 'self:effect:test'), 'perception')).toBe(1 + 10);
     expect(total(derived([situational]), 'perception')).toBe(1);

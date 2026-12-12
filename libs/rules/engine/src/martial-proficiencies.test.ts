@@ -11,7 +11,7 @@ import { inPlay } from './testing';
 const FIREARMS: RuleJson = {
   key: 'MartialProficiency',
   slug: 'martial-firearms',
-  definition: ['item:category:martial', 'item:group:firearm'],
+  definition: { nodes: ['item:category:martial', 'item:group:firearm'], roots: [0, 1] },
   sameAs: 'simple',
 };
 
@@ -34,6 +34,6 @@ describe('martialSelectorsOf', () => {
     const options = ['category:martial', 'group:firearm'];
 
     expect(selectorsOf([{ ...FIREARMS, kind: 'defense' }], options)).toEqual([]);
-    expect(selectorsOf([{ ...FIREARMS, predicate: ['class:other'] }], options)).toEqual([]);
+    expect(selectorsOf([{ ...FIREARMS, predicate: { nodes: ['class:other'], roots: [0] } }], options)).toEqual([]);
   });
 });

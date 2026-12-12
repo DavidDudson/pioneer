@@ -24,6 +24,7 @@ import * as z from 'zod';
 
 import { EXAMPLE_ACTIONS } from './actions-example';
 import { EXAMPLE_CONTENT_ENTRIES } from './content-entry-examples';
+import { predicateJson } from './example-json';
 import type { JsonValue } from './example-json';
 import { EXAMPLE_FILTER_ENTRIES } from './filter-examples';
 import { EXAMPLE_GRANT_ENTRIES } from './grant-examples';
@@ -115,11 +116,11 @@ const EXAMPLE_FORMULA = '10 + @attr.dex.capped + @prof.ac';
 
 /** A valid starting value per schema, so the page opens on something that passes. */
 const EXAMPLE_VALUES: Readonly<Record<RulesSchema, JsonValue>> = {
-  [RulesSchema.Predicate]: [
+  [RulesSchema.Predicate]: predicateJson([
     'self:condition:frightened',
     { or: ['action:seek', 'terrain:forest'] },
     { gte: ['self:level', EXAMPLE_LEVEL] },
-  ],
+  ]),
   [RulesSchema.Selector]: 'save:fortitude',
   [RulesSchema.Domain]: 'skill-check',
   [RulesSchema.RollOption]: 'item:trait:agile',
@@ -137,7 +138,7 @@ const EXAMPLE_VALUES: Readonly<Record<RulesSchema, JsonValue>> = {
     selectors: ['ac'],
     type: 'circumstance',
     value: RAISED_SHIELD_BONUS,
-    predicate: ['self:effect:raise-a-shield'],
+    predicate: { nodes: ['self:effect:raise-a-shield'], roots: [0] },
   },
   [RulesSchema.Statistic]: {
     slug: 'statistic:armor-class',

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
+import { predicateTable } from '@pioneer/rules/sdk/testing';
+
 import { predicateStrings, tallyUnsetOptions } from './content-gaps.ts';
 import { Entry } from './schemas.ts';
 import { Bucket, Tally } from './tally.ts';
@@ -13,7 +15,12 @@ const known = {
 };
 
 function entryWith(predicate: ReadonlyArray<string>): Entry {
-  return Entry.parse({ pack: 'p', slug: 'e', kind: 'feat', rules: [{ key: 'FlatModifier', predicate }] });
+  return Entry.parse({
+    pack: 'p',
+    slug: 'e',
+    kind: 'feat',
+    rules: [{ key: 'FlatModifier', predicate: predicateTable(predicate) }],
+  });
 }
 
 function unset(predicate: ReadonlyArray<string>): Array<string> {
@@ -26,7 +33,7 @@ function unset(predicate: ReadonlyArray<string>): Array<string> {
 
 describe('predicateStrings', () => {
   test('skips comparison operands', () => {
-    const rule = { key: 'X', predicate: [{ gte: ['level', 'rank'] }, 'self:armored'] };
+    const rule = { key: 'X', predicate: { nodes: [{ gte: ['level', 'rank'] }, 'self:armored'], roots: [0, 1] } };
 
     expect(predicateStrings(rule)).toEqual(['self:armored']);
   });

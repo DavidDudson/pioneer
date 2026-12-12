@@ -43,14 +43,20 @@
         "key": "AdjustModifier",
         "selectors": ["all"],
         "suppress": true,
-        "predicate": ["penalty:slug:fatigued"]
+        "predicate": {
+          "nodes": ["penalty:slug:fatigued"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["inflicts:fatigued"]
+        "predicate": {
+          "nodes": ["inflicts:fatigued"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -303,7 +309,10 @@
           {
             "value": "spirit",
             "label": "Spirit",
-            "predicate": ["option:destructive-vengeance-spirit"]
+            "predicate": {
+              "nodes": ["option:destructive-vengeance-spirit"],
+              "roots": [0]
+            }
           },
           {
             "value": "bludgeoning",
@@ -319,7 +328,10 @@
         "type": "untyped",
         "value": 2,
         "damageType": "spirit",
-        "predicate": ["effect-destructive-vengeance-damage-type:spirit"]
+        "predicate": {
+          "nodes": ["effect-destructive-vengeance-damage-type:spirit"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -327,7 +339,10 @@
         "type": "untyped",
         "value": 2,
         "damageType": "bludgeoning",
-        "predicate": ["effect-destructive-vengeance-damage-type:bludgeoning"]
+        "predicate": {
+          "nodes": ["effect-destructive-vengeance-damage-type:bludgeoning"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -725,11 +740,16 @@
         "selectors": ["strike-attack-roll"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:ranged", "item:trait:reach"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:ranged",
+            "item:trait:reach",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -856,7 +876,10 @@
         "key": "Resistance",
         "type": ["fire"],
         "value": 15,
-        "predicate": ["option:shed-cinders"]
+        "predicate": {
+          "nodes": ["option:shed-cinders"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1168,11 +1191,18 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["itemtrait:mental", "inflicts:grabbed", "inflicts:immobilized", "inflicts:restrained"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "itemtrait:mental",
+            "inflicts:grabbed",
+            "inflicts:immobilized",
+            "inflicts:restrained",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1180,7 +1210,10 @@
         "slug": "spell-effect-strength-of-mind",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

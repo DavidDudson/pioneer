@@ -174,7 +174,7 @@ export function statistic(selector: string, { base, lines = [], overrides = [] }
 /** Conditional on an authored summary, as `display.summary` gives one. */
 const WHILE_RAISED: LineStatus = {
   kind: LineStatusKind.Conditional,
-  when: Predicate.parse(['self:effect:raise-a-shield']),
+  when: Predicate.parse({ nodes: ['self:effect:raise-a-shield'], roots: [0] }),
   summary: { kind: SummaryKind.Authored, text: ContentText.parse('your shield is raised') },
   beatenBy: undefined,
 };
@@ -188,7 +188,7 @@ export const IN_DARKNESS_SUMMARY: PredicateSummary = {
 /** Conditional on a generated phrase. */
 export const IN_DARKNESS: LineStatus = {
   kind: LineStatusKind.Conditional,
-  when: Predicate.parse(['lighting:darkness']),
+  when: Predicate.parse({ nodes: ['lighting:darkness'], roots: [0] }),
   summary: IN_DARKNESS_SUMMARY,
   beatenBy: undefined,
 };
@@ -274,7 +274,7 @@ const UNSEEN_BONUS = 2;
 /** Conditional, with no words for when: the predicate has nothing the summary vocabulary covers. */
 const SOME_SITUATIONS: LineStatus = {
   kind: LineStatusKind.Conditional,
-  when: Predicate.parse(['origin:unseen']),
+  when: Predicate.parse({ nodes: ['origin:unseen'], roots: [0] }),
   summary: undefined,
   beatenBy: undefined,
 };

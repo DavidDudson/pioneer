@@ -114,7 +114,10 @@
         "dieSize": "d8",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:drink-life"]
+        "predicate": {
+          "nodes": ["option:drink-life"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -351,7 +354,10 @@
         "dieSize": "d8",
         "damageType": "bleed",
         "category": "persistent",
-        "predicate": ["option:drink-life"]
+        "predicate": {
+          "nodes": ["option:drink-life"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

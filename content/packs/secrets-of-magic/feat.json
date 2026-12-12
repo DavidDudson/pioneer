@@ -568,19 +568,25 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "arcane"
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "item:group:brawling",
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:brawling",
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -789,15 +795,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
@@ -3100,15 +3112,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -4308,7 +4326,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:flame-order"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:flame-order"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -4400,7 +4421,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:flame-order"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:flame-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -4437,7 +4461,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:fire"]
+        "predicate": {
+          "nodes": ["option:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -4461,7 +4488,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:flame-order"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:flame-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -5019,7 +5049,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:water"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:water"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5042,26 +5075,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:aquatic",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:aquatic",
-              "attunement-shift:aquatic"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:aquatic",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:aquatic",
+            "attunement-shift:aquatic",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:cold"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:cold"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5092,26 +5130,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:arctic",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:arctic",
-              "attunement-shift:arctic"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:arctic",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:arctic",
+            "attunement-shift:arctic",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:fire"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:fire"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5133,26 +5176,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:desert",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:desert",
-              "attunement-shift:desert"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:desert",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:desert",
+            "attunement-shift:desert",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:plant"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:plant"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5174,26 +5222,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:forest",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:forest",
-              "attunement-shift:forest"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:forest",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:forest",
+            "attunement-shift:forest",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:earth"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:earth"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5216,26 +5269,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:mountain",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:mountain",
-              "attunement-shift:mountain"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:mountain",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:mountain",
+            "attunement-shift:mountain",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:plant"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:plant"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5258,26 +5316,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:plains",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:plains",
-              "attunement-shift:plains"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:plains",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:plains",
+            "attunement-shift:plains",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:air"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:air"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5291,26 +5354,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:sky",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:sky",
-              "attunement-shift:sky"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:sky",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:sky",
+            "attunement-shift:sky",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:plant"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:plant"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5347,26 +5415,31 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:swamp",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:swamp",
-              "attunement-shift:swamp"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:swamp",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:swamp",
+            "attunement-shift:swamp",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:earth"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:earth"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5389,22 +5462,24 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:underground",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:underground",
-              "attunement-shift:underground"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "terrain:underground",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:underground",
+            "attunement-shift:underground",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -5426,11 +5501,14 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "ability to cast spells from spell slots"
@@ -5603,7 +5681,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:stone-order"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:stone-order"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one",
         "requirementsText": [
@@ -5913,7 +5994,10 @@
         "key": "Resistance",
         "type": ["cold", "fire"],
         "value": "floor(@level / 2)",
-        "predicate": ["self:effect:stoked-flame-stance"]
+        "predicate": {
+          "nodes": ["self:effect:stoked-flame-stance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6691,11 +6775,14 @@
         },
         {
           "text": "Intelligence +2",
-          "predicate": [
-            {
-              "gte": ["attribute:int:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:int:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "87d3d585-2f68-56e4-a1cb-49efe132412c"
@@ -7294,7 +7381,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:wave-order"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:wave-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -7586,7 +7676,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:group:polearm"]
+        "predicate": {
+          "nodes": ["item:group:polearm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7847,27 +7940,36 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:heal",
-          {
-            "lte": ["item:cast:actions", 2]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:heal",
+            {
+              "lte": ["item:cast:actions", 2]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "water",
-        "predicate": ["option:spellshape:purifying-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:purifying-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:heal",
-          {
-            "lte": ["item:cast:actions", 2]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:heal",
+            {
+              "lte": ["item:cast:actions", 2]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -7881,7 +7983,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:purifying-spell"]
+        "predicate": {
+          "nodes": ["option:spellshape:purifying-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -7915,7 +8020,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:wave-order"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:wave-order"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       }
@@ -8069,15 +8177,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -8493,15 +8607,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "54fb18c7-2ee9-5cea-8237-2ec9bb03f54a"
@@ -8947,32 +9067,37 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Arcana, Nature, Occultism, or Religion",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:arcana:rank", 1]
-                },
-                {
-                  "gte": ["skill:nature:rank", 1]
-                },
-                {
-                  "gte": ["skill:occultism:rank", 1]
-                },
-                {
-                  "gte": ["skill:religion:rank", 1]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:arcana:rank", 1]
+              },
+              {
+                "gte": ["skill:nature:rank", 1]
+              },
+              {
+                "gte": ["skill:occultism:rank", 1]
+              },
+              {
+                "gte": ["skill:religion:rank", 1]
+              },
+              {
+                "or": [0, 1, 2, 3]
+              }
+            ],
+            "roots": [4]
+          }
         }
       ],
       "action": {
@@ -9172,15 +9297,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -9421,11 +9552,17 @@
       "prerequisiteClauses": [
         {
           "text": "Counterspell",
-          "predicate": ["feat:counterspell-prepared"]
+          "predicate": {
+            "nodes": ["feat:counterspell-prepared"],
+            "roots": [0]
+          }
         },
         {
           "text": "Runelord Dedication",
-          "predicate": ["feat:runelord-dedication"]
+          "predicate": {
+            "nodes": ["feat:runelord-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7ebfe0ee-40ca-5917-968b-102959352be0"
@@ -9566,7 +9703,10 @@
         },
         {
           "text": "Shadowcaster Dedication",
-          "predicate": ["feat:shadowcaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:shadowcaster-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"
@@ -10009,7 +10149,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:stone-order"],
+      "prerequisitePredicate": {
+        "nodes": ["feature:stone-order"],
+        "roots": [0]
+      },
       "action": {
         "requirementsText": [
           {
@@ -10273,15 +10416,21 @@
       "prerequisiteClauses": [
         {
           "text": "Rough Terrain Stance",
-          "predicate": ["feat:rough-terrain-stance"]
+          "predicate": {
+            "nodes": ["feat:rough-terrain-stance"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -10515,7 +10664,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:wave-order"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:wave-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -11414,11 +11566,19 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:magical", "option:arcane", "option:divine", "option:primal", "option:occult"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "option:arcane",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {
@@ -11907,7 +12067,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feature:stone-order"]
+      "prerequisitePredicate": {
+        "nodes": ["feature:stone-order"],
+        "roots": [0]
+      }
     }
   },
   {
@@ -12166,7 +12329,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:base:staff"]
+        "predicate": {
+          "nodes": ["item:base:staff"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12822,15 +12988,21 @@
       "prerequisiteClauses": [
         {
           "text": "Geomancer Dedication",
-          "predicate": ["feat:geomancer-dedication"]
+          "predicate": {
+            "nodes": ["feat:geomancer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -13176,7 +13348,10 @@
         },
         {
           "text": "Shadowcaster Dedication",
-          "predicate": ["feat:shadowcaster-dedication"]
+          "predicate": {
+            "nodes": ["feat:shadowcaster-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "55620003-99ce-52f6-8a51-478bd8d17676"

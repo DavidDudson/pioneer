@@ -2081,7 +2081,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["self:action:slug:overdrive"]
+        "predicate": {
+          "nodes": ["self:action:slug:overdrive"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2099,7 +2102,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["self:action:slug:overdrive"]
+        "predicate": {
+          "nodes": ["self:action:slug:overdrive"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2117,7 +2123,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["self:action:slug:overdrive"]
+        "predicate": {
+          "nodes": ["self:action:slug:overdrive"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2135,7 +2144,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["self:action:slug:overdrive"]
+        "predicate": {
+          "nodes": ["self:action:slug:overdrive"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2456,7 +2468,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:resist-magic", "item:magical"]
+        "predicate": {
+          "nodes": ["option:resist-magic", "item:magical"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -2464,7 +2479,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:resist-magic", "item:trait:arcane"]
+        "predicate": {
+          "nodes": ["option:resist-magic", "item:trait:arcane"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2657,24 +2675,29 @@
         "selectors": ["firearm-weapon-group-damage", "crossbow-weapon-group-damage"],
         "diceNumber": 3,
         "dieSize": "d8",
-        "predicate": [
-          "option:siegebreaker-damage",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:group:firearm",
-                  {
-                    "or": ["item:trait:scatter", "item:trait:kickback"]
-                  }
-                ]
-              },
-              {
-                "and": ["item:group:crossbow", "item:usage:hands:2"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:siegebreaker-damage",
+            "item:group:firearm",
+            "item:trait:scatter",
+            "item:trait:kickback",
+            {
+              "or": [2, 3]
+            },
+            {
+              "and": [1, 4]
+            },
+            "item:group:crossbow",
+            "item:usage:hands:2",
+            {
+              "and": [6, 7]
+            },
+            {
+              "or": [5, 8]
+            }
+          ],
+          "roots": [0, 9]
+        }
       }
     ],
     "externalIds": {
@@ -3047,7 +3070,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:ten-paces"]
+        "predicate": {
+          "nodes": ["option:ten-paces"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3161,7 +3187,10 @@
         "key": "DamageDice",
         "selectors": ["ranged-strike-damage"],
         "diceNumber": 1,
-        "predicate": ["option:vital-shot", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["option:vital-shot", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -3169,7 +3198,10 @@
         "diceNumber": "ternary(gte(@level, 15), 3, ternary(gte(@level, 9), 2, 1))",
         "dieSize": "d6",
         "damageType": "bleed",
-        "predicate": ["option:vital-shot", "target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["option:vital-shot", "target:condition:off-guard"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

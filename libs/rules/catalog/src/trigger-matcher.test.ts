@@ -47,8 +47,8 @@ describe('trigger matcher', () => {
     ['At the end of your turn.', { event: 'turn-end' }],
     ['The end of your turn.', { event: 'turn-end' }],
     ['You cast a spell.', { event: 'cast-spell' }],
-    ['You cast a focus spell.', { event: 'cast-spell', predicate: ['item:trait:focus'] }],
-    ['You cast a cantrip.', { event: 'cast-spell', predicate: ['item:trait:cantrip'] }],
+    ['You cast a focus spell.', { event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } }],
+    ['You cast a cantrip.', { event: 'cast-spell', predicate: { nodes: ['item:trait:cantrip'], roots: [0] } }],
     ['You Strike.', { event: 'strike' }],
     ['You make a Strike.', { event: 'strike' }],
     ['You attempt a Strike.', { event: 'strike' }],
@@ -66,7 +66,7 @@ describe('trigger matcher', () => {
 
   test('ignores case, spacing and the full stop', () => {
     expect(matchTrigger(prose('  you  CAST a\nfocus spell '), NAMES)).toStrictEqual(
-      event({ event: 'cast-spell', predicate: ['item:trait:focus'] }),
+      event({ event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } }),
     );
     expect(matchTrigger(prose('Your turn ends'), NAMES)).toStrictEqual(event({ event: 'turn-end' }));
   });
@@ -86,7 +86,9 @@ describe('trigger matcher', () => {
     const focus = { type: 'text', text: 'focus', marks: ['emphasis'] };
     const marked = trigger(paragraph(text('You cast a '), focus, text(' spell.')));
 
-    expect(matchTrigger(marked, NAMES)).toStrictEqual(event({ event: 'cast-spell', predicate: ['item:trait:focus'] }));
+    expect(matchTrigger(marked, NAMES)).toStrictEqual(
+      event({ event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } }),
+    );
   });
 
   test.each([
@@ -144,7 +146,7 @@ describe('trigger matches', () => {
       { entry: ContentKey.parse('player-core/feat:swift'), triggerEvent: event({ event: 'initiative' }) },
       {
         entry: ContentKey.parse('player-core/class-feature:focused'),
-        triggerEvent: event({ event: 'cast-spell', predicate: ['item:trait:focus'] }),
+        triggerEvent: event({ event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } }),
       },
     ]);
   });

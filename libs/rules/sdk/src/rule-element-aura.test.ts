@@ -18,13 +18,13 @@ const valid: Array<object> = [
     key: 'Aura',
     radius: 15,
     effects: [{ effect: EFFECT, affects: 'allies', includesSelf: false }],
-    predicate: ['x:y'],
+    predicate: { nodes: ['x:y'], roots: [0] },
   },
   {
     key: 'Aura',
     radius: 10,
     level: 4,
-    effects: [{ effect: EFFECT, affects: 'allies', predicate: ['x:y'] }],
+    effects: [{ effect: EFFECT, affects: 'allies', predicate: { nodes: ['x:y'], roots: [0] } }],
   },
 ];
 

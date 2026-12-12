@@ -1,4 +1,5 @@
 import type { ConditionEnding, ConditionValues } from '../condition';
+import type { PredicateTableJson } from '../predicate-table';
 import type { RichText } from '../rich-text';
 import type { JsonObject, JsonValue } from './json-value';
 
@@ -39,7 +40,7 @@ export interface ActionFields {
   /** How often it can be used, as JSON: `{ max, per }`. */
   readonly frequency?: JsonObject;
   /** The effects using it can put on the user: ids, or ids with the predicate that offers them. */
-  readonly effects?: ReadonlyArray<string | { readonly effect: string; readonly predicate: ReadonlyArray<string> }>;
+  readonly effects?: ReadonlyArray<string | { readonly effect: string; readonly predicate: PredicateTableJson }>;
 }
 
 /** What a test spell has: its rank and traditions, and its traits (`cantrip`, `focus`) and rarity. */
@@ -55,7 +56,7 @@ export interface SpellFields {
   /** What ending it early needs, when it is not the Dismiss action. */
   readonly dismissNote?: RichText;
   /** The effects casting it can put on the caster: ids, or ids with the predicate that offers them. */
-  readonly effects?: ReadonlyArray<string | { readonly effect: string; readonly predicate: ReadonlyArray<string> }>;
+  readonly effects?: ReadonlyArray<string | { readonly effect: string; readonly predicate: PredicateTableJson }>;
   /** Whether casting it changes the form the caster is in. */
   readonly shiftsForm?: true;
 }

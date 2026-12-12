@@ -181,11 +181,14 @@
       {
         "key": "GrantItem",
         "item": "387f55a5-4c5f-55d2-81c4-11f6d05c3841",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

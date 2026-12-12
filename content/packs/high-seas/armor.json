@@ -41,7 +41,10 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": 5,
-        "predicate": ["origin:condition:frightened"]
+        "predicate": {
+          "nodes": ["origin:condition:frightened"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

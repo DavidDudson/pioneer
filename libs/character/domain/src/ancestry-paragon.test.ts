@@ -10,7 +10,7 @@ import {
   VariantStructure,
 } from '@pioneer/rules/sdk';
 import type { SlotKey, VariantRuleEntry } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { SlotStatus } from './character-slot';
 import { characterSlots } from './character-slot-status';
@@ -28,14 +28,18 @@ const SLOT_LEVELS = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((level) => Level
 function paragonRules(): Array<object> {
   return SLOT_LEVELS.flatMap((level) => {
     const flag = `ancestry-paragon-${level}`;
-    const predicate = [{ gte: ['self:level', level] }];
+    const predicate = predicateTable([{ gte: ['self:level', level] }]);
 
     return [
       {
         key: 'ChoiceSet',
         flag,
         prompt: 'Ancestry paragon feat',
-        choices: { kind: 'feat', ownTrait: 'ancestry', filter: [{ lte: ['item:level', 'self:level'] }] },
+        choices: {
+          kind: 'feat',
+          ownTrait: 'ancestry',
+          filter: { nodes: [{ lte: ['item:level', 'self:level'] }], roots: [0] },
+        },
         predicate,
       },
       { key: 'GrantItem', item: { choice: flag }, predicate },

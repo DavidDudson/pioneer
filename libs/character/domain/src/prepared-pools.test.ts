@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentPack, ContentRegistry, SlotKey, SpellRank } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, encodedEntries } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { SlotStatus } from './character-slot';
@@ -46,7 +46,7 @@ function playerCoreWithSpells(): ContentPack {
     creatures: [],
     statistics: [],
     rollOptionNamespaces: {},
-    otherEntries: [...classes.otherEntries, ...spells.otherEntries],
+    otherEntries: [...encodedEntries(classes.otherEntries), ...encodedEntries(spells.otherEntries)],
   });
 }
 

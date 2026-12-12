@@ -178,7 +178,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:curse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:curse"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -461,7 +464,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:curse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:curse"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -808,7 +814,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:curse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:curse"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2021,14 +2030,21 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:fungus"]
-          },
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:fungus",
+            {
+              "or": [0, 1]
+            },
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -6298,11 +6314,16 @@
         "selectors": ["save:fortitude", "save:reflex", "save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:unholy", "origin:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:unholy",
+            "origin:trait:unholy",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -7252,7 +7273,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7489,7 +7513,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7774,7 +7801,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8454,11 +8484,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -8799,7 +8834,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9202,7 +9240,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10591,7 +10632,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["inflicts:paralyzed"]
+        "predicate": {
+          "nodes": ["inflicts:paralyzed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10854,7 +10898,10 @@
         "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
-        "predicate": ["target:trait:beast"],
+        "predicate": {
+          "nodes": ["target:trait:beast"],
+          "roots": [0]
+        },
         "display": {
           "label": "Bane"
         }
@@ -11047,11 +11094,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:curse", "item:trait:olfactory"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:olfactory",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -14314,7 +14366,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:incapacitation"]
+        "predicate": {
+          "nodes": ["item:trait:incapacitation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14597,7 +14652,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:trait:incapacitation"]
+        "predicate": {
+          "nodes": ["item:trait:incapacitation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14968,7 +15026,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:trait:incapacitation"]
+        "predicate": {
+          "nodes": ["item:trait:incapacitation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15758,7 +15819,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:coerce"]
+        "predicate": {
+          "nodes": ["action:coerce"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15891,7 +15955,10 @@
         "key": "DamageDice",
         "selectors": ["etched-damage"],
         "diceNumber": 2,
-        "predicate": ["option:piston-gauntlet"]
+        "predicate": {
+          "nodes": ["option:piston-gauntlet"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19134,7 +19201,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22592,7 +22662,10 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:shove", "inflicts:prone"]
+        "predicate": {
+          "nodes": ["action:shove", "inflicts:prone"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -22840,7 +22913,10 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:shove", "inflicts:prone"]
+        "predicate": {
+          "nodes": ["action:shove", "inflicts:prone"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -23152,7 +23228,10 @@
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:shove", "inflicts:prone"]
+        "predicate": {
+          "nodes": ["action:shove", "inflicts:prone"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -26389,11 +26468,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:decipher-writing", "action:identify-magic", "action:recall-knowledge"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:decipher-writing",
+            "action:identify-magic",
+            "action:recall-knowledge",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

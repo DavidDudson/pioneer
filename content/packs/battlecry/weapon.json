@@ -652,7 +652,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:calvarys-commander-lance"]
+        "predicate": {
+          "nodes": ["option:calvarys-commander-lance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -868,7 +871,10 @@
         "dieSize": "d6",
         "damageType": "mental",
         "critical": false,
-        "predicate": ["check:outcome:critical-success"]
+        "predicate": {
+          "nodes": ["check:outcome:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1643,7 +1649,10 @@
         "type": "item",
         "value": 1,
         "slug": "doomsweeper-bonus",
-        "predicate": ["option:doomsweeper"]
+        "predicate": {
+          "nodes": ["option:doomsweeper"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1651,7 +1660,10 @@
         "slug": "doomsweeper-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["option:doomsweeper-bonus-bump"]
+        "predicate": {
+          "nodes": ["option:doomsweeper-bonus-bump"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2434,7 +2446,10 @@
         "type": "item",
         "value": 1,
         "slug": "gravediggers-call-seek-bonus",
-        "predicate": ["action:seek", "option:gravediggers-call"]
+        "predicate": {
+          "nodes": ["action:seek", "option:gravediggers-call"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2442,7 +2457,10 @@
         "type": "item",
         "value": 1,
         "slug": "gravediggers-call-existence-bonus",
-        "predicate": ["option:gravediggers-call"]
+        "predicate": {
+          "nodes": ["option:gravediggers-call"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2802,7 +2820,10 @@
         "damageType": "force",
         "category": "persistent",
         "critical": false,
-        "predicate": ["target:trait:construct"]
+        "predicate": {
+          "nodes": ["target:trait:construct"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -3789,7 +3810,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": 5,
-        "predicate": ["origin:action:trait:arcane"]
+        "predicate": {
+          "nodes": ["origin:action:trait:arcane"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -3797,7 +3821,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "mental",
-        "predicate": ["option:mageslayer"]
+        "predicate": {
+          "nodes": ["option:mageslayer"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5194,7 +5221,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:trip", "option:ulfen-shieldbreaker"]
+        "predicate": {
+          "nodes": ["action:trip", "option:ulfen-shieldbreaker"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

@@ -29,32 +29,50 @@
       {
         "key": "GrantItem",
         "item": "9f2a24cb-f0d2-5380-bbea-be2e5d3ff0ad",
-        "predicate": ["feature:way-of-the-drifter"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-drifter"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6b73ebac-35ef-59ec-9186-f7a4a134a95b",
-        "predicate": ["feature:way-of-the-pistolero"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-pistolero"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f29e50fc-9066-59a2-84b1-94a189df48d3",
-        "predicate": ["feature:way-of-the-sniper"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-sniper"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "077079db-2916-5ab0-a405-f2550e4da65c",
-        "predicate": ["feature:way-of-the-spellshot"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-spellshot"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "2abebf16-41ed-57b7-8af4-9561027c8cb4",
-        "predicate": ["feature:way-of-the-vanguard"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-vanguard"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "4f31f358-b056-5010-9d3c-9606f031170d",
-        "predicate": ["feature:way-of-the-triggerbrand"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-triggerbrand"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1279,60 +1297,88 @@
           {
             "value": "razing",
             "label": "Razing",
-            "predicate": [
-              {
-                "not": "weapon-innovation:trait:razing"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:trait:razing",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "versatile-b",
             "label": "Versatile B",
-            "predicate": [
-              {
-                "nor": ["weapon-innovation:damage:type:bludgeoning", "weapon-innovation:trait:versatile-b"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:bludgeoning",
+                "weapon-innovation:trait:versatile-b",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "versatile-p",
             "label": "Versatile P",
-            "predicate": [
-              {
-                "nor": ["weapon-innovation:damage:type:piercing", "weapon-innovation:trait:versatile-p"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:piercing",
+                "weapon-innovation:trait:versatile-p",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "versatile-s",
             "label": "Versatile S",
-            "predicate": [
-              {
-                "nor": ["weapon-innovation:damage:type:slashing", "weapon-innovation:trait:versatile-s"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:slashing",
+                "weapon-innovation:trait:versatile-s",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "prompt": "Select a trait.",
         "rollOption": "complex-simplicity-first-trait",
-        "predicate": [
-          {
-            "or": [
-              {
-                "nor": ["weapon-innovation:damage:type:bludgeoning", "weapon-innovation:trait:versatile-b"]
-              },
-              {
-                "nor": ["weapon-innovation:damage:type:piercing", "weapon-innovation:trait:versatile-p"]
-              },
-              {
-                "nor": ["weapon-innovation:damage:type:slashing", "weapon-innovation:trait:versatile-s"]
-              },
-              {
-                "not": "weapon-innovation:trait:razing"
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "weapon-innovation:damage:type:bludgeoning",
+            "weapon-innovation:trait:versatile-b",
+            {
+              "nor": [0, 1]
+            },
+            "weapon-innovation:damage:type:piercing",
+            "weapon-innovation:trait:versatile-p",
+            {
+              "nor": [3, 4]
+            },
+            "weapon-innovation:damage:type:slashing",
+            "weapon-innovation:trait:versatile-s",
+            {
+              "nor": [6, 7]
+            },
+            "weapon-innovation:trait:razing",
+            {
+              "not": 9
+            },
+            {
+              "or": [2, 5, 8, 10]
+            }
+          ],
+          "roots": [11]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1341,72 +1387,92 @@
           {
             "value": "razing",
             "label": "Razing",
-            "predicate": [
-              {
-                "nor": ["weapon-innovation:trait:razing", "complex-simplicity-first-trait:razing"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:trait:razing",
+                "complex-simplicity-first-trait:razing",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "versatile-b",
             "label": "Versatile B",
-            "predicate": [
-              {
-                "nor": [
-                  "weapon-innovation:damage:type:bludgeoning",
-                  "weapon-innovation:trait:versatile-b",
-                  "complex-simplicity-first-trait:versatile-b"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:bludgeoning",
+                "weapon-innovation:trait:versatile-b",
+                "complex-simplicity-first-trait:versatile-b",
+                {
+                  "nor": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "versatile-p",
             "label": "Versatile P",
-            "predicate": [
-              {
-                "nor": [
-                  "weapon-innovation:damage:type:piercing",
-                  "weapon-innovation:trait:versatile-p",
-                  "complex-simplicity-first-trait:versatile-p"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:piercing",
+                "weapon-innovation:trait:versatile-p",
+                "complex-simplicity-first-trait:versatile-p",
+                {
+                  "nor": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "versatile-s",
             "label": "Versatile S",
-            "predicate": [
-              {
-                "nor": [
-                  "weapon-innovation:damage:type:slashing",
-                  "weapon-innovation:trait:versatile-s",
-                  "complex-simplicity-first-trait:versatile-s"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:damage:type:slashing",
+                "weapon-innovation:trait:versatile-s",
+                "complex-simplicity-first-trait:versatile-s",
+                {
+                  "nor": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select a trait.",
         "rollOption": "complex-simplicity-second-trait",
-        "predicate": [
-          {
-            "or": [
-              {
-                "nor": ["weapon-innovation:damage:type:bludgeoning", "weapon-innovation:trait:versatile-b"]
-              },
-              {
-                "nor": ["weapon-innovation:damage:type:piercing", "weapon-innovation:trait:versatile-p"]
-              },
-              {
-                "nor": ["weapon-innovation:damage:type:slashing", "weapon-innovation:trait:versatile-s"]
-              },
-              {
-                "not": "weapon-innovation:trait:razing"
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "weapon-innovation:damage:type:bludgeoning",
+            "weapon-innovation:trait:versatile-b",
+            {
+              "nor": [0, 1]
+            },
+            "weapon-innovation:damage:type:piercing",
+            "weapon-innovation:trait:versatile-p",
+            {
+              "nor": [3, 4]
+            },
+            "weapon-innovation:damage:type:slashing",
+            "weapon-innovation:trait:versatile-s",
+            {
+              "nor": [6, 7]
+            },
+            "weapon-innovation:trait:razing",
+            {
+              "not": 9
+            },
+            {
+              "or": [2, 5, 8, 10]
+            }
+          ],
+          "roots": [11]
+        }
       }
     ],
     "externalIds": {
@@ -1621,30 +1687,41 @@
           {
             "value": "deadly-d8",
             "label": "Deadly d8",
-            "predicate": [
-              {
-                "or": [
-                  "weapon-innovation:trait:deadly-d4",
-                  {
-                    "not": "weapon-innovation:trait:deadly"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:trait:deadly-d4",
+                "weapon-innovation:trait:deadly",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "deadly-d10",
             "label": "Deadly d10",
-            "predicate": ["weapon-innovation:trait:deadly-d6"]
+            "predicate": {
+              "nodes": ["weapon-innovation:trait:deadly-d6"],
+              "roots": [0]
+            }
           },
           {
             "value": "deadly-d12",
             "label": "Deadly d12",
-            "predicate": [
-              {
-                "or": ["weapon-innovation:trait:deadly-d8", "weapon-innovation:trait:deadly-d10"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "weapon-innovation:trait:deadly-d8",
+                "weapon-innovation:trait:deadly-d10",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "rollOption": "deadly-strike-trait"
@@ -1833,22 +1910,34 @@
           {
             "value": "9c214b59-3cef-5358-bf5d-44d4eb558800",
             "label": "Harmonic Oscillator",
-            "predicate": ["feature:harmonic-oscillator"]
+            "predicate": {
+              "nodes": ["feature:harmonic-oscillator"],
+              "roots": [0]
+            }
           },
           {
             "value": "08401aad-c6b6-5cf8-a88d-ab19081a6f8b",
             "label": "Metallic Reactance",
-            "predicate": ["feature:metallic-reactance"]
+            "predicate": {
+              "nodes": ["feature:metallic-reactance"],
+              "roots": [0]
+            }
           },
           {
             "value": "9f4ad732-ebd3-565b-87c9-455649b093a1",
             "label": "Otherworldly Protection",
-            "predicate": ["feature:otherworldly-protection"]
+            "predicate": {
+              "nodes": ["feature:otherworldly-protection"],
+              "roots": [0]
+            }
           },
           {
             "value": "b94af4a0-8aab-5449-bc35-ccc611feaa8f",
             "label": "Phlogistonic Regulator",
-            "predicate": ["feature:phlogistonic-regulator"]
+            "predicate": {
+              "nodes": ["feature:phlogistonic-regulator"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select an initial modification to enhance.",
@@ -1976,7 +2065,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:trait:unstable"],
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:unstable"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1998,18 +2090,25 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "not": "self:effect:unstable-check-failure"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:unstable-check-failure",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Unstable"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:trait:unstable"],
+        "items": {
+          "nodes": ["item:type:action", "item:trait:unstable"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2031,11 +2130,15 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "not": "self:effect:unstable-check-failure"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:unstable-check-failure",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Unstable"
         }
@@ -2130,32 +2233,50 @@
       {
         "key": "GrantItem",
         "item": "4c72e74d-dffb-5d18-a49a-e86c80721ff8",
-        "predicate": ["feature:way-of-the-drifter"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-drifter"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "a3ee33f2-f7f7-5f5e-8f46-9c4ed1ee136c",
-        "predicate": ["feature:way-of-the-pistolero"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-pistolero"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "87a00ed1-776c-5e7f-9839-5e78a902fc43",
-        "predicate": ["feature:way-of-the-sniper"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-sniper"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "718e5d1f-c529-52e1-a1e9-612f2d2bfa78",
-        "predicate": ["feature:way-of-the-spellshot"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-spellshot"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "8aa6e019-77dc-5a73-a879-6de871197ca6",
-        "predicate": ["feature:way-of-the-vanguard"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-vanguard"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "dc324d1c-d5cd-50d3-95dd-d7c8efbb4d45",
-        "predicate": ["feature:way-of-the-triggerbrand"]
+        "predicate": {
+          "nodes": ["feature:way-of-the-triggerbrand"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2245,11 +2366,16 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2354,7 +2480,10 @@
         "flag": "way",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:gunslinger-way"]
+          "filter": {
+            "nodes": ["item:tag:gunslinger-way"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a way."
       },
@@ -2681,11 +2810,16 @@
         "slug": "hyper-boosters",
         "mode": "upgrade",
         "value": 20,
-        "predicate": [
-          {
-            "or": ["self:effect:overdrive-success", "self:effect:overdrive-critical-success"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:overdrive-success",
+            "self:effect:overdrive-critical-success",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2693,12 +2827,17 @@
         "slug": "hyper-boosters",
         "mode": "upgrade",
         "value": 30,
-        "predicate": [
-          "skill:crafting:rank:4",
-          {
-            "or": ["self:effect:overdrive-success", "self:effect:overdrive-critical-success"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "skill:crafting:rank:4",
+            "self:effect:overdrive-success",
+            "self:effect:overdrive-critical-success",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2896,7 +3035,10 @@
         "flag": "innovation",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:inventor-innovation"]
+          "filter": {
+            "nodes": ["item:tag:inventor-innovation"],
+            "roots": [0]
+          }
         },
         "prompt": "Select an innovation."
       },
@@ -3389,7 +3531,10 @@
         "key": "RollOption",
         "option": "option:nonlethal-modular-head",
         "toggleable": true,
-        "predicate": ["weapon-innovation:equipped"],
+        "predicate": {
+          "nodes": ["weapon-innovation:equipped"],
+          "roots": [0]
+        },
         "display": {
           "label": "Nonlethal Modular Head"
         }
@@ -3504,7 +3649,10 @@
       {
         "key": "GrantItem",
         "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
-        "predicate": ["option:multisensory-mask"]
+        "predicate": {
+          "nodes": ["option:multisensory-mask"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3547,11 +3695,14 @@
         "slug": "muscular-exoskeleton",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["skill:crafting:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3812,28 +3963,40 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:removed-volley"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:removed-volley"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "volley-20"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:removed-volley"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:removed-volley"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "volley-30"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:removed-volley"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:removed-volley"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "volley-50"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:removed-volley"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:removed-volley"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "volley-60"
@@ -3956,7 +4119,10 @@
         "key": "RollOption",
         "option": "option:nonlethal-pacification-tools",
         "toggleable": true,
-        "predicate": ["weapon-innovation:equipped"],
+        "predicate": {
+          "nodes": ["weapon-innovation:equipped"],
+          "roots": [0]
+        },
         "display": {
           "label": "Nonlethal Pacification Tools"
         }
@@ -4912,11 +5078,14 @@
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:3",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -4980,7 +5149,10 @@
         "slug": "slingers-precision-crossbow",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["feature:gunslinging-legend"]
+        "predicate": {
+          "nodes": ["feature:gunslinging-legend"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -4989,22 +5161,31 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "category": "precision",
-        "predicate": [
-          {
-            "not": "item:trait:repeating"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:repeating",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "MartialProficiency",
         "slug": "slingers-precision-advanced",
-        "definition": [
-          "item:category:advanced",
-          "item:ranged-usage:trait:combination",
-          {
-            "or": ["item:ranged-usage:group:crossbow", "item:ranged-usage:group:firearm"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:advanced",
+            "item:ranged-usage:trait:combination",
+            "item:ranged-usage:group:crossbow",
+            "item:ranged-usage:group:firearm",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "value": "@rank.attack.advanced-firearms-crossbows",
         "visible": false,
         "priority": 41
@@ -5012,13 +5193,18 @@
       {
         "key": "MartialProficiency",
         "slug": "slingers-precision-martial",
-        "definition": [
-          "item:category:martial",
-          "item:ranged-usage:trait:combination",
-          {
-            "or": ["item:ranged-usage:group:crossbow", "item:ranged-usage:group:firearm"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:ranged-usage:trait:combination",
+            "item:ranged-usage:group:crossbow",
+            "item:ranged-usage:group:firearm",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "value": "@rank.attack.martial-firearms-crossbows",
         "visible": false,
         "priority": 41
@@ -5026,13 +5212,18 @@
       {
         "key": "MartialProficiency",
         "slug": "slingers-precision-simple",
-        "definition": [
-          "item:category:simple",
-          "item:ranged-usage:trait:combination",
-          {
-            "or": ["item:ranged-usage:group:crossbow", "item:ranged-usage:group:firearm"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:simple",
+            "item:ranged-usage:trait:combination",
+            "item:ranged-usage:group:crossbow",
+            "item:ranged-usage:group:firearm",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "value": "@rank.attack.simple-firearms-crossbows",
         "visible": false,
         "priority": 41
@@ -5076,11 +5267,16 @@
         "slug": "speed-boosters",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          {
-            "or": ["self:effect:overdrive-success", "self:effect:overdrive-critical-success"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:overdrive-success",
+            "self:effect:overdrive-critical-success",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5162,11 +5358,14 @@
         "slug": "subtle-dampeners",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["skill:crafting:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["skill:crafting:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5378,12 +5577,18 @@
       {
         "key": "GrantItem",
         "item": "733f4af3-3205-5cea-ab2f-ec4ab74723db",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "ed6aa09d-5ce2-5708-ae59-6a9b7e9b2e9f",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -5521,12 +5726,18 @@
       {
         "key": "GrantItem",
         "item": "a5bc407b-ed13-59b1-93e7-a57901d1ba70",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "dc80baab-0c6a-5e63-802b-223f83fac3e9",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -5682,12 +5893,18 @@
       {
         "key": "GrantItem",
         "item": "6e66576d-45cd-5371-91ad-448f611d6b5a",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "75842a38-dbe6-50f8-b90c-acadcf410acc",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -5875,11 +6092,14 @@
         "key": "GrantItem",
         "item": "9847a0c7-d6dc-57bc-a139-8efb23e0f878",
         "flag": "spellshot-dedication",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6012,12 +6232,18 @@
       {
         "key": "GrantItem",
         "item": "b248bd84-b11d-594e-ba57-800b96237904",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "ee6963cb-faf0-52f3-88a0-38bea8bec4e8",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -6382,11 +6608,14 @@
         "type": "untyped",
         "value": 2,
         "slug": "weapon-specialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0]
+        },
         "display": {
           "label": "Weapon Specialization"
         }
@@ -6397,7 +6626,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["item:proficiency:rank:3"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:3"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -6406,7 +6638,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["item:proficiency:rank:4"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:4"],
+          "roots": [0]
+        },
         "priority": 0
       }
     ],

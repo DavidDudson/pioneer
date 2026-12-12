@@ -357,11 +357,17 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["inflicts:confused", "inflicts:frightened", "inflicts:stupefied"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:confused",
+            "inflicts:frightened",
+            "inflicts:stupefied",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -449,11 +455,16 @@
         "selectors": ["saving-throw", "fortitude-dc", "reflex-dc", "will-dc"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:swallow-whole"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:swallow-whole",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -599,18 +610,26 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:leap"]
+        "predicate": {
+          "nodes": ["action:leap"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:balance", "action:maneuver-in-flight"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:balance",
+            "action:maneuver-in-flight",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2186,7 +2205,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4617,11 +4639,16 @@
         "selectors": ["impulse-attack-roll"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["class:kineticist", "feat:kineticist-dedication"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:kineticist",
+            "feat:kineticist-dedication",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -4848,11 +4875,16 @@
         "selectors": ["impulse-attack-roll"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["class:kineticist", "feat:kineticist-dedication"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:kineticist",
+            "feat:kineticist-dedication",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Gate Attenuator"
         }
@@ -5109,11 +5141,16 @@
         "selectors": ["impulse-attack-roll"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["class:kineticist", "feat:kineticist-dedication"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:kineticist",
+            "feat:kineticist-dedication",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Gate Attenuator"
         }
@@ -5481,14 +5518,20 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:perform:dance"]
+        "predicate": {
+          "nodes": ["action:perform:dance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5959,7 +6002,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:janns-prism", "option:visual"]
+        "predicate": {
+          "nodes": ["option:janns-prism", "option:visual"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7286,7 +7332,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8854,7 +8903,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:impersonate"]
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9086,7 +9138,10 @@
         "key": "Resistance",
         "type": ["fire"],
         "value": 20,
-        "predicate": ["option:sparkshade-parasol"]
+        "predicate": {
+          "nodes": ["option:sparkshade-parasol"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11133,12 +11188,16 @@
         "selectors": ["reflex-dc"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          "action:disarm",
-          {
-            "not": "option:wall-of-metal"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disarm",
+            "option:wall-of-metal",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "RollOption",

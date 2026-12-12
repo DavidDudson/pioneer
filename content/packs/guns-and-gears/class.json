@@ -104,140 +104,185 @@
       {
         "key": "GrantItem",
         "item": "61092760-9313-5163-a27b-1df6dd9c63f5",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "2cb487a6-08e7-51fc-8dcc-4e29ff632745",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "b5028417-e2f2-519d-9e11-d98b27e4609b",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "02614cd7-b360-5803-b3f6-04f76fd0942b",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "512e7a03-fd17-547d-a387-6f3f8d74dfa9",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "a6fbaaf2-1adf-5279-92bf-94c0a16a25e4",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "75ad50e6-33e7-5e7f-a46b-6fbeddffe3e0",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "9e9118e4-eb37-5044-a29b-34fdccc810fc",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "350366a2-2b56-5ada-92f6-ca1c9b6273bb",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "4df592d2-936d-53d3-9d0b-117963558a50",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "544f584e-74a6-5bd7-9b59-40d2115ea233",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "3f0f2e18-c22c-57c1-ac89-f141963647c2",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "845a244e-f1e9-578e-865d-3957d4dd2da0",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat"
       },
@@ -252,760 +297,990 @@
         "flag": "class-feat-2",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-4",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-6",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-8",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-10",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-12",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-14",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-16",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-18",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-20",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:gunslinger",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:gunslinger",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Gunslinger feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-3",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-3"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-7",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-7"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-11",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-11"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-15",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-15"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-19",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-19"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-2",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-4",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-6",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-8",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-10",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-12",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-14",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-16",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-18",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-20",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "MartialProficiency",
         "slug": "simple-firearms-crossbows",
-        "definition": [
-          "item:category:simple",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:simple",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "value": "expert",
         "display": {
           "label": "Simple Firearms & Crossbows"
@@ -1014,12 +1289,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-firearms-crossbows",
-        "definition": [
-          "item:category:martial",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "value": "expert",
         "display": {
           "label": "Martial Firearms & Crossbows"
@@ -1028,12 +1308,17 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-firearms-crossbows",
-        "definition": [
-          "item:category:advanced",
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:advanced",
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "value": "trained",
         "display": {
           "label": "Advanced Firearms & Crossbows"
@@ -1113,7 +1398,10 @@
             ]
           }
         ],
-        "predicate": ["self:action:trait:unstable"]
+        "predicate": {
+          "nodes": ["self:action:trait:unstable"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -1131,7 +1419,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:unstable-check"]
+        "predicate": {
+          "nodes": ["option:unstable-check"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -1149,7 +1440,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["option:unstable-check"]
+        "predicate": {
+          "nodes": ["option:unstable-check"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -1234,203 +1528,269 @@
       {
         "key": "GrantItem",
         "item": "adb90547-d89f-5255-ac5f-aa210cba7775",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "02bab63f-32bd-5502-a45e-d9edcfdb5273",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "3bc808f6-bd80-53d6-b3f2-14ffec476f31",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5deebac1-ad1c-58c3-8ebe-e682646f7be0",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "ed6695a0-f275-53c1-a07e-92df44c65573",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "222cdf7e-d3a9-5c3c-b957-2d07f3f44c6e",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "ffa82ea1-1d92-58b0-b19c-ae3e23446328",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "20b0d69d-462f-5e25-a60b-83d1e30fa144",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5b6f603b-6840-565b-8468-dfcb8f41646f",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "e2f9d627-a956-5488-9281-3227a606f031",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "75ad50e6-33e7-5e7f-a46b-6fbeddffe3e0",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "57e14f42-5c6d-593f-9074-a1958aa7a74e",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "7d68a08f-6ff5-5222-881a-f712cf8bf02f",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "b07b7021-935f-574b-afc3-b60aa0eebfdd",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "350366a2-2b56-5ada-92f6-ca1c9b6273bb",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "e60db89c-c29f-51bf-a34e-7c567df7acc7",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "c281c0d5-31d2-568d-a8f8-46a6983dcffc",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "d0645324-1b19-5105-8e92-0aa6f1ecdbb9",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "07937d0a-4a7d-5920-997c-e4b0dd19a8b1",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6de3a6b7-bea3-504d-a7e1-dc14af171e01",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "3f0f2e18-c22c-57c1-ac89-f141963647c2",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat"
       },
@@ -1445,750 +1805,975 @@
         "flag": "class-feat-2",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-4",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-6",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-8",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-10",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-12",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-14",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-16",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-18",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "class-feat-20",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:inventor",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:inventor",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Inventor feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "class-feat-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-3",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-3"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-7",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-7"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-11",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-11"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-15",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-15"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "general-feat-19",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:general",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:general",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "General feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "general-feat-19"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-2",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-2"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-4",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-4"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-6",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-6"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-8",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-8"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-10",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-10"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-12",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-12"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-14",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-14"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-16",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-16"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-18",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-18"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "skill-feat-20",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:trait:skill",
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:skill",
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Skill feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "skill-feat-20"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 20]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 20]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

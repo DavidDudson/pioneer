@@ -1,4 +1,4 @@
-import { ContentEntry, contentKey } from '@pioneer/rules/sdk';
+import { ContentEntry, contentKey, tabledRule } from '@pioneer/rules/sdk';
 import type { ContentId, ContentKind, ExternalId, PackId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
@@ -60,7 +60,7 @@ function compare(left: string, right: string): number {
 
 /** The entry `ContentEntry` reads: the envelope's address, the kind, the rest of the envelope, then the data. */
 function rawEntry({ id, pack, ...envelope }: EnvelopeFields, { kind, data }: ImportedKindData): Fields {
-  return { id, pack, kind, ...envelope, data };
+  return { id, pack, kind, ...envelope, data: tabledRule(data), rules: envelope.rules.map((rule) => tabledRule(rule)) };
 }
 
 function candidates({ entries, archetypes, vocabulary }: ImportTranslation): ReadonlyArray<Candidate> {

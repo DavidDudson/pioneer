@@ -43,7 +43,7 @@ describe('positioning rule elements in play', () => {
   });
 
   test('an element whose predicate fails or is unknown is left out', () => {
-    const gated = { ...flank, predicate: ['self:effect:supporting'] };
+    const gated = { ...flank, predicate: { nodes: ['self:effect:supporting'], roots: [0] } };
 
     expect(read([[gated, 'dromaeosaur']]).flanking).toEqual([]);
     expect(read([[gated, 'dromaeosaur']], ['self:effect:supporting']).flanking).toHaveLength(1);

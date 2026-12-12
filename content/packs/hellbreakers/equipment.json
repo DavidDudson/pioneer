@@ -1043,7 +1043,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["self:effect:follow-the-expert"]
+        "predicate": {
+          "nodes": ["self:effect:follow-the-expert"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1121,17 +1124,24 @@
         "key": "Resistance",
         "type": ["void"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "self:negative-healing"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:negative-healing",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["vitality"],
         "value": 5,
-        "predicate": ["self:negative-healing"]
+        "predicate": {
+          "nodes": ["self:negative-healing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1383,7 +1393,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:decipher-writing"]
+        "predicate": {
+          "nodes": ["action:decipher-writing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2239,12 +2252,17 @@
         "selectors": ["skill:stealth"],
         "type": "untyped",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sneak", "action:hide"]
-          },
-          "target:trait:unholy"
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sneak",
+            "action:hide",
+            {
+              "or": [0, 1]
+            },
+            "target:trait:unholy"
+          ],
+          "roots": [2, 3]
+        }
       }
     ],
     "externalIds": {
