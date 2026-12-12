@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079938167,
+  "lastUpdate": 1797080010374,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13078,6 +13078,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8d3d26572ee51ff106efb9dff2e601c7ff3b81ef",
+          "message": "refactor(rules): store predicates as node tables for z.compile (#2967)\n\n* refactor(rules): store predicates as node tables so z.compile can apply\n\nA predicate was a recursive schema (z.lazy), which z.compile refuses, so\nContentEntry and ContentPackSchema could not compile. Store a predicate as a\nflat { nodes, roots } table read through a z.codec: parsed output keeps the\ntree types the engine reads, and the importer converts Foundry's nested\nspelling at its boundary. Content packs are regenerated; ADR 0094 records\nthe wire format.\n\nRefs 2440\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): act on review of the predicate node table\n\nMeasure table width with a fold instead of spreading it onto the stack, point\nADR 0002 at 0094, migrate the predicate playground example, make the depth\nproperty build a table, cover tabledRule, and keep -0 out of generated\npredicate numbers (JSON cannot store it).\n\nRefs 2440\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* chore(content): store the new creature abilities' predicates as tables\n\nThe creatures main added after the node table work carried nested predicates in\ntheir abilities; write them as tables like the rest of the packs.\n\nRefs 2440\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:47:54+10:00",
+          "tree_id": "8e58846ad206312c908a440fd60ad325ba02ae64",
+          "url": "https://github.com/DavidDudson/pioneer/commit/8d3d26572ee51ff106efb9dff2e601c7ff3b81ef"
+        },
+        "date": 1797080003983,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2956,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 225,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3060,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 220,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
