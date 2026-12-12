@@ -1162,7 +1162,7 @@
         "supportRules": [
           {
             "key": "Note",
-            "selectors": ["strike-damage"],
+            "selectors": ["skill-check"],
             "text": [
               {
                 "type": "paragraph",
@@ -1297,7 +1297,7 @@
         "supportRules": [
           {
             "key": "Note",
-            "selectors": ["strike-damage"],
+            "selectors": ["saving-throw"],
             "text": [
               {
                 "type": "paragraph",
@@ -1904,7 +1904,7 @@
         "supportRules": [
           {
             "key": "Note",
-            "selectors": ["strike-damage"],
+            "selectors": ["ac"],
             "text": [
               {
                 "type": "paragraph",
@@ -2426,7 +2426,7 @@
         "supportRules": [
           {
             "key": "Note",
-            "selectors": ["strike-damage"],
+            "selectors": ["ac"],
             "text": [
               {
                 "type": "paragraph",

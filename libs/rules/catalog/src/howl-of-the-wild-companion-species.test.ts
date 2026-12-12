@@ -14,13 +14,13 @@ function named(name: string): (typeof SPECIES)[number] | undefined {
   return SPECIES.find((entry) => entry.name === name);
 }
 
-function rules(name: string): ReadonlyArray<unknown> | undefined {
+function supportRulesOf(name: string): ReadonlyArray<unknown> | undefined {
   const data = named(name)?.data;
 
   return data !== undefined && 'block' in data ? data.block.supportRules : undefined;
 }
 
-function attacksRead(): Record<string, Array<string>> {
+function attackLinesBySpecies(): Record<string, Array<string>> {
   return Object.fromEntries(
     SPECIES.map(({ name, data }) => [
       String(name),
@@ -88,7 +88,7 @@ describe('Howl of the Wild companion species', () => {
       'Umbrella Mushroom': ['stalk||1d8 bludgeoning'],
     } satisfies Record<string, Array<string>>;
 
-    expect(attacksRead()).toEqual(expected);
+    expect(attackLinesBySpecies()).toEqual(expected);
   });
 
   test('a Medium or Large companion is two entries over one block', () => {
@@ -129,9 +129,11 @@ describe('Howl of the Wild companion species', () => {
     expect(named('Elk')?.data).toMatchObject({
       block: { maneuver: 'Antler Catapult', support: expect.stringContaining('frightened 1') },
     });
-    expect(rules('Elk')).toMatchObject([{ key: 'HitEffect', effect: { kind: 'condition', condition: 'frightened' } }]);
-    expect(rules('Antelope')).toHaveLength(2);
-    expect(rules('Giant Frog')).toMatchObject([{ key: 'ReactionBlock', unlessLevelHigher: true }]);
+    expect(supportRulesOf('Elk')).toMatchObject([
+      { key: 'HitEffect', effect: { kind: 'condition', condition: 'frightened' } },
+    ]);
+    expect(supportRulesOf('Antelope')).toHaveLength(2);
+    expect(supportRulesOf('Giant Frog')).toMatchObject([{ key: 'ReactionBlock', unlessLevelHigher: true }]);
 
     const lacking = SPECIES.filter(
       ({ data }) =>

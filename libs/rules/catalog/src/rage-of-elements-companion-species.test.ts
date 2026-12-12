@@ -14,13 +14,13 @@ function named(name: string): (typeof SPECIES)[number] | undefined {
   return SPECIES.find((entry) => entry.name === name);
 }
 
-function rules(name: string): ReadonlyArray<unknown> | undefined {
+function supportRulesOf(name: string): ReadonlyArray<unknown> | undefined {
   const data = named(name)?.data;
 
   return data !== undefined && 'block' in data ? data.block.supportRules : undefined;
 }
 
-function attacksRead(): Record<string, Array<string>> {
+function attackLinesBySpecies(): Record<string, Array<string>> {
   return Object.fromEntries(
     SPECIES.map(({ name, data }) => [
       String(name),
@@ -54,7 +54,7 @@ describe('Rage of Elements companion species', () => {
       'Wood Elemental': ['branch||1d8 bludgeoning'],
     } satisfies Record<string, Array<string>>;
 
-    expect(attacksRead()).toEqual(expected);
+    expect(attackLinesBySpecies()).toEqual(expected);
   });
 
   test('each elemental has its own Hit Points, skill and Speeds', () => {
@@ -97,15 +97,15 @@ describe('Rage of Elements companion species', () => {
   });
 
   test('support benefits read the reach and tier options', () => {
-    expect(rules('Fire Elemental')).toMatchObject([
+    expect(supportRulesOf('Fire Elemental')).toMatchObject([
       { key: 'DamageDice', damageType: 'fire', category: 'persistent', diceNumber: 1, dieSize: 'd6' },
       { key: 'DamageDice', damageType: 'fire', category: 'persistent', diceNumber: 2, dieSize: 'd6' },
     ]);
-    expect(rules('Metal Elemental')).toMatchObject([{ damageType: 'bleed' }, { damageType: 'bleed' }]);
-    expect(rules('Earth Elemental')).toMatchObject([
+    expect(supportRulesOf('Metal Elemental')).toMatchObject([{ damageType: 'bleed' }, { damageType: 'bleed' }]);
+    expect(supportRulesOf('Earth Elemental')).toMatchObject([
       { key: 'HitEffect', effect: { kind: 'first-square-difficult-terrain' } },
     ]);
-    expect(rules('Wood Elemental')).toMatchObject([
+    expect(supportRulesOf('Wood Elemental')).toMatchObject([
       { effect: { kind: 'speed-penalty', feet: 5 } },
       { effect: { kind: 'speed-penalty', feet: 10 }, trigger: 'critical' },
     ]);
