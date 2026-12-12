@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111250128,
+  "lastUpdate": 1797111260478,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13318,6 +13318,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "dcdd4a08c53517cb6ad0894a32796a996a603912",
+          "message": "fix(rules): unbreak main after the predicate node-table change (#2979)\n\n* fix(rules): unbreak main after the predicate node-table change\n\nThe item fixtures were handed to the pack file parser as parsed entries,\nwhose predicates are arrays; the file schema now wants node tables, so\nevery spec that builds the item pack failed. Write the fixtures' rules\nthrough tabledRule first. Also stop exporting FlatModifierTargets, which\nknip reports as unused.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): stop exporting the FlatModifierTargets type too\n\nknip also reports the type as unused once the schema constant is not\nexported. Keep tabled-entry's interface private to its file.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(testing): encode builder entries before the pack file parser\n\npackContentsFromFiles reads predicates as node tables since the table\nrefactor, but fixtures fed it the builder's parsed entries. Encode them\nwith encodedEntries, and drop the tabledEntry helper it makes redundant.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:30:39+10:00",
+          "tree_id": "c63a7595d71b7a6eafa2c463be8365ccce64a5bd",
+          "url": "https://github.com/DavidDudson/pioneer/commit/dcdd4a08c53517cb6ad0894a32796a996a603912"
+        },
+        "date": 1797111255349,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 206,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
