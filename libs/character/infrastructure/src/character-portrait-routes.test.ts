@@ -82,6 +82,7 @@ describe('character portrait routes', () => {
     );
 
     expect([etag === '', again.status]).toStrictEqual([false, 304]);
+    expect(first.headers.get('cache-control')).toBe('private, max-age=31536000, immutable');
   });
 
   test('removing the portrait leaves nothing to read', async () => {
