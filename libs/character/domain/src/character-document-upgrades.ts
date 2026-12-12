@@ -39,6 +39,13 @@ function etchedRunesWithChoice(document: StoredCharacterDocument): StoredCharact
 /** The coins of a stored inventory: a count for each coin it holds. */
 const StoredInventoryCoins = z.looseObject({ coins: CoinsSchema.default(CoinsSchema.parse({})) });
 
+/** 29 → 30: the portrait was an inline image, and is now stored apart: the document drops it. */
+function withoutPortrait(document: StoredCharacterDocument): StoredCharacterDocument {
+  const { portrait: _inline, ...rest } = document;
+
+  return rest;
+}
+
 /** 22 → 23: a ledger of coin changes (#512). Written as it was at version 23, so it names the reason as stored. Starts with an opening entry for the coins the character already held. */
 function openingLedger(document: StoredCharacterDocument): StoredCharacterDocument {
   const inventory = StoredInventoryCoins.safeParse(document['inventory']);
@@ -116,6 +123,8 @@ const UPGRADES: ReadonlyArray<UpgradeStep> = [
   (document) => document,
   /** 28 → 29: a crafting project makes a quantity (#2888). A version 28 project has none, which reads as one. */
   (document) => document,
+  /** 29 → 30: the portrait is stored apart and the document keeps only when it was uploaded (#2774). A version 29 portrait was an inline image, which is dropped. */
+  withoutPortrait,
 ];
 
 /** The version a chain of steps upgrades to: one past the last step. */

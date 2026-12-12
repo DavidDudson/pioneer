@@ -5,7 +5,7 @@ import type { LoadOptions, Translation } from '@jsverse/transloco';
 import { BodyFont, DistanceUnit, Locale, MonoFont } from '@pioneer/shared/kernel';
 import { throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { provideI18n } from './i18n';
 import type { RootLocaleMessages } from './i18n';
@@ -19,6 +19,11 @@ const ENGLISH: RootLocaleMessages = { en: async () => ({ hello: 'Hello' }) };
 const ENGLISH_AND_GERMAN: RootLocaleMessages = {
   en: async () => ({ hello: 'Hello' }),
   de: async () => ({ hello: 'Hallo' }),
+};
+
+const ENGLISH_GERMAN_AND_FRENCH: RootLocaleMessages = {
+  ...ENGLISH_AND_GERMAN,
+  fr: async () => ({ hello: 'Bonjour' }),
 };
 
 /** A Transloco whose loads fail once the network drops: the loader seam, since a loaded language never asks again. */
@@ -46,6 +51,10 @@ async function setup(
 describe(LocalePreferences, () => {
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'languages');
   });
 
   it('shows the defaults with nothing cached, and applies the locale before bootstrap', async () => {
@@ -106,6 +115,39 @@ describe(LocalePreferences, () => {
 
     expect(preferences.ui()).toBe('en');
     expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
+  });
+
+  it.each([
+    { languages: ['de-AT', 'en'], shown: 'de' },
+    { languages: ['ja', 'fr-CA', 'de'], shown: 'fr' },
+    { languages: ['ja', 'pt-BR'], shown: 'en' },
+    { languages: [], shown: 'en' },
+  ])("seeds the language from the browser's $languages without storing it", async ({ languages, shown }) => {
+    Object.defineProperty(navigator, 'languages', { value: languages, configurable: true });
+    const preferences = await setup(localStorage, ENGLISH_GERMAN_AND_FRENCH);
+
+    expect([preferences.ui(), preferences.content()]).toStrictEqual([shown, shown]);
+    expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
+
+    await preferences.adopt({});
+    expect(preferences.ui()).toBe(shown);
+
+    await preferences.chooseAsVisitor(Locale.English);
+    expect(preferences.ui()).toBe('en');
+  });
+
+  it('lets a stored visitor choice and an account choice beat the browser seed', async () => {
+    Object.defineProperty(navigator, 'languages', { value: ['de'], configurable: true });
+    localStorage.setItem(VISITOR_KEY, '"fr"');
+    const preferences = await setup(localStorage, ENGLISH_GERMAN_AND_FRENCH);
+
+    expect(preferences.ui()).toBe('fr');
+
+    await preferences.adopt({ ui: Locale.English });
+    expect(preferences.ui()).toBe('en');
+
+    await preferences.adopt({});
+    expect(preferences.ui()).toBe('fr');
   });
 
   it('shows the thematic fonts by default and tells the CSS which faces to use', async () => {

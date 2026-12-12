@@ -1,6 +1,6 @@
 import { ContentEntry, contentId, ContentKind, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 
 /** An id no pack holds, for a reference that has nothing to open. */
 const UNKNOWN_ID = '00000000-0000-4000-8000-000000000000';
@@ -74,7 +74,8 @@ const GIANT_RAT = ContentEntry.parse({
 /** The pack as a delivery serves it. */
 export const BROWSE_LOADER: PackContentsLoader = {
   id: BROWSE_PACK.id,
-  load: async () => packContentsFromFiles(BROWSE_PACK.manifest, [BROWSE_PACK.otherEntries, [GIANT_RAT]]),
+  load: async () =>
+    packContentsFromFiles(BROWSE_PACK.manifest, [encodedEntries(BROWSE_PACK.otherEntries), [GIANT_RAT]]),
 };
 
 const HOMEBREW_BUILDER = new ContentPackBuilder().withId('browse-brew');
@@ -88,5 +89,5 @@ const HOMEBREW_PACK: ContentPack = HOMEBREW_BUILDER.withFeat('brew-strike', {
 /** The homebrew pack as a delivery serves it to a signed-in user. */
 export const HOMEBREW_LOADER: PackContentsLoader = {
   id: HOMEBREW_PACK.id,
-  load: async () => packContentsFromFiles(HOMEBREW_PACK.manifest, [HOMEBREW_PACK.otherEntries]),
+  load: async () => packContentsFromFiles(HOMEBREW_PACK.manifest, [encodedEntries(HOMEBREW_PACK.otherEntries)]),
 };

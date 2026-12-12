@@ -69,10 +69,14 @@ function classInputsOf(
 }
 
 /** `equipped` with the rules of the `variants` in force after its own, as `rulesInPlay` puts them. */
-function withVariants(equipped: EquippedRules, variants: ReadonlyArray<VariantRuleEntry>): EquippedRules {
+function withVariants(
+  equipped: EquippedRules,
+  variants: ReadonlyArray<VariantRuleEntry>,
+  document: CharacterDocument,
+): EquippedRules {
   return variants.length === 0
     ? equipped
-    : { ...equipped, rules: [...equipped.rules, ...variantRulesInPlay(variants)] };
+    : { ...equipped, rules: [...equipped.rules, ...variantRulesInPlay(variants, document.build.choices)] };
 }
 
 /** The rules the character's gear puts in play with those of the `variants` in force after them, as its Strikes read them. */
@@ -81,7 +85,7 @@ export function equippedRulesWithVariants(
   items: ItemContent,
   { slots, variants = [] }: StatisticInputContent,
 ): EquippedRules {
-  return withVariants(equippedRules(document, items, slots), variants);
+  return withVariants(equippedRules(document, items, slots), variants, document);
 }
 
 /** The content `characterStatisticInputs` reads a character against: its slots, and the variant rules in force. */

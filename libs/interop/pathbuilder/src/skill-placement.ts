@@ -17,6 +17,7 @@ import * as z from 'zod';
 
 import { PathbuilderName } from './import-kind';
 import type { PathbuilderImport } from './read-pathbuilder-export';
+import { isSkillPotencySlot } from './skill-potency-placement';
 
 export type SkillPicks = Readonly<Record<SlotKey, ChoiceValue>>;
 
@@ -164,7 +165,7 @@ function advanceFeatChoice(
   const { open } = characterGrants(document, content);
 
   for (const skill of untrained) {
-    for (const slot of open) {
+    for (const slot of open.filter((each) => !isSkillPotencySlot(each))) {
       const option = slot.options.find((each) => names(each, skill));
 
       if (option !== undefined) {

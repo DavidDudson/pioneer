@@ -21,6 +21,8 @@ export const VariantStructure = {
   GradualBoosts: 'gradualBoosts',
   /** An apex attribute increase at 17th level: one more boost, which raises an attribute by 1 or to +4 (Automatic Bonus Progression). */
   ApexBoost: 'apexBoost',
+  /** Picks of its own `ChoiceSet`s, which the builder offers as slots (Automatic Bonus Progression's skills). */
+  ChoiceSlots: 'choiceSlots',
 } as const;
 
 export type VariantStructure = ValueOf<typeof VariantStructure>;

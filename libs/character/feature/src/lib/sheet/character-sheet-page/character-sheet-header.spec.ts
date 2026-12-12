@@ -1,6 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { PortraitFull, PortraitThumb } from '@pioneer/character/domain';
 import {
   ITEM_FIXTURE_FILES,
   ItemFixture,
@@ -16,6 +17,8 @@ import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../../testing/prov
 import { HUMAN, id, MERISIEL, NO_TAB, openSheet, patchedOf, present } from '../../testing/sheet-page-harness';
 import { openSheetActions, render, textOf } from '../../testing/sheet-tabs-testing';
 import { TEST_PACKS } from '../../testing/test-packs';
+import { PORTRAIT_ENCODER, UnreadableImageError } from '../sheet-portrait-controls/portrait-encoder';
+import type { PortraitEncoder } from '../sheet-portrait-controls/portrait-encoder';
 
 const SHEET_MODE_URL = `/api/characters/${id}/sheet-mode`;
 const CLERIC = playerCoreClassId('cleric');
@@ -26,25 +29,28 @@ const LEATHER = '55555555-5555-4555-8555-555555555555';
 /** The official packs, with the item fixtures for her armour. */
 const HEADER_PACKS = [...TEST_PACKS, ITEM_FIXTURE_FILES];
 
-/** A 1x1 PNG's opening bytes as base64, and the same with a width of two: all the portrait checks read. */
-const PNG_HEADER = [
-  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0,
-];
+/** The two images the fake encoder makes of any picture: only their WebP signature matters to the request. */
+const WEBP = btoa(`RIFF${String.fromCodePoint(0).repeat(4)}WEBP`);
 
-const PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER));
+const BROKEN = btoa('broken');
 
-/** A whole 1x1 PNG, which the browser can decode: the header alone is not an image, so the avatar would fall back. */
-const DECODABLE_PORTRAIT =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+/** Stands in for the browser's decoder, which a spec cannot feed a photo: a file named `broken` is unreadable. */
+const FAKE_ENCODER: PortraitEncoder = async (base64) => {
+  if (base64 === BROKEN) {
+    throw new UnreadableImageError('Not an image');
+  }
 
-const WIDE_PORTRAIT = btoa(String.fromCodePoint(...PNG_HEADER.with(19, 2)));
+  return { full: PortraitFull.parse(WEBP), thumb: PortraitThumb.parse(WEBP) };
+};
+
+const ENCODER_PROVIDER = { provide: PORTRAIT_ENCODER, useValue: FAKE_ENCODER };
 
 /** Chooses a file whose bytes are `base64` in the character block's portrait button. */
 async function chooseFile(root: HTMLElement, base64: string): Promise<void> {
   const picker = present(root.querySelector<HTMLInputElement>('pio-sheet-character-block fr-file-button input'));
   const bytes = Uint8Array.from(atob(base64), (char) => char.codePointAt(0) ?? 0);
   Object.defineProperty(picker, 'files', {
-    value: [new File([bytes], 'portrait.png', { type: 'image/png' })],
+    value: [new File([bytes], 'portrait', { type: 'image/png' })],
     configurable: true,
   });
   picker.dispatchEvent(new Event('change'));
@@ -111,36 +117,27 @@ describe('CharacterSheetPage header', () => {
     });
   });
 
-  it('shows the portrait in the avatar when the character has one', async () => {
-    const { root } = await openSheet({ ...MERISIEL, portrait: DECODABLE_PORTRAIT });
-
-    await vi.waitFor(() => {
-      const picture = present(root.querySelector('pio-sheet-character-block fr-avatar img'));
-      expect(picture.getAttribute('src')).toBe(`data:image/png;base64,${DECODABLE_PORTRAIT}`);
-    });
-  });
-
-  it('saves a square PNG as the portrait', async () => {
-    const { root } = await openSheet();
-    await chooseFile(root, PORTRAIT);
+  it('stores the two images of a picture chosen as the portrait', async () => {
+    const { root } = await openSheet(MERISIEL, { providers: [ENCODER_PROVIDER] });
+    await chooseFile(root, btoa('a picture'));
 
     const request = await vi.waitFor(() =>
-      TestBed.inject(HttpTestingController).expectOne({ method: 'PATCH', url: `/api/characters/${id}` }),
+      TestBed.inject(HttpTestingController).expectOne({ method: 'PUT', url: `/api/characters/${id}/portrait` }),
     );
 
-    expect(request.request.body).toMatchObject({ patch: { field: 'setPortrait', value: PORTRAIT } });
+    expect(request.request.body).toMatchObject({ full: WEBP, thumb: WEBP });
   });
 
-  it('says why a PNG that is not square is not taken, and saves nothing', async () => {
-    const { root } = await openSheet();
-    await chooseFile(root, WIDE_PORTRAIT);
+  it('says why a file the browser cannot read is not taken, and stores nothing', async () => {
+    const { root } = await openSheet(MERISIEL, { providers: [ENCODER_PROVIDER] });
+    await chooseFile(root, BROKEN);
 
     await vi.waitFor(() => {
       const alert = present(root.querySelector('pio-sheet-character-block fr-alert'));
-      expect(textOf(alert)).toBe('That image is not square. Crop it to a square and try again.');
+      expect(textOf(alert)).toBe('That file is not an image we can read. Choose a PNG, JPEG or WebP image.');
     });
 
-    TestBed.inject(HttpTestingController).expectNone({ method: 'PATCH', url: `/api/characters/${id}` });
+    TestBed.inject(HttpTestingController).expectNone({ method: 'PUT', url: `/api/characters/${id}/portrait` });
   });
 
   it('offers to report a bug with this character attached', async () => {

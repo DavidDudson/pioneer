@@ -19,6 +19,7 @@ import {
   placeFlaws,
   placeFocus,
   placeLanguages,
+  placeSkillPotency,
   placeSkills,
   placeSpells,
   readPathbuilderExport,
@@ -32,6 +33,7 @@ import type {
   PathbuilderName,
   PathbuilderReadFailure,
   SkillGap,
+  SkillPlacement,
   SpellGap,
   UnplacedBoost,
 } from '@pioneer/interop/pathbuilder';
@@ -232,12 +234,20 @@ function withApparitionPicks(
   return { ...choices, ...placeApparitions(create(choices).document, content, value).choices };
 }
 
+/** The picks in the skill slots, then the skill potency picks the export's Potency Bonus mods name. */
+function skillFills(value: PathbuilderImport, content: ImportContent, { create, choices }: Build): SkillPlacement {
+  const skills = placeSkills(create(choices).document, content.slots, value);
+  const potency = placeSkillPotency(create({ ...choices, ...skills.choices }).document, content, value);
+
+  return { ...skills, choices: { ...skills.choices, ...potency.choices } };
+}
+
 /** The feats, then the apparitions, the skills and Lores, the languages and the spells in the slots `build` opens, each read after the last. */
 function slotFills(value: PathbuilderImport, content: ImportContent, { create, choices: built }: Build): SlotFills {
   const features = namesOf(value, ImportKind.ClassFeature);
   const feats = placeFeats(create(built).document, { ...content, features }, value.feats);
   const withApparitions = withApparitionPicks(value, content, { create, choices: { ...built, ...feats.choices } });
-  const skills = placeSkills(create(withApparitions).document, content.slots, value);
+  const skills = skillFills(value, content, { create, choices: withApparitions });
   const withSkills = { ...withApparitions, ...skills.choices };
   const languages = placeLanguages(create(withSkills).document, content, value.names);
   const withLanguages = { ...withSkills, ...languages.choices };

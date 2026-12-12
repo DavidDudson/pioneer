@@ -19,6 +19,7 @@ export function levelPotency({ rules, facts }: ModifierInputs): Modifier {
     if (
       element.key !== RuleElementKey.FlatModifier ||
       element.type !== ModifierType.Potency ||
+      !Array.isArray(element.selectors) ||
       !element.selectors.includes(STRIKE_ATTACK) ||
       truthOf(element.predicate, facts) !== Truth.True
     ) {

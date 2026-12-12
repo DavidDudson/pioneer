@@ -77,26 +77,18 @@ describe('Pathbuilder exports over the official packs', () => {
       const { report } = await imported(briarRoseExport);
       expect(report.discrepancies.compared).toBe(COMPARED_BRIAR);
       /**
-       * Skills: the import enables Automatic Bonus Progression (her export lists Potency Bonus mods), whose skill item bonus the content gives to every skill; Pathbuilder lists it on the skills the player chose, so the rest read 2 high.
+       * Skills: the import enables Automatic Bonus Progression (her export lists Potency Bonus mods) and picks the skills they name, Nature for +2 and Religion for +1, as Pathbuilder lists them; the totals left over are the skill ranks below.
        * Skill ranks: Pathbuilder gives a dual class the sum of both classes' additional skills and both classes' skill increases; the Gamemastery Guide (p.192) gives the larger number of additional skills and an increase once per level, which Pioneer follows (#2905). Taking Pathbuilder's way closes 6 of the 13 gaps (not Nature and Religion master, Performance, Society and Thievery trained, Fortune-Telling and Herbalism expert); the cause of those 7 is not found.
        * Dream Magic DC: accepted, not a bug. Pioneer has one spellcasting rank for every tradition (ADR-0040, as Foundry's pf2e keeps it), so the DC reads that one rank (30); Pathbuilder computes it differently (28).
        */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'skill:acrobatics: Pathbuilder 16, Pioneer 18',
-        'skill:arcana: Pathbuilder 18, Pioneer 20',
-        'skill:athletics: Pathbuilder 0, Pioneer 2',
-        'skill:crafting: Pathbuilder 16, Pioneer 18',
-        'skill:deception: Pathbuilder 0, Pioneer 2',
-        'skill:intimidation: Pathbuilder 13, Pioneer 15',
-        'skill:medicine: Pathbuilder 18, Pioneer 7',
+        'skill:diplomacy: Pathbuilder 15, Pioneer 13',
+        'skill:medicine: Pathbuilder 18, Pioneer 5',
         'skill:nature: Pathbuilder 24, Pioneer 22',
-        'skill:occultism: Pathbuilder 18, Pioneer 20',
-        'skill:performance: Pathbuilder 13, Pioneer 2',
-        'skill:religion: Pathbuilder 23, Pioneer 22',
-        'skill:society: Pathbuilder 16, Pioneer 5',
-        'skill:stealth: Pathbuilder 16, Pioneer 18',
-        'skill:survival: Pathbuilder 18, Pioneer 20',
-        'skill:thievery: Pathbuilder 16, Pioneer 5',
+        'skill:performance: Pathbuilder 13, Pioneer 0',
+        'skill:religion: Pathbuilder 23, Pioneer 21',
+        'skill:society: Pathbuilder 16, Pioneer 3',
+        'skill:thievery: Pathbuilder 16, Pioneer 3',
         'spell-dc:dream-magic: Pathbuilder 28, Pioneer 30',
         'skill:diplomacy: Pathbuilder expert, Pioneer trained',
         'skill:medicine: Pathbuilder trained, Pioneer untrained',
@@ -119,24 +111,16 @@ describe('Pathbuilder exports over the official packs', () => {
        * Class DC: accepted. Champion Expertise raises the champion class DC to expert (Player Core 2), so Pioneer's 30 follows the rules; Pathbuilder keeps it trained (28).
        * Champion focus spell DC: agrees now that the repeated gradual Cha boost keeps its slot (#2782).
        * Skill ranks: all 7 gaps are Pathbuilder's dual class giving the sum of the two classes' additional skills (5 against 3) and both classes' skill increases (10 against 5), where the Gamemastery Guide (p.192) gives the larger number and one increase per level, as Pioneer does (#2905). Taking Pathbuilder's way closes every one.
-       * Skills: as for Briar Rose, the Automatic Bonus Progression the import now enables gives its skill item bonus to every skill, not the ones the player chose. Perception and the Fortitude and Will saves now agree.
+       * Skills: his export lists no skill Potency Bonus, so Automatic Bonus Progression gives him no skill item bonus, as the rules have it. The skill totals left differ by the skill ranks above and by the untyped bonuses his export lists (Athletics +1, Diplomacy +3), which the import does not read.
        */
       /** AC: he carries 17.8 Bulk (two suits of Full Plate, three swords and axes, two Healer's Toolkits) against a limit of 9 (5 + Str 4); Pathbuilder does not track Bulk, so the import enables No Encumbrance and AC, Reflex and the Dexterity skills match. */
       expect(summary(report.discrepancies.differences)).toStrictEqual([
-        'skill:acrobatics: Pathbuilder 0, Pioneer 2',
-        'skill:arcana: Pathbuilder 15, Pioneer 17',
-        'skill:athletics: Pathbuilder 23, Pioneer 24',
-        'skill:crafting: Pathbuilder 15, Pioneer 17',
-        'skill:deception: Pathbuilder 20, Pioneer 22',
-        'skill:diplomacy: Pathbuilder 27, Pioneer 24',
-        'skill:medicine: Pathbuilder 17, Pioneer 19',
-        'skill:nature: Pathbuilder 17, Pioneer 19',
-        'skill:performance: Pathbuilder 20, Pioneer 8',
-        'skill:religion: Pathbuilder 19, Pioneer 21',
-        'skill:society: Pathbuilder 1, Pioneer 3',
-        'skill:stealth: Pathbuilder 0, Pioneer 2',
-        'skill:survival: Pathbuilder 17, Pioneer 5',
-        'skill:thievery: Pathbuilder 0, Pioneer 2',
+        'skill:athletics: Pathbuilder 23, Pioneer 22',
+        'skill:diplomacy: Pathbuilder 27, Pioneer 22',
+        'skill:intimidation: Pathbuilder 22, Pioneer 20',
+        'skill:occultism: Pathbuilder 17, Pioneer 15',
+        'skill:performance: Pathbuilder 20, Pioneer 6',
+        'skill:survival: Pathbuilder 17, Pioneer 3',
         'class-dc: Pathbuilder 28, Pioneer 30',
         'class-dc: Pathbuilder trained, Pioneer expert',
         'skill:diplomacy: Pathbuilder master, Pioneer expert',

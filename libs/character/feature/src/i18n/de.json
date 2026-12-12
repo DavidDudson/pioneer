@@ -231,9 +231,8 @@
     "portrait": {
       "upload": "Porträt hochladen",
       "remove": "Porträt entfernen",
-      "notPng": "Diese Datei ist keine PNG-Datei. Wählen Sie eine quadratische PNG-Datei.",
-      "notSquare": "Dieses Bild ist nicht quadratisch. Schneiden Sie es quadratisch zu und versuchen Sie es erneut.",
-      "tooLarge": "Dieses Bild ist größer als 256 KiB. Verkleinern Sie es und versuchen Sie es erneut."
+      "unreadable": "Diese Datei ist kein lesbares Bild. Wählen Sie ein PNG-, JPEG- oder WebP-Bild.",
+      "failed": "Das Porträt wurde nicht gespeichert. Versuchen Sie es erneut."
     },
     "created": "Erstellt",
     "updated": "· aktualisiert",
