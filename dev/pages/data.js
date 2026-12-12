@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111247671,
+  "lastUpdate": 1797111250128,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13258,6 +13258,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "27bd379f21a5015b438582bcee3ff260bb656b58",
+          "message": "feat(i18n): seed a visitor's first language from the browser (#2973)\n\n* feat(i18n): seed a visitor's first language from the browser\n\nUntil a visitor chooses, the first browser language Pioneer ships\n(primary subtag of navigator.languages) shows, else en. It is read in\nthe browser, never stored or sent, so only the visitor writes\npioneer.locale.visitor. It also fills an account field left unchosen.\nADR-0013 records the change.\n\nRefs #2210\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(i18n): seed the browser language without a spy\n\nSet navigator.languages directly and restore it after each spec, as the\nrepo's specs avoid vi spies.\n\nRefs #2210\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(i18n): act on review of the browser language seed\n\nName the unchosen-locale fallback once and cover content, adopt and the\nprecedence of a visitor or account choice over the seed.\n\nRefs #2210\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(i18n): load de and fr in the browser seed specs\n\nThe seed specs pick de and fr, whose loaders the shared setup did not\nregister, so the locale load failed.\n\nRefs #2210\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:30:25+10:00",
+          "tree_id": "6bff9f964269d2390bf9c283cd4e43a67d908f31",
+          "url": "https://github.com/DavidDudson/pioneer/commit/27bd379f21a5015b438582bcee3ff260bb656b58"
+        },
+        "date": 1797111242899,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
