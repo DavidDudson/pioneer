@@ -11,7 +11,7 @@ import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 
-import { endSpentEffects, rollCheck } from './sheet-spent-effects';
+import { endSpentEffects, rollCheck } from './sheet-roll-setup';
 
 const ASSURED = ContentId.parse('00000000-0000-4000-8000-0000000000a1');
 const OTHER = ContentId.parse('00000000-0000-4000-8000-0000000000a2');

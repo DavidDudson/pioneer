@@ -21,10 +21,9 @@ import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
 import { rollReasons } from './sheet-roll-reasons';
 import type { CheckSetup } from './sheet-roll-reasons';
-import { checkContext, checkText, sheetRollSetup } from './sheet-roll-setup';
+import { checkContext, checkText, endSpentEffects, rollCheck, sheetRollSetup } from './sheet-roll-setup';
 import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
-import { endSpentEffects, rollCheck } from './sheet-spent-effects';
 import { SheetState } from './sheet-state';
 
 /** The last check rolled from the sheet, as the roll card shows it. */
