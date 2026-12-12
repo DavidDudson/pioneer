@@ -302,8 +302,8 @@
         }
       },
       "bulk": "light",
-      "hardness": 0,
-      "hitPoints": 0,
+      "hardness": 9,
+      "hitPoints": 60,
       "acBonus": 2
     }
   }
