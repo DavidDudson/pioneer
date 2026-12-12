@@ -6,10 +6,12 @@ import {
   CharacterBuilder,
   playerCoreClasses,
   playerCoreClassId,
+  spellFixtureId,
   spellFixtures,
 } from '@pioneer/character/domain/testing';
 import { ContentRegistry, SlotKey, SpellFacet } from '@pioneer/rules/sdk';
 import type { QueryParams } from '@pioneer/rules/sdk';
+import type { SpellPickerRow } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 
 import { preparedFieldsOf } from './sheet-spell-picks';
@@ -89,6 +91,9 @@ function picked(params: QueryParams = {}, filtering = true, character: Character
 const fieldAt = (read: Picked, key: string): PreparedField | undefined =>
   read.fields.find((field) => field.key === key);
 
+/** The spells the slot `key`'s picker lists. */
+const rowsAt = (read: Picked, key: string): ReadonlyArray<SpellPickerRow> => fieldAt(read, key)?.rows() ?? [];
+
 /** How many spells the slot `key`'s picker lists. */
 const rowCount = (read: Picked, key: string): number => fieldAt(read, key)?.rows().length ?? 0;
 
@@ -120,6 +125,37 @@ describe('spell picker filters', () => {
     expect(read.params()).toMatchObject({ [`f.${THIRD_RANK}`]: 'all' });
     expect(fieldAt(read, THIRD_RANK)?.filter?.everything()).toBe(true);
     expect(rowCount(read, THIRD_RANK)).toBe(rowCount(picked(), THIRD_RANK));
+  });
+
+  it('reuses the row objects it built when only the filter changes', async () => {
+    const read = picked({ [`f.${THIRD_RANK}`]: 'rank:..1' });
+    const before = rowsAt(read, THIRD_RANK);
+
+    await fieldAt(read, THIRD_RANK)?.filter?.showEverything(true);
+    const after = rowsAt(read, THIRD_RANK);
+
+    expect(before.length).toBeGreaterThan(0);
+    expect(before.every((row) => after.includes(row))).toBe(true);
+  });
+
+  it('disables a spell a spontaneous entry holds in another slot, but not in its own', () => {
+    const barrage = spellFixtureId('force-barrage');
+
+    const bard = new CharacterBuilder()
+      .named('bard')
+      .picking('class', playerCoreClassId('bard'))
+      .picking('boost:1:class:0', 'cha')
+      .picking('repertoire:bard:1:0', barrage)
+      .atLevel(5)
+      .build();
+
+    const read = picked({}, false, bard);
+
+    const reasonIn = (key: string): string | undefined =>
+      rowsAt(read, key).find((row) => row.id === barrage)?.disabledReason;
+
+    expect(reasonIn('repertoire:bard:1:1')).toBe('character.sheet.prepared.alreadyKnown');
+    expect(reasonIn('repertoire:bard:1:0')).toBeUndefined();
   });
 
   it('lists every spell the slot offers where the pickers do not filter', () => {
