@@ -5,7 +5,7 @@ import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import { newId } from '@pioneer/shared/kernel';
 
 import { CompanionId } from './companion';
-import { setItemCompanion, worksOnMaster } from './companion-items';
+import { collarChange, setItemCompanion, worksOnMaster } from './companion-items';
 import { CompanionStatus, FRESH_COMPANION } from './companion-status';
 import type { CompanionsPlay } from './companion-status';
 import { CoinsSchema, InventoryItemId, ItemQuantity } from './inventory';
@@ -93,5 +93,23 @@ describe('setItemCompanion', () => {
       undefined,
       undefined,
     ]);
+  });
+});
+
+describe('collarChange', () => {
+  const collar = line({ item: entryNamed('silvanshee-collar').id });
+  const worn = { ...collar, invested: true as const };
+  const saddle = line({ item: entryNamed('tiny-saddle').id, invested: true });
+
+  const CHANGES = [
+    { name: 'investing a collar grants its pet', before: [collar], after: [worn], grant: [collar.id], release: [] },
+    { name: 'uninvesting it lets the pet go', before: [worn], after: [collar], grant: [], release: [collar.id] },
+    { name: 'losing a worn collar lets the pet go', before: [worn], after: [], grant: [], release: [collar.id] },
+    { name: 'a collar left worn changes nothing', before: [worn], after: [worn], grant: [], release: [] },
+    { name: 'another item invested changes nothing', before: [], after: [saddle], grant: [], release: [] },
+  ] as const;
+
+  test.each(CHANGES)('$name', ({ before, after, grant, release }) => {
+    expect(collarChange(stock(before), stock(after), content)).toStrictEqual({ grant, release });
   });
 });

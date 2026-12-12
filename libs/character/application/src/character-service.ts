@@ -52,11 +52,11 @@ import { editInputs } from './edit-inputs';
 import { InMemoryCharacterCampaignRoles } from './in-memory-character-campaign-roles';
 import { InMemoryCharacterCompanionRepository } from './in-memory-character-companion-repository';
 import { InMemoryOverrideAuthorDirectory } from './in-memory-override-author-directory';
-import { assertCompanionLive, assertInventoryAllows } from './inventory-guard';
+import { assertCompanionLive, assertInventoryAllows, collarPets } from './inventory-guard';
 import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
-import { assertSlotEditAllowed, isSlotEdit, needsSlotContent } from './slot-edit-guard';
+import { assertSlotEditAllowed, isSlotEdit, needsSlotContent, withoutPicks } from './slot-edit-guard';
 
 /** A character as an edit saved it, and the picks the edit cleared (`unfitPicks`). */
 export interface PatchedCharacter {
@@ -269,15 +269,14 @@ export class CharacterService {
     const now = this.#clock.now();
     const edited = current.apply(patch, now, inputs);
     const cleared = await this.#unfitPicks(current, edited, patch);
-    let next = edited;
+    const next = withoutPicks(edited, cleared, now);
 
-    for (const pick of cleared) {
-      next = next.apply({ field: CharacterPatchField.ClearSlot, slot: pick.key }, now);
-    }
+    const pets = await collarPets(this.#companions, this.#contentOf(next), { before: current, after: next, now });
 
     const character = await this.#repository.update(next, expectedVersion, {
       actor,
       command: PATCH_COMMANDS[patch.field],
+      companions: pets,
     });
 
     return { character, cleared };

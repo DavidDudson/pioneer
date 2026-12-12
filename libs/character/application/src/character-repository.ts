@@ -11,8 +11,13 @@ import type {
 } from '@pioneer/character/domain';
 import type { AuditContext, FacetPage, Temporal, UserId, Version } from '@pioneer/shared/kernel';
 
+import type { CompanionChange } from './character-companion-repository';
+
 /** Who wrote a character and with which command; lands on its `audit.log` rows. */
 export type CharacterAudit = AuditContext<CharacterCommand>;
+
+/** The audit of an edit, with the companion rows that edit adds and archives in the same write. */
+export type CharacterEdit = CharacterAudit & { readonly companions?: CompanionChange | undefined };
 
 /** A play-state write: the character, its new play state, the revision it was read at, and who wrote it when. */
 export interface PlayWrite {
@@ -73,9 +78,10 @@ export abstract class CharacterRepository {
 
   /**
    * Persist `character` only if the stored version is still `expectedVersion`;
-   * returns it at `expectedVersion + 1`. Throws `VersionConflictError` otherwise.
+   * returns it at `expectedVersion + 1`. Throws `VersionConflictError` otherwise. The edit's `companions` are added and archived in
+   * the same write, without a second version bump.
    */
-  public abstract update(character: Character, expectedVersion: Version, audit: CharacterAudit): Promise<Character>;
+  public abstract update(character: Character, expectedVersion: Version, edit: CharacterEdit): Promise<Character>;
 
   /** A character's play state and its revision; undefined for a missing character. */
   public abstract findPlay(id: CharacterId): Promise<CharacterPlay | undefined>;

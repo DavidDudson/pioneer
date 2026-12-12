@@ -1059,6 +1059,7 @@
   "validation": {
     "unknownAncestry": "That ancestry is not available. Choose another.",
     "unknownCompanion": "That companion is not with you. Choose one of your companions.",
+    "collarFamiliarTaken": "A silvanshee collar brings a pet that takes the familiar's place. Release your familiar first.",
     "exportUnnamedContent": "{count, plural, one {# thing this character uses is} other {# things this character uses are}} not in any loaded content pack, so the file would lose {count, plural, one {it} other {them}}.",
     "slotNotOpen": "This character has no such choice at any level, so nothing can be picked for it.",
     "selectionNotOffered": "That option is not available for this choice at any level. Choose another.",

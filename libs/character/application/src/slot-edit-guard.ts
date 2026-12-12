@@ -1,6 +1,7 @@
 import { CharacterPatchField, repertoireSwapRefusal, slotRefusal } from '@pioneer/character/domain';
-import type { Character, CharacterPatch, SlotContent } from '@pioneer/character/domain';
+import type { Character, CharacterPatch, ClearedPick, SlotContent } from '@pioneer/character/domain';
 import { ValidationError } from '@pioneer/shared/kernel';
+import type { Temporal } from '@pioneer/shared/kernel';
 
 import { assertRetrainingAllowed, isRetrainingEdit } from './retraining-guard';
 
@@ -35,4 +36,19 @@ export function assertSlotEditAllowed(character: Character, slots: SlotContent, 
   if (refusal !== undefined) {
     throw new ValidationError([{ path: ['patch', refusal.field], message: refusal.message }]);
   }
+}
+
+/** `character` with each of the picks an edit left unoffered cleared, as one edit. */
+export function withoutPicks(
+  character: Character,
+  cleared: ReadonlyArray<ClearedPick>,
+  now: Temporal.Instant,
+): Character {
+  let next = character;
+
+  for (const pick of cleared) {
+    next = next.apply({ field: CharacterPatchField.ClearSlot, slot: pick.key }, now);
+  }
+
+  return next;
 }

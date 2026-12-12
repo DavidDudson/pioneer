@@ -1,11 +1,11 @@
-import { slugName } from '@pioneer/rules/sdk';
+import { SlotKey, slugName } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { CompanionId } from './companion';
 import { CompanionStatus, companionStatus } from './companion-status';
 import type { CompanionsPlay } from './companion-status';
 import type { Inventory, InventoryItem, InventoryItemId } from './inventory';
-import type { ItemEntry } from './inventory-content';
+import type { ItemContent, ItemEntry } from './inventory-content';
 
 /** The items that exist for a familiar (familiar-catalogue.md). Each is recognised by its content slug. */
 const CompanionItemKind = {
@@ -68,4 +68,35 @@ export function worksOnMaster(item: InventoryItem, entry: ItemEntry, companions:
   return kind === CompanionItemKind.Tattoo
     ? companionStatus(companions, companion) !== CompanionStatus.Dead
     : kind === CompanionItemKind.Collar;
+}
+
+/** The slot key a collar's pet is granted under: the inventory line, so the pet follows that one collar. */
+export function collarSlot(line: InventoryItemId): SlotKey {
+  return SlotKey.parse(`item:${line}`);
+}
+
+/** Which collar lines an edit starts or stops wearing, and so which pets it grants or lets go. */
+export interface CollarChange {
+  /** The collar lines invested after the edit and not before. */
+  readonly grant: ReadonlyArray<InventoryItemId>;
+  /** The collar lines invested before the edit and not after (uninvested, or gone). */
+  readonly release: ReadonlyArray<InventoryItemId>;
+}
+
+function wornCollars(inventory: Inventory, content: ItemContent): ReadonlySet<InventoryItemId> {
+  return new Set(
+    inventory.items
+      .filter(
+        (line) => line.invested === true && companionItemKind(content.get(line.item)) === CompanionItemKind.Collar,
+      )
+      .map((line) => line.id),
+  );
+}
+
+/** The collars `after` wears that `before` did not, and the ones it no longer does. */
+export function collarChange(before: Inventory, after: Inventory, content: ItemContent): CollarChange {
+  const was = wornCollars(before, content);
+  const is = wornCollars(after, content);
+
+  return { grant: [...is].filter((id) => !was.has(id)), release: [...was].filter((id) => !is.has(id)) };
 }

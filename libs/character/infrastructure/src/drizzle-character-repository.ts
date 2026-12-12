@@ -1,5 +1,5 @@
 import { CharacterRepository } from '@pioneer/character/application';
-import type { CharacterAudit, PlayWrite } from '@pioneer/character/application';
+import type { CharacterAudit, CharacterEdit, PlayWrite } from '@pioneer/character/application';
 import { CHARACTER_PAGE_SIZE, CharacterCount, PlayStateId } from '@pioneer/character/domain';
 import type {
   Character,
@@ -31,6 +31,7 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { CHARACTER_FILTER_COLUMNS } from './character-filter-columns';
 import { toCharacter, toPlay, toRow } from './character-row';
 import { characterPlay, characters } from './character.table';
+import { writeCompanionChange } from './companion-change-writer';
 
 /**
  * Exhaustive: adding a CharacterSort option without a column (and an index,
@@ -209,8 +210,9 @@ export class DrizzleCharacterRepository extends CharacterRepository {
   public override async update(
     character: Character,
     expectedVersion: Version,
-    audit: CharacterAudit,
+    edit: CharacterEdit,
   ): Promise<Character> {
+    const { companions, ...audit } = edit;
     const next = toRow(character.withVersion(nextVersion(expectedVersion)));
 
     const saved = await this.#db.transaction(async (tx) => {
@@ -222,6 +224,10 @@ export class DrizzleCharacterRepository extends CharacterRepository {
         resource: 'Character',
         id: character.id,
       });
+
+      if (companions !== undefined) {
+        await writeCompanionChange(tx, character.id, companions);
+      }
 
       const [play] = await tx
         .select({ state: characterPlay.state })

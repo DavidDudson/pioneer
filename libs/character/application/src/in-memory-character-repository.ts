@@ -37,7 +37,7 @@ import type {
 } from '@pioneer/shared/kernel';
 
 import { CharacterRepository } from './character-repository';
-import type { CharacterAudit, PlayWrite } from './character-repository';
+import type { CharacterAudit, CharacterEdit, PlayWrite } from './character-repository';
 
 const KINDS: FilterProperties = CHARACTER_FILTER_PROPERTIES;
 
@@ -196,7 +196,7 @@ export class InMemoryCharacterRepository extends CharacterRepository {
   public override async update(
     character: Character,
     expectedVersion: Version,
-    audit: CharacterAudit,
+    { actor, command }: CharacterEdit,
   ): Promise<Character> {
     const stored = this.#rows.get(character.id);
 
@@ -206,7 +206,7 @@ export class InMemoryCharacterRepository extends CharacterRepository {
 
     const saved = character.withVersion(nextVersion(expectedVersion));
     this.#rows.set(saved.id, saved);
-    this.#audits.push(audit);
+    this.#audits.push({ actor, command });
 
     return this.#withPlay(saved);
   }

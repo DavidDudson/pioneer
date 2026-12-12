@@ -1,5 +1,10 @@
 import {
   CharacterPatchField,
+  collarChange,
+  collarSlot,
+  CompanionArchiveReason,
+  CompanionId,
+  CompanionName,
   inventoryRefusal,
   inventoryTarget,
   isCraftingPatch,
@@ -17,17 +22,21 @@ import type {
   Character,
   CharacterId,
   CharacterPatch,
+  Companion,
   CraftingPatch,
   FormulaPatch,
   Inventory,
+  InventoryItemId,
   InventoryRefusal,
   InventoryTarget,
   RuleLimits,
 } from '@pioneer/character/domain';
+import { CompanionKind } from '@pioneer/rules/sdk';
 import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
-import { message, ValidationError } from '@pioneer/shared/kernel';
+import { message, newId, ValidationError } from '@pioneer/shared/kernel';
+import type { Temporal } from '@pioneer/shared/kernel';
 
-import type { CharacterCompanionRepository } from './character-companion-repository';
+import type { CharacterCompanionRepository, CompanionChange } from './character-companion-repository';
 import { assertCraftingAllowed } from './crafting-guard';
 import { assertFormulaAllowed } from './formula-guard';
 
@@ -150,4 +159,89 @@ export async function assertCompanionLive(
       { path: ['patch', 'companion'], message: message('character.validation.unknownCompanion') },
     ]);
   }
+}
+
+const COLLAR_PET = CompanionName.parse('Silvanshee');
+
+/** The inputs of an edit that may start or stop wearing a silvanshee collar. */
+export interface CollarEdit {
+  readonly before: Character;
+  readonly after: Character;
+  readonly now: Temporal.Instant;
+}
+
+function collarPet(line: InventoryItemId, now: Temporal.Instant): Companion {
+  return {
+    kind: CompanionKind.Familiar,
+    id: CompanionId.parse(newId()),
+    name: COLLAR_PET,
+    form: {},
+    grantedBy: collarSlot(line),
+    createdAt: now,
+    archived: undefined,
+  };
+}
+
+/** The rows a collar change adds (a pet for each newly worn collar without one) and archives (the pet of each released). */
+function collarRows(
+  living: ReadonlyArray<Companion>,
+  {
+    grant,
+    release,
+  }: { readonly grant: ReadonlyArray<InventoryItemId>; readonly release: ReadonlyArray<InventoryItemId> },
+  now: Temporal.Instant,
+): CompanionChange {
+  const archive = release.flatMap((line) =>
+    living.flatMap((each) =>
+      each.grantedBy === collarSlot(line) ? [{ id: each.id, reason: CompanionArchiveReason.Released }] : [],
+    ),
+  );
+
+  const add = grant.flatMap((line) =>
+    living.some((each) => each.grantedBy === collarSlot(line)) ? [] : [collarPet(line, now)],
+  );
+
+  return { add, archive, at: now };
+}
+
+/** A collar needs the familiar's place: refuses (422) a pet that would be a second live familiar. */
+function assertFamiliarFree(living: ReadonlyArray<Companion>, { add, archive }: CompanionChange): void {
+  const familiars = living.filter(
+    (each) => each.kind === CompanionKind.Familiar && !archive.some(({ id }) => id === each.id),
+  );
+
+  if (add.length > 0 && familiars.length + add.length > 1) {
+    throw new ValidationError([
+      { path: ['patch', 'id'], message: message('character.validation.collarFamiliarTaken') },
+    ]);
+  }
+}
+
+/**
+ * The pet rows an inventory edit adds and archives with it: a worn silvanshee collar grants a familiar under its own
+ * line, and taking the collar off, or losing it, archives that familiar as released. Nothing for an edit that leaves the
+ * collars alone, so the item and its pet never disagree.
+ */
+export async function collarPets(
+  companions: CharacterCompanionRepository,
+  content: ContentSource,
+  { before, after, now }: CollarEdit,
+): Promise<CompanionChange | undefined> {
+  if (before.document.inventory === after.document.inventory) {
+    return undefined;
+  }
+
+  const items = itemContent(await content.registry());
+  const change = collarChange(before.document.inventory, after.document.inventory, items);
+
+  if (change.grant.length === 0 && change.release.length === 0) {
+    return undefined;
+  }
+
+  const held = await companions.listForCharacter(before.id);
+  const living = held.filter((each) => each.archived === undefined);
+  const rows = collarRows(living, change, now);
+  assertFamiliarFree(living, rows);
+
+  return rows.add.length === 0 && rows.archive.length === 0 ? undefined : rows;
 }
