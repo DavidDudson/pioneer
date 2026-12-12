@@ -1112,7 +1112,7 @@
       "rollEffects": {
         "fortune": "Fortune: roll twice, keep the higher ({name})",
         "misfortune": "Misfortune: roll twice, keep the lower ({name})",
-        "substitute": "Substitute roll: you can use {value} in place of the die ({name})",
+        "substitute": "{misfortune, select, yes {Misfortune substitute roll} other {Substitute roll}}: {required, select, yes {{value} replaces the die, with no choice} other {you can use {value} in place of the die}} ({name})",
         "degree": "Degree of success: {changes} ({name})",
         "change": "{degree} {change}",
         "when": "{text}, when {summary}",

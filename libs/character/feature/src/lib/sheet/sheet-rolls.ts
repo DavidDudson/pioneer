@@ -5,7 +5,7 @@ import type { RollAs, RollSetup } from '@pioneer/character/domain';
 import { LocaleFormat } from '@pioneer/frontier';
 import { keptRoll, presentRoll, RANDOM_SOURCE, RollPresenter, rollView, withDegree, withSave } from '@pioneer/play/ui';
 import type { RollView } from '@pioneer/play/ui';
-import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, Sign } from '@pioneer/rules/dice';
+import { NO_FORTUNE, parseDiceExpression, rollWithFortune } from '@pioneer/rules/dice';
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
@@ -21,9 +21,10 @@ import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
 import { rollReasons } from './sheet-roll-reasons';
 import type { CheckSetup } from './sheet-roll-reasons';
-import { checkContext, sheetRollSetup } from './sheet-roll-setup';
+import { checkContext, checkText, sheetRollSetup } from './sheet-roll-setup';
 import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
+import { endSpentEffects } from './sheet-spent-effects';
 import { SheetState } from './sheet-state';
 
 /** The last check rolled from the sheet, as the roll card shows it. */
@@ -31,13 +32,6 @@ export interface LastRoll {
   readonly name: string;
   readonly statistic: StatisticValue | undefined;
   readonly view: RollView;
-}
-
-/** `1d20+7`, `1d20-1`, or a bare `1d20` for a +0 check: the statistic's total added to one d20. */
-function checkText(total: number): DiceExpressionText {
-  const sign = total < 0 ? Sign.Minus : Sign.Plus;
-
-  return DiceExpressionText.parse(total === 0 ? '1d20' : `1d20${sign}${Math.abs(total)}`);
 }
 
 /**
@@ -325,6 +319,12 @@ export class SheetRolls implements StatisticRoller {
     // A new check drops the save before it; only a basic save with a degree links the damage rolled next.
     this.#save = basicSaveDegree(roll, cardDc, check);
     this.#present(name, roll, { dc: cardDc, check });
+    // oxlint-disable-next-line typescript/no-floating-promises -- endSpentEffects reports its own failure, so it never rejects
+    endSpentEffects(
+      this.#play,
+      { character: this.#state.character(), rollEffects: statistic.rollEffects },
+      this.saveError,
+    );
   }
 
   /**

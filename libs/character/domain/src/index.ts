@@ -67,6 +67,8 @@ export {
   UNLIMITED,
 } from './conditions';
 
+export { effectsOfEntries } from './effect-ending';
+
 export {
   applyEffectCommand,
   type EffectCommand,

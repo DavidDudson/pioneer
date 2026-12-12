@@ -10,7 +10,7 @@ import type {
   SubstituteRollLine,
 } from '@pioneer/rules/engine';
 import { formatSummary } from '@pioneer/rules/predicate';
-import { DegreeChange, RollKept } from '@pioneer/rules/sdk';
+import { DegreeChange, RollKept, SubstituteEffect } from '@pioneer/rules/sdk';
 
 import { labelName, summaryFormat } from '../../breakdown/line-words';
 import type { LabelNames } from '../../breakdown/line-words';
@@ -84,7 +84,12 @@ export function substituteRollText(line: SubstituteRollLine, words: RollEffectWo
   const name = nameOf(line.label, words);
 
   return withStatus(
-    say(words, RollEffectMessage.Substitute, { value: words.format.number(line.value), name }),
+    say(words, RollEffectMessage.Substitute, {
+      value: words.format.number(line.value),
+      name,
+      misfortune: line.effectType === SubstituteEffect.Misfortune ? 'yes' : 'no',
+      required: line.required ? 'yes' : 'no',
+    }),
     line.status,
     words,
   );

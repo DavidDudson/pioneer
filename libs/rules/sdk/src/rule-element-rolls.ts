@@ -63,6 +63,11 @@ export const RollTwiceElement = z.strictObject({
 
 export type RollTwiceElement = z.infer<typeof RollTwiceElement>;
 
+/** Whether a `SubstituteRoll` is a fortune effect (the usual) or a misfortune one, as Foundry's `effectType` says. */
+export const SubstituteEffect = { Fortune: 'fortune', Misfortune: 'misfortune' } as const;
+
+export type SubstituteEffect = ValueOf<typeof SubstituteEffect>;
+
 const SUBSTITUTED_ROLL_MAX = 99;
 
 /** The result a `SubstituteRoll` stands in for the die, from 1 to 99. */
@@ -80,10 +85,11 @@ export const SubstituteRollElement = z.strictObject({
   slug: RuleSlug,
   value: SubstitutedRoll,
   /**
-   * The substitution applies on its own, with no choice to use it or not (Foundry's `required`). The sheet offers every
-   * substitution as a choice for now, so this is carried as data.
+   * The substitution applies on its own, with no choice to use it or not (Foundry's `required`).
    */
   required: z.literal(true).optional(),
+  /** A misfortune substitution is a misfortune effect; absent is fortune, Foundry's default. */
+  effectType: z.literal(SubstituteEffect.Misfortune).optional(),
   endsAfterRoll,
   ...ruleElementBase,
 });

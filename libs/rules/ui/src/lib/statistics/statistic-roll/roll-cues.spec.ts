@@ -31,13 +31,22 @@ const CONDITIONAL: RollEffectStatus = {
 };
 
 function rollTwice(keep: RollKept, status: RollEffectStatus = APPLIED): RollTwiceLine {
-  return { id: ruleId(STEADY_GRIP, 1), label: { entry: STEADY_GRIP }, keep, status };
+  return {
+    id: ruleId(STEADY_GRIP, 1),
+    label: { entry: STEADY_GRIP },
+    entry: STEADY_GRIP,
+    endsAfterRoll: false,
+    keep,
+    status,
+  };
 }
 
 function degree(status: RollEffectStatus = APPLIED): DegreeAdjustmentLine {
   return {
     id: ruleId(SURE_FOOTING, 1),
     label: { entry: SURE_FOOTING },
+    entry: SURE_FOOTING,
+    endsAfterRoll: false,
     adjustment: { success: DegreeChange.OneDegreeBetter },
     status,
   };

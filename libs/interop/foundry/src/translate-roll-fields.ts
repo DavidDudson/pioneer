@@ -13,7 +13,7 @@ const CHECK_TYPES: ReadonlyMap<string, string> = new Map([
   ['skills', 'skill'],
 ]);
 
-/** Foundry's default `effectType` of a `SubstituteRoll`; a `misfortune` one has no field to land in yet. */
+/** Foundry's default `effectType` of a `SubstituteRoll`; a `misfortune` one is kept as `effectType`. */
 const DEFAULT_EFFECT_TYPE = 'fortune';
 
 /** Whether a field of a `SubstituteRoll` carries nothing the element keeps: `label` (the `slug` names the choice) or the default `effectType`. */
@@ -24,7 +24,7 @@ function isDroppedSubstituteField(field: string, value: unknown): boolean {
 /**
  * An `AdjustDegreeOfSuccess`, `RollTwice` or `SubstituteRoll` with Foundry's `type` as `checkType`, and
  * `removeAfterRoll` (`true`, or `if-enabled` for a toggled effect) as `endsAfterRoll`; `removeAfterRoll: false` is
- * Foundry's default and is dropped. A `SubstituteRoll` drops its `label` and a `fortune` `effectType`; any other element as it is.
+ * Foundry's default and is dropped. A `SubstituteRoll` drops its `label` and a `fortune` `effectType`, and keeps a `misfortune` one; any other element as it is.
  */
 export function withRollFields(raw: unknown): unknown {
   if (

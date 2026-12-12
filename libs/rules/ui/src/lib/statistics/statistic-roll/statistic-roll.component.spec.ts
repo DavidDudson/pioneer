@@ -17,6 +17,7 @@ import {
   RuleSlug,
   StatisticKind,
   SubstitutedRoll,
+  SubstituteEffect,
 } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
@@ -94,6 +95,8 @@ describe(StatisticRoll, () => {
     const FORTUNE: RollTwiceLine = {
       id: ruleId(STEADY_GRIP, 1),
       label: { entry: STEADY_GRIP },
+      entry: STEADY_GRIP,
+      endsAfterRoll: false,
       keep: RollKept.Higher,
       status: { kind: RollEffectStatusKind.Applied },
     };
@@ -101,6 +104,8 @@ describe(StatisticRoll, () => {
     const SHIFT: DegreeAdjustmentLine = {
       id: ruleId(SURE_FOOTING, 1),
       label: { entry: SURE_FOOTING },
+      entry: SURE_FOOTING,
+      endsAfterRoll: false,
       adjustment: { success: DegreeChange.OneDegreeBetter },
       status: { kind: RollEffectStatusKind.Applied },
     };
@@ -108,8 +113,12 @@ describe(StatisticRoll, () => {
     const SUBSTITUTE: SubstituteRollLine = {
       id: ruleId(STEADY_GRIP, 1),
       label: { entry: STEADY_GRIP },
+      entry: STEADY_GRIP,
+      endsAfterRoll: false,
       slug: RuleSlug.parse('assured'),
       value: SubstitutedRoll.parse(10),
+      required: false,
+      effectType: SubstituteEffect.Fortune,
       status: { kind: RollEffectStatusKind.Applied },
     };
 

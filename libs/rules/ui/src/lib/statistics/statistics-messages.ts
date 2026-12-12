@@ -29,7 +29,7 @@ export const RollEffectMessage = {
   Degree: 'rules.statistics.rollEffects.degree',
   /** "success: one degree better": one degree and how it changes. */
   Change: 'rules.statistics.rollEffects.change',
-  /** "Substitute roll: you can use 10 in place of the die ({name})". */
+  /** "Substitute roll: you can use 10 in place of the die ({name})"; `misfortune` and `required` (yes or no) reword it. */
   Substitute: 'rules.statistics.rollEffects.substitute',
   /** "{text} when {summary}". */
   When: 'rules.statistics.rollEffects.when',
