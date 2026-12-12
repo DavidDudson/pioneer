@@ -146,6 +146,7 @@ export async function tianXiaCharacterGuidePack() {
     import('@pioneer/content/packs/tian-xia-character-guide/armor.json'),
     import('@pioneer/content/packs/tian-xia-character-guide/background.json'),
     import('@pioneer/content/packs/tian-xia-character-guide/class-feature.json'),
+    import('@pioneer/content/packs/tian-xia-character-guide/companion-species.json'),
     import('@pioneer/content/packs/tian-xia-character-guide/consumable.json'),
     import('@pioneer/content/packs/tian-xia-character-guide/effect.json'),
     import('@pioneer/content/packs/tian-xia-character-guide/equipment.json'),
@@ -214,6 +215,7 @@ export async function treasureVaultPack() {
   return pack(import('@pioneer/content/packs/treasure-vault/pack.json'), [
     import('@pioneer/content/packs/treasure-vault/action.json'),
     import('@pioneer/content/packs/treasure-vault/armor.json'),
+    import('@pioneer/content/packs/treasure-vault/companion-species.json'),
     import('@pioneer/content/packs/treasure-vault/consumable.json'),
     import('@pioneer/content/packs/treasure-vault/effect.json'),
     import('@pioneer/content/packs/treasure-vault/equipment.json'),
@@ -233,6 +235,7 @@ export async function secretsOfMagicPack() {
     import('@pioneer/content/packs/secrets-of-magic/background.json'),
     import('@pioneer/content/packs/secrets-of-magic/class-feature.json'),
     import('@pioneer/content/packs/secrets-of-magic/class.json'),
+    import('@pioneer/content/packs/secrets-of-magic/companion-species.json'),
     import('@pioneer/content/packs/secrets-of-magic/consumable.json'),
     import('@pioneer/content/packs/secrets-of-magic/effect.json'),
     import('@pioneer/content/packs/secrets-of-magic/equipment.json'),

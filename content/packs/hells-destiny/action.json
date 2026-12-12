@@ -241,6 +241,66 @@
     }
   },
   {
+    "id": "66e48ce0-a4c5-5929-ba03-627654311052",
+    "pack": "hells-destiny",
+    "kind": "action",
+    "slug": "action:hellfire-gaze",
+    "name": "Hellfire Gaze",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "hells-destiny",
+        "page": 229,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=126"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per minute"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The thruneosaurus’s eyes project a line of fire in a 30- foot line, dealing 1d6 fire damage for every 2 levels the thruneosaurus has to all creatures in the area (basic Reflex save). A creature that critically fails its save also takes persistent fire damage equal to the number of damage dice. This uses a trained DC using the thruneosaurus’s Constitution modifier or an expert DC if the beast is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=126"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "minute"
+      },
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "171ace5b-c247-5ac6-9b81-da731985e8c3",
     "pack": "hells-destiny",
     "kind": "action",
