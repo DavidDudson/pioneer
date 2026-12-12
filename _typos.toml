@@ -49,6 +49,9 @@ extend-ignore-re = [
   "Other Encounter Abilties",
   "Exemplar Resilency",
   "ba-sadhak",
+  # Names in the War of Immortals archetypes: Deng Fo-Murk, Citadel Ba’al.
+  "Deng Fo-Murk",
+  "Citadel Ba’al",
   # Rin, a character in Season of Ghosts (AoN's index lists the name).
   "\"name\": \"Rin\"",
   # A French term in a creature name (NPC Core): Idée Fixe.

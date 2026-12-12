@@ -5763,7 +5763,9 @@
     "sources": [
       {
         "kind": "book",
-        "book": "divine-mysteries"
+        "book": "divine-mysteries",
+        "page": 251,
+        "aon": "https://2e.aonprd.com/Deities.aspx?ID=297"
       }
     ],
     "description": [

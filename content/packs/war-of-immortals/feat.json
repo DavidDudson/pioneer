@@ -76,7 +76,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -163,7 +164,8 @@
           }
         ],
         "selfEffect": "f9395b0f-d5a2-52d1-aa25-3e9fa5a63800"
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -265,7 +267,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -692,7 +695,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -1352,7 +1356,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.dpkGYM2QObR5QbBH"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -2069,7 +2074,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.HPav9ntIOl5WMmFY"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -2269,7 +2275,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -2439,7 +2446,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -2531,7 +2539,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.zDmc6JlvdVzHEtcE"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -2617,7 +2626,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -2919,7 +2929,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -3188,7 +3199,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -3352,7 +3364,8 @@
           ]
         }
       ],
-      "maxTakable": 3
+      "maxTakable": 3,
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -3748,7 +3761,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -3999,7 +4013,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -4269,7 +4284,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -4347,7 +4363,8 @@
           "max": 1,
           "per": "month"
         }
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -4407,7 +4424,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -4646,7 +4664,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -4729,7 +4748,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.4vR3Z6B60cjpQ7xW"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -4847,7 +4867,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -5385,7 +5406,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -5492,7 +5514,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -5588,7 +5611,8 @@
           "per": "hour"
         },
         "selfEffect": "10dce4ec-ea6b-5e60-8d28-6cda6caa2e8b"
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -5902,7 +5926,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -6044,7 +6069,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -6124,7 +6150,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -6444,7 +6471,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -6510,7 +6538,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -6825,7 +6854,8 @@
         {
           "text": "you have a united companion with a specialization"
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -7023,7 +7053,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -7367,7 +7398,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -7480,7 +7512,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -7706,7 +7739,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -7794,7 +7828,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -7874,7 +7909,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -7952,7 +7988,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -8151,7 +8188,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -8421,7 +8459,8 @@
           "per": "day"
         },
         "selfEffect": "b932c702-9dc7-5e38-9c4c-b9ffd54b7fc3"
-      }
+      },
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -8472,7 +8511,8 @@
       "action": {
         "cost": "one",
         "selfEffect": "0ecd9f9b-fc42-58f5-8dba-02c1e1ad0565"
-      }
+      },
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -8584,7 +8624,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -9103,7 +9144,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.ZI7WQ1en8s5VG6fk"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -9293,7 +9335,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -9662,7 +9705,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -10235,7 +10279,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -10341,7 +10386,8 @@
           "max": 1,
           "per": "week"
         }
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -10441,7 +10487,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -10721,7 +10768,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -10794,7 +10842,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.fwdnRUW6TVwjiAoq"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -10941,7 +10990,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -11339,7 +11389,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -11557,7 +11608,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -11711,7 +11763,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -11941,7 +11994,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.102gdaYHnMFoDRL1"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -12277,7 +12331,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -12961,7 +13016,8 @@
           "max": 1,
           "per": "ten-minutes"
         }
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -13211,7 +13267,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -13335,7 +13392,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -13406,7 +13464,8 @@
       "action": {
         "cost": "one",
         "selfEffect": "26c71541-98be-5279-96a5-7c695674cd25"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -13692,7 +13751,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -14290,7 +14350,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -14637,7 +14698,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -14806,7 +14868,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -15132,7 +15195,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -15179,7 +15243,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -15242,7 +15307,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -15347,7 +15413,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -15412,7 +15479,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -15463,7 +15531,8 @@
       "action": {
         "cost": "two",
         "selfEffect": "1404f80c-05f8-53ed-acf6-6b5f310c3387"
-      }
+      },
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -15565,7 +15634,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -15620,7 +15690,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -15704,7 +15775,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -15853,7 +15925,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -16313,7 +16386,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -16467,7 +16541,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -16811,7 +16886,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -16922,7 +16998,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -17196,7 +17273,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -17364,7 +17442,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -17565,7 +17644,8 @@
         {
           "text": "greater weapon specialization"
         }
-      ]
+      ],
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -17665,7 +17745,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -17751,7 +17832,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -17798,7 +17880,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -17877,7 +17960,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -18035,7 +18119,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -18344,7 +18429,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -18841,7 +18927,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -19146,7 +19233,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -19221,7 +19309,8 @@
       "foundry": "Compendium.pf2e.feats-srd.Item.Y1hwTaDIIBKtSCZe"
     },
     "data": {
-      "category": "class"
+      "category": "class",
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -19362,7 +19451,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -19448,7 +19538,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -19774,7 +19865,8 @@
           "max": 1,
           "per": "round"
         }
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -20011,7 +20103,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -20115,7 +20208,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -20204,7 +20298,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -20262,7 +20357,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -20803,7 +20899,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -21094,7 +21191,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -21235,7 +21333,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -21516,7 +21615,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -21735,7 +21835,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -22033,7 +22134,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -22288,7 +22390,8 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -22373,7 +22476,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "9d255e66-a958-5e58-9945-2ba60b7241eb"
     }
   },
   {
@@ -23149,7 +23253,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "3988fb99-0227-5998-9b9e-ce40d78fc930"
     }
   },
   {
@@ -23661,7 +23766,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -23739,7 +23845,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "f9451036-b31f-56cf-839f-327a490a24ba"
     }
   },
   {
@@ -24025,7 +24132,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -24918,7 +25026,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -25030,7 +25139,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -25511,7 +25621,8 @@
           "max": 1,
           "per": "hour"
         }
-      }
+      },
+      "archetype": "879a758d-e8f4-555b-8009-16c0d7831c6f"
     }
   },
   {
@@ -25914,7 +26025,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -25961,7 +26073,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -26054,7 +26167,8 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -26589,7 +26703,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -26720,7 +26835,8 @@
           "max": 1,
           "per": "ten-minutes"
         }
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -27256,7 +27372,8 @@
           }
         ],
         "selfEffect": "77b86098-0020-5f01-9e9f-8ed68090a797"
-      }
+      },
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -27311,7 +27428,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -27539,7 +27657,8 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -27721,7 +27840,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -28223,7 +28343,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -28289,7 +28410,8 @@
       ],
       "action": {
         "cost": "three"
-      }
+      },
+      "archetype": "05d14958-f945-5adc-a53e-5124380470c0"
     }
   },
   {
@@ -28511,7 +28633,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "955d5270-28cc-538f-ba43-05833b1eeb32"
     }
   },
   {
@@ -28860,7 +28983,8 @@
           "max": 1,
           "per": "ten-minutes"
         }
-      }
+      },
+      "archetype": "23ce21e5-e68f-5aa7-98e9-c6db4cc22834"
     }
   },
   {
@@ -28954,7 +29078,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "220e1205-851c-5f34-924d-f79f6f3f4d4b"
     }
   },
   {
@@ -29071,7 +29196,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
@@ -29227,7 +29353,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "90bb73a6-3492-5432-8d68-f8c36fcf5da7"
     }
   },
   {
