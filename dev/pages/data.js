@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797116076793,
+  "lastUpdate": 1797116079926,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14398,6 +14398,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d081042f5a38207faeee6eb4eb79d11dbb51959f",
+          "message": "feat(importer): import the small left-out entries of the expansion packs (#2993)\n\n* feat(importer): import the small left-out entries of the expansion packs\n\nEight of the nine entries the committed backlogs left out now import:\n- standalone glossary reactions (Buck, Ferocity, Reactive Strike, Shield Block)\n  read their trigger from the lang table, as creature abilities do\n- a shield Foundry gives no hardness or Hit Points keeps both at 0 (Worldscale Shield)\n- a blank spell damage category is no category, and an overlay with an empty\n  rules list is no gap (Sun Blade)\n- a ritual check may list five skills (Purify Tanglebriar)\n- Amnesiac was only stale in the committed pack\n\nSpell:purging-toxins stays out: its damage reads @item.rank, which has no\nformula reference yet.\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(rules): add the @item.rank formula reference\n\nA spell's damage formula may read the rank it is cast at. Purging\nToxins deals poison damage equal to its rank, so the importer left it\nout as invalid data.\n\n- the vocabulary gains item.rank (item scope), with its meaning and\n  breakdown words in en, fr and de\n- Foundry's @item.rank maps to it\n- the engine resolves it nowhere yet, like the other item references\n  outside a rule element in play, so it shows as unresolved text\n- Purging Toxins is imported\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): give the Worldscale Shield its stated Hardness and HP\n\nFoundry carries no numbers for it, so the import defaulted both to 0.\nThe entry's own description gives Hardness 9, HP 60.\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(engine): write the cast rank into a spell's @item.rank damage\n\nspellAtRank replaces @item.rank in each damage formula, the spell's and\nits variants', with the rank the spell is cast at. Purging Toxins at\nrank 5 rolls 5.\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): register the Spore War ritual file in the catalog\n\nThe import wrote content/packs/spore-war/ritual.json but the pack loader\nnever imported it, so Purify Tanglebriar did not load and the pack-file\nregistration test failed.\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(importer): keep the dropped-enricher spec on an unknown reference\n\n@item.rank is a known reference now, so the damage enricher that read it\nis kept. The spec needs a formula that still reads an unknown item field.\n\nRefs #1186\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:50:51+10:00",
+          "tree_id": "8a012d3c74c676acfb3aadec0ab7948a1a3bcfe2",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d081042f5a38207faeee6eb4eb79d11dbb51959f"
+        },
+        "date": 1797116074755,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2970,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3074,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
