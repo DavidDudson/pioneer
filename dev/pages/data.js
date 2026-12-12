@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113673897,
+  "lastUpdate": 1797113693236,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14278,6 +14278,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "747d3a1f8e8538c4614dab9139d7ffc3ab8c8ec0",
+          "message": "perf(sheet): build spell picker rows once per slot (#2992)\n\n* perf(sheet): build spell picker rows once per slot\n\nBuild each prepared slot's rows without the taken overlay in their own computed, then disable the spells held in another slot on a pass that returns the same rows when none is taken. A filter or pick change no longer rebuilds every row of every slot.\n\nRefs #749\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(sheet): cover the taken overlay on spell picker rows\n\nRefs #749\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:03:39+10:00",
+          "tree_id": "2832d383ce4c424caeb7c2104c83c7d6f2f24b3f",
+          "url": "https://github.com/DavidDudson/pioneer/commit/747d3a1f8e8538c4614dab9139d7ffc3ab8c8ec0"
+        },
+        "date": 1797113686573,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2969,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3074,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 221,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
