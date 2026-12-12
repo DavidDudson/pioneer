@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111565981,
+  "lastUpdate": 1797111625711,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13738,6 +13738,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8edca8ddf81e26ec6e0735a0a20a8992f6058d90",
+          "message": "feat(sheet): choose the spellshapes and finisher a roll is made with (#2982)\n\n* feat(sheet): choose the spellshapes and finisher a roll is made with\n\nA spell attack roll now offers the spellshape feats the character holds,\nand a Strike roll the finisher feats. The choice goes into the roll\ncontext as `applied` / `finisher`, so lines reading `spellshape:<slug>`\nand `finisher:<kind>` apply with no separate claim. The choice is per\nroll and resets with the pending check.\n\nAdds the presentational pio-roll-feat-choice (story and spec), en/fr/de\nkeys, and moves RollSetup into its own module to stay under the lint caps.\n\nRefs #2708\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(sheet): cover the feats a roll is made with and their reset\n\nDrives SheetRolls through choosing a spellshape and a finisher, undoing\nthem, and setting up the next check after a roll and after a cancel.\n\nRefs #2708\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:34:40+10:00",
+          "tree_id": "cd63651e1813412fddac9c7ebbfc7ca63ba3ab74",
+          "url": "https://github.com/DavidDudson/pioneer/commit/8edca8ddf81e26ec6e0735a0a20a8992f6058d90"
+        },
+        "date": 1797111621337,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2966,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3070,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
