@@ -73,7 +73,7 @@ describe('enrichers dropped on purpose', () => {
 
   test('damage: traits are dropped; a formula that reads the item stays text and is dropped', () => {
     const { run, reported, dropped } = enriched(
-      '@Damage[2d6[fire]|traits:damaging-effect] @Damage[(@item.rank+1)d8[fire]]{fire damage}',
+      '@Damage[2d6[fire]|traits:damaging-effect] @Damage[(@item.system.bonus+1)d8[fire]]{fire damage}',
     );
 
     expect(run).toEqual([

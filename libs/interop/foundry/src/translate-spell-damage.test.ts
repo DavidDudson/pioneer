@@ -25,6 +25,20 @@ describe('translateKindData: spell damage and heightening', () => {
     });
   });
 
+  test('a blank damage category is no category', () => {
+    const blade = spell('bLaDe00000000001', 'Blade', {
+      level: { value: 2 },
+      time: { value: '2' },
+      damage: { '0': { ...damagePart('1d4', 'fire'), category: '' } },
+    });
+
+    const data = dataIn(translate([blade]), 'blade');
+    const parsed = KIND_DATA[ContentKind.Spell].safeParse(data);
+
+    expect(data).toMatchObject({ damage: [{ key: '0', formula: '1d4', damageType: 'fire', kinds: ['damage'] }] });
+    expect(parsed.error).toBeUndefined();
+  });
+
   test('interval heightening skips a part whose formula is empty', () => {
     const rift = spell('rIfT000000000001', 'Rift', {
       level: { value: 6 },

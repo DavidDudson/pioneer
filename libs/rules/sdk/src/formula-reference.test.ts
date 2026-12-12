@@ -27,6 +27,7 @@ describe('formula reference vocabulary', () => {
     ['item.level', { kind: ReferenceKind.ItemLevel }],
     ['item.value', { kind: ReferenceKind.ItemValue }],
     ['item.origin.level', { kind: ReferenceKind.ItemOriginLevel }],
+    ['item.rank', { kind: ReferenceKind.ItemRank }],
     ['flag.consumeFear', { kind: ReferenceKind.Flag, flag: 'consumeFear' }],
     ['flag.corrosiveBody.rank', { kind: ReferenceKind.Flag, flag: 'corrosiveBody.rank' }],
     ['weapon.attr', { kind: ReferenceKind.WeaponAttributeModifier }],
@@ -71,7 +72,12 @@ describe('formula reference vocabulary', () => {
       .filter(([, definition]) => definition.scope === 'item')
       .map(([kind]) => kind);
 
-    expect(itemScoped).toStrictEqual([ReferenceKind.ItemLevel, ReferenceKind.ItemValue, ReferenceKind.ItemOriginLevel]);
+    expect(itemScoped).toStrictEqual([
+      ReferenceKind.ItemLevel,
+      ReferenceKind.ItemValue,
+      ReferenceKind.ItemOriginLevel,
+      ReferenceKind.ItemRank,
+    ]);
   });
 
   test.each([

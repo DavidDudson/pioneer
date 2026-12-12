@@ -222,6 +222,7 @@ function inputValue(
     case ReferenceKind.ItemLevel:
     case ReferenceKind.ItemValue:
     case ReferenceKind.ItemOriginLevel:
+    case ReferenceKind.ItemRank:
     case ReferenceKind.Flag: {
       return undefined;
     }
@@ -261,6 +262,7 @@ export function missingInput(reference: KnownReference, inputs: StatisticInputs)
     case ReferenceKind.ItemLevel:
     case ReferenceKind.ItemValue:
     case ReferenceKind.ItemOriginLevel:
+    case ReferenceKind.ItemRank:
     case ReferenceKind.Flag: {
       return undefined;
     }

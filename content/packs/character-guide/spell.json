@@ -122,5 +122,165 @@
       "traditions": [],
       "damage": []
     }
+  },
+  {
+    "id": "ed99a8a4-3937-5526-9bf5-1f3da278c31f",
+    "pack": "character-guide",
+    "kind": "spell",
+    "slug": "spell:sun-blade",
+    "name": "Sun Blade",
+    "level": 2,
+    "rarity": "uncommon",
+    "traits": ["attack", "concentrate", "fire", "focus", "light", "manipulate", "vitality"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "character-guide"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You fire a ray of burning sunlight from your weapon. You must be wielding a sword or spear to cast "
+          },
+          {
+            "type": "text",
+            "text": "sun blade",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": ", and you perform this spell's somatic component with the weapon. Make a spell attack roll. The ray deals 1d4 fire damage. If the target is unholy, the ray deals an additional 1d4 spirit damage, and if the target is undead, the ray deals an additional 1d4 vitality damage (both effects apply against creatures that are both unholy and undead). If you are in an area of bright natural sunlight, increase the die size of each damage die by one step (from d4 to d6)."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The ray deals double damage."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The ray deals full damage."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (+1)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The damage increases by 1d4 fire, 1d4 spirit, and 1d4 vitality (or 1d6 of each type of damage in bright natural sunlight)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.pMTltbI3S3UIuFaR"
+    },
+    "data": {
+      "rank": 2,
+      "time": {
+        "type": "actions",
+        "cost": "two"
+      },
+      "range": {
+        "type": "feet",
+        "feet": 60
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature"
+          }
+        ]
+      },
+      "traditions": [],
+      "damage": [
+        {
+          "key": "0",
+          "formula": "1d4",
+          "damageType": "fire",
+          "kinds": ["damage"]
+        }
+      ],
+      "heightening": {
+        "type": "interval",
+        "interval": 1,
+        "damage": [
+          {
+            "key": "0",
+            "formula": "1d4"
+          }
+        ]
+      },
+      "variants": [
+        {
+          "name": "Sun Blade",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d4",
+              "damageType": "fire",
+              "kinds": ["damage"]
+            }
+          ]
+        },
+        {
+          "name": "Sun Blade (Bright Natural Sunlight)",
+          "damage": [
+            {
+              "key": "0",
+              "formula": "1d6",
+              "damageType": "fire",
+              "kinds": ["damage"]
+            }
+          ],
+          "heightening": {
+            "type": "interval",
+            "interval": 1,
+            "damage": [
+              {
+                "key": "0",
+                "formula": "1d6"
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 ]

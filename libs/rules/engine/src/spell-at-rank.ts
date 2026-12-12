@@ -165,6 +165,20 @@ function withFixed(fields: CastFields, heightening: FixedHeightening, rank: Spel
   return result;
 }
 
+/** The text of the rank reference in a damage formula. */
+const RANK_REFERENCE = '@item.rank';
+
+/** `fields` with the rank a spell is cast at written in place of each `@item.rank` in its damage (Purging Toxins). */
+function ranked(fields: CastFields, rank: SpellRank): CastFields {
+  return {
+    ...fields,
+    damage: fields.damage.map((part): SpellDamage => ({
+      ...part,
+      formula: SpellDamageFormula.parse(part.formula.replaceAll(RANK_REFERENCE, String(rank))),
+    })),
+  };
+}
+
 /** The rank a spell starts at, and the rank it is cast at. */
 interface Casting {
   readonly from: SpellRank;
@@ -197,12 +211,16 @@ export function spellAtRank(data: SpellData, rank: SpellRank): SpellAtRank {
   const variants: Array<SpellCast> = [];
 
   for (const { name, heightening, ...changes } of data.variants ?? []) {
-    variants.push({ name, ...heightened(laid(own, changes), heightening ?? data.heightening, casting) });
+    const variant = heightened(laid(own, changes), heightening ?? data.heightening, casting);
+
+    variants.push({ name, ...ranked(variant, rank) });
   }
+
+  const spell = heightened(own, data.heightening, casting);
 
   return {
     name: undefined,
-    ...heightened(own, data.heightening, casting),
+    ...ranked(spell, rank),
     rank,
     counteraction: data.counteraction ?? false,
     variants,
