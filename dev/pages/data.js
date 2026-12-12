@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111530799,
+  "lastUpdate": 1797111565981,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13678,6 +13678,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "824945ea152ea44dcd45bc8b49091ec0683f89a5",
+          "message": "fix(rules): encode decoded fixtures and drop an unused export (#2981)\n\n* fix(rules): encode decoded fixtures and drop an unused export\n\nAfter predicates moved to node tables, animist-spellcasting.test.ts and the\nitem fixture pack passed decoded rules back into parsers that read the\nstored form, so their suites failed to load. Encode them with the testing\nhelpers. Also unexport FlatModifierTargets, which knip reports as unused.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): encode the gated feat fixture pack\n\nsheet-feat-picks.spec.ts passed parsed feats, with a decoded\nprerequisitePredicate, to packContentsFromFiles, which reads the stored\nform. Encode them as the other fixture packs do.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:33:53+10:00",
+          "tree_id": "127040668c3d6a41f90da72e90b98ddd42bf20e8",
+          "url": "https://github.com/DavidDudson/pioneer/commit/824945ea152ea44dcd45bc8b49091ec0683f89a5"
+        },
+        "date": 1797111560185,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 228,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 220,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
