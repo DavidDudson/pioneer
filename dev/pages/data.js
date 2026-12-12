@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113160205,
+  "lastUpdate": 1797113327793,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13978,6 +13978,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c8f46e56ae7214119d2be1cebc8aec6bba2ba329",
+          "message": "feat(rules): cast items through a special statistic (#2988)\n\n* feat(rules): cast items through a special statistic and extend class-spell\n\nSpecialStatistic can extend class-spell (the best of the character's spell\nattacks and DCs, for deviant) and carry itemCasting (tradition, predicate).\nThe Foundry translator carries both, the engine picks the statistic an item\nspell is cast through, and the sheet words its attack and DC on the wand,\nstaff and scroll rows.\n\nRefs #2677\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): pick one item-casting statistic per slug\n\nitemCasting now reads the same first-of-slug statistics specialStatistics\nderives, so an item row never resolves through selectors the derivation\ndid not hold. The item category is a const object and the rules in play\nload lazily, on the first item spell looked up.\n\nRefs #2677\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:01:37+10:00",
+          "tree_id": "2ea2e9e05c2c5af76cdd23f9ea407791a2f320c7",
+          "url": "https://github.com/DavidDudson/pioneer/commit/c8f46e56ae7214119d2be1cebc8aec6bba2ba329"
+        },
+        "date": 1797113321651,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2967,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3072,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 220,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
