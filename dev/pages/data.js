@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797067312094,
+  "lastUpdate": 1797067637558,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12538,6 +12538,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "adf6308ce793c65d10c6b78c74a8f669bdc87b45",
+          "message": "feat(importer): import the eight creatures left out of their packs (#2958)\n\n* feat(importer): import the eight creatures left out of their packs\n\nFive creatures failed the creature schema on one Foundry value each:\n- a null attributes.allSaves.value (triton) is now no note\n- gear with quantity 0 (obrimar, racid-illito) is left out and reported\n- an other speed with no movement type, \"Air Walk\" (thanadaemon), is left out and reported\n- a spellcasting entry prepared as \"items\" (heh-shan-bao) is left out and reported\n\nThree creatures carry a Foundry typo in Strength (+25, +30, +19 against a\ncap of +15): glittercrag-strix, marala and okoa. They are appended with\nthe Strength Archives of Nethys prints (+4, +5, +6), as a hand correction\nto the committed pack (ADR-0031). The translator still rejects the\ntypo, so a re-import never overwrites it.\n\nRefs #2570\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): return early in the spellcasting entry translator\n\nRefs #2570\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T19:22:44+10:00",
+          "tree_id": "9b267c81bde6377825a2b60003bf8a247bec4ed2",
+          "url": "https://github.com/DavidDudson/pioneer/commit/adf6308ce793c65d10c6b78c74a8f669bdc87b45"
+        },
+        "date": 1797067632058,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4900,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
