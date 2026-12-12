@@ -86,7 +86,7 @@ describe('translateKindData: ancestries and heritages', () => {
       key: RuleElementKey.ChoiceSet,
       flag: 'ancestry-feat-5',
       prompt: 'Dwarf feat',
-      choices: { kind: ContentKind.Feat, filter: ['item:trait:dwarf', { lte: ['item:level', 'self:level'] }] },
+      choices: { kind: ContentKind.Feat, ownTrait: 'ancestry', filter: [{ lte: ['item:level', 'self:level'] }] },
       predicate: [{ gte: ['self:level', 5] }],
     });
     expect(rules).toContainEqual({
