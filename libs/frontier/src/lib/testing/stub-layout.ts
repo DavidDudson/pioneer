@@ -14,17 +14,13 @@ function override(target: HTMLElement | typeof globalThis, key: string, descript
 }
 
 interface ElementLayout {
-  /** What every element reports as its `offsetHeight`. */
   readonly offsetHeight: number;
-  /** What every element reports as its bounding box size. */
+  /** Bounding box size in CSS pixels. */
   readonly width: number;
   readonly height: number;
 }
 
-/**
- * Gives every element a size for the rest of the test. jsdom lays nothing out, and a virtualizer measures what it
- * renders, so a spec states the size it wants.
- */
+/** Gives every element a size for the rest of the test: jsdom lays nothing out. */
 export function stubElementLayout({ offsetHeight, width, height }: ElementLayout): void {
   override(HTMLElement.prototype, 'offsetHeight', { get: () => offsetHeight });
   override(HTMLElement.prototype, 'getBoundingClientRect', {
@@ -33,10 +29,7 @@ export function stubElementLayout({ offsetHeight, width, height }: ElementLayout
   });
 }
 
-/**
- * Takes the window's scroll position for the rest of the test: it starts at the top, `scrollTo` does nothing, and the
- * returned function moves the page to a position and tells listeners, as scrolling would.
- */
+/** Returns a function that moves the page to a position and fires `scroll`, as scrolling would. */
 export function stubPageScroll(): (top: number) => void {
   let top = 0;
   override(globalThis, 'scrollY', { get: () => top });
