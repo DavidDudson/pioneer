@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111754888,
+  "lastUpdate": 1797113160205,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13918,6 +13918,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6636238f61430ae2e86eb8ac0cf1957ca461be04",
+          "message": "feat(importer): map more spell targets and durations (#2986)\n\n* feat(importer): map more spell targets and durations, shrink the casting backlog\n\nTargets take a trailing \"within range\" (a counted target, or all allies within range); durations take\n\"N unit or until discharged, expended or used\" (up to) and \"sustained up to N unit\" on a sustained\nspell. 5 gaps leave the committed backlogs. The rest of the target, range, duration and heightening\nbacklog needs new SDK members (Bulk and level limits, \"other than you\", thralls, Speed and area\nranges, stance and Refocus durations) and stays reported as unmapped-value.\n\nRefs #2892\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep any-number and triggering targets ahead of all-in-range\n\nReview fix for the within-range target parsing: counted() strips a trailing \"within range\" once, reads\n\"any number of\" and \"the triggering\" before the all-in-range pattern, and tests pin counted and\ntriggering targets on their own.\n\nRefs #2892\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:01:20+10:00",
+          "tree_id": "e18074f684ee0e35425ea4dba69232e42aa936a1",
+          "url": "https://github.com/DavidDudson/pioneer/commit/6636238f61430ae2e86eb8ac0cf1957ca461be04"
+        },
+        "date": 1797113153898,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2965,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3070,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
