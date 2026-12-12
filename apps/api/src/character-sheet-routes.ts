@@ -70,10 +70,15 @@ export function characterSheetRoutes(ports: CharacterSheetRoutesPorts): Contract
   const play = new PlayService(repository, content, clock).withCompanions(new DrizzleCharacterCompanionRepository(db));
   const bundle = new CharacterSheetBundleService({ ...services, characters, play, sheetModes, featDisplay });
 
-  const portraits = new CharacterPortraitService(repository, new DrizzleCharacterPortraitRepository(db), clock);
+  const portraits = new CharacterPortraitService({
+    characters: repository,
+    portraits: new DrizzleCharacterPortraitRepository(db),
+    edits: characters,
+    clock,
+  });
 
   return sheetModeRoutes(sheetModes, authenticator)
-    .use(characterPortraitRoutes(portraits, authenticator))
+    .use(characterPortraitRoutes(portraits, characters, authenticator))
     .use(featDisplayRoutes(featDisplay, authenticator))
     .use(characterAllyRoutes(services.allies, authenticator))
     .use(characterPackRoutes(services.packs, authenticator))

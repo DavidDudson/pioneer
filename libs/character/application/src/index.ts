@@ -14,7 +14,7 @@ export { InMemoryCharacterRepository } from './in-memory-character-repository';
 
 export { CharacterPortraitRepository, type StoredPortrait } from './character-portrait-repository';
 
-export { CharacterPortraitService, type PortraitImage } from './character-portrait-service';
+export { CharacterPortraitService, type PortraitImage, type PortraitServicePorts } from './character-portrait-service';
 
 export { InMemoryCharacterPortraitRepository } from './in-memory-character-portrait-repository';
 
