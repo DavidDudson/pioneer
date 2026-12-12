@@ -30,7 +30,7 @@ const flatModifierFields = {
  * What a `FlatModifier` reaches: fixed targets, or the skill (or other statistic) the player's `ChoiceSet` pick makes
  * (`{ choice: 'skill-a', prefix: 'skill' }` with Athletics picked is `skill:athletics`), as a `Proficiency` reads its pick.
  */
-export const FlatModifierTargets = z.union([ModifierTargets, ChoiceSelector]);
+const FlatModifierTargets = z.union([ModifierTargets, ChoiceSelector]);
 
 export type FlatModifierTargets = z.infer<typeof FlatModifierTargets>;
 

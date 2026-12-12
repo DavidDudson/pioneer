@@ -25,6 +25,7 @@ import { HUNTERS_CLOAK } from './hunters-cloak';
 import { MASTERWORK_SWORD } from './masterwork-sword';
 import { MOVEMENT_CHARM } from './movement-charm';
 import { RuneFixture, RUNES } from './rune-fixtures';
+import { tabledEntry } from './tabled-entry';
 import { ALCHEMISTS_FIRE, HOLY_WATER } from './thrown-items';
 import { HEALING_POTION, LEVEL_TONIC, UNREADABLE_TONIC } from './tonic-items';
 
@@ -312,6 +313,6 @@ export const ITEM_FIXTURE_FILES: PackContentsLoader = {
   id: PackId.parse(ITEM_PACK),
   load: async (): Promise<PackContents> =>
     packContentsFromFiles({ id: ITEM_PACK, title: 'Item fixtures', publisher: 'Pioneer tests', license: 'homebrew' }, [
-      ITEM_FIXTURES.otherEntries,
+      ITEM_FIXTURES.otherEntries.map(tabledEntry),
     ]),
 };
