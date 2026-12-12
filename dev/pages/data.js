@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079898994,
+  "lastUpdate": 1797079929379,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12958,6 +12958,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9e30d63c7d10596a9a1bfe941550d68123c3e3e8",
+          "message": "chore(testing): fix remaining spy and repeated-setup frontier specs (#2964)\n\n* test(frontier): replace spies with recording fakes in nine specs\n\nTheme contrast sweep, file button, shell header, disclosure, table view state, drawer, virtual list and virtual rows keep what they were told in small fakes and assert that. Layout and window scroll stubs for the virtual specs move into one stub-layout helper that restores itself. Disclosure waits for the toggle event, not a timer.\n\nRefs #2842\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): share setup in four data and control specs\n\nHelpers that render and open, draft, choose or press replace the steps each test repeated. The same tests run.\n\nRefs #2842\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): tighten async-form and virtual-rows specs\n\nMutation checks found two specs that survived. async-form never\nasserted that succeeded emits; virtual-rows could not tell a dropped\npicked-row pin from the window, since both pins were set at once.\n\nRefs #2842\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(frontier): pin shell-header height to a stubbed value\n\nThe height spec asserted >= 0, which jsdom's zero layout always met.\nStub the layout so the header must report the literal height. Trim the\nstub-layout doc comments to the reason.\n\nRefs #2842\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:46:29+10:00",
+          "tree_id": "b875fe35bfd33dce2c129e0007d156a6cdce3f4d",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9e30d63c7d10596a9a1bfe941550d68123c3e3e8"
+        },
+        "date": 1797079920846,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 221,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7267,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 228,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
