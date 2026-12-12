@@ -154,6 +154,14 @@ describe('SubstituteRoll from Foundry', () => {
     ]);
   });
 
+  test('a misfortune effectType is kept', () => {
+    const rules = rulesOf(substitute({ effectType: 'misfortune', slug: 'bad-omen', value: 1 }));
+
+    expect(rules).toEqual([
+      { key: 'SubstituteRoll', effectType: 'misfortune', selectors: ['initiative'], slug: 'bad-omen', value: 1 },
+    ]);
+  });
+
   test('required: false, Foundry’s default, is dropped', () => {
     const rules = rulesOf(substitute({ required: false, slug: 'optional-ten' }));
 
@@ -161,10 +169,6 @@ describe('SubstituteRoll from Foundry', () => {
   });
 
   test.each([
-    [
-      'a misfortune effectType has no field to land in, so the element',
-      { effectType: 'misfortune', slug: 'bad-omen', value: 1 },
-    ],
     [
       'a skill read from a ChoiceSet pick',
       { selector: '{item|flags.system.rulesSelections.assurance}', slug: 'assurance' },

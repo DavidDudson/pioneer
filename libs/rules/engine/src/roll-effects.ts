@@ -1,8 +1,9 @@
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { AdjustedCheck, Domain, RuleElementKey } from '@pioneer/rules/sdk';
+import { AdjustedCheck, Domain, RuleElementKey, SubstituteEffect } from '@pioneer/rules/sdk';
 import type {
   AdjustDegreeOfSuccessElement,
+  ContentId,
   ContentText,
   ModifierTarget,
   Predicate,
@@ -45,6 +46,8 @@ export interface RollTwiceLine {
   readonly label: ModifierLabel;
   readonly keep: RollKept;
   readonly status: RollEffectStatus;
+  readonly endsAfterRoll: boolean;
+  readonly entry: ContentId;
 }
 
 /** How an `AdjustDegreeOfSuccess` moves the degrees it names. */
@@ -56,6 +59,8 @@ export interface DegreeAdjustmentLine {
   readonly label: ModifierLabel;
   readonly adjustment: DegreeAdjustment;
   readonly status: RollEffectStatus;
+  readonly endsAfterRoll: boolean;
+  readonly entry: ContentId;
 }
 
 /** A `SubstituteRoll` that reaches a statistic: the check counts the die as `value`. */
@@ -65,6 +70,12 @@ export interface SubstituteRollLine {
   readonly slug: SubstituteRollElement['slug'];
   readonly value: SubstituteRollElement['value'];
   readonly status: RollEffectStatus;
+  /** Applies on its own, with no choice offered. */
+  readonly required: boolean;
+  /** Whether it counts as fortune or as misfortune. */
+  readonly effectType: SubstituteEffect;
+  readonly endsAfterRoll: boolean;
+  readonly entry: ContentId;
 }
 
 /**
@@ -81,6 +92,8 @@ export interface RollEffects {
 /** A `RollTwice`, `AdjustDegreeOfSuccess` or `SubstituteRoll` in play, before it is matched to a statistic. */
 interface RollEffectSource {
   readonly id: RuleId;
+  readonly entry: ContentId;
+  readonly endsAfterRoll: boolean;
   readonly label: ModifierLabel;
   readonly targets: ReadonlyArray<ModifierTarget>;
   readonly predicate: Predicate | undefined;
@@ -99,6 +112,8 @@ interface DegreeSource extends RollEffectSource {
 interface SubstituteSource extends RollEffectSource {
   readonly slug: SubstituteRollElement['slug'];
   readonly value: SubstituteRollElement['value'];
+  readonly required: boolean;
+  readonly effectType: SubstituteEffect;
 }
 
 /** The `RollTwice`, `AdjustDegreeOfSuccess` and `SubstituteRoll` elements in play. */
@@ -120,6 +135,7 @@ export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffects
     const common = {
       id: ruleIdOf(rule),
       label: labelOf(rule),
+      entry: rule.origin.entry,
     };
 
     if (element.key === RuleElementKey.RollTwice) {
@@ -129,6 +145,7 @@ export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffects
         predicate: element.predicate,
         summary: element.display?.summary,
         keep: element.keep,
+        endsAfterRoll: element.endsAfterRoll === true,
       });
     } else if (element.key === RuleElementKey.AdjustDegreeOfSuccess) {
       degree.push({
@@ -138,6 +155,7 @@ export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffects
         summary: element.display?.summary,
         adjustment: element.adjustment,
         checkType: element.checkType,
+        endsAfterRoll: element.endsAfterRoll === true,
       });
     } else if (element.key === RuleElementKey.SubstituteRoll) {
       substitutions.push({
@@ -147,6 +165,9 @@ export function rollEffectsInPlay(rules: ReadonlyArray<RuleInPlay>): RollEffects
         summary: element.display?.summary,
         slug: element.slug,
         value: element.value,
+        required: element.required === true,
+        effectType: element.effectType ?? SubstituteEffect.Fortune,
+        endsAfterRoll: element.endsAfterRoll === true,
       });
     }
   }
@@ -181,6 +202,34 @@ function ofCheckType(source: DegreeSource, definition: StatisticDefinition): boo
   return source.checkType === undefined || definition.domains.includes(CHECK_DOMAINS[source.checkType]);
 }
 
+/** What a roll effect line has whatever it does: where it comes from, whether it holds and whether the roll spends it. */
+interface LineBase {
+  readonly id: RuleId;
+  readonly label: ModifierLabel;
+  readonly status: RollEffectStatus;
+  readonly endsAfterRoll: boolean;
+  readonly entry: ContentId;
+}
+
+function lineBase({ id, label, endsAfterRoll, entry }: RollEffectSource, status: RollEffectStatus): LineBase {
+  return { id, label, status, endsAfterRoll, entry };
+}
+
+/** The lines of the sources that reach the statistic and are not known to fail, in id order, each built by `build`. */
+function linesOf<Source extends RollEffectSource, Line>(
+  sources: ReadonlyArray<Source>,
+  context: { readonly facts: PredicateFacts; readonly situation: ReadonlySet<RuleId> },
+  build: (source: Source, status: RollEffectStatus) => Line,
+): ReadonlyArray<Line> {
+  return sources
+    .toSorted((left, right) => Number(left.id > right.id) - Number(left.id < right.id))
+    .flatMap((source) => {
+      const status = statusOf(source, context.facts, context.situation);
+
+      return status === undefined ? [] : [build(source, status)];
+    });
+}
+
 /**
  * The fortune, misfortune, degree adjustments and substituted rolls that reach the statistic through its selector, its
  * domains or `all`, each applied or conditional on its predicate; one limited to skill checks or saves reaches only those.
@@ -188,38 +237,59 @@ function ofCheckType(source: DegreeSource, definition: StatisticDefinition): boo
 export function collectRollEffects(
   definition: StatisticDefinition,
   { rollTwice, degree, substitutions }: RollEffectsInPlay,
-  { facts, situation }: { readonly facts: PredicateFacts; readonly situation: ReadonlySet<RuleId> },
+  context: { readonly facts: PredicateFacts; readonly situation: ReadonlySet<RuleId> },
 ): RollEffects {
+  const reached = <Source extends RollEffectSource>(sources: ReadonlyArray<Source>): ReadonlyArray<Source> =>
+    sources.filter(({ targets }) => reaches(targets, definition));
+
   return {
-    rollTwice: rollTwice
-      .filter(({ targets }) => reaches(targets, definition))
-      .toSorted((left, right) => Number(left.id > right.id) - Number(left.id < right.id))
-      .flatMap((source) => {
-        const status = statusOf(source, facts, situation);
-
-        return status === undefined ? [] : [{ id: source.id, label: source.label, keep: source.keep, status }];
-      }),
-    degreeAdjustments: degree
-      .filter((source) => reaches(source.targets, definition) && ofCheckType(source, definition))
-      .toSorted((left, right) => Number(left.id > right.id) - Number(left.id < right.id))
-      .flatMap((source) => {
-        const status = statusOf(source, facts, situation);
-
-        return status === undefined
-          ? []
-          : [{ id: source.id, label: source.label, adjustment: source.adjustment, status }];
-      }),
-    substitutions: substitutions
-      .filter(({ targets }) => reaches(targets, definition))
-      .toSorted((left, right) => Number(left.id > right.id) - Number(left.id < right.id))
-      .flatMap((source) => {
-        const status = statusOf(source, facts, situation);
-
-        return status === undefined
-          ? []
-          : [{ id: source.id, label: source.label, slug: source.slug, value: source.value, status }];
-      }),
+    rollTwice: linesOf(reached(rollTwice), context, (source, status) => ({
+      ...lineBase(source, status),
+      keep: source.keep,
+    })),
+    degreeAdjustments: linesOf(
+      reached(degree).filter((source) => ofCheckType(source, definition)),
+      context,
+      (source, status) => ({ ...lineBase(source, status), adjustment: source.adjustment }),
+    ),
+    substitutions: linesOf(reached(substitutions), context, (source, status) => ({
+      ...lineBase(source, status),
+      slug: source.slug,
+      value: source.value,
+      required: source.required,
+      effectType: source.effectType,
+    })),
   };
+}
+
+/**
+ * The substitution a roll makes with no choice offered: the required lines that apply. Fortune ones count the die as
+ * the highest of their values, misfortune ones as the lowest; with both present they cancel and the die stands.
+ */
+export function requiredSubstitution(effects: RollEffects): SubstituteRollLine | undefined {
+  const applied = effects.substitutions.filter(
+    ({ required, status }) => required && status.kind === RollEffectStatusKind.Applied,
+  );
+
+  const fortune = applied
+    .filter(({ effectType }) => effectType === SubstituteEffect.Fortune)
+    .toSorted((left, right) => right.value - left.value);
+
+  const misfortune = applied
+    .filter(({ effectType }) => effectType === SubstituteEffect.Misfortune)
+    .toSorted((left, right) => left.value - right.value);
+
+  return fortune.length > 0 && misfortune.length > 0 ? undefined : (fortune[0] ?? misfortune[0]);
+}
+
+/**
+ * The entries whose effect the roll spends: the one behind the required substitution the roll made, when its rule
+ * ends after the roll. Roll effects the roll only shows, not applies, keep their effect.
+ */
+export function rollEffectsSpent(effects: RollEffects): ReadonlySet<ContentId> {
+  const used = requiredSubstitution(effects);
+
+  return new Set(used?.endsAfterRoll === true ? [used.entry] : []);
 }
 
 /** The result with the roll effects that reach it; a result with none, or that failed, is returned as it is. */

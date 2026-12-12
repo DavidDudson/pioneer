@@ -6,7 +6,7 @@ import { assert, integer, property } from 'fast-check';
 
 import { EffectCommandField, EffectProblem, effectProblem } from './effect-commands';
 import type { EffectCommand } from './effect-commands';
-import { applyEffectEdit, endEffects } from './effect-ending';
+import { applyEffectEdit, effectsOfEntries, endEffects } from './effect-ending';
 import type { EffectPlay } from './effect-ending';
 import { EffectInstanceId, EffectRounds, SELF } from './effects';
 import type { EffectContent } from './effects';
@@ -60,6 +60,19 @@ function apply(
 function remove(id: EffectInstanceId): EffectCommand {
   return { field: EffectCommandField.RemoveEffect, id };
 }
+
+describe('effects a roll spends', () => {
+  test('finds the instances of the entries named, whatever else is active', () => {
+    let play = START;
+
+    for (const command of [apply(FIRST, HEROISM), apply(SECOND, PLANT), apply(BOON, HEROISM)]) {
+      play = applyEffectEdit(play, command, CONTENT);
+    }
+
+    expect(effectsOfEntries(play.effects, new Set([HEROISM]))).toEqual([FIRST, BOON]);
+    expect(effectsOfEntries(play.effects, new Set())).toEqual([]);
+  });
+});
 
 describe('applying a form', () => {
   test('keeps the chosen form and the temporary Hit Points it gave, and credits them to the character', () => {

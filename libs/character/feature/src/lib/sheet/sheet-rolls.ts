@@ -5,7 +5,7 @@ import type { RollAs, RollSetup } from '@pioneer/character/domain';
 import { LocaleFormat } from '@pioneer/frontier';
 import { keptRoll, presentRoll, RANDOM_SOURCE, RollPresenter, rollView, withDegree, withSave } from '@pioneer/play/ui';
 import type { RollView } from '@pioneer/play/ui';
-import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, Sign } from '@pioneer/rules/dice';
+import { NO_FORTUNE, parseDiceExpression, rollWithFortune } from '@pioneer/rules/dice';
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
@@ -21,7 +21,7 @@ import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
 import { rollReasons } from './sheet-roll-reasons';
 import type { CheckSetup } from './sheet-roll-reasons';
-import { checkContext, sheetRollSetup } from './sheet-roll-setup';
+import { checkContext, checkText, endSpentEffects, rollCheck, sheetRollSetup } from './sheet-roll-setup';
 import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
 import { SheetState } from './sheet-state';
@@ -33,20 +33,13 @@ export interface LastRoll {
   readonly view: RollView;
 }
 
-/** `1d20+7`, `1d20-1`, or a bare `1d20` for a +0 check: the statistic's total added to one d20. */
-function checkText(total: number): DiceExpressionText {
-  const sign = total < 0 ? Sign.Minus : Sign.Plus;
-
-  return DiceExpressionText.parse(total === 0 ? '1d20' : `1d20${sign}${Math.abs(total)}`);
-}
-
 /**
  * Rolls checks for the sheet (#339, #340): a statistic's total from the engine's breakdown, added to one d20 and rolled
  * with the browser's random source. A check rolls at once with the situations claimed for it on the sheet (#537) and the
  * `RollOption` toggles as they stand; `setUp` instead holds it in `setup` for the player to review, and the total
- * follows what they pick. Keeps the last
- * roll, with the toggles it was made with, for the card in the header. Provided per sheet, and standing in for the
- * `STATISTIC_ROLLER` the statistics rows look for. Fortune and misfortune come with #341.
+ * follows what they pick. Keeps the last roll, with the toggles it was made with, for the card in the header. Provided
+ * per sheet, and standing in for the `STATISTIC_ROLLER` the statistics rows look for. A required substitution stands in
+ * for the die; the rest of fortune and misfortune comes with #341.
  */
 @Injectable()
 export class SheetRolls implements StatisticRoller {
@@ -309,7 +302,7 @@ export class SheetRolls implements StatisticRoller {
     }
 
     this.#count += 1;
-    const roll = rollWithFortune(outcome.expression, NO_FORTUNE, this.#random);
+    const roll = rollCheck(outcome.expression, this.#random, statistic.rollEffects);
     this.#rolled.set({ id: this.#count, name, statistic, expression: outcome.expression, roll, reasons, dc, check });
     const cardDc = this.cardDc();
     this.#history.append({
@@ -325,6 +318,12 @@ export class SheetRolls implements StatisticRoller {
     // A new check drops the save before it; only a basic save with a degree links the damage rolled next.
     this.#save = basicSaveDegree(roll, cardDc, check);
     this.#present(name, roll, { dc: cardDc, check });
+    // oxlint-disable-next-line typescript/no-floating-promises -- endSpentEffects reports its own failure, so it never rejects
+    endSpentEffects(
+      this.#play,
+      { effects: this.#state.character()?.document.play.effects, rollEffects: statistic.rollEffects },
+      this.saveError,
+    );
   }
 
   /**

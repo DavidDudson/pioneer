@@ -69,6 +69,34 @@ function rollTerm(term: Term, random: RandomSource): TermResult {
   return { term, dice, value: signed(term, RollTotal.parse(sum)) };
 }
 
+const isDiceTerm = (term: TermResult): term is DiceTermResult => 'dice' in term;
+
+/** The roll with its first dice term showing one die at `face`: the result a substitute roll stands in for the die. */
+export function withDieFace(result: RollResult, face: DieFace): RollResult {
+  const index = result.terms.findIndex(isDiceTerm);
+  const found = result.terms[index];
+
+  if (found === undefined || !isDiceTerm(found)) {
+    return result;
+  }
+
+  const shown: DiceTermResult = {
+    ...found,
+    dice: [{ face, kept: true }],
+    value: signed(found.term, RollTotal.parse(face)),
+  };
+
+  const terms = result.terms.map((term, at) => (at === index ? shown : term));
+
+  let total = 0;
+
+  for (const term of terms) {
+    total += term.value;
+  }
+
+  return { ...result, terms, total: RollTotal.parse(total) };
+}
+
 /** Rolls every term of `expression` with faces from `random`. Pure apart from the faces drawn. */
 export function rollDice(expression: DiceExpression, random: RandomSource): RollResult {
   const terms = expression.terms.map((term) => rollTerm(term, random));

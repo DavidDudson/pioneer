@@ -1115,7 +1115,7 @@
       "rollEffects": {
         "fortune": "Chance : lancez deux fois, gardez le meilleur ({name})",
         "misfortune": "Malchance : lancez deux fois, gardez le pire ({name})",
-        "substitute": "Jet de substitution : vous pouvez utiliser {value} à la place du dé ({name})",
+        "substitute": "{misfortune, select, yes {Jet de substitution de malchance} other {Jet de substitution}} : {required, select, yes {{value} remplace le dé, sans choix} other {vous pouvez utiliser {value} à la place du dé}} ({name})",
         "degree": "Degré de réussite : {changes} ({name})",
         "change": "{degree} {change}",
         "when": "{text}, quand {summary}",

@@ -22,6 +22,7 @@ export {
   RollMode,
   RollModeSchema,
   rollWithFortune,
+  substituteDie,
 } from './fortune';
 
 export {

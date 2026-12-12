@@ -708,6 +708,7 @@ export {
   AdjustedCheck,
   RollKept,
   RollTwiceElement,
+  SubstituteEffect,
   SubstitutedRoll,
   SubstituteRollElement,
 } from './rule-element-rolls';

@@ -10,6 +10,7 @@ import {
   RuleSlug,
   StatisticKind,
   SubstitutedRoll,
+  SubstituteEffect,
 } from '@pioneer/rules/sdk';
 
 import {
@@ -73,7 +74,14 @@ export const Fortune: RollStory = {
   args: {
     statistic: check([], {
       rollTwice: [
-        { id: ruleId(STEADY_GRIP, 1), label: { entry: STEADY_GRIP }, keep: RollKept.Higher, status: APPLIED },
+        {
+          id: ruleId(STEADY_GRIP, 1),
+          label: { entry: STEADY_GRIP },
+          entry: STEADY_GRIP,
+          endsAfterRoll: false,
+          keep: RollKept.Higher,
+          status: APPLIED,
+        },
       ],
     }),
   },
@@ -83,7 +91,16 @@ export const Fortune: RollStory = {
 export const Misfortune: RollStory = {
   args: {
     statistic: check([], {
-      rollTwice: [{ id: ruleId(STEADY_GRIP, 1), label: { entry: STEADY_GRIP }, keep: RollKept.Lower, status: APPLIED }],
+      rollTwice: [
+        {
+          id: ruleId(STEADY_GRIP, 1),
+          label: { entry: STEADY_GRIP },
+          entry: STEADY_GRIP,
+          endsAfterRoll: false,
+          keep: RollKept.Lower,
+          status: APPLIED,
+        },
+      ],
     }),
   },
 };
@@ -96,6 +113,8 @@ export const DegreeShifted: RollStory = {
         {
           id: ruleId(SURE_FOOTING, 1),
           label: { entry: SURE_FOOTING },
+          entry: SURE_FOOTING,
+          endsAfterRoll: false,
           adjustment: { success: DegreeChange.OneDegreeBetter },
           status: APPLIED,
         },
@@ -112,8 +131,12 @@ export const Substituted: RollStory = {
         {
           id: ruleId(STEADY_GRIP, 1),
           label: { entry: STEADY_GRIP },
+          entry: STEADY_GRIP,
+          endsAfterRoll: false,
           slug: RuleSlug.parse('assured'),
           value: SubstitutedRoll.parse(10),
+          required: false,
+          effectType: SubstituteEffect.Fortune,
           status: APPLIED,
         },
       ],
@@ -126,18 +149,29 @@ export const AllCues: RollStory = {
   args: {
     statistic: check([BONUS], {
       rollTwice: [
-        { id: ruleId(STEADY_GRIP, 1), label: { entry: STEADY_GRIP }, keep: RollKept.Higher, status: APPLIED },
+        {
+          id: ruleId(STEADY_GRIP, 1),
+          label: { entry: STEADY_GRIP },
+          entry: STEADY_GRIP,
+          endsAfterRoll: false,
+          keep: RollKept.Higher,
+          status: APPLIED,
+        },
       ],
       degreeAdjustments: [
         {
           id: ruleId(SURE_FOOTING, 1),
           label: { entry: SURE_FOOTING },
+          entry: SURE_FOOTING,
+          endsAfterRoll: false,
           adjustment: { success: DegreeChange.OneDegreeBetter },
           status: APPLIED,
         },
         {
           id: ruleId(SURE_FOOTING, 2),
           label: { entry: SURE_FOOTING },
+          entry: SURE_FOOTING,
+          endsAfterRoll: false,
           adjustment: { criticalFailure: DegreeChange.ToFailure },
           status: WHEN_DARK,
         },

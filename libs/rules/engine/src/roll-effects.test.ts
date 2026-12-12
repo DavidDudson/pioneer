@@ -6,7 +6,7 @@ import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '
 import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { deriveStatistics } from './derive-statistics';
-import { RollEffectStatusKind } from './roll-effects';
+import { requiredSubstitution, rollEffectsSpent, RollEffectStatusKind } from './roll-effects';
 import type { RollEffects } from './roll-effects';
 import { ruleIdOf } from './rule-in-play';
 import type { RuleId, RuleInPlay } from './rule-in-play';
@@ -41,8 +41,12 @@ function adjustDegree(selectors: ReadonlyArray<string>, extra: JsonObject = {}):
   return { key: 'AdjustDegreeOfSuccess', selectors, adjustment: { all: 'one-degree-better' }, ...extra };
 }
 
-function substituteRoll(selectors: ReadonlyArray<string>, predicate?: ReadonlyArray<string>): RuleJson {
-  const element = { key: 'SubstituteRoll', selectors, slug: 'assured-knowledge', value: 10 };
+function substituteRoll(
+  selectors: ReadonlyArray<string>,
+  predicate?: ReadonlyArray<string>,
+  extra: JsonObject = {},
+): RuleJson {
+  const element = { key: 'SubstituteRoll', selectors, slug: 'assured-knowledge', value: 10, ...extra };
 
   return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 }
@@ -142,6 +146,84 @@ describe('roll effects on a statistic', () => {
   test('a SubstituteRoll whose predicate is known to fail is left out', () => {
     const assured = inPlay(substituteRoll(['skill-check'], KNOWN_FALSE), 'assured');
     expect(effectsOn('skill:athletics', [assured])).toEqual(NONE);
+  });
+
+  test('required and misfortune substitutions carry both flags, plain ones neither', () => {
+    const plain = inPlay(substituteRoll(['skill-check']), 'a');
+
+    const forced = inPlay(
+      substituteRoll(['skill-check'], undefined, { required: true, effectType: 'misfortune' }),
+      'b',
+    );
+
+    const lines = effectsOn('skill:athletics', [plain, forced]).substitutions.map(({ id, required, effectType }) => ({
+      id,
+      required,
+      effectType,
+    }));
+
+    expect(lines).toEqual([
+      { id: ruleIdOf(plain), required: false, effectType: 'fortune' },
+      { id: ruleIdOf(forced), required: true, effectType: 'misfortune' },
+    ]);
+  });
+
+  test('a roll spends the entry behind the required substitution it made, and no others', () => {
+    const shown = inPlay({ ...rollTwice('lower', ['skill-check']), endsAfterRoll: true }, 'shown');
+    const offered = inPlay(substituteRoll(['skill-check'], undefined, { endsAfterRoll: true }), 'offered');
+    const stays = inPlay(substituteRoll(['skill-check'], undefined, { required: true }), 'stays');
+
+    const forced = inPlay(
+      substituteRoll(['skill-check'], undefined, { required: true, endsAfterRoll: true, value: 12 }),
+      'forced',
+    );
+
+    const spent = rollEffectsSpent(effectsOn('skill:athletics', [shown, offered, stays, forced]));
+
+    expect([...spent]).toEqual([forced.origin.entry]);
+  });
+
+  test.each([
+    { name: 'none required', rules: [{ value: 10 }], used: undefined },
+    {
+      name: 'the highest fortune',
+      rules: [
+        { value: 10, required: true },
+        { value: 12, required: true },
+      ],
+      used: 12,
+    },
+    {
+      name: 'the lowest misfortune',
+      rules: [
+        { value: 10, required: true, effectType: 'misfortune' },
+        { value: 8, required: true, effectType: 'misfortune' },
+      ],
+      used: 8,
+    },
+    {
+      name: 'fortune and misfortune cancel',
+      rules: [
+        { value: 12, required: true },
+        { value: 8, required: true, effectType: 'misfortune' },
+      ],
+      used: undefined,
+    },
+  ])('requiredSubstitution picks $name', ({ rules, used }) => {
+    const present = rules.map((extra, at) => inPlay(substituteRoll(['skill-check'], undefined, extra), `rule-${at}`));
+    const line = requiredSubstitution(effectsOn('skill:athletics', present));
+
+    expect(line === undefined ? undefined : Number(line.value)).toBe(used);
+  });
+
+  test('a required substitution that depends on the situation is not made until the roll chooses it', () => {
+    const forced = inPlay(substituteRoll(['skill-check'], UNDEAD, { required: true }), 'forced');
+
+    const open = requiredSubstitution(effectsOn('skill:athletics', [forced]));
+    const chosen = requiredSubstitution(effectsOn('skill:athletics', [forced], [ruleIdOf(forced)]));
+
+    expect(open).toBeUndefined();
+    expect(Number(chosen?.value)).toBe(10);
   });
 
   test('substitutions are reported in id order', () => {

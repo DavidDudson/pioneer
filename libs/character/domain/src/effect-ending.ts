@@ -1,4 +1,5 @@
 import { HitPoints } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { applyEffectCommand, EffectCommandField, LAST_EFFECT_USE } from './effect-commands';
 import type { EffectCommand } from './effect-commands';
@@ -23,6 +24,14 @@ export function endEffects<Play extends EffectPlay>(play: Play, ended: ReadonlyA
   const temp = play.hp.temp <= given ? NONE : play.hp.temp;
 
   return { ...play, effects: play.effects.filter(({ id }) => !ended.includes(id)), hp: { ...play.hp, temp } };
+}
+
+/** The ids of the effects whose content is one of `entries`: what a roll spends when a rule on them ends after the roll. */
+export function effectsOfEntries(
+  effects: ReadonlyArray<ActiveEffect>,
+  entries: ReadonlySet<ContentId>,
+): ReadonlyArray<EffectInstanceId> {
+  return effects.flatMap(({ effect, id }) => (entries.has(effect) ? [id] : []));
 }
 
 /** The ids of the polymorph effects among `effects`, the ones a newer polymorph effect replaces. */
