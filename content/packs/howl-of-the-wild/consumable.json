@@ -1293,7 +1293,16 @@
           },
           {
             "type": "text",
-            "text": " damage and Enfeebled 2 (1 round)"
+            "text": " damage and "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       },
@@ -1320,7 +1329,25 @@
           },
           {
             "type": "text",
-            "text": " damage, Enfeebled 3, and Sickened 1 (1 round)"
+            "text": " damage, "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 3"
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       }
@@ -1632,7 +1659,16 @@
           },
           {
             "type": "text",
-            "text": " You are Clumsy 1 for 10 minutes."
+            "text": " You are "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " for 10 minutes."
           }
         ]
       },
@@ -3064,7 +3100,16 @@
           },
           {
             "type": "text",
-            "text": " Sickened 1 (1 minute)"
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 minute)"
           }
         ]
       },
@@ -3078,7 +3123,16 @@
           },
           {
             "type": "text",
-            "text": " Enfeebled 1 and sickened 1 (1 minute)"
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " and sickened 1 (1 minute)"
           }
         ]
       },
@@ -3115,7 +3169,16 @@
           },
           {
             "type": "text",
-            "text": " save) and Enfeebled 2 as the affected target painfully vomits (1 minute)"
+            "text": " save) and "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " as the affected target painfully vomits (1 minute)"
           }
         ]
       }
@@ -3494,7 +3557,16 @@
           },
           {
             "type": "text",
-            "text": " Sickened 1 (1 round)"
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       },
@@ -3521,7 +3593,16 @@
           },
           {
             "type": "text",
-            "text": " damage and Enfeebled 1 (1 round)"
+            "text": " damage and "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       },

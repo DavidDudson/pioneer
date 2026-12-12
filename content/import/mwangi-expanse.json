@@ -973,18 +973,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:catch-the-details",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9eDA2RLnrBBlCvce",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:conrasu-weapon-expertise",
       "foundry": "Compendium.pf2e.feats-srd.Item.Gh0rJNsdxBacK9b8",
       "gaps": [
@@ -1047,10 +1035,6 @@
             "path": "system.proficiencies.attacks.weapon-base-spear.rank",
             "value": "@actor.system.proficiencies.attacks.unarmed.rank"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Ancestry Guide"
         }
       ]
     },
@@ -1119,22 +1103,6 @@
             "path": "system.proficiencies.attacks.weapon-base-spear.rank",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Ancestry Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:conrasu-weapon-understanding",
-      "foundry": "Compendium.pf2e.feats-srd.Item.NPATYCDg2cryH0Ya",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Ancestry Guide"
         }
       ]
     },
@@ -1191,10 +1159,6 @@
             "text": "{item|system.description.value}",
             "title": "{item|name}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -1227,22 +1191,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:quill-spray",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ux6kbsqRMsu9VHtn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:spine-stabber",
       "foundry": "Compendium.pf2e.feats-srd.Item.Bn9yK3FBndHkbVsu",
       "gaps": [
@@ -1265,18 +1213,6 @@
             "range": null,
             "traits": ["finesse", "unarmed"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
-      "slug": "feat:studious-adept",
-      "foundry": "Compendium.pf2e.feats-srd.Item.C2PmqTxQgWGTHluf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },

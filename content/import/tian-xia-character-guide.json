@@ -7,38 +7,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "action:blazing-conflagration",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.XotRIv6tKRtuAGAF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "action:lightning-needles",
-      "foundry": "Compendium.pf2e.familiar-abilities.Item.0R18Nd0CotPo9KD7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "ancestry-feature:horns-sarangay",
       "foundry": "Compendium.pf2e.ancestryfeatures.Item.LhgVj9GhPsXGfwAM",
       "gaps": [
@@ -814,10 +782,6 @@
             "slug": "base",
             "value": 8
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -884,42 +848,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:dance-of-the-jester",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ycmxU7gySnfsO1Se",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:dance-of-the-mousedeer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1sojLNzisrsw0dhW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:dance-of-the-tiger",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3xKOqBaPApgsnRtB",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -1095,22 +1023,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:false-priest-form",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UJdKgw8rbpkyoaeR",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:familiar-sage-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.YKBDNQEqYPKE8dlH",
       "gaps": [
@@ -1181,18 +1093,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:five-breaths-one-death",
-      "foundry": "Compendium.pf2e.feats-srd.Item.aWGwGoodVZjcXkvE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:five-gods-ram",
       "foundry": "Compendium.pf2e.feats-srd.Item.gq1gGsJDLQuQDrhW",
       "gaps": [
@@ -1240,34 +1140,6 @@
             "selector": "foxfire-damage",
             "value": "@weapon.flags.system.attackItemBonus"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:geobukseon-retaliation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WcvscJpQhbTiefwn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:guardian-lion-roar",
-      "foundry": "Compendium.pf2e.feats-srd.Item.cgHpgpUeZdMXyCY4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -1311,18 +1183,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:kaijus-footfalls",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1i2Ms9egpbnzuUjQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:kin-hunter",
       "foundry": "Compendium.pf2e.feats-srd.Item.AO3qHCGDU552NEIj",
       "gaps": [
@@ -1357,10 +1217,6 @@
             "property": "frequency-max",
             "value": 3
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
         }
       ]
     },
@@ -1472,58 +1328,6 @@
             "slug": "striking-surface",
             "traits": ["unarmed", "sweep"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:numbing-spice-exhalation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vsibRIwbWoG37tuC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:peonys-flourish",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jFdCLA9X9WloBvv3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:ponpoko-pon",
-      "foundry": "Compendium.pf2e.feats-srd.Item.hDvjODvJXdFjZJ81",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:rekindled-light",
-      "foundry": "Compendium.pf2e.feats-srd.Item.eXv8ZWcASOgs8jLZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
         }
       ]
     },
@@ -1684,44 +1488,12 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:seven-changes-performance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sleWJp0dtIuZ3DPq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:sever-the-dreaming-shadow",
       "foundry": "Compendium.pf2e.feats-srd.Item.ioK5GZD2dnrLB7ti",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:shadowplay",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Ic5C2y26H2mbUiUF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1892,18 +1664,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:start-the-festival",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2VzIrCWJU4dJQV0x",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:storming-gaze",
       "foundry": "Compendium.pf2e.feats-srd.Item.D3usONRMsGZ7mWs1",
       "gaps": [
@@ -1946,10 +1706,6 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@item.flags.system.rulesSelections.stormingGaze]"
         }
       ]
@@ -1963,26 +1719,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[roller]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:sudden-terror",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tXn6fJO3Q2dAvCZC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -2030,10 +1766,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -2070,38 +1802,6 @@
             "property": "frequency-per",
             "value": "PT1H"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:twirl-through",
-      "foundry": "Compendium.pf2e.feats-srd.Item.B2sX3irC8DEH7JyY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:twirling-strike",
-      "foundry": "Compendium.pf2e.feats-srd.Item.uT4zSkhziUQOZOD6",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -2274,18 +1974,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:whirling-in-the-summer-storm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EqNhUXGFjk99QzCg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:wild-haired-fury",
       "foundry": "Compendium.pf2e.feats-srd.Item.W0JwZEe2uJnSGZRN",
       "gaps": [
@@ -2334,22 +2022,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "feat:world-breaking-footfall",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9oQRX6ss2pSqMZBr",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:xidao-sea-mine-drop",
       "foundry": "Compendium.pf2e.feats-srd.Item.Tlo7Ln13l5wvgVtZ",
       "gaps": [
@@ -2364,10 +2036,6 @@
             "property": "traits",
             "value": "unstable"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -2653,10 +2321,6 @@
             "type": "{item|flags.system.rulesSelections.weakness}",
             "value": "max(1,floor(@actor.level/3))"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens The Grand Bazaar"
         }
       ]
     },
@@ -2737,18 +2401,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "weapon:deathseeker",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.VYmdcWj6VmUrTxJI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "weapon:frost-fair-yanyuedao",
       "foundry": "Compendium.pf2e.equipment-srd.Item.8YijFaakOFWjddJO",
       "gaps": [
@@ -2775,18 +2427,6 @@
             "property": "runes-striking",
             "value": 3
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "weapon:staff-of-sun-wukong",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.insH5VazP8WTkQgu",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

@@ -21934,7 +21934,16 @@
           },
           {
             "type": "text",
-            "text": " damage and Enfeebled 1."
+            "text": " damage and "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }

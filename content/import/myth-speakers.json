@@ -2032,18 +2032,6 @@
     {
       "type": "entry",
       "pack": "myth-speakers",
-      "slug": "equipment:vortex-pouch",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.HfQLNzRcQNMUL6Ux",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
       "slug": "feat:follow-the-threads-of-fate",
       "foundry": "Compendium.pf2e.feats-srd.Item.KlqL2QCGvcf6vbta",
       "gaps": [
@@ -2067,26 +2055,6 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
-      "slug": "feat:forward-gaze-into-life",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ix1fhe9ttnvFLgmi",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2144,10 +2112,6 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -2177,10 +2141,6 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -2325,18 +2285,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "one club or staff you're wielding"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "myth-speakers",
-      "slug": "weapon:protectors-final-gift",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.D9vU4fADTYSaZpM9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },

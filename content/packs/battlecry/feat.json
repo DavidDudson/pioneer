@@ -19980,7 +19980,43 @@
         "content": [
           {
             "type": "text",
-            "text": "Your attack makes your opponent more susceptible to follow-up maneuvers from your allies. Make a melee Strike against an enemy within your reach. If the Strike is successful, the enemy takes a –2 circumstance penalty to their Fortitude DC to resist being Grappled, Repositioned, or Shoved and a –2 circumstance penalty to their Reflex DC to resist being Disarmed. Both penalties last until the start of your next turn."
+            "text": "Your attack makes your opponent more susceptible to follow-up maneuvers from your allies. Make a melee Strike against an enemy within your reach. If the Strike is successful, the enemy takes a –2 circumstance penalty to their Fortitude DC to resist being "
+          },
+          {
+            "type": "ref",
+            "id": "8f3993d3-c46e-5051-9f78-b3a47a077632",
+            "label": "Grappled"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "2f5bb1a4-2a45-5c29-ad6a-7feba044cfaa",
+            "label": "Repositioned"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "7c5b00fa-5123-5703-9b6a-49d2194a6782",
+            "label": "Shoved"
+          },
+          {
+            "type": "text",
+            "text": " and a –2 circumstance penalty to their Reflex DC to resist being "
+          },
+          {
+            "type": "ref",
+            "id": "8914db5f-8391-53de-b1d3-70dcbc5715ca",
+            "label": "Disarmed"
+          },
+          {
+            "type": "text",
+            "text": ". Both penalties last until the start of your next turn."
           }
         ]
       },

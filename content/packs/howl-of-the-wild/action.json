@@ -741,7 +741,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your familiar appears gaunt and malnourished or otherwise on the brink of death, even though it's quite healthy. When you Cast or Sustain a hex, your familiar can draw on the waning strength of another to sustain itself. One creature within 15 feet of your familiar with less than half of its maximum Hit Points becomes Sickened 1 unless it succeeds at a "
+            "text": "Your familiar appears gaunt and malnourished or otherwise on the brink of death, even though it's quite healthy. When you Cast or Sustain a hex, your familiar can draw on the waning strength of another to sustain itself. One creature within 15 feet of your familiar with less than half of its maximum Hit Points becomes "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " unless it succeeds at a "
           },
           {
             "type": "check",
@@ -1327,7 +1336,16 @@
           },
           {
             "type": "text",
-            "text": " (aura, poison) The stargut hydra emits an aura of nauseating radiation from the abysium in its body. Any creature that begins its turn within 30 feet of the stargut hydra is Sickened 1."
+            "text": " (aura, poison) The stargut hydra emits an aura of nauseating radiation from the abysium in its body. Any creature that begins its turn within 30 feet of the stargut hydra is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -1776,7 +1794,25 @@
           },
           {
             "type": "text",
-            "text": " save against your class DC or spell DC (whichever is higher) or become Sickened 1, or Sickened 2 on a critical failure, as the vibrations disrupt its inner equilibrium. You can Sustain the effect for up to 1 minute; the creature can't recover from the sickened condition as long as you continue your song and it can hear you."
+            "text": " save against your class DC or spell DC (whichever is higher) or become "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure, as the vibrations disrupt its inner equilibrium. You can Sustain the effect for up to 1 minute; the creature can't recover from the sickened condition as long as you continue your song and it can hear you."
           }
         ]
       }

@@ -7,30 +7,6 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "action:seek-and-destroy",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.h3NqgU6MEEF7mgzH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "action:shadows-in-the-moonlight",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.EZcykqDJzQyZmJ7E",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "action:special-forces-composite-bows",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.RbUQXGU4JjBLXp8P",
       "gaps": [
@@ -45,18 +21,6 @@
             "slug": "base",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "action:special-forces-dirty-fighting",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Rew6JSMbOsbx1pY0",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -148,22 +112,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "action:special-forces-sprinting-charge",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OHVoUpZUyio2jdKA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2931,101 +2879,9 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "effect:effect-soused-ruse",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.Z0aDpqGq715rZXJg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "equipment:the-eye-of-the-slumberer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.L6HpgX8EsBWCRJ3u",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "feat:as-on-the-board-so-on-the-battlefield",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UhIQ1lgwwtoeHFmf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "feat:improvise-strategy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XbMfMJq2sCQHdo1w",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "feat:patronize-the-arts",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5lGNRo5QarJHrkaA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "feat:stoic-as-hell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9Co9SUJmey3LrlLl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "feat:tactical-acumen",
-      "foundry": "Compendium.pf2e.feats-srd.Item.d2opppdcH19LrAgy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "spell:wish-market",
       "foundry": "Compendium.pf2e.spells-srd.Item.cYW9M2yE16dTTnCF",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        },
         {
           "type": "markup",
           "markup": "table[class]"

@@ -5892,7 +5892,16 @@
           },
           {
             "type": "text",
-            "text": ", you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds."
+            "text": ", you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then "
+          },
+          {
+            "type": "ref",
+            "id": "c8d2b1c8-2d90-596a-8fde-5eb0eeb53262",
+            "label": "immune"
+          },
+          {
+            "type": "text",
+            "text": " to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds."
           }
         ]
       }
@@ -34794,7 +34803,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You have a Keepsake that grants you luck. You gain a +1 circumstance bonus to saves against spells and magical effects at all times, not just when you use "
+            "text": "You have a "
+          },
+          {
+            "type": "ref",
+            "id": "9fbf4d52-e81e-5d1c-9fc9-a2314d2451f7",
+            "label": "Keepsake"
+          },
+          {
+            "type": "text",
+            "text": " that grants you luck. You gain a +1 circumstance bonus to saves against spells and magical effects at all times, not just when you use "
           },
           {
             "type": "ref",

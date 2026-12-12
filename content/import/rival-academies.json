@@ -87,10 +87,6 @@
           "reason": "unmapped-field",
           "field": "subfeatures.suppressedFeatures",
           "raw": ["Compendium.pf2e.classfeatures.Item.Arcane Thesis"]
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -103,70 +99,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Lost Omens World Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8RcvD4xTCKpsJBLj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.KFCXhqEAEMN7IH6p",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.iVhkA8bpG2phbb0Q",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2JrQLWnVE4DrOLUE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:spark-wafer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2n6BXtjZ7T6NJtXq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -485,38 +417,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "equipment:uzunjati-storytelling-amulet",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.IIG33n6yrNjz07Ir",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "equipment:zarothrasks-contract",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vKzbNBm01hlp3jiO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:animal-actor",
       "foundry": "Compendium.pf2e.feats-srd.Item.pShjDoTqAdX1m3DK",
       "gaps": [
@@ -581,18 +481,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "feat:beautiful-knifework",
-      "foundry": "Compendium.pf2e.feats-srd.Item.iUCz2engECjvbSeB",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:campfire-chronicler-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.MFsCCVgU0z4N9bmY",
       "gaps": [
@@ -629,22 +517,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "feat:performers-treatment",
-      "foundry": "Compendium.pf2e.feats-srd.Item.nxq9hFyIPR2jRi6G",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "feat:runelord-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.mz2x4HFrWT8usbEL",
       "gaps": [
@@ -657,18 +529,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "feat:ruthless-orator",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7HZaOlJ43QxkDrmO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
         }
       ]
     },
@@ -953,10 +813,6 @@
             "traditions": [],
             "value": ["concentrate", "fire", "focus", "wizard"]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     }

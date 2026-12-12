@@ -7,22 +7,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "action:lantern-beam",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.ako5zZwC6o26cfCQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "action:stargut-hydra-skymetal-metamorphosis-adamantine",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bds5RP9grJxhZALW",
       "gaps": [
@@ -48,18 +32,6 @@
         {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "ancestry-feature:hydration-merfolk",
-      "foundry": "Compendium.pf2e.ancestryfeatures.Item.DWNRIgt3f92fSTBM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Lost Omens Absalom, City of Lost Omens"
         }
       ]
     },
@@ -291,14 +263,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "deathless"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -407,18 +371,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "consumable:tarantula-ampoule",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.aP6dJkd3pBNGXwiy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -2330,18 +2282,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "equipment:alluring-lantern",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AoTTRsojnlfrTIe4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "equipment:bleeding-canines",
       "foundry": "Compendium.pf2e.equipment-srd.Item.HSrZ0rm4GOPLmUNK",
       "gaps": [
@@ -2361,66 +2301,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "equipment:bristling-spines-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.sTs1xUtk0PoeAtes",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "equipment:bristling-spines-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4Pb2znon7PTxVtqM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "equipment:bristling-spines-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3qTVRohDdcCyDA0w",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "equipment:cauthooj-bagpipes",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.C7LDHqjqxpmhn8QY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "equipment:dweomerveil",
       "foundry": "Compendium.pf2e.equipment-srd.Item.2MQsz2hdqyYiXq0O",
       "gaps": [
@@ -2434,18 +2314,6 @@
             "type": "item",
             "value": 1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "equipment:flash-beetle-lantern",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vk8ruSuKiv6pUtlK",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -2617,46 +2485,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:feathered-flechettes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fxkByzNBsYOcyYp8",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:krakens-call",
-      "foundry": "Compendium.pf2e.feats-srd.Item.aa8Qbo9D9WVeOGN5",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:lassoing-lash",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9O7DLcXVXpwLVXI6",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:mentor-of-legends",
       "foundry": "Compendium.pf2e.feats-srd.Item.JBjRGWVtVaxLckfH",
       "gaps": [
@@ -2800,18 +2628,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:offensive-odor",
-      "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:ostilli-host-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.RxDq7SB7a97EMJbW",
       "gaps": [
@@ -2890,14 +2706,6 @@
             ],
             "selector": "{item|id}-inline-damage"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2936,22 +2744,6 @@
             "property": "frequency-per",
             "value": "PT1H"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:roar-mimicry",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vwOU1t8Fd5dDEYia",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3175,34 +2967,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:towering-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4001krxk4fI1cTmV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:trample-mimicry",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1DIuPtx7FEm7F7WE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:versatile-mutation",
       "foundry": "Compendium.pf2e.feats-srd.Item.oZLRpBqlzFxvf33I",
       "gaps": [
@@ -3339,14 +3103,6 @@
         },
         {
           "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@UUID[journals]"
         }
       ]
@@ -3401,34 +3157,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:you-dont-smell-right",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pog3LJUEhSeGikl3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:zoophonic-communication",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VjQfJKeDc46cWtgk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3775,18 +3503,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "spell:murmuration",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4EmLum6EdvXxbxCj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "spell:primal-chorus",
       "foundry": "Compendium.pf2e.spells-srd.Item.TPN3Z6VGau6Od9rG",
       "gaps": [
@@ -3827,22 +3543,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "weapon:alicorn-trigger",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Pu16joZ15pPJS4Bn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "weapon:ankhrav-duster",
       "foundry": "Compendium.pf2e.equipment-srd.Item.nymtBfivudt7t75q",
       "gaps": [
@@ -3869,14 +3569,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "greaterCrushing"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -4004,50 +3696,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "weapon:giant-squid-lash",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5IXLQVFWf2PEUHOJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "weapon:howler-pistol",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4cOXKB8NcL6JzGeI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "weapon:hydrocannon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.iaZOReFQgGsKok3Q",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "weapon:nightmares-lament",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ASjNBiQfQfWppPJc",
       "gaps": [
@@ -4076,42 +3724,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "hauling"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "weapon:storm-herald",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WdxabLnY4c5epMql",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "weapon:tidal-crossbow",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.oKq9ClcnLQZi1EPF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4126,10 +3738,6 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once per day;"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     }

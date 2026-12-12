@@ -5171,7 +5171,16 @@
           },
           {
             "type": "text",
-            "text": " The creature takes a -1 status penalty to attack rolls for 1 round or until it Escapes."
+            "text": " The creature takes a -1 status penalty to attack rolls for 1 round or until it "
+          },
+          {
+            "type": "ref",
+            "id": "a816c3cc-9319-5c47-b7b9-6f78d3b0cc2b",
+            "label": "Escapes"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -9194,7 +9203,16 @@
           },
           {
             "type": "text",
-            "text": " The creature takes a –5-foot status penalty to its Speed for 1 minute or until it Escapes."
+            "text": " The creature takes a –5-foot status penalty to its Speed for 1 minute or until it "
+          },
+          {
+            "type": "ref",
+            "id": "a816c3cc-9319-5c47-b7b9-6f78d3b0cc2b",
+            "label": "Escapes"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },

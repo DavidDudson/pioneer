@@ -856,38 +856,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "troubles-in-grayce",
-      "slug": "equipment:sweet-hags-eye",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.HNzFnmRfpt2oz5qQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "troubles-in-grayce",
-      "slug": "equipment:vagabonds-teapot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.RgHt3SB3HZ9gAQob",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
-        }
-      ]
     }
   ]
 }

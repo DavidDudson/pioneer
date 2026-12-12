@@ -1071,18 +1071,6 @@
     {
       "type": "entry",
       "pack": "the-dead-gods-hand",
-      "slug": "equipment:deravons-helm",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.lrqWKtJrjb55iHtw",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "the-dead-gods-hand",
       "slug": "equipment:throneglass-shard",
       "foundry": "Compendium.pf2e.equipment-srd.Item.A6atgoOfZxQgVMk0",
       "gaps": [
@@ -1182,10 +1170,6 @@
             "property": "traits",
             "value": "versatile-p"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     }

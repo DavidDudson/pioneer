@@ -1639,9 +1639,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Crab",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "0682eebd-2b93-563f-a305-8fe2336758c7",
+                  "label": "Crab"
                 }
               ]
             },
@@ -1734,9 +1734,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Crocodile",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "406ccf57-4c52-584b-8acd-aa351b728074",
+                  "label": "Crocodile"
                 }
               ]
             },
@@ -1997,9 +1997,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Orca",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "fd4837d5-71f7-5d8b-9587-e9d786507870",
+                  "label": "Orca"
                 }
               ]
             },
@@ -2070,9 +2070,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Seal",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "1fa0673f-2f7e-5a10-8b9b-d486b6029f22",
+                  "label": "Seal"
                 }
               ]
             },

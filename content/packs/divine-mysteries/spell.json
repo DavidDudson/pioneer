@@ -53,7 +53,34 @@
           },
           {
             "type": "text",
-            "text": " The target takes half damage and is your choice of Clumsy 1, Drained 1, or Enfeebled 1 for 1 round."
+            "text": " The target takes half damage and is your choice of "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "f9f54b58-be85-5727-b8f9-6243cfc7aff0",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       },
@@ -753,7 +780,16 @@
           },
           {
             "type": "text",
-            "text": " The creature takes full damage and is Stunned 1."
+            "text": " The creature takes full damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "4aa53545-b550-5306-95f2-e2bc1c0c9198",
+            "label": "Stunned 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -1177,7 +1213,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Sickened 1."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -1191,7 +1236,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Sickened 2."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -1752,7 +1806,16 @@
           },
           {
             "type": "text",
-            "text": " The target takes double damage and is Sickened 1 by the crawling insects. The sickened value can't be reduced below 1 while the spell is active."
+            "text": " The target takes double damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " by the crawling insects. The sickened value can't be reduced below 1 while the spell is active."
           }
         ]
       },
@@ -2457,7 +2520,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You show the target the spiraling web of actions and consequences that is their life and the changes wrought by these decisions upon themselves and those around them. These events swirl around the target like shards of broken pottery. When you Cast or Sustain this Spell, you force the target to confront an alternate permutation of themselves, witnessing the events of their life as if they'd chosen another path. They take 4d6 mental damage (basic Will save) and are Clumsy 1 until the beginning of your next turn. On a critical success, the spell ends."
+            "text": "You show the target the spiraling web of actions and consequences that is their life and the changes wrought by these decisions upon themselves and those around them. These events swirl around the target like shards of broken pottery. When you Cast or Sustain this Spell, you force the target to confront an alternate permutation of themselves, witnessing the events of their life as if they'd chosen another path. They take 4d6 mental damage (basic Will save) and are "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " until the beginning of your next turn. On a critical success, the spell ends."
           }
         ]
       },
@@ -2948,7 +3020,34 @@
           },
           {
             "type": "text",
-            "text": " Clumsy 1, Enfeebled 1, or Stupefied 1 (1 round)"
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       },
@@ -2962,7 +3061,16 @@
           },
           {
             "type": "text",
-            "text": " Slowed 1 and clumsy 1, enfeebled 1, or stupefied 1 (1 round)"
+            "text": " "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " and clumsy 1, enfeebled 1, or stupefied 1 (1 round)"
           }
         ]
       },
@@ -5827,7 +5935,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Sickened 1."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -5841,7 +5958,25 @@
           },
           {
             "type": "text",
-            "text": " The creature is Stupefied 1 for 1 minute and Frightened 1."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 minute and "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -5855,7 +5990,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is stupefied 1 for 1 minute and Frightened 2. It can't reduce the value of its frightened condition below 1 as long as it remains stupefied by this spell."
+            "text": " The creature is stupefied 1 for 1 minute and "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": ". It can't reduce the value of its frightened condition below 1 as long as it remains stupefied by this spell."
           }
         ]
       },
@@ -7527,7 +7671,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You call upon the lost and forgotten, assailing your foes' minds with the memories of those who died with a grievance toward them. Enemies in the area take 6d6 mental damage (basic Will save) and are Frightened 1 on a critical failure."
+            "text": "You call upon the lost and forgotten, assailing your foes' minds with the memories of those who died with a grievance toward them. Enemies in the area take 6d6 mental damage (basic Will save) and are "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure."
           }
         ]
       },
@@ -8981,7 +9134,16 @@
           },
           {
             "type": "text",
-            "text": " The target is Stunned 1 as time thickens around it."
+            "text": " The target is "
+          },
+          {
+            "type": "ref",
+            "id": "4aa53545-b550-5306-95f2-e2bc1c0c9198",
+            "label": "Stunned 1"
+          },
+          {
+            "type": "text",
+            "text": " as time thickens around it."
           }
         ]
       },
@@ -9064,7 +9226,25 @@
         "content": [
           {
             "type": "text",
-            "text": "You discorporate into a swarm of Tiny creatures. While in swarm form, you are the same size, you have the swarm trait and you gain resistance 5 to slashing and piercing damage and weakness 5 to area and splash damage. You can fit into spaces only a few inches wide, moving your constituent creatures through the gap, and you can share a space with another creature. You don't gain the swarm mind ability, so you are still affected normally by mental effects. As a swarm, you can't speak, cast spells, use manipulate actions requiring your hands, activate your magic items, or make any of your Strikes with your normal body. While in swarm form, you can crawl all over any creature that shares your space as a single action. That creature must attempt a Fortitude save against your spell DC or become Sickened 1 (Sickened 2 on a critical failure). You can Dismiss the Spell."
+            "text": "You discorporate into a swarm of Tiny creatures. While in swarm form, you are the same size, you have the swarm trait and you gain resistance 5 to slashing and piercing damage and weakness 5 to area and splash damage. You can fit into spaces only a few inches wide, moving your constituent creatures through the gap, and you can share a space with another creature. You don't gain the swarm mind ability, so you are still affected normally by mental effects. As a swarm, you can't speak, cast spells, use manipulate actions requiring your hands, activate your magic items, or make any of your Strikes with your normal body. While in swarm form, you can crawl all over any creature that shares your space as a single action. That creature must attempt a Fortitude save against your spell DC or become "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " ("
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure). You can Dismiss the Spell."
           }
         ]
       },

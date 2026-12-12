@@ -16,15 +16,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.elementalHeartDwarf.damageType]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -845,10 +837,6 @@
             "prompt": "PF2E.SpecificRule.Prompt.EquipmentVariety",
             "rollOption": "lastwall-soup"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens Knights of Lastwall"
         }
       ]
     },
@@ -1097,22 +1085,6 @@
             "property": "other-tags",
             "value": "ancestral-spell:human"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:boasters-challenge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UtUT6JngJbQRHySX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -1129,18 +1101,6 @@
           "raw": {
             "cost": "reaction"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:daring-act",
-      "foundry": "Compendium.pf2e.feats-srd.Item.cny7ouhsoiNsWJ7X",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -1196,10 +1156,6 @@
             "property": "other-tags",
             "value": "ancestral-spell:human"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -1252,10 +1208,6 @@
             "property": "traits",
             "value": "{item|flags.system.rulesSelections.element}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -1350,18 +1302,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:freeze-it",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LhpE0NsfNwYP6MOz",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },

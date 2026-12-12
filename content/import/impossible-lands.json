@@ -11,18 +11,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "action:envenom",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.s4V7JWSMF9JPJAeX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "action:mana-wastes-mutant-caustic-pustules",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YQmf1Otd4xoxsSGU",
       "gaps": [
@@ -52,10 +40,6 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:energy]"
         },
         {
@@ -73,30 +57,6 @@
         {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-grasping-tentacle",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3vcDqURRKk0mtdav",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-too-many-eyes",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Yv0mQAeVuQ2Id9vk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
         }
       ]
     },
@@ -391,22 +351,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "equipment:carrion-cask",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8MclH3pggVkHGYnJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "equipment:cube-of-force",
       "foundry": "Compendium.pf2e.equipment-srd.Item.TAHcYiBzvg8F1AwY",
       "gaps": [
@@ -429,10 +373,6 @@
           "raw": ": once per minute"
         },
         {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        },
-        {
           "type": "markup",
           "markup": "table[class]"
         }
@@ -444,10 +384,6 @@
       "slug": "equipment:lesser-cube-of-nex",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ckJkldBWN8n1Hq2a",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -498,30 +434,6 @@
             "priority": 60,
             "value": 1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:asura-magic",
-      "foundry": "Compendium.pf2e.feats-srd.Item.gOv0OGTzKUhMoI8d",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:cleansing-light",
-      "foundry": "Compendium.pf2e.feats-srd.Item.gXAAJCnjfCDK7YV2",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -667,22 +579,6 @@
             "text": "{item|system.description.value}",
             "title": "{item|name}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:dominion-aura",
-      "foundry": "Compendium.pf2e.feats-srd.Item.HX12ulixkeYeWZUU",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1005,36 +901,12 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:greenwatcher",
-      "foundry": "Compendium.pf2e.feats-srd.Item.dnm6c3nzGDHt3A76",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:jalmeri-heavenseeker-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.Ze9vb0wlRmWWqnXC",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:lesser-enhance-venom",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jxUPlkB2kFuZKXef",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -1138,22 +1010,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "feat:pit-of-snakes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ODy9tq7NPlD5fxzZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "feat:puncturing-horn",
       "foundry": "Compendium.pf2e.feats-srd.Item.an8sq0RaJ8PW81EW",
       "gaps": [
@@ -1199,14 +1055,6 @@
             "phase": "beforeDerived",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         },
         {
           "type": "enricher",
@@ -1401,18 +1249,6 @@
             "text": "PF2E.SpecificRule.Nagaji.VenomSpit.HoodedNote",
             "title": "{item|name}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:violent-vines",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vWUPSvEBHr5AAPUU",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Impossible Magic"
         }
       ]
     },
@@ -1671,14 +1507,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1691,14 +1519,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1711,14 +1531,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1731,14 +1543,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },

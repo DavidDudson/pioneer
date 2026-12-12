@@ -957,10 +957,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Knights of Lastwall"
         }
       ]
     },
@@ -1029,18 +1025,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "claws-of-the-tyrant",
-      "slug": "feat:rallying-charge-knight-vigilant",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xsyiCcJ2YKhn6tOF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Knights of Lastwall"
         }
       ]
     },

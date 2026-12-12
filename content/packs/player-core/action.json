@@ -15753,7 +15753,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You spend 10 minutes treating one injured living creature (targeting yourself, if you so choose). The target is then temporarily immune to Treat Wounds actions for 1 hour, but this interval overlaps with the time you spent treating (so a patient can be treated once per hour, not once per 70 minutes)."
+            "text": "You spend 10 minutes treating one injured living creature (targeting yourself, if you so choose). The target is then temporarily "
+          },
+          {
+            "type": "ref",
+            "id": "625c7216-bee3-555a-af47-bac5aecf858a",
+            "label": "immune"
+          },
+          {
+            "type": "text",
+            "text": " to Treat Wounds actions for 1 hour, but this interval overlaps with the time you spent treating (so a patient can be treated once per hour, not once per 70 minutes)."
           }
         ]
       },

@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "revenge-of-the-runelords",
-      "slug": "action:hunt-runelord",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.I6gG9rqTTLkzrhKF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "revenge-of-the-runelords",
       "slug": "armor:sorshens-scintillating-garment",
       "foundry": "Compendium.pf2e.equipment-srd.Item.TYs0oqRjEa9wBJ7N",
       "gaps": [
@@ -29,18 +17,6 @@
           "raw": {
             "attribute": "cha"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "revenge-of-the-runelords",
-      "slug": "background:heroic-ancestry",
-      "foundry": "Compendium.pf2e.backgrounds.Item.COUnnZRnoNb8bzan",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1332,10 +1308,6 @@
             "damageType": "bleed",
             "category": "persistent"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -2100,18 +2072,6 @@
     {
       "type": "entry",
       "pack": "revenge-of-the-runelords",
-      "slug": "equipment:apocalypse-seed",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.JsRaJz8Lo1FE1R0P",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "revenge-of-the-runelords",
       "slug": "equipment:paradigm-cube",
       "foundry": "Compendium.pf2e.equipment-srd.Item.zZwpFG8FY0Qwgz7e",
       "gaps": [
@@ -2176,18 +2136,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "revenge-of-the-runelords",
-      "slug": "feat:sagas-calling",
-      "foundry": "Compendium.pf2e.classfeatures.Item.BJQt9j4HAwic5AST",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },

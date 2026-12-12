@@ -1861,7 +1861,25 @@
         "content": [
           {
             "type": "text",
-            "text": "On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. Many types also grant an item bonus to attack rolls."
+            "text": "On a hit, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit. Many types also grant an item bonus to attack rolls."
           }
         ]
       },
@@ -1993,7 +2011,25 @@
         "content": [
           {
             "type": "text",
-            "text": "On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. Many types also grant an item bonus to attack rolls."
+            "text": "On a hit, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit. Many types also grant an item bonus to attack rolls."
           }
         ]
       }
@@ -2115,7 +2151,25 @@
         "content": [
           {
             "type": "text",
-            "text": "On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. Many types also grant an item bonus to attack rolls."
+            "text": "On a hit, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit. Many types also grant an item bonus to attack rolls."
           }
         ]
       },
@@ -2247,7 +2301,25 @@
         "content": [
           {
             "type": "text",
-            "text": "On a hit, the target becomes Frightened 1, or Frightened 2 on a critical hit. Many types also grant an item bonus to attack rolls."
+            "text": "On a hit, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit. Many types also grant an item bonus to attack rolls."
           }
         ]
       },
@@ -5875,7 +5947,16 @@
           },
           {
             "type": "text",
-            "text": ", the target becomes Sickened 1 unless it succeeds at a "
+            "text": ", the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " unless it succeeds at a "
           },
           {
             "type": "check",
@@ -6042,7 +6123,12 @@
           },
           {
             "type": "text",
-            "text": " damage and Enfeebled 1"
+            "text": " damage and "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
           }
         ]
       }

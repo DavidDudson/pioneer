@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "action:puncture-flesh",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.pFgkxLJsAcImb0Eg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "creature:brastlewark-sapper-squad",
       "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.kMro0cyhzzOvXvyc",
       "gaps": [
@@ -849,18 +837,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "equipment:signifers-mask",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.XlmoKh60WMF9ou3J",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:advanced-order-training",
       "foundry": "Compendium.pf2e.feats-srd.Item.KvKg9pBOpk2oLeO1",
       "gaps": [
@@ -986,14 +962,6 @@
             "path": "flags.system.hellknightArchetype.featCount",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1018,18 +986,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:denounce-tyranny",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ISjnymvdFOPED9um",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:diabolic-certitude",
       "foundry": "Compendium.pf2e.feats-srd.Item.WxL8NMW9JQ5igu0C",
       "gaps": [
@@ -1048,18 +1004,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:do-you-know-who-i-am",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1Z4ps6u7RtA57ksK",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:domino-effect",
       "foundry": "Compendium.pf2e.feats-srd.Item.Z8r7U99OSmlxmV1b",
       "gaps": [
@@ -1068,46 +1012,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:edict-of-mortality",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pYYSLNUWGMYxYNkG",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:fabricated-credentials",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3qvanRQLNhOTzpXV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:feign-innocence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UhyoBNQbGP6lKjwE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -1131,34 +1035,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feat-effects] "
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:flower-street-infamy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.rgmX9TTthBYo508T",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:gather-disciples",
-      "foundry": "Compendium.pf2e.feats-srd.Item.O5EQnF6Iqs8uD64X",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1201,10 +1077,6 @@
             "type": "circumstance",
             "value": "@actor.attributes.shield.ac"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         },
         {
           "type": "enricher",
@@ -1367,10 +1239,6 @@
             "path": "flags.system.hellknightArchetype.featCount",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1425,28 +1293,12 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:inked-cache",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WtswAs4isNAQUNey",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:instant-credentials",
       "foundry": "Compendium.pf2e.feats-srd.Item.VaKsW4wjZ9g7UZGh",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]][traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1525,10 +1377,6 @@
             "path": "flags.system.hellknightArchetype.featCount",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1637,30 +1485,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:perplex",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ctl5zNJC3APlHg9o",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:propelled-leap",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LyqXT4XYYlgf8KYK",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:pure-legion-enforcer-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.dMzUm4TJ7KeX2DLR",
       "gaps": [
@@ -1681,10 +1505,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -1713,10 +1533,6 @@
       "slug": "feat:riptide-undersea-privateer",
       "foundry": "Compendium.pf2e.feats-srd.Item.ypIzURz2VBJCOran",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -1832,27 +1648,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
-        },
-        {
-          "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:slippery-as-an-eel",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lLYn6GtAbyns0ENC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1871,48 +1667,12 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:stealthy-as-an-octopus",
-      "foundry": "Compendium.pf2e.feats-srd.Item.boYbKJ0xTHAWMSk4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:steel-falcon-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.qBiKxw3rzDAH7oz3",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:sturdy-bindings",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XOAtP64xiSRIofsY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:traces-of-the-divine",
-      "foundry": "Compendium.pf2e.feats-srd.Item.yxScjPfOuvrIqPkQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },

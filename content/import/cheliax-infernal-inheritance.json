@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "action:hellish-impression",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.zRyF20WuVthAUvoC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "action:shadowbound-shadow-form",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AcLI8InNjZrgj0Ii",
       "gaps": [
@@ -139,10 +127,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Censer)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -181,72 +165,12 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "class-feature:school-of-shadow-veils",
-      "foundry": "Compendium.pf2e.classfeatures.Item.0QAFC61tpP63GUQa",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feats-srd] Pathfinder Lost Omens Ancestry Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "consumable:flask-of-elemental-water",
       "foundry": "Compendium.pf2e.equipment-srd.Item.gjFAN4RQEZjFCw6t",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[hazards]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "consumable:martial-mayhem-mutagen-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4JPLGSOoAJi0g5Qp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "consumable:martial-mayhem-mutagen-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2EzE8fdNzD4Cp2ST",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "consumable:martial-mayhem-mutagen-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AXlHVbcQINWgbHNa",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "consumable:martial-mayhem-mutagen-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.9Wt5Jokp8IHAQZHy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -692,18 +616,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "effect:effect-stalk-prey",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.JYvPbu3G6OQHAKOq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "effect:effect-strix-vengeance",
       "foundry": "Compendium.pf2e.feat-effects.Item.Kcmpt2nqrUKiCQte",
       "gaps": [
@@ -827,70 +739,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "equipment:censer-implement",
-      "foundry": "Compendium.pf2e.classfeatures.Item.iVBCLXJt3bxf2ERM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "equipment:lily-pad-platform",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.L29VpwwfdMdpHVYP",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "equipment:mark-of-the-torrent",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.EZTY8ZC7pT5xJgxO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "equipment:pits-protection",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.KtiaWESCPVwzazby",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:abrasive-drag",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jm4phmw7NbnX4PXk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:and-yet-it-still-hurts",
       "foundry": "Compendium.pf2e.feats-srd.Item.Ud1OVw0NcqvA0Jy4",
       "gaps": [
@@ -959,18 +807,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:bestiary-secrets",
-      "foundry": "Compendium.pf2e.feats-srd.Item.54yrFg10r680EVvJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:bugbear-weapon-familiarity",
       "foundry": "Compendium.pf2e.feats-srd.Item.8LfVSVfvaFPAAzyy",
       "gaps": [
@@ -989,18 +825,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:bushwhack",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3qBGxQSIC9ccJnKy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:call-hellfire",
       "foundry": "Compendium.pf2e.feats-srd.Item.3JzIfiiFmxeFsdPB",
       "gaps": [
@@ -1009,10 +833,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -1069,18 +889,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:crush-their-spirits",
-      "foundry": "Compendium.pf2e.feats-srd.Item.mCW0SmOYCKq42C3i",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1180,18 +988,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:ferocious-gust",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Sav50NxWdLnbaDWQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:fiendish-arms",
       "foundry": "Compendium.pf2e.feats-srd.Item.7W5VJV9n6um3lBwu",
       "gaps": [
@@ -1214,18 +1010,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:frightful-figment",
-      "foundry": "Compendium.pf2e.feats-srd.Item.atuNGSfRofnqVZGy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1299,10 +1083,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1452,30 +1232,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:silo-crop",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BoDfpvHIRHXheOyM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:slink",
-      "foundry": "Compendium.pf2e.feats-srd.Item.LbyNDCxFEkjp0iG7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:submit-to-shadow",
       "foundry": "Compendium.pf2e.feats-srd.Item.QAkxGCvXJTw41XMj",
       "gaps": [
@@ -1512,10 +1268,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1536,18 +1288,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:unfaltering-ranks",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UseAF1tBCb9O2eO7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:unholy-pact",
       "foundry": "Compendium.pf2e.feats-srd.Item.qpdhn8p77bzqw7YU",
       "gaps": [
@@ -1556,90 +1296,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:unrelenting-terror",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sErxep5wDeMZt2xS",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:kardan-bugbear",
-      "foundry": "Compendium.pf2e.heritages.Item.F0CqYaBipvUUy4DR",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:murd-bugbear",
-      "foundry": "Compendium.pf2e.heritages.Item.b3dubt1Hx0ak6GPZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:slate-stalker-bugbear",
-      "foundry": "Compendium.pf2e.heritages.Item.rhBw1AlQXCxMow2V",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:wikkawak-bugbear",
-      "foundry": "Compendium.pf2e.heritages.Item.dIou0yyQtW95xWzP",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "heritage:wisp-fetchling",
-      "foundry": "Compendium.pf2e.heritages.Item.kHHcvJBJNiPJTuna",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "spell:curse-of-slippery-steps",
-      "foundry": "Compendium.pf2e.spells-srd.Item.us0dg6vBTEwUBBEX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1672,30 +1328,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "spell:glimpse-the-netherworld",
-      "foundry": "Compendium.pf2e.spells-srd.Item.jW2q0dDanQsN3Zin",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "spell:gloom-mantle",
-      "foundry": "Compendium.pf2e.spells-srd.Item.MiDbBU5uupWqjYzm",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1742,14 +1374,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature that has a shadow"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1764,18 +1388,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 minute"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "weapon:pike-of-the-monster-slayer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.9a7WqELEyOYloaJu",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     }

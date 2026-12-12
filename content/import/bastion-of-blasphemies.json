@@ -27,18 +27,6 @@
     {
       "type": "entry",
       "pack": "bastion-of-blasphemies",
-      "slug": "background:blooded-by-the-dead",
-      "foundry": "Compendium.pf2e.backgrounds.Item.kW9aZ5uxAuACeYRL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-family-ability-glossary] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
       "slug": "background:curse-marked",
       "foundry": "Compendium.pf2e.backgrounds.Item.rj7GmKFnHbT48hmA",
       "gaps": [
@@ -72,18 +60,6 @@
             "type": "circumstance",
             "value": 2
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
-      "slug": "background:once-possessed",
-      "foundry": "Compendium.pf2e.backgrounds.Item.UNSqgs20cSmCMGBT",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -166,18 +142,6 @@
             "predicate": ["soulheart:soulheart-pure"],
             "value": "9*@item.flags.pf2e.rulesSelections.soulheartTemp"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
-      "slug": "effect:effect-bully-the-bully-critical-success",
-      "foundry": "Compendium.pf2e.bestiary-effects.Item.WoU5RKBuin0DOmcT",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -300,42 +264,6 @@
     {
       "type": "entry",
       "pack": "bastion-of-blasphemies",
-      "slug": "equipment:graverose-garland",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.FeTIulA91s33rExI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
-      "slug": "equipment:illusionists-hat",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.27huDHK9waL4V3jA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
-      "slug": "equipment:kindler-cameo",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.RLNM5W7ZtiozXtuf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
       "slug": "equipment:vile-remnant",
       "foundry": "Compendium.pf2e.equipment-srd.Item.JmlPFAbjPvbhhKeu",
       "gaps": [
@@ -365,10 +293,6 @@
             "type": "item",
             "value": "-@item.system.quantity"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -403,10 +327,6 @@
             "type": "item",
             "value": -9
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -421,10 +341,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "disrupting"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     }

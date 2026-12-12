@@ -12,31 +12,11 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:damagetype]"
         },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-experimental-operational-flaw",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.xxI7QpVWLiGjdu4B",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -56,18 +36,6 @@
             "predicate": ["power-surge"],
             "selector": "strike-damage"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-mutant-explosive-end",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.cfqRc4clMniqQNsl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -140,10 +108,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-effects] Pathfinder Bestiary"
         }
       ]
     },
@@ -156,34 +120,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:dragon-breath",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.oanRfXGLnBm6mMVg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:drink-from-the-chalice",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.D91jQs0wleU5ml4K",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -225,75 +161,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
           "enricher": "[[/act]][traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-connected",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.9w9hhvqGhrxdAzMH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-prepared-diversion",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.vX0CRZWok5ghasb3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-prepared-trap",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.L6EypYQTdK4XPldM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-shibboleth",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YELSFD2oTNMFkPJ2",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:thermal-eruption",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.cx5tBTy6weK6YSw9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -415,10 +283,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Paragon Benefit (Mirror)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -634,10 +498,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Amulet)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -677,10 +537,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Bell)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -741,7 +597,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Embed"
+          "enricher": "@UUID[classfeatures] Pathfinder Dark Archive"
         }
       ]
     },
@@ -893,14 +749,6 @@
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1342,10 +1190,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Lantern)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -1385,10 +1229,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Mirror)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -1539,10 +1379,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Regalia)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -2768,10 +2604,6 @@
             "property": "other-tags",
             "value": "psi-cantrip"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3006,10 +2838,6 @@
             "property": "other-tags",
             "value": "psi-cantrip"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3251,10 +3079,6 @@
             "property": "other-tags",
             "value": "psi-cantrip"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3294,10 +3118,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Tome)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -3359,10 +3179,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Wand)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -3467,10 +3283,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Adept Benefit (Weapon)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
         }
       ]
     },
@@ -3522,18 +3334,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "consumable:conrasu-coin-arbiter",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.SHQv4yntEoU4uYRJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -4230,180 +4030,12 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "equipment:amulet-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GbR8rgZMCVBn3Evb",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:bell-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.f0A1zqCFiUJuXc9U",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:hoax-hunters-kit",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5KHp3903LnOcHp8k",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:horn-of-the-aoyin",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.wrTvu4gU5IzDJVbA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:lantern-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AtiSK2lwEi25f3PT",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:mirror-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.NpNDlH8YE2i67vQV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:regalia-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.7FzmHy7PugYNGkoX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:ring-of-sneering-charity",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GAffuPaxuhSku90B",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:self-emptying-pocket",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5EDJgEYfktSEa1pr",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:taletellers-ring",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.XQFEjwQUCXl68Pva",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:tome-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.V9mhR91d2qWa3dGh",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:wand-implement",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZjApNlusD5oZkPTJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:alter-ego-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.3r4v6W4abJnLg7dv",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:aura-sight",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zdjPTg6vRwg8r2Lm",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -4444,10 +4076,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.deviantAbilities.dragon.damageType]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4460,18 +4088,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[against:occult]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:cant-you-see",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9sl2t3jb5ZdQA3K4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -4557,10 +4173,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[type:deviant]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Dark Archive"
         }
       ]
     },
@@ -4589,15 +4201,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4622,14 +4226,6 @@
             "type": "item",
             "value": "{item|flags.system.rulesSelections.crystalHealing}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -4654,22 +4250,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:divine-disharmony",
-      "foundry": "Compendium.pf2e.feats-srd.Item.fUR72e3t7p2IcqqG",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -4712,18 +4292,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:eerie-environs",
-      "foundry": "Compendium.pf2e.feats-srd.Item.po0WNUVwtaEBK8LH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:eerie-proclamation",
       "foundry": "Compendium.pf2e.feats-srd.Item.Ob4w36tsd1WKSxZo",
       "gaps": [
@@ -4755,33 +4323,9 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:elysiums-cadence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TfDvkTNaC1DmsB2C",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:enervating-wail",
       "foundry": "Compendium.pf2e.feats-srd.Item.VAxtUenSWEBWYBRt",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
         {
           "type": "enricher",
           "enricher": "@Check[overrideTraits]"
@@ -4899,22 +4443,6 @@
             ],
             "toggleable": true
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Dark Archive"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:infiltrate-dream",
-      "foundry": "Compendium.pf2e.feats-srd.Item.of3G33qoA8oJZ0Le",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -5064,22 +4592,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:mind-shards",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xaSlCFYUXlu5f0zw",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:mind-smith-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.juikoiIA0Jy8PboY",
       "gaps": [
@@ -5122,10 +4634,6 @@
       "slug": "feat:pactbinder-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.uD8J9wAE3KB2w0Cf",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Dark Archive"
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -6058,22 +5566,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:propulsive-leap",
-      "foundry": "Compendium.pf2e.feats-srd.Item.q8c0LINVNcJrdK91",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:psi-burst",
       "foundry": "Compendium.pf2e.feats-srd.Item.ryBj7phZqASQSEjV",
       "gaps": [
@@ -6125,15 +5617,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6158,18 +5642,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:psychic-rapport",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9oKtrUzXixj58hOg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Dark Archive"
         }
       ]
     },
@@ -6209,18 +5681,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:sacral-lord",
-      "foundry": "Compendium.pf2e.feats-srd.Item.wbS8f7R7KqHkwOzM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:scroll-thaumaturgy",
       "foundry": "Compendium.pf2e.feats-srd.Item.sf73K6f8xlfhHS1n",
       "gaps": [
@@ -6248,42 +5708,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:sociable-vow",
-      "foundry": "Compendium.pf2e.feats-srd.Item.NADqgn78Rvl7TUG8",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[actionspf2e] Pathfinder Dark Archive"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:storming-breath",
-      "foundry": "Compendium.pf2e.feats-srd.Item.EBmZyzDWhFSLydlM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6363,22 +5787,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[against:occult]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:tectonic-stomp",
-      "foundry": "Compendium.pf2e.feats-srd.Item.9XXtDeRF2egCCzcx",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6467,15 +5875,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6601,18 +6001,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "spell:awaken-entropy",
-      "foundry": "Compendium.pf2e.spells-srd.Item.ZMvplR106Jxl7B15",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "spell:contagious-idea",
       "foundry": "Compendium.pf2e.spells-srd.Item.Dby1eQ7y5dXBWlyc",
       "gaps": [
@@ -6721,18 +6109,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "spell:omnidirectional-scan",
-      "foundry": "Compendium.pf2e.spells-srd.Item.l4bHFR9UW2XiY3kH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "spell:phase-bolt",
       "foundry": "Compendium.pf2e.spells-srd.Item.5gophZ4AOKW4VW27",
       "gaps": [
@@ -6785,34 +6161,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "An enemy that critically failed an attack roll, Perception check, or skill check"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "spell:summon-irii",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4ONjK2hoMBmuAAyk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "spell:telekinetic-bombardment",
-      "foundry": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

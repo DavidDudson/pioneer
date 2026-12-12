@@ -1728,7 +1728,16 @@
         "content": [
           {
             "type": "text",
-            "text": "When you critically hit with this weapon, the target becomes Frightened 1."
+            "text": "When you critically hit with this weapon, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -1791,7 +1800,16 @@
         "content": [
           {
             "type": "text",
-            "text": "When you critically hit with this weapon, the target becomes Frightened 2."
+            "text": "When you critically hit with this weapon, the target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -2488,7 +2506,16 @@
         "content": [
           {
             "type": "text",
-            "text": "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also Slowed 1 until the end of your next turn unless it succeeds at a "
+            "text": "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " until the end of your next turn unless it succeeds at a "
           },
           {
             "type": "check",
@@ -2566,7 +2593,16 @@
         "content": [
           {
             "type": "text",
-            "text": "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also Slowed 1 until the end of your next turn unless it succeeds at a "
+            "text": "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " until the end of your next turn unless it succeeds at a "
           },
           {
             "type": "check",
@@ -3021,7 +3057,16 @@
         "content": [
           {
             "type": "text",
-            "text": "A holy weapon commands powerful celestial energy. Strikes made with it gain the holy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against an unholy target. If you are unholy, you are Enfeebled 2 while carrying or wielding this weapon."
+            "text": "A holy weapon commands powerful celestial energy. Strikes made with it gain the holy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against an unholy target. If you are unholy, you are "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " while carrying or wielding this weapon."
           }
         ]
       },
@@ -5828,7 +5873,16 @@
           },
           {
             "type": "text",
-            "text": " rune instills fiendish power into the etched weapon. Strikes made with it gain the unholy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against a holy target. If you are holy, you are Enfeebled 2 while carrying or wielding this weapon."
+            "text": " rune instills fiendish power into the etched weapon. Strikes made with it gain the unholy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against a holy target. If you are holy, you are "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " while carrying or wielding this weapon."
           }
         ]
       },
@@ -5895,7 +5949,16 @@
           },
           {
             "type": "text",
-            "text": " The target takes Persistent Bleed Damage equal to 1d8 per weapon damage die of the etched weapon."
+            "text": " The target takes "
+          },
+          {
+            "type": "ref",
+            "id": "6a17f050-39db-595c-9cb3-477eefaa4391",
+            "label": "Persistent Bleed Damage"
+          },
+          {
+            "type": "text",
+            "text": " equal to 1d8 per weapon damage die of the etched weapon."
           }
         ]
       },
@@ -5975,7 +6038,16 @@
           },
           {
             "type": "text",
-            "text": " weapon pulses with vital energy, dealing an extra 1d6 persistent vitality damage to undead. On a critical hit, the undead is also Enfeebled 1 until the end of your next turn."
+            "text": " weapon pulses with vital energy, dealing an extra 1d6 persistent vitality damage to undead. On a critical hit, the undead is also "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " until the end of your next turn."
           }
         ]
       }
@@ -6066,7 +6138,25 @@
         "content": [
           {
             "type": "text",
-            "text": "On a critical hit, the undead creature is Enfeebled 1 and Stupefied 1 as long as it has the persistent damage from this rune."
+            "text": "On a critical hit, the undead creature is "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " as long as it has the persistent damage from this rune."
           }
         ]
       }

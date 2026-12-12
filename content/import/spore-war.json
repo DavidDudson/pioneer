@@ -2768,22 +2768,6 @@
     {
       "type": "entry",
       "pack": "spore-war",
-      "slug": "feat:demon-slayer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.OLa87RacjBfMIVEQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "spore-war",
       "slug": "ritual:purify-tanglebriar",
       "foundry": "Compendium.pf2e.spells-srd.Item.ZVdKM0HkgpWykrqf",
       "leftOut": {
@@ -2897,18 +2881,6 @@
         },
         "folder": "6JF73zNhT8zbp1qC"
       }
-    },
-    {
-      "type": "entry",
-      "pack": "spore-war",
-      "slug": "weapon:castrovels-beacon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.y5ibQXac9BbzrYoT",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
     },
     {
       "type": "entry",
