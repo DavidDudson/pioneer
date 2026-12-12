@@ -8,7 +8,7 @@ import {
   PackId,
 } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import type { MagicItemFields } from '@pioneer/rules/sdk/testing';
 
 import { itemContent } from '../inventory-content';
@@ -312,6 +312,6 @@ export const ITEM_FIXTURE_FILES: PackContentsLoader = {
   id: PackId.parse(ITEM_PACK),
   load: async (): Promise<PackContents> =>
     packContentsFromFiles({ id: ITEM_PACK, title: 'Item fixtures', publisher: 'Pioneer tests', license: 'homebrew' }, [
-      ITEM_FIXTURES.otherEntries,
+      encodedEntries(ITEM_FIXTURES.otherEntries),
     ]),
 };
