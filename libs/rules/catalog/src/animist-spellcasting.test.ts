@@ -8,7 +8,7 @@ import { ContentEntryFile, ContentKind, RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
-const KEPT = new Set(['SpellcastingEntry', 'SpellSlots', 'RepertoireCount']);
+const SPELLCASTING_RULE_KEYS = new Set(['SpellcastingEntry', 'SpellSlots', 'RepertoireCount']);
 
 /** The spellcasting rules of Animist & Apparition Spellcasting, read from the war-of-immortals pack. */
 async function spellcastingRules(): Promise<ReadonlyArray<RuleJson>> {
@@ -19,14 +19,16 @@ async function spellcastingRules(): Promise<ReadonlyArray<RuleJson>> {
       entry.kind === ContentKind.ClassFeature && entry.slug === 'class-feature:animist-apparition-spellcasting',
   );
 
-  const rules: ReadonlyArray<RuleJson> = feature?.kind === ContentKind.ClassFeature ? feature.rules : [];
+  if (feature?.kind !== ContentKind.ClassFeature) {
+    throw new Error('Animist & Apparition Spellcasting is not in the war-of-immortals pack');
+  }
 
-  return rules.filter((rule) => KEPT.has(rule.key));
+  return feature.rules.filter((rule) => SPELLCASTING_RULE_KEYS.has(rule.key));
 }
 
 /**
- * Animist Spells per Day, War of Immortals (https://2e.aonprd.com/Classes.aspx?ID=64): the level, the cantrips and
- * the slots of 1st to 9th rank (Supreme Incarnation's 10th-rank slot is not here). Each is the prepared animist count before the plus and the apparition count after it.
+ * Animist Spells per Day (https://2e.aonprd.com/Classes.aspx?ID=64), 1st to 9th rank: [level, cantrips, ranks]. Each
+ * cell is prepared+apparition slots; Supreme Incarnation's 10th-rank slot is not here.
  */
 const TABLE: ReadonlyArray<readonly [number, string, string]> = [
   [1, '2+2', '1+1'],
@@ -84,6 +86,8 @@ describe('Animist & Apparition Spellcasting', () => {
     const animist = entries.get('animist');
     const apparition = entries.get('animist-apparition');
 
+    expect([animist === undefined, apparition === undefined]).toStrictEqual([false, false]);
+
     expect<number | undefined>(animist?.slots.cantrips).toBe(Number(cantripCells[0]));
     expect(ranksOf(animist?.slots.ranks ?? [])).toStrictEqual(countsOf(cells, 0));
 
@@ -102,7 +106,7 @@ describe('Animist & Apparition Spellcasting', () => {
 
       const sizes = (apparition?.slots.ranks ?? []).map(({ rank, count }) => count + (counts.get(rank) ?? 0));
 
-      expect(sizes.every((size) => size === attuned)).toBe(true);
+      expect(sizes).toStrictEqual(sizes.map(() => attuned));
       expect(sizes.length).toBeGreaterThan(0);
     },
   );
