@@ -1,4 +1,4 @@
-import { inject, InjectionToken } from '@angular/core';
+import { InjectionToken } from '@angular/core';
 import { PortraitFull, PortraitThumb } from '@pioneer/character/domain';
 
 /** The pixels on a side of the full portrait. */
@@ -11,7 +11,7 @@ const WEBP_QUALITY = 0.8;
 const BASE64_PREFIX = 'data:image/webp;base64,';
 
 /** A picture chosen, as the two images the server stores. */
-export interface PortraitImages {
+interface PortraitImages {
   readonly full: PortraitFull;
   readonly thumb: PortraitThumb;
 }
@@ -74,8 +74,3 @@ async function encodeInBrowser(base64: string): Promise<PortraitImages> {
 export const PORTRAIT_ENCODER = new InjectionToken<PortraitEncoder>('PORTRAIT_ENCODER', {
   factory: (): PortraitEncoder => encodeInBrowser,
 });
-
-/** The encoder in force, for a component to call. */
-export function injectPortraitEncoder(): PortraitEncoder {
-  return inject(PORTRAIT_ENCODER);
-}

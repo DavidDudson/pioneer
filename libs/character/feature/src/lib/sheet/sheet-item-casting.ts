@@ -9,7 +9,7 @@ import { sheetSources } from './sheet-sources';
 import { sheetDerivation } from './sheet-statistics';
 
 /** The statistic an item spell is cast through, and what it comes to: the check's bonus and the DC. */
-export interface ItemCastingFigures {
+interface ItemCastingFigures {
   readonly name: string;
   readonly attack: number;
   readonly dc: number;
