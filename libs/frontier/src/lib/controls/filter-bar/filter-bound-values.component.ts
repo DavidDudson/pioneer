@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { cva } from 'class-variance-authority';
 
+import { wrapRowClasses } from '../../tokens';
 import { Input, InputType } from '../input/input.component';
 import { NumberInput } from '../number-input/number-input.component';
 import { FilterKind, FilterOperator } from './filter-bar.types';
 import type { FilterField } from './filter-bar.types';
 
-const rangeClasses = cva('flex flex-wrap items-center gap-xs')();
+const rangeClasses = wrapRowClasses;
 
 function toNumber(text: string | undefined): number | undefined {
   const parsed = text === undefined || text === '' ? Number.NaN : Number(text);

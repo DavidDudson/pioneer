@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { cva } from 'class-variance-authority';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { RovingFocusItem } from '../../focus/roving-focus-item.directive';
 import { RovingFocus } from '../../focus/roving-focus.directive';
-import { Size } from '../../tokens';
+import { Size, wrapRowClasses } from '../../tokens';
 import { Control } from '../control';
 import type { SelectOption } from '../select/select.component';
 import { ToggleButton } from '../toggle-button/toggle-button.component';
 import { ToggleGroupField } from './toggle-group-field.directive';
 
-const groupClasses = cva('flex flex-wrap items-center gap-xs')();
+const groupClasses = wrapRowClasses;
 
 /**
  * Several independent filters (kind, rarity, traits) as a wrapping row of toggle buttons: each button is

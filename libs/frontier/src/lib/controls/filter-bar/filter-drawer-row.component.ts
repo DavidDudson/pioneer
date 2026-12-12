@@ -5,14 +5,14 @@ import { cva } from 'class-variance-authority';
 
 import { Button, ButtonVariant } from '../../actions/button/button.component';
 import { Text } from '../../text/text/text.component';
-import { Size } from '../../tokens';
+import { Size, splitRowClasses } from '../../tokens';
 import { Segmented } from '../segmented/segmented.component';
 import { OPERATOR_LABELS, operatorsFor, withOperator } from './filter-bar.types';
 import type { FilterCondition, FilterField, FilterOperator, FilterSearch } from './filter-bar.types';
 import { FilterValues } from './filter-values.component';
 
 const rowClasses = cva('flex flex-col gap-xs border-b border-line-subtle pb-sm')();
-const headerClasses = cva('flex items-center justify-between gap-sm')();
+const headerClasses = splitRowClasses;
 
 /**
  * One filter in the phone Filters drawer: its property, an operator switch and the value editor, all in place. Every

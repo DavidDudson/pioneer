@@ -16,13 +16,14 @@ import { cva } from 'class-variance-authority';
 import { uniqueId } from '../../ids';
 import { Heading } from '../../text/heading/heading.component';
 import { Text } from '../../text/text/text.component';
+import { splitRowClasses } from '../../tokens';
 import { Button, ButtonVariant } from '../button/button.component';
 import { StepBody } from './step-body.directive';
 import { STEPPER } from './stepper-context';
 
 const regionClasses = cva('flex flex-col gap-sm py-sm')();
 const actionClasses = cva('flex gap-sm')();
-const summaryClasses = cva('flex items-center justify-between gap-sm')();
+const summaryClasses = splitRowClasses;
 
 /** Where a step is relative to the one being worked on. */
 const StepState = { Done: 'done', Current: 'current', Upcoming: 'upcoming' } as const;

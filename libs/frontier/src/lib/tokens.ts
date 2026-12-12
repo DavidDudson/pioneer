@@ -83,6 +83,12 @@ export type Container = ValueOf<typeof Container>;
 /** Figures that line up in a column and do not shift as a value changes. Literal, so Tailwind's scanner sees it. */
 export const figureClasses = 'lining-nums tabular-nums';
 
+/** A wrapping row of chips or inline controls, spaced by the `xs` step. Literal, so Tailwind's scanner sees it. */
+export const wrapRowClasses = 'flex flex-wrap items-center gap-xs';
+
+/** A header or summary row: its start and end parts pushed apart, spaced by the `Row` gap. Literal, so Tailwind's scanner sees it. */
+export const splitRowClasses = 'flex items-center justify-between gap-sm';
+
 /**
  * Shared CVA variant maps. Every class string is a literal so Tailwind's
  * scanner sees it; components spread these into their own `cva()` configs.
