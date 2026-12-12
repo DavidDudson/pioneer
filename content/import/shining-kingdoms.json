@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
-      "slug": "action:failed-prophet-greedy-grab",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YXaiRbK6LFSHP5fV",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "shining-kingdoms",
       "slug": "creature:aurosrath",
       "foundry": "Compendium.pf2e.lost-omens-bestiary.Actor.JBqs1ubClFxHETSa",
       "gaps": [

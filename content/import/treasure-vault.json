@@ -3120,16 +3120,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.Spellshape.CodexofDestructionAndRenewal.Note.{item|flags.system.rulesSelections.spellType}"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.Spellshape.CodexofDestructionAndRenewal.Note.{item|flags.system.rulesSelections.spellType}"
         }
       ]
     },
@@ -3184,18 +3174,6 @@
             "type": "item",
             "value": 1
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "tr[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -3827,22 +3805,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[overrideTraits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:unifying-emblem-sklar-quah",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.bw2RNhvtX1vvHi0y",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "span[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },

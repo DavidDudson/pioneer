@@ -416,10 +416,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "h2[class]"
         }
       ]
     },

@@ -4,7 +4,6 @@ import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
 import { NO_REFERENCES } from './entry-references';
 import type { EntryReferences } from './entry-references';
 import { fromFoundryFormula } from './foundry-formula';
-import { isLangKey, isUnresolved, localize } from './foundry-lang';
 import type { LangValues, UnresolvedKey, UnresolvedText } from './foundry-lang';
 import type { FoundryLang } from './foundry-release';
 import { parseRuleElement } from './kind-data-gaps';
@@ -21,6 +20,7 @@ import {
   withChoiceObjects,
   withChoiceSet,
   withChoiceValues,
+  withoutChoiceDisplay,
   withTagQuery,
 } from './translate-choice-sets';
 import { withSpecialization } from './translate-critical-specialization';
@@ -38,9 +38,7 @@ import {
 } from './translate-grants';
 import { withItemScope } from './translate-item-alterations';
 import { withLanguageSlots } from './translate-language-slots';
-import { withMartialProficiency } from './translate-martial-proficiency';
 import { withDiceFormula, withModifierFields } from './translate-modifiers';
-// oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 import { withNoteText } from './translate-notes';
 import {
   ambiguousOwned,
@@ -49,8 +47,10 @@ import {
   ownedFlagsOnce,
   pickedFlagsIn,
   withOwnedPicks,
+  // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 } from './translate-owned-picks';
 import { suboptionOptionsOf, withRollScope } from './translate-roll-options';
+import { backlogged, localizedRule } from './translate-rule-text';
 import { withSkillPathChoices } from './translate-skill-raises';
 import { withoutStrikeExtras, withStrikeDamage, withStrikeScope } from './translate-strike';
 import { withoutDropped } from './translate-token-rules';
@@ -87,66 +87,6 @@ function withPioneerFormula<Raw>(raw: Raw): Raw | Readonly<Record<string, unknow
   return { ...raw, value: fromFoundryFormula(raw.value) };
 }
 
-/** A field or array item left out because its lang key did not resolve. */
-const OMITTED = Symbol('omitted');
-
-/** A string's text when it is a lang key, else the string; `OMITTED`, reported, when the key does not resolve. */
-function localizedString(
-  value: string,
-  context: RuleContext,
-  unresolved: Array<UnresolvedKey>,
-): string | typeof OMITTED {
-  if (!isLangKey(value)) {
-    return value;
-  }
-
-  const text = localize(context.lang, value, context.values);
-
-  if (isUnresolved(text)) {
-    unresolved.push(text);
-
-    return OMITTED;
-  }
-
-  return text.text;
-}
-
-/** `value` with each lang key in it resolved; one that does not resolve is reported and its field or item left out. */
-function localized(value: unknown, context: RuleContext, unresolved: Array<UnresolvedKey>): unknown {
-  if (typeof value === 'string') {
-    return localizedString(value, context, unresolved);
-  }
-
-  if (Array.isArray(value)) {
-    return value.map((item) => localized(item, context, unresolved)).filter((item) => item !== OMITTED);
-  }
-
-  if (typeof value !== 'object' || value === null) {
-    return value;
-  }
-
-  return Object.fromEntries(
-    Object.entries(value)
-      .map(([field, item]) => [field, localized(item, context, unresolved)])
-      .filter(([, item]) => item !== OMITTED),
-  );
-}
-
-/** `raw` with Foundry's base `label` (a modifier's breakdown line, a toggle) as Pioneer's `display.label`. */
-function withDisplayLabel<Raw>(raw: Raw): Raw | Readonly<Record<string, unknown>> {
-  if (typeof raw !== 'object' || raw === null || !('label' in raw) || typeof raw.label !== 'string') {
-    return raw;
-  }
-
-  const { label, ...rest } = raw;
-  const display = 'display' in raw && typeof raw.display === 'object' ? raw.display : {};
-
-  return { ...rest, display: { ...display, label } };
-}
-
-const withLabel = <Raw>(raw: Raw): Raw | Readonly<Record<string, unknown>> =>
-  withMartialProficiency(withDisplayLabel(raw));
-
 /** How an entry's elements resolve: references to other entries, and lang keys with the entry's own name. */
 export interface RuleContext {
   readonly references?: EntryReferences;
@@ -174,6 +114,8 @@ interface PreparedRule {
   readonly raw: unknown;
   readonly plain: unknown;
   readonly chosen: unknown;
+  /** The lang keys in the element that did not resolve; reported only when the element translates. */
+  readonly unresolved: ReadonlyArray<UnresolvedKey>;
 }
 
 /** `raw` with its grant fields read, the content id a grant names, and the aura effects. */
@@ -188,19 +130,17 @@ function prepareRule(
   raw: unknown,
   context: RuleContext,
   {
-    unresolved,
     owned,
     entry,
     suboptioned,
   }: {
-    readonly unresolved: Array<UnresolvedKey>;
     readonly owned: ReadonlySet<string>;
     readonly entry: ContentId;
     readonly suboptioned: ReadonlySet<string>;
   },
 ): PreparedRule {
   const references = context.references ?? NO_REFERENCES;
-  const text = withLabel(localized(withOwnedPicks(raw, owned), context, unresolved));
+  const { text, unresolved } = localizedRule(withOwnedPicks(withoutChoiceDisplay(raw), owned), context);
   const rolled = withRollScope(text, { item: context.values.item, suboptioned, weapon: context.weapon });
   const scoped = withDiceFormula(withDefenceTypes(withItemScope(rolled)));
   const options = withSpecialization(withNoteText(scoped, context), context);
@@ -215,6 +155,7 @@ function prepareRule(
     raw,
     plain: withCreatureRule(font, senses),
     chosen: withCreatureRule(withChoiceSet(font, context.values.item, references), senses),
+    unresolved,
   };
 }
 
@@ -323,8 +264,23 @@ function settle(
   return partition(entry, prepared, standing);
 }
 
+/**
+ * The unresolved lang keys of the elements, as text gaps of `entry`. An element kept for the backlog reports only the
+ * keys the lang table lacks (`backlogged`); one that translates reports all of them.
+ */
+function unresolvedTextOf(
+  entry: ContentId,
+  prepared: ReadonlyArray<PreparedRule>,
+  untranslated: ReadonlyArray<UntranslatedRule>,
+): Array<UnresolvedText> {
+  const leftOut: ReadonlySet<unknown> = new Set(untranslated.map(({ raw }) => raw));
+
+  return prepared
+    .flatMap(({ raw, unresolved }) => (leftOut.has(raw) ? backlogged(unresolved) : unresolved))
+    .map(({ key, reason }) => ({ entry, key, reason }));
+}
+
 export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, context: RuleContext): RuleTranslation {
-  const unresolved: Array<UnresolvedKey> = [];
   const references = context.references ?? NO_REFERENCES;
   const pools = context.pools ?? NO_POOLS;
   const { kept, dropped } = withoutDropped(entry, raws, pools);
@@ -334,10 +290,15 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const suboptioned = suboptionOptionsOf(granted);
 
   const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) => {
-    const rule = prepareRule(raw, context, { unresolved, owned, entry, suboptioned });
+    const rule = prepareRule(raw, context, { owned, entry, suboptioned });
 
     // The backlog keeps a ChoiceSet over a pool as Foundry wrote it, not as the pool listed it.
-    return { raw: withPoolPath(rule.raw, kept, pools), plain: rule.plain, chosen: rule.chosen };
+    return {
+      raw: withPoolPath(rule.raw, kept, pools),
+      plain: rule.plain,
+      chosen: rule.chosen,
+      unresolved: rule.unresolved,
+    };
   });
 
   const declared = declaredFlags(prepared);
@@ -346,9 +307,7 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
     parseRuleElement(withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared)),
   );
 
-  return {
-    ...settle(entry, prepared, parsed),
-    dropped,
-    unresolvedText: unresolved.map(({ key, reason }) => ({ entry, key, reason })),
-  };
+  const settled = settle(entry, prepared, parsed);
+
+  return { ...settled, dropped, unresolvedText: unresolvedTextOf(entry, prepared, settled.untranslated) };
 }

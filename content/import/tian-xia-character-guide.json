@@ -725,30 +725,6 @@
     {
       "type": "entry",
       "pack": "tian-xia-character-guide",
-      "slug": "equipment:peachwood-branch",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.7XJQmpYWRZRRutc4",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "equipment:peachwood-lumber",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.b4hSaH0ITd5fbR08",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
       "slug": "feat:additional-servings",
       "foundry": "Compendium.pf2e.feats-srd.Item.243yFdMntCMPLLrp",
       "gaps": [
@@ -1253,18 +1229,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "tian-xia-character-guide",
-      "slug": "feat:imperial-dragon-potion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.BoLeT3uNl7iikQuI",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -2599,10 +2563,6 @@
           "reason": "unmapped-field",
           "field": "overlays.ZuI1Ww6k5gzoGUyb.rules",
           "raw": []
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

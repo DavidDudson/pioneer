@@ -51,18 +51,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "action:mana-wastes-mutant-energy-resistance",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.kew9yPbf83smsCyL",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "action:mana-wastes-mutant-grasping-tentacle",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.3vcDqURRKk0mtdav",
       "gaps": [
@@ -375,18 +363,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "equipment:cube-of-force",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.TAHcYiBzvg8F1AwY",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "equipment:cube-of-nex",
       "foundry": "Compendium.pf2e.equipment-srd.Item.1kLz3leyfccLcAMK",
       "gaps": [
@@ -399,10 +375,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -415,10 +387,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

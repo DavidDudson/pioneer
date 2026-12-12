@@ -56,6 +56,8 @@ import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 import { appendEntries } from './append-entries-write.ts';
 import { DESCRIBED_KINDS } from './apply-descriptions.ts';
 import { applyEnrichers } from './apply-enrichers-write.ts';
+import { applyGaps } from './apply-gaps-write.ts';
+import { CLEARABLE_GAPS } from './apply-gaps.ts';
 import { applyReferences } from './apply-references-write.ts';
 import { REFERENCE_FIELDS } from './apply-references.ts';
 import { formatCoverage, formatCreatureCoverage } from './coverage-table.ts';
@@ -104,6 +106,8 @@ interface Options {
   readonly applyDescriptions: ReadonlySet<string>;
   /** The data fields whose unresolved references the import now resolves, taken into the committed entries (`apply-references.ts`). */
   readonly applyReferences: ReadonlySet<string>;
+  /** The backlog gap types (`markup`, `text`) the import no longer reports, cleared from the backlog (`apply-gaps.ts`). */
+  readonly applyGaps: ReadonlySet<string>;
 }
 
 /** The keys of `--apply-rules`; a run that writes names some, as a committed pack is never replaced. */
@@ -131,6 +135,18 @@ function describedKinds(argument: string | undefined): ReadonlySet<string> {
   return new Set(kinds);
 }
 
+/** The gap types of `--apply-gaps`. */
+function gapTypes(argument: string | undefined): ReadonlySet<string> {
+  const types = (argument ?? '').split(',').filter((type) => type !== '');
+  const unknown = types.filter((type) => !CLEARABLE_GAPS.has(type));
+
+  if (unknown.length > 0) {
+    throw new Error(`--apply-gaps takes ${[...CLEARABLE_GAPS].join(', ')}, not ${unknown.join(', ')}`);
+  }
+
+  return new Set(types);
+}
+
 /** The fields of `--apply-references`, each one a reference the import resolves. */
 function referenceFields(argument: string | undefined): ReadonlySet<string> {
   const fields = (argument ?? '').split(',').filter((field) => field !== '');
@@ -147,7 +163,7 @@ function referenceFields(argument: string | undefined): ReadonlySet<string> {
 function rejectMixedModes(requested: ReadonlyArray<boolean>): void {
   if (requested.filter(Boolean).length > 1) {
     throw new Error(
-      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes, --apply-enrichers, --apply-descriptions and --apply-references are separate runs',
+      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes, --apply-enrichers, --apply-descriptions, --apply-references and --apply-gaps are separate runs',
     );
   }
 }
@@ -164,6 +180,7 @@ const FLAGS = {
   'apply-enrichers': { type: 'boolean', default: false },
   'apply-descriptions': { type: 'string' },
   'apply-references': { type: 'string' },
+  'apply-gaps': { type: 'string' },
 } as const;
 
 function options(): Options {
@@ -193,6 +210,7 @@ function options(): Options {
     values['apply-enrichers'],
     values['apply-descriptions'] !== undefined,
     values['apply-references'] !== undefined,
+    values['apply-gaps'] !== undefined,
   ]);
 
   return {
@@ -211,12 +229,14 @@ function options(): Options {
         values.creatures ||
         values['append-entries'] ||
         values['apply-descriptions'] !== undefined ||
-        values['apply-references'] !== undefined,
+        values['apply-references'] !== undefined ||
+        values['apply-gaps'] !== undefined,
     ),
     applyOutcomes: values['apply-outcomes'],
     applyEnrichers: values['apply-enrichers'],
     applyDescriptions: describedKinds(values['apply-descriptions']),
     applyReferences: referenceFields(values['apply-references']),
+    applyGaps: gapTypes(values['apply-gaps']),
   };
 }
 
@@ -428,6 +448,7 @@ const {
   applyEnrichers: enrichersOnly,
   applyDescriptions: describedOnly,
   applyReferences: referencesOnly,
+  applyGaps: gapsOnly,
 } = options();
 
 const targets: PackTargets = { pack, vocabularyPack: VOCABULARY_PACK };
@@ -527,6 +548,14 @@ if (!dryRun && outcomesOnly) {
       ...(unresolved.length > 0
         ? ['No archetype from a dedication in any pack for:', ...unresolved.map((slug) => `  ${slug}`)]
         : []),
+    ].join('\n'),
+  );
+} else if (!dryRun && gapsOnly.size > 0) {
+  const { written, cleared } = await applyGaps(output, targets, gapsOnly);
+  console.log(
+    [
+      `Cleared ${cleared} ${[...gapsOnly].join(', ')} gaps the import no longer reports; wrote:`,
+      ...written.map((file) => `  ${file}`),
     ].join('\n'),
   );
 } else if (!dryRun && creaturesOnly) {

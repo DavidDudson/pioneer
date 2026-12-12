@@ -1482,10 +1482,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        },
-        {
-          "type": "markup",
-          "markup": "div"
         }
       ]
     },

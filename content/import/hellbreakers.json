@@ -2291,42 +2291,6 @@
     {
       "type": "entry",
       "pack": "hellbreakers",
-      "slug": "shield:fiendsbane-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Q3cmIfjVVNWzyR2f",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellbreakers",
-      "slug": "shield:imposing-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Hkjqt1Y98payfa37",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellbreakers",
-      "slug": "shield:martyrs-shield-hellbreakers",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.stlTN5eb1qRJMHgB",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellbreakers",
       "slug": "weapon:calamity",
       "foundry": "Compendium.pf2e.equipment-srd.Item.YqhEmz8dmf02b99u",
       "gaps": [

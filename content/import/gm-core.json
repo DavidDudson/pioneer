@@ -805,30 +805,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "equipment:adamantine-chunk",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Zo5MZWVBKssVPEcv",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:adamantine-ingot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8WH6ub3FVFYtcXCT",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "equipment:bands-of-force",
       "foundry": "Compendium.pf2e.equipment-srd.Item.02q8s6sSicMkhs1l",
       "gaps": [
@@ -943,69 +919,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "equipment:charm-of-resistance",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.EkZVXMdtqTTgahiJ",
-      "gaps": [
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.CharmOfResistance.Standard"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:charm-of-resistance-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.X3Nfa7bByYFrg1lU",
-      "gaps": [
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.CharmOfResistance.Greater"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:charm-of-resistance-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.zyAzx6fLsPurRFQO",
-      "gaps": [
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.CharmOfResistance.Major"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:cold-iron-chunk",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.rEz9WYhlx2Pm0gKk",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:cold-iron-ingot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.eQjibJl41aQpQ47d",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "equipment:daredevil-boots",
       "foundry": "Compendium.pf2e.equipment-srd.Item.mmdnWrQsh7vDspLK",
       "gaps": [
@@ -1024,54 +937,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:dawnsilver-chunk",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.B0gbs7xKQc2J7AiV",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:dawnsilver-ingot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.QpP7Mo7ad5lMOTpv",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:duskwood-branch",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5NHciGwLcVJwEjQu",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:duskwood-lumber",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.r9lPNhrvG69Ae88d",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -1160,10 +1025,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[rollable-tables]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -1202,30 +1063,6 @@
             "type": "item",
             "value": 3
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:orichalcum-chunk",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.YOgUBjv2YHzPFKUb",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:orichalcum-ingot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4AnNkIA5Ux6ePy7r",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -1364,30 +1201,6 @@
             "path": "flags.system.shiningSymbolWeakness",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:silver-chunk",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Ld8duhvwTQ5lCQmF",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:silver-ingot",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jerA2fFiK5wb32r5",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

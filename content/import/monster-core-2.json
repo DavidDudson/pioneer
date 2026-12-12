@@ -17,14 +17,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        },
-        {
-          "type": "markup",
-          "markup": "span[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },

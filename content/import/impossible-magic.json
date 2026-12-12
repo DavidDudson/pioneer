@@ -366,14 +366,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
         }
       ]
     },
@@ -444,14 +436,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
         }
       ]
     },
@@ -631,18 +615,6 @@
     {
       "type": "entry",
       "pack": "impossible-magic",
-      "slug": "class-feature:runic-repertoire",
-      "foundry": "Compendium.pf2e.classfeatures.Item.tWglojKfzQjwm4af",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-magic",
       "slug": "class-feature:simple-weapon-expertise",
       "foundry": "Compendium.pf2e.classfeatures.Item.itTk4dBouzz89vs9",
       "gaps": [
@@ -671,11 +643,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.SimpleWeaponExpertise.{actor|class.slug}.Description"
         }
       ]
     },
@@ -729,14 +696,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
         }
       ]
     },

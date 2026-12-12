@@ -329,14 +329,6 @@
             "slug": "rage",
             "value": 6
           }
-        },
-        {
-          "type": "markup",
-          "markup": "span[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },
@@ -376,14 +368,6 @@
             "type": ["piercing", "slashing"],
             "value": "@actor.flags.system.ragingResistance"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "span[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },

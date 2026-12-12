@@ -203,6 +203,18 @@ function choicesOf(choices: unknown, references: EntryReferences): unknown {
 }
 
 /**
+ * `raw` without the display-only fields of a `ChoiceSet`, so their lang keys (`adjustName`'s `Gate's Threshold ({element})`)
+ * are not resolved, or reported, for text Pioneer never shows. Any other element is as it is.
+ */
+export function withoutChoiceDisplay<Raw>(raw: Raw): Raw | Fields {
+  if (typeof raw !== 'object' || raw === null || !('key' in raw) || raw.key !== RuleElementKey.ChoiceSet) {
+    return raw;
+  }
+
+  return Object.fromEntries(Object.entries(raw).filter(([field]) => !DISPLAY_ONLY_FIELDS.has(field)));
+}
+
+/**
  * A `ChoiceSet` as Pioneer's element: its flag a slug (without one, the item's name, as Foundry names it by the item),
  * its choices and filter as above, and the display-only fields dropped. Any other element is as it is.
  */

@@ -1083,18 +1083,6 @@
     {
       "type": "entry",
       "pack": "the-dead-gods-hand",
-      "slug": "equipment:throneglass-shard",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.A6atgoOfZxQgVMk0",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "the-dead-gods-hand",
       "slug": "weapon:chimeras-claw",
       "foundry": "Compendium.pf2e.equipment-srd.Item.uLPTj8MCrJNIC8IV",
       "gaps": [

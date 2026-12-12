@@ -100,10 +100,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[feats-srd]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

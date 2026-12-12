@@ -73,13 +73,38 @@ describe('htmlToRichText: blocks', () => {
 });
 
 describe('htmlToRichText: dropped markup', () => {
-  test("a table's class only styles Foundry's page: dropped, not reported; other attributes still are", () => {
-    const html = '<table class="pf2e remaster" border="1"><tr><td>1</td></tr></table>';
-    const { dropped, unknownMarkup } = htmlToRichText(html);
+  test.each([
+    ['<table class="pf2e remaster"><tr><td>1</td></tr></table>', ['table[class] presentation']],
+    ['<table border="1"><tr><td>1</td></tr></table>', ['table[border] presentation']],
+    ['<table style="width:50%"><tr><td>1</td></tr></table>', ['table[style] presentation']],
+    ['<table><tr style="x"><td>1</td></tr></table>', ['tr[style] presentation']],
+    [
+      '<table><tr><td style="x" data-colwidth="40">1</td></tr></table>',
+      ['td[style] presentation', 'td[data-colwidth] presentation'],
+    ],
+    ['<table><tr><th style="x">1</th><th>2</th></tr><tr><td>a</td><td>b</td></tr></table>', ['th[style] presentation']],
+  ])("page styling on a table's parts is dropped, not reported: %s", (html, dropped) => {
+    const result = htmlToRichText(html);
 
-    expect(richTextOf(html)).toEqual([{ type: 'table', rows: [[[text('1')]]] }]);
-    expect(dropped).toEqual(['table[class] presentation']);
-    expect(unknownMarkup).toEqual(['table[border]']);
+    expect(result.dropped).toEqual(dropped);
+    expect(result.unknownMarkup).toEqual([]);
+  });
+
+  test.each([
+    ['<h2 class="title">Tasks</h2>', 'h2[class] presentation'],
+    ['<ul class="x"><li class="y">One</li></ul>', 'ul[class] presentation'],
+    ['<p><span style="color:red">Red</span></p>', 'span[style] presentation'],
+  ])('class and style on any element only style the page: %s', (html, first) => {
+    const result = htmlToRichText(html);
+
+    expect(result.dropped[0]).toBe(first);
+    expect(result.unknownMarkup).toEqual([]);
+  });
+
+  test('attributes that carry meaning are still reported: a span of cells, a list start, a title', () => {
+    const html = '<table><tr><td rowspan="2">1</td></tr></table><ol start="3"><li>x</li></ol><p title="t">x</p>';
+
+    expect(htmlToRichText(html).unknownMarkup).toEqual(['td[rowspan]', 'ol[start]', 'p[title]']);
   });
 
   test('enrichers dropped on purpose are listed once each, with their reason', () => {
@@ -188,7 +213,7 @@ describe('htmlToRichText: inline', () => {
     expect(richTextOf(html)).toEqual([
       paragraph(text('Stride '), { type: 'action-cost', cost: 'two' }, text(' or 1 – 3')),
     ]);
-    expect(unknownMarkup).toEqual(['span[class]', 'span']);
+    expect(unknownMarkup).toEqual([]);
   });
 
   test('enrichers become inline nodes, with what does not translate reported', () => {
@@ -258,7 +283,18 @@ describe('htmlToRichText: whitespace', () => {
 describe('htmlToRichText: unknown markup', () => {
   test('an unknown element is reported once and its text kept in place', () => {
     const { richText, unknownMarkup } = htmlToRichText(
-      '<p>Stride <span>1</span> or <span>2</span></p><section><h2>Tasks</h2></section>',
+      '<p>Stride <mark>1</mark> or <mark>2</mark></p><aside>Tip</aside>',
+    );
+
+    const converted: unknown = richText;
+
+    expect(converted).toEqual([paragraph(text('Stride 1 or 2')), paragraph(text('Tip'))]);
+    expect(unknownMarkup).toEqual(['mark', 'aside']);
+  });
+
+  test('span, div and section only wrap: read as if absent, nothing reported', () => {
+    const { richText, unknownMarkup } = htmlToRichText(
+      '<p>Stride <span>1</span> or <span>2</span></p><section class="x"><h2>Tasks</h2><div>Loose</div></section>',
     );
 
     const converted: unknown = richText;
@@ -266,15 +302,9 @@ describe('htmlToRichText: unknown markup', () => {
     expect(converted).toEqual([
       paragraph(text('Stride 1 or 2')),
       { type: 'heading', level: 2, content: [text('Tasks')] },
+      paragraph(text('Loose')),
     ]);
-    expect(unknownMarkup).toEqual(['span', 'section']);
-  });
-
-  test('every attribute but a table class is reported by element and name', () => {
-    const html =
-      '<table class="pf2e"><tbody><tr style="x"><td rowspan="2">1</td></tr></tbody></table><p title="t">x</p>';
-
-    expect(htmlToRichText(html).unknownMarkup).toEqual(['tr[style]', 'td[rowspan]', 'p[title]']);
+    expect(unknownMarkup).toEqual([]);
   });
 
   test('a description past the rich text bounds is flattened to paragraphs and reported', () => {
@@ -314,7 +344,7 @@ describe('htmlToRichText: unknown markup', () => {
       paragraph(text('d')),
       paragraph(text('stray')),
     ]);
-    expect(unknownMarkup).toEqual(['colgroup', 'col[span]', 'col', 'div']);
+    expect(unknownMarkup).toEqual(['colgroup', 'col[span]', 'col']);
   });
 
   test('an empty description is empty rich text', () => {
