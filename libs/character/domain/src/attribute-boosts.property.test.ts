@@ -12,6 +12,9 @@ import { ANCESTRY_SLOT, BACKGROUND_SLOT, CLASS_SLOT } from './character-slots';
 import { BOOST_FIXTURES, boostFixtureId, CharacterBuilder } from './testing';
 
 const ATTRIBUTES = Object.values(Attribute);
+
+/** The modifier from which a boost is partial. */
+const PARTIAL_FROM = 4;
 const ancestries = constantFrom('ancestry:dwarf', 'ancestry:human');
 const classes = constantFrom('class:fighter', 'class:wizard');
 const levels = integer({ min: 1, max: 20 });
@@ -88,17 +91,16 @@ function flawed(document: CharacterDocument, attribute: Attribute): boolean {
 }
 
 /**
- * The rule in closed form: 1st level gives +1 per boost, less one if it is flawed, which never
- * passes +4. Each later boost adds one until +4; past it, every two add one.
+ * The rule in closed form: -1 if flawed, then +1 per boost until +4; from there every two boosts add one, whichever
+ * level they come at.
  */
 function expected(document: CharacterDocument, attribute: Attribute): number {
   const sets = boostSets(document, BOOST_FIXTURES).filter((set) => set.level <= document.level);
   const flaw = flawed(document, attribute) ? 1 : 0;
-  const first = sets.filter((set) => set.level === 1).reduce((sum, set) => sum + raises(set, attribute), 0) - flaw;
-  const later = sets.filter((set) => set.level > 1).reduce((sum, set) => sum + raises(set, attribute), 0);
-  const full = Math.max(0, Math.min(later, 4 - first));
+  const boosts = sets.reduce((sum, set) => sum + raises(set, attribute), 0);
+  const full = Math.min(boosts, PARTIAL_FROM + flaw);
 
-  return first + full + Math.floor((later - full) / 2);
+  return full - flaw + Math.floor((boosts - full) / 2);
 }
 
 describe('attributeModifiers (properties)', () => {
