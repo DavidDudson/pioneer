@@ -61,6 +61,10 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Check[options]"
         }
       ]
@@ -71,6 +75,10 @@
       "slug": "armor:wisp-chain-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.M7H8LNnmUA17oqsW",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -85,6 +93,10 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Check[options]"
         }
       ]
@@ -95,6 +107,10 @@
       "slug": "armor:wisp-chain-true",
       "foundry": "Compendium.pf2e.equipment-srd.Item.4Zxm46hCidf2GmvV",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -1842,6 +1858,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1864,6 +1888,14 @@
       "foundry": "Compendium.pf2e.equipment-srd.Item.QWKDGY62Buq9dryf",
       "gaps": [
         {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
           "type": "markup",
           "markup": "table[class]"
         }
@@ -1878,6 +1910,30 @@
         {
           "type": "markup",
           "markup": "table[class]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "consumable:spun-cloud-green",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.9BNMhEZ2ztFtu2WU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "consumable:spun-cloud-red",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.qDvsHszooFbPAqlN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -5039,6 +5095,18 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "equipment:bloodburn-censer",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VhKukQF3cm04yiUm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "equipment:fan-of-soothing-winds",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rj5tlZn0yGXG5KVH",
       "gaps": [
@@ -5184,6 +5252,46 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "equipment:veiled-figurehead",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Jn0PNvEONsnhYFO9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "equipment:veiled-figurehead-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ggAuloLn6sZpEgT9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:blazing-wave",
+      "foundry": "Compendium.pf2e.feats-srd.Item.C5zKhps2Rv95A8yX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "feat:burning-spell",
       "foundry": "Compendium.pf2e.feats-srd.Item.bVng7Mkrj4UnQzLo",
       "gaps": [
@@ -5298,6 +5406,22 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:driving-rain",
+      "foundry": "Compendium.pf2e.feats-srd.Item.itn27nKYb8FRsdl3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -5559,6 +5683,22 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "feat:hell-of-1-000-000-needles",
+      "foundry": "Compendium.pf2e.feats-srd.Item.mGGnDgk4wWpCMon8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "feat:improved-elemental-blast",
       "foundry": "Compendium.pf2e.feats-srd.Item.8VlGHrDKjlY69jFv",
       "gaps": [
@@ -5705,6 +5845,22 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "feat:lava-leap",
+      "foundry": "Compendium.pf2e.feats-srd.Item.OFCeTaAX99YbXOu0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "feat:magnetic-pinions",
       "foundry": "Compendium.pf2e.feats-srd.Item.IAo6UeLgWqG7KK1x",
       "gaps": [
@@ -5794,6 +5950,22 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "feat:rain-of-rust",
+      "foundry": "Compendium.pf2e.feats-srd.Item.t3BPLh4rEInYGJJW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "feat:redirect-elements",
       "foundry": "Compendium.pf2e.feats-srd.Item.AmV13b9ncALtWJFt",
       "gaps": [
@@ -5868,6 +6040,70 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "feat:roiling-mudslide",
+      "foundry": "Compendium.pf2e.feats-srd.Item.gC3IeHyuVsX2Vtg8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:rouse-the-forests-fury",
+      "foundry": "Compendium.pf2e.feats-srd.Item.P0v56G9Hkt87cAKj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:shard-strike",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ECH7BEQQEq3pCQaS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:solar-detonation",
+      "foundry": "Compendium.pf2e.feats-srd.Item.ugDZeILVpgLVhvGC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "feat:springsoul",
       "foundry": "Compendium.pf2e.feats-srd.Item.eeXyNpzNvPcuOflc",
       "gaps": [
@@ -5882,6 +6118,22 @@
             "property": "other-tags",
             "value": "ancestral-spell:ardande"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:storm-spiral",
+      "foundry": "Compendium.pf2e.feats-srd.Item.hv0SwlsAtcnR7R4T",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -5922,6 +6174,22 @@
             "property": "other-tags",
             "value": "ancestral-spell:ardande"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:the-shattered-mountain-weeps",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Aa0DqivAEL0ngunw",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -5980,6 +6248,58 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.throughTheGate}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:tremor",
+      "foundry": "Compendium.pf2e.feats-srd.Item.r5vSplcFXtTS0kOB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:tumbling-lumber",
+      "foundry": "Compendium.pf2e.feats-srd.Item.iSnstY2UywUdoBRZ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "feat:turn-the-wheel-of-seasons",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7jMAkP86uwnZCxYx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6220,6 +6540,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6232,6 +6560,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6244,6 +6580,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6256,6 +6600,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6420,6 +6772,18 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 metal weapon that is unattended or is wielded by you or a willing ally"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "spell:crushing-ground",
+      "foundry": "Compendium.pf2e.spells-srd.Item.AiWtiVmyasyL42J8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6608,9 +6972,25 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
+      "slug": "spell:pillar-of-water",
+      "foundry": "Compendium.pf2e.spells-srd.Item.eIPIZp2FUbFcLNdj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
       "slug": "spell:rainbow-fumarole",
       "foundry": "Compendium.pf2e.spells-srd.Item.0AZOIMRvZtePuGOw",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -6809,6 +7189,54 @@
             "group": "sword",
             "traits": ["critical-fusion", "versatile-p"]
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "weapon:scalding-gauntlets",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QT1H3f9u44IZ3TmT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "weapon:scalding-gauntlets-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lenQyWTYsMrcC3Vg",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "weapon:scalding-gauntlets-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.f0R9al9iggvAQ59p",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "rage-of-elements",
+      "slug": "weapon:scalding-gauntlets-true",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.trs1C4DEkETh9bio",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     }

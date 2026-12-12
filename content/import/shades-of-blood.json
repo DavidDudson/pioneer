@@ -7,12 +7,60 @@
     {
       "type": "entry",
       "pack": "shades-of-blood",
+      "slug": "action:vampire-strigoi-drink-essence",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rBc9fJlMXhzvn05L",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shades-of-blood",
       "slug": "action:vampire-strigoi-progenitor-domain-of-dusk",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AzvCvgx9SUAB2blo",
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Check[dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shades-of-blood",
+      "slug": "action:vampire-strigoi-progenitor-drink-essence",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fh7ar6QrFT8YWgQ9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shades-of-blood",
+      "slug": "action:vampire-strigoi-strigoi-weaknesses",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qjgrMhwz78T31kLU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -3154,6 +3202,22 @@
             "property": "runes-potency",
             "value": "ternary(gte(@item.level,9),3,ternary(gte(@item.level,5),2,ternary(gte(@item.level,3),1,0)))"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shades-of-blood",
+      "slug": "equipment:aeon-stone-crescent",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.sPvip91GX8TYvr8Q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },

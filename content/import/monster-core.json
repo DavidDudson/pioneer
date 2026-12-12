@@ -77,6 +77,18 @@
     {
       "type": "entry",
       "pack": "monster-core",
+      "slug": "action:bulwark-serpentstone-breath",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qrdDLvBJMrLYtFQ8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
       "slug": "action:constrict",
       "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.g26YiEIfSHCpLocV",
       "gaps": [
@@ -98,7 +110,19 @@
         },
         {
           "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Damage[type:damageType]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -160,6 +184,10 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -184,6 +212,10 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -219,7 +251,23 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Check[dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:grab",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.Tkd8sH4pwFIPzqTr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -256,6 +304,78 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:improved-grab",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.i18TlebMzwONyPhI",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:improved-knockdown",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.LbnsT8yXchHMQT3t",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:improved-push",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.6l7e7CHQLESlI57U",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:knockdown",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.BCLvAx4Pz4MLa2pu",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:lich-cold-beyond-cold",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.wh2T2L5SMsa32RyE",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:lich-drain-soul-cage",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.fqZhojt2M5LfSKSH",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Book of the Dead"
         }
       ]
     },
@@ -321,6 +441,18 @@
     {
       "type": "entry",
       "pack": "monster-core",
+      "slug": "action:nymph-queen-inspiration",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.IFQd4GiHlV33p7oK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-effects] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
       "slug": "action:protean-protean-anatomy",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.IOk0MRs3f9FrarKL",
       "gaps": [
@@ -345,6 +477,18 @@
         {
           "type": "markup",
           "markup": "table[class]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:push",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.t6cx9FOODmeZQNYl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -465,6 +609,22 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:swallow-whole",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.uJSseLa57HZYSMUu",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -477,6 +637,18 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:vampire-basic-drink-blood",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.c04ICnrzygyFG3PK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -513,6 +685,18 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:vampire-true-drink-blood",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.XHut4MN0JBgm7WaN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -15224,6 +15408,18 @@
             "type": "circumstance",
             "value": -2
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "weapon:blackaxe",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.o9IErbpmItz9NZT3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },

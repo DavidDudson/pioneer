@@ -1678,6 +1678,18 @@
           }
         }
       ]
+    },
+    {
+      "type": "entry",
+      "pack": "triumph-of-the-tusk",
+      "slug": "weapon:shadefield-knife",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Pzqgbtp3iVpW0pLY",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
     }
   ]
 }

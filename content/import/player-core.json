@@ -1687,6 +1687,18 @@
     {
       "type": "entry",
       "pack": "player-core",
+      "slug": "class-feature:rogues-racket",
+      "foundry": "Compendium.pf2e.classfeatures.Item.uGuCGQvUmioFV2Bd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[classfeatures] Pathfinder Advanced Player's Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
       "slug": "class-feature:school-of-unified-magical-theory",
       "foundry": "Compendium.pf2e.classfeatures.Item.xYYhJtGhFSWNifcO",
       "gaps": [
@@ -5513,6 +5525,18 @@
     {
       "type": "entry",
       "pack": "player-core",
+      "slug": "effect:spell-effect-vital-luminance",
+      "foundry": "Compendium.pf2e.spell-effects.Item.6ArAZeZyYSNLI0X5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
       "slug": "effect:spell-effect-weapon-surge",
       "foundry": "Compendium.pf2e.spell-effects.Item.qlz0sJIvqc0FdUdr",
       "gaps": [
@@ -5536,6 +5560,30 @@
             "key": "DamageDice",
             "selector": "{item|flags.system.rulesSelections.spellEffectWeaponSurge}-damage"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "effect:stance-dueling-dance",
+      "foundry": "Compendium.pf2e.feat-effects.Item.KiuBRoMFxL2Npt51",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "effect:stance-twinned-defense",
+      "foundry": "Compendium.pf2e.feat-effects.Item.3eHMqVx30JGiJqtM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -5594,6 +5642,18 @@
             "slug": "no-compass",
             "suppress": true
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "equipment:dueling-cape",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.DA3HgyEBGEbtRNOo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -6372,6 +6432,18 @@
             "key": "CriticalSpecialization",
             "predicate": ["feat:bestial-brutality", "item:id:{item|id}"]
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "feat:blessed-blood-nephilim",
+      "foundry": "Compendium.pf2e.feats-srd.Item.BuaOQzmRNgIhGsfN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -7248,6 +7320,18 @@
     {
       "type": "entry",
       "pack": "player-core",
+      "slug": "feat:favored-terrain",
+      "foundry": "Compendium.pf2e.feats-srd.Item.sgo7J9BVofBqwlsF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
       "slug": "feat:fearsome-brute",
       "foundry": "Compendium.pf2e.feats-srd.Item.1k3H7cnARIzAVCsm",
       "gaps": [
@@ -7525,6 +7609,22 @@
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "feat:goblin-song",
+      "foundry": "Compendium.pf2e.feats-srd.Item.QZb0Utg0WFPf2Qg0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -7818,6 +7918,18 @@
             "path": "inventory.bulk.maxAddend",
             "value": 2
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "feat:heroic-recovery",
+      "foundry": "Compendium.pf2e.feats-srd.Item.KR78kinMmAZQHeoa",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -8326,6 +8438,18 @@
             "property": "traits",
             "value": ["subtle"]
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "feat:methodical-debilitations",
+      "foundry": "Compendium.pf2e.feats-srd.Item.CkK7WwaWnrLXK9sW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -10452,6 +10576,18 @@
         {
           "type": "markup",
           "markup": "table[class]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "player-core",
+      "slug": "spell:darkvision",
+      "foundry": "Compendium.pf2e.spells-srd.Item.pZTqGY1MLRjgKasV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder Core Rulebook"
         }
       ]
     },

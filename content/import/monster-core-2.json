@@ -12,6 +12,10 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
           "enricher": "[[/act]]"
         },
         {
@@ -21,6 +25,74 @@
         {
           "type": "markup",
           "markup": "span"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core-2",
+      "slug": "action:divine-warden-divine-destruction",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.jD0M3yV6gjkXafsJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core-2",
+      "slug": "action:divine-warden-faith-bound",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OPGu0WsUHpHSmu80",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core-2",
+      "slug": "action:vampire-nosferatu-change-shape",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.DWku0nZzkqmYjrQ5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core-2",
+      "slug": "action:vampire-nosferatu-drink-blood",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.GpKQH8hnSYWiyuQU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core-2",
+      "slug": "action:vampire-nosferatu-nosferatu-vulnerabilities",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Sj1IGDjUmlwFpC35",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -69,6 +141,10 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[bestiary-effects] Pathfinder Bestiary 3"
         }
       ]
     },

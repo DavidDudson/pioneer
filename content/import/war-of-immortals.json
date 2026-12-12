@@ -145,6 +145,14 @@
             "property": "other-tags",
             "value": "exemplar-spirit-damage"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -663,6 +671,26 @@
             "property": "other-tags",
             "value": "exemplar-spirit-damage"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "action:ultimatum-of-liberation",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.cwBsPU24715fUCub",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -884,6 +912,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1046,6 +1078,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1272,6 +1308,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1411,6 +1451,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1477,6 +1521,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1633,6 +1681,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1816,6 +1868,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2016,6 +2072,10 @@
             "maxSlots": "ternary(gte(@actor.level,16),3,ternary(gte(@actor.level,8),2,1))",
             "slug": "horn-of-plenty"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2164,6 +2224,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2315,6 +2379,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2466,6 +2534,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2552,6 +2624,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -2712,6 +2788,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2814,6 +2894,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2914,6 +2998,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2998,6 +3086,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -3135,6 +3227,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -3303,6 +3399,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -3849,6 +3949,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -4007,6 +4111,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -4163,6 +4271,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -4301,6 +4413,10 @@
             "property": "traits",
             "value": "divine"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -4577,6 +4693,10 @@
               }
             ]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -6116,6 +6236,18 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
+      "slug": "equipment:bands-of-imprisonment",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.G72UFwPRKBdfqib9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
       "slug": "equipment:dragon-lotus-drum",
       "foundry": "Compendium.pf2e.equipment-srd.Item.USk8AnnokXPrV1Ui",
       "gaps": [
@@ -6124,6 +6256,90 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once every 20 years"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:fetching-bangles",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wyodEqz1v4PjQFCr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:horn-of-plenty",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kF6oa9xUGAz4zF11",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:pelt-of-the-beast",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.huzq73aQUEAlAXiu",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:skybearers-belt",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mQTRsxgl7ST3GaRL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:thousand-league-sandals",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Qp3FW0dmSed1iBxA",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "equipment:victors-wreath",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.1gmWdViYy3zgaW5c",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6193,6 +6409,14 @@
             "priority": 51,
             "value": 15
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -6333,6 +6557,14 @@
         },
         {
           "type": "enricher",
+          "enricher": "[[/act]][statistic]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@UUID[journals]"
         }
       ]
@@ -6371,6 +6603,14 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "{item|flags.system.rulesSelections.battleHymnToTheLost}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6412,6 +6652,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6479,6 +6723,10 @@
             ],
             "selector": "strike-attack-roll"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6508,6 +6756,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6661,6 +6913,10 @@
             "predicate": ["compliant-gold-extra-reach", "divine-spark:{item|flags.system.rulesSelections.ikon}"],
             "value": 5
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6685,6 +6941,22 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:creative-prodigy",
+      "foundry": "Compendium.pf2e.feats-srd.Item.3J0NxeHcA1h9eToK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][variant]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6818,6 +7090,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6858,6 +7134,10 @@
             "selectors": ["melee-strike-attack-roll"],
             "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Destined Victory (Note)"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -6977,6 +7257,10 @@
             "selector": "strike-damage",
             "tags": ["exemplar"]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7131,6 +7415,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7278,6 +7566,18 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
+      "slug": "feat:immortal-ruin",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Nn2vUOpKJpr6ps89",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
       "slug": "feat:infinite-blades-celestial-arrow",
       "foundry": "Compendium.pf2e.feats-srd.Item.h5JQvV8LEooQ5hvq",
       "gaps": [
@@ -7339,6 +7639,10 @@
             "selector": "ranged-strike-attack-roll",
             "value": -2
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7368,6 +7672,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7397,6 +7705,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7467,6 +7779,10 @@
             ],
             "selector": "weapon-damage"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7554,6 +7870,22 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:mythic-containment",
+      "foundry": "Compendium.pf2e.feats-srd.Item.y3E0V6Nmq7HElfDT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -7580,6 +7912,22 @@
             "type": "custom",
             "value": "floor(@actor.level/2)"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:pandemonium-eruption",
+      "foundry": "Compendium.pf2e.feats-srd.Item.WRZZItgiMmpLnhdh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -7704,6 +8052,26 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Adventure: Night of the Gray Death"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:rejoice-in-solstice-storm",
+      "foundry": "Compendium.pf2e.feats-srd.Item.LFS9M737RCt0Jq8r",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -7887,6 +8255,10 @@
             "text": "PF2E.SpecificRule.Exemplar.SevenColoredCosmicBridge.Note",
             "title": "PF2E.SpecificRule.Exemplar.SevenColoredCosmicBridge.Label"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7936,6 +8308,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -7950,6 +8326,18 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:slay",
+      "foundry": "Compendium.pf2e.feats-srd.Item.tDd3I3H4ISJ3Izrw",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -8058,6 +8446,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -8102,6 +8494,10 @@
             "text": "PF2E.SpecificRule.Exemplar.Sunwrecker.Note",
             "title": "PF2E.SpecificRule.Exemplar.Sunwrecker.Label"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -8143,6 +8539,26 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:thundering-surge",
+      "foundry": "Compendium.pf2e.feats-srd.Item.2xwzmZVwi97hKtov",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -8183,6 +8599,22 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
+      "slug": "feat:unstoppable-force",
+      "foundry": "Compendium.pf2e.feats-srd.Item.6xLDfQYA1pHzGRG2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
       "slug": "feat:vindicator-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.vU86WnzVmfTde7xc",
       "gaps": [
@@ -8209,6 +8641,14 @@
           "reason": "unmapped-field",
           "field": "location",
           "raw": "class-2"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         },
         {
           "type": "enricher",
@@ -8263,6 +8703,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -8308,6 +8752,18 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "feat:zealous-inevitability",
+      "foundry": "Compendium.pf2e.feats-srd.Item.eaw645inkbHNylgC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -8496,6 +8952,10 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 intelligent creature"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -8541,6 +9001,10 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "your hunted prey"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -8597,6 +9061,18 @@
             "requiresEquipped": false,
             "uuid": "Compendium.pf2e.conditionitems.Item.Enfeebled"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "war-of-immortals",
+      "slug": "weapon:shard-of-self-destruction",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.bL0FbIMucp28oocF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },

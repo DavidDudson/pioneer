@@ -7,6 +7,18 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
+      "slug": "ancestry:android",
+      "foundry": "Compendium.pf2e.ancestries.Item.GfLwE884NoRC7cRi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
       "slug": "ancestry:fleshwarp",
       "foundry": "Compendium.pf2e.ancestries.Item.FXlXmNBFiiz9oasi",
       "gaps": [
@@ -37,6 +49,10 @@
             "key": "CreatureSize",
             "value": "{item|flags.system.rulesSelections.fleshwarpSize}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
         }
       ]
     },
@@ -84,6 +100,22 @@
             ],
             "toggleable": true
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "ancestry:sprite",
+      "foundry": "Compendium.pf2e.ancestries.Item.TRqoeYfGAFjQbviF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[journals]"
         }
       ]
     },
@@ -407,6 +439,18 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
+      "slug": "effect:effect-rampaging-form",
+      "foundry": "Compendium.pf2e.feat-effects.Item.DWrsDJte9sez0Ppi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
       "slug": "effect:effect-repair-module",
       "foundry": "Compendium.pf2e.feat-effects.Item.DjxZpQ4xJWWvYQqY",
       "gaps": [
@@ -704,6 +748,22 @@
             "property": "other-tags",
             "value": "ancestral-spell:azarketi"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:blazing-aura",
+      "foundry": "Compendium.pf2e.feats-srd.Item.hkU92nqUYBQLQSMt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1268,6 +1328,10 @@
             "property": "other-tags",
             "value": "ancestral-spell:sprite"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -1342,6 +1406,10 @@
             "property": "other-tags",
             "value": "ancestral-spell:sprite"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -1773,6 +1841,10 @@
             "flag": "changelingType",
             "key": "ChoiceSet"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[type:@item.flags.system.rulesSelections.changelingType]"
         }
       ]
     },
@@ -1857,6 +1929,30 @@
             "property": "other-tags",
             "value": "ancestral-spell:suli"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:kitsune-spell-expertise",
+      "foundry": "Compendium.pf2e.feats-srd.Item.JlkkYedPyWLShuka",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:kitsune-spell-familiarity",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Zz7isE8Td2xDWqR8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -2313,6 +2409,30 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
+      "slug": "feat:rampaging-form",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Zl6vDXJEM7Lbp8JQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:read-the-stars",
+      "foundry": "Compendium.pf2e.feats-srd.Item.DhqsKns2SaGcOKO9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
       "slug": "feat:shaitan-magic",
       "foundry": "Compendium.pf2e.feats-srd.Item.8buK32r3i3aGyyOR",
       "gaps": [
@@ -2413,6 +2533,30 @@
             "property": "other-tags",
             "value": "ancestral-spell:duskwalker"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:spew-tentacles",
+      "foundry": "Compendium.pf2e.feats-srd.Item.GfpHBiOX02PQz0Pm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
+      "slug": "feat:spore-cloud",
+      "foundry": "Compendium.pf2e.feats-srd.Item.a32r2n9j36khV0Cp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3068,6 +3212,22 @@
     {
       "type": "entry",
       "pack": "ancestry-guide",
+      "slug": "feat:yamarajs-grandeur",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7iB1yacjF9fG6Rvn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "ancestry-guide",
       "slug": "heritage:beastkin",
       "foundry": "Compendium.pf2e.heritages.Item.GAn2cdhBE9Bqa85s",
       "gaps": [
@@ -3189,6 +3349,10 @@
             "property": "other-tags",
             "value": "ancestral-spell:sprite"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },

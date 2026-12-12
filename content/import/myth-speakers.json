@@ -2055,6 +2055,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2112,6 +2116,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2141,6 +2149,10 @@
             "property": "other-tags",
             "value": "chosen-ikon:{item|flags.system.rulesSelections.ikon}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -2285,6 +2297,18 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "one club or staff you're wielding"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "myth-speakers",
+      "slug": "weapon:protectors-final-gift",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.D9vU4fADTYSaZpM9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },

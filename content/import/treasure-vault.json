@@ -118,6 +118,18 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "consumable:amnemonic-charm",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5jUIOETCI3QG69cS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "consumable:dragon-breath-scale",
       "foundry": "Compendium.pf2e.equipment-srd.Item.Kmf5F06GucKhY6hK",
       "gaps": [
@@ -763,6 +775,18 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "consumable:galvanic-chew",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zg4aR2ndtTzO1osa",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "consumable:garrote-shot",
       "foundry": "Compendium.pf2e.equipment-srd.Item.XQjGhnBWOIh1uB2w",
       "gaps": [
@@ -777,6 +801,18 @@
             "key": "DamageDice",
             "selector": "{item|id}-ranged-damage"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:kraken-bottle",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lu3kPHtKZTHPx4Fx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -894,6 +930,66 @@
             "type": "circumstance",
             "value": 1
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Hh2qMYtJU4WTOUFC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.7VjM9vjBMxhukiTf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.iYOBu0hMYzqFYvZN",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-minor",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.wU8HH03cNxe6Pkfi",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:moonlit-spellgun-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LbgblC0CzbTWJTmC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -1074,6 +1170,66 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.D8i3OBVMkxmCCREV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XdHMroAomWalt7I9",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:poison-fizz-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GDbDpe7W7vOEwnEr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "consumable:roaring-potion-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.m6oNZUSSWYMnk7ii",
       "gaps": [
@@ -1082,6 +1238,14 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1096,6 +1260,14 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1110,6 +1282,14 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1198,6 +1378,54 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.XWO5pMQcYNybqWzf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Pjxotvrj7uXe92Qc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "consumable:silver-crescent-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2wV9SHAWbC4rUlcc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2908,6 +3136,42 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mOOJwTOxEFYfi9LV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WC0MDw9oLnAtLmh5",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:desolation-locket-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.3p4fk9pbwDeue1NG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "equipment:druids-crown",
       "foundry": "Compendium.pf2e.equipment-srd.Item.b0kltGQGBUBHN8Ap",
       "gaps": [
@@ -3293,6 +3557,18 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "equipment:inventors-chair",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.AUVNxFeognmids36",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "equipment:mask-of-uncanny-breath",
       "foundry": "Compendium.pf2e.equipment-srd.Item.D2CGb29g3ZUNZNWk",
       "gaps": [
@@ -3424,6 +3700,58 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "equipment:ring-of-discretion",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FABVnBeYtGXshlwm",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nx5Y4GybdZqf9rIf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.u7NB1e1rUqYoQ0nz",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:saurian-spike-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0Tu55QMhTXAijFvl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "equipment:spurned-lute",
       "foundry": "Compendium.pf2e.equipment-srd.Item.HSAj9FBx2yAyjfzf",
       "gaps": [
@@ -3445,9 +3773,57 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "equipment:thunderblast-slippers",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LV8nFuV3NiNYlxpo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:thunderblast-slippers-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.cEXLUGa9qTh8Y6kX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:troubadours-cap",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.h7OCAvvnUnCIM9Aj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "equipment:unfathomable-stargazer",
       "foundry": "Compendium.pf2e.equipment-srd.Item.7YkaMoB3YfYRZ21G",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
         {
           "type": "enricher",
           "enricher": "@Check[overrideTraits]"
@@ -3520,6 +3896,18 @@
             "option": "terrain:ocean",
             "toggleable": true
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "equipment:warding-statuette-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ap9Bn8MLUJa8AtGj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -4179,6 +4567,30 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "weapon:boreal-staff-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.PAZQrWMLfYTpDoal",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:boreal-staff-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.rYBX6v9JqpxAiQvn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "weapon:bow-staff",
       "foundry": "Compendium.pf2e.equipment-srd.Item.K9ndlHU5JRHj0ivP",
       "gaps": [
@@ -4221,6 +4633,18 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
+      "slug": "weapon:dezullon-fountain",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kP51e5Ul3Q1fusSg",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
       "slug": "weapon:dragon-handwraps",
       "foundry": "Compendium.pf2e.equipment-srd.Item.BzVwQ0Go1GFp9R0U",
       "gaps": [
@@ -4231,6 +4655,10 @@
           "raw": {
             "attribute": "str"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -4252,6 +4680,34 @@
             "slug": "base",
             "value": "{item|flags.system.rulesSelections.ghosthandsCometDamage}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:ghoul-stiletto",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VOmOhm3Rc3VUkIu0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "treasure-vault",
+      "slug": "weapon:guardian-staff-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.REvrniIEqBykkWyI",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -4359,6 +4815,10 @@
           "raw": {
             "attribute": "int"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },

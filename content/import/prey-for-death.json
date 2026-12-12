@@ -1757,6 +1757,26 @@
     {
       "type": "entry",
       "pack": "prey-for-death",
+      "slug": "weapon:crimson-bluff",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.TD44V3u77AMbOnTo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][variant]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "prey-for-death",
       "slug": "weapon:fleshrender",
       "foundry": "Compendium.pf2e.equipment-srd.Item.PTTB9orSB4RelXF3",
       "gaps": [

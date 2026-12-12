@@ -46,6 +46,66 @@
     {
       "type": "entry",
       "pack": "npc-core",
+      "slug": "action:martial-artist-competitive-taunt",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.03L72Xz3efBz7fSJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
+      "slug": "action:martial-artist-constant-feint-stance",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qkwZCQBAldlO29Nx",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
+      "slug": "action:martial-artist-dirty-fighting-sand-in-your-eye",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.yTtnzqVA1yYnJiQB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
+      "slug": "action:martial-artist-grandmaster-life-burn-aura",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.AhSTA79huGDDe8x1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
+      "slug": "action:martial-artist-grandmaster-solar-surge",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.lgwcXtBfqLtv6xVZ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
       "slug": "action:union-organizer-solidarity",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.EDjWNsh3EbT7nAIB",
       "gaps": [
@@ -7833,6 +7893,18 @@
             "type": "circumstance",
             "value": 2
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "npc-core",
+      "slug": "equipment:malefic-mirror",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5oXpYSNiqxVWSafq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },

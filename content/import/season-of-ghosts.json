@@ -102,12 +102,48 @@
     {
       "type": "entry",
       "pack": "season-of-ghosts",
+      "slug": "consumable:sanctified-beans",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vmsKlURWyWTGoO6o",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
       "slug": "consumable:spirit-trap",
       "foundry": "Compendium.pf2e.equipment-srd.Item.x6V1tlDDBTVj5XnW",
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "consumable:spiritsight-tea",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EMviiUBFb5hB1X5Q",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -122,6 +158,10 @@
           "reason": "unresolved-reference",
           "field": "effect",
           "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Traveler's Fulu"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         },
         {
           "type": "enricher",
@@ -2730,7 +2770,47 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:dragon-turtle-artillery",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.zBXPmr6w8VxBvwZW",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2756,12 +2836,132 @@
     {
       "type": "entry",
       "pack": "season-of-ghosts",
+      "slug": "equipment:hairpin-of-blooming-flowers",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EHMGDwY0oSZAHz8Y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
       "slug": "equipment:injigos-loving-embrace",
       "foundry": "Compendium.pf2e.equipment-srd.Item.MV9tQYR5vsjPeyar",
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:jiang-shi-bell",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.TFlgUM4CqPBmzhRC",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:kinburis-sandals-of-bounding",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LuW0KcoGUJ49dFCJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:lacquered-waist-drum",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.qTfLcil8S2E0ffnX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:skyfang-crystal",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.vSctvZGoJYTHjpZV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "equipment:spider-lily-tattoo",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.F4jOdM3qhYELTz1I",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "season-of-ghosts",
+      "slug": "feat:go-with-the-flow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.u96anl3ACNhBqnbT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -2931,7 +3131,15 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -2971,6 +3179,10 @@
             "type": "status",
             "value": -4
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -2990,6 +3202,10 @@
             "property": "materials",
             "value": "silver"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3009,6 +3225,10 @@
             "property": "materials",
             "value": "silver"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3028,6 +3248,10 @@
             "property": "materials",
             "value": "silver"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },

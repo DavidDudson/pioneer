@@ -7,6 +7,18 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "action:bloody-guillotine",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.zt5fgBBOQpr84CGE",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "action:cry-havoc",
       "foundry": "Compendium.pf2e.actionspf2e.Item.k50ynPhpPSPZ4Akg",
       "gaps": [
@@ -118,6 +130,74 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "2*@item.flags.system.rulesSelections.cryHavoc"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:demoralizing-charge",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.q1dvlKJI2Kfegc4Y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:end-it",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.lI4JCQcqvrZE2U5n",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:executioners-volley",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.GkcfzMAJVX159ua7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:haunting-visage",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.4oHjLO6qMfxIchRB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:roaring-charge",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.ILwYke30PIAr2CVX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -148,6 +228,30 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "action:special-forces-bond-ambush-troop",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.nupNtarrjMreBskV",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:stupefying-raid",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.7HRhXh46dJVb241Y",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "action:swarming-assault",
       "foundry": "Compendium.pf2e.actionspf2e.Item.Wukpm200zHDuS85V",
       "gaps": [
@@ -161,6 +265,18 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "{item|flags.system.rulesSelections.swarmingAssault}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "action:valkyries-charge",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.DGmzeAr4IfCnKN0R",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -667,6 +783,30 @@
             "selectors": ["{item|id}-ranged-damage"],
             "value": "bludgeoning"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "consumable:penultimate-heartbeat",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kE9wXSAAATbqB5AU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4372,6 +4512,66 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "equipment:banner-of-the-rising-star",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.J9CaXPcb931XRZev",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:baton-of-the-fallen",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.YE3KSsxd4veXGPtJ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:benthic-drums",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FNkak1PoL9vDWiGL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "equipment:blazing-banner-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.WZjEGBpI5evPkZTj",
       "gaps": [
@@ -4512,6 +4712,34 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "equipment:booming-bell",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.9jnzgwNZMs5GbaRn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:draconic-verge",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EeTbJQpWGPm7EFlQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "equipment:hexwise-banner-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.DIabdidLZbSbq767",
       "gaps": [
@@ -4565,6 +4793,30 @@
             "radius": 30,
             "slug": "commanders-banner"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:horn-of-the-archon",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.eNogefkPJCWDjMyo",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:horrific-effigy",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.UN87ivaushE6xOdj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4707,6 +4959,58 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "equipment:magical-medal-phoenixs-fire",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GffKny4ykYFkmyDZ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:semaphore-of-slanders",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.n528aLyM5kli91XG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:snare-of-speed",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.yUSrm2I9aygMeME6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "equipment:timpani-of-panic",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.bEJqfbnM5QOEXXdR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "equipment:wyvern-nafir",
       "foundry": "Compendium.pf2e.equipment-srd.Item.WcSPyUIYVEZw0cQp",
       "gaps": [
@@ -4793,6 +5097,22 @@
             "path": "system.skills.{item|flags.system.rulesSelections.skill.slug}.rank",
             "value": "@item.flags.system.rulesSelections.skill.rank"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:aldori-swordlord",
+      "foundry": "Compendium.pf2e.feats-srd.Item.BEgz2GnG2MKmmaZX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -4986,6 +5306,18 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:claim-the-field",
+      "foundry": "Compendium.pf2e.feats-srd.Item.4uZMy9yI60vU6Gyk",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:clobber",
       "foundry": "Compendium.pf2e.feats-srd.Item.nV9ykcwI4lSmD2PV",
       "gaps": [
@@ -5035,6 +5367,50 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:death-rattle",
+      "foundry": "Compendium.pf2e.feats-srd.Item.E3kfs8Erq3iGSE78",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:deathblow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ks4CgusuaXn2aE1U",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:deceptive-tactics",
+      "foundry": "Compendium.pf2e.feats-srd.Item.MuhskZsUcN6g8QK6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][variant]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:demolish-defenses",
       "foundry": "Compendium.pf2e.feats-srd.Item.ogsVovr4LxFVi42V",
       "gaps": [
@@ -5074,6 +5450,22 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:devastating-duelist",
+      "foundry": "Compendium.pf2e.feats-srd.Item.7vL4rTAHrANk8w99",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:disarming-intercept",
       "foundry": "Compendium.pf2e.feats-srd.Item.HoDs90589eYQwcre",
       "gaps": [
@@ -5093,12 +5485,36 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:fabricate-truth",
+      "foundry": "Compendium.pf2e.feats-srd.Item.p2McwseYbPZrL5G3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:field-propagandist-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.UFghSYXiBJIDV0jI",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:frightful-attrition",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Gx8MXDn2WcNARCJn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -5425,6 +5841,18 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:legendary-leader",
+      "foundry": "Compendium.pf2e.feats-srd.Item.TBg1eRh0lLUV4ewp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:lethargy-poisoner",
       "foundry": "Compendium.pf2e.feats-srd.Item.HlSwpxreIfsglTJ8",
       "gaps": [
@@ -5585,6 +6013,10 @@
         {
           "type": "enricher",
           "enricher": "@Check[roller]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[dc]"
         }
       ]
     },
@@ -5698,6 +6130,18 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:rally-support",
+      "foundry": "Compendium.pf2e.feats-srd.Item.IMSpOZZ6goXadYHd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:repositioning-block",
       "foundry": "Compendium.pf2e.feats-srd.Item.vw93yCHEmxutFO8h",
       "gaps": [
@@ -5742,6 +6186,18 @@
             "text": "{item|description}",
             "title": "{item|name}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:ring-their-bell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.NMRBes7gGfGldOrn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -5826,6 +6282,22 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "feat:stomp-ground",
+      "foundry": "Compendium.pf2e.feats-srd.Item.eSq9I2OPDfzhybkr",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "feat:swordlord-exile",
       "foundry": "Compendium.pf2e.feats-srd.Item.i8lCqWJDng4c3Cgp",
       "gaps": [
@@ -5851,6 +6323,14 @@
             "selector": "aldori-dueling-sword-base-damage",
             "value": 5
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -5868,6 +6348,22 @@
             "key": "RollOption",
             "option": "tactical-excellence"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "feat:wailing-dead",
+      "foundry": "Compendium.pf2e.feats-srd.Item.wp9Pnu2qe7GkZgHS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6020,6 +6516,18 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "spell:blinding-bottle",
+      "foundry": "Compendium.pf2e.spells-srd.Item.3ygqSJYWZM1UV76Z",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "spell:conquering-soldiers",
       "foundry": "Compendium.pf2e.spells-srd.Item.ion3VOiLan6ga3QC",
       "gaps": [
@@ -6038,6 +6546,14 @@
           "raw": {
             "value": ["concentrate", "emotion", "healing", "incarnate", "manipulate", "mental"]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -6097,7 +6613,31 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "spell:instant-minefield",
+      "foundry": "Compendium.pf2e.spells-srd.Item.vuehhQN8gPSpqcEK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6122,6 +6662,10 @@
           "raw": {
             "value": ["concentrate", "incarnate", "manipulate", "metal"]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -6142,6 +6686,30 @@
     {
       "type": "entry",
       "pack": "battlecry",
+      "slug": "spell:pest-swarm",
+      "foundry": "Compendium.pf2e.spells-srd.Item.fRqHDOWmgcUTeT03",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
       "slug": "spell:siege-weapons-blessing",
       "foundry": "Compendium.pf2e.spells-srd.Item.wdb4XIZw1xmki5nr",
       "gaps": [
@@ -6150,6 +6718,30 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "one mounted siege weapon"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "spell:unholy-army",
+      "foundry": "Compendium.pf2e.spells-srd.Item.HEuvZAjD1q0J8Y5i",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -6215,6 +6807,22 @@
             "type": "item",
             "value": "@item.system.runes.potency"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "weapon:gravediggers-call",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.GQHPI84ilXlglr27",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6301,6 +6909,18 @@
             "type": "item",
             "value": "@item.system.runes.potency"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "battlecry",
+      "slug": "weapon:righteous-fury",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.sFeUlzkJ8GgcFRES",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
         }
       ]
     },

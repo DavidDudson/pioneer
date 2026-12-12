@@ -11,6 +11,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "action:bullet-dancer-stance",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.SMF1hTWPHtmlS8Cd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "action:energy-shot",
       "foundry": "Compendium.pf2e.actionspf2e.Item.TSDbyYRQwhIyY2Oq",
       "gaps": [
@@ -42,6 +54,14 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "ternary(gte(@actor.level,16),2,1)"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -60,6 +80,30 @@
             "text": "{item|system.description.value}",
             "title": "<span class=\"action-glyph\">F</span> {item|name}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "action:jumping-jenny",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.wt6jdjjje16Nx34f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "action:launch-fireworks",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.yUjuLbBMflVum8Yn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -114,6 +158,22 @@
             "text": "{item|description}",
             "title": "<span class=\"action-glyph\">F</span> {item|name}"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "action:raconteurs-reload",
+      "foundry": "Compendium.pf2e.actionspf2e.Item.RADNqsvAt4gP9FOX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][variant]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -195,6 +255,18 @@
             "selector": "ac",
             "value": 0
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "armor:reinforced-chassis",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.U5IGgD7Z225OPnhK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
         }
       ]
     },
@@ -1211,6 +1283,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "class-feature:explode",
+      "foundry": "Compendium.pf2e.classfeatures.Item.pEm1RTNuzzQVKkR0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "class-feature:extensible-weapon",
       "foundry": "Compendium.pf2e.classfeatures.Item.YQs4G9YK3VskY2F6",
       "gaps": [
@@ -1887,6 +1971,10 @@
             "path": "flags.system.inventor.offensiveBoost",
             "value": "{item|flags.system.rulesSelections.offensiveBoostDamage}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -2591,6 +2679,10 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.revolutionaryModification}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[classfeatures] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -3285,6 +3377,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3299,6 +3399,10 @@
           "reason": "unresolved-reference",
           "field": "effect",
           "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Blast Boots (Major)"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -3311,6 +3415,26 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:electromuscular-stimulator",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ntrmM8yBysmeqt71",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[dc]"
         }
       ]
     },
@@ -3337,6 +3461,70 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "consumable:explosive-mine-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.e2Von0aDHB03Iz3f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:explosive-mine-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.7e57yUVtRgYLOFwT",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:explosive-mine-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.FBS2dhoOfSlcuPt6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:explosive-mine-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aiL53pkt0wFrsAQb",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "consumable:exsanguinating-ammunition",
       "foundry": "Compendium.pf2e.equipment-srd.Item.QMTW4MjXMIUGp41b",
       "gaps": [
@@ -3349,6 +3537,10 @@
             "text": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Normal.Text",
             "title": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Normal.Title"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -3367,6 +3559,10 @@
             "text": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Greater.Text",
             "title": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Greater.Title"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -3385,6 +3581,58 @@
             "text": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Major.Text",
             "title": "PF2E.AmmunitionNotes.ExsanguinatingAmmunition.Major.Title"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:flare-beacon-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.9UGxCsNE778Y5rk0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:flare-beacon-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.aP5wvs60j6VaKvWL",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:flare-beacon-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.VJ9mXi70JprHHA0z",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:flare-beacon-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.WAQABCTFGuHvC0yR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3408,6 +3656,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -3504,12 +3760,48 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "consumable:puff-dragon",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mtfdonWkYLj0BuW3",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "consumable:spirit-snare",
       "foundry": "Compendium.pf2e.equipment-srd.Item.uy2U0qftoOEOpygw",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "consumable:tin-cobra",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0XUENeLPEG73uiP7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -3564,6 +3856,18 @@
             "predicate": ["called-shot-result:critical-success"],
             "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Called Shot (Critical)"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "effect:effect-clockwork-goggles",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.oaR6YGiZKg8a2971",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -3954,6 +4258,18 @@
           "reason": "unmapped-value",
           "field": "bulk.capacity",
           "raw": 0
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "equipment:immovable-tripod",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QsRmhxeuf9v4h3Dp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -4397,6 +4713,10 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Embed"
+        },
+        {
+          "type": "enricher",
           "enricher": "@UUID[journals]"
         }
       ]
@@ -4461,6 +4781,10 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "@Embed"
+        },
+        {
+          "type": "enricher",
           "enricher": "@UUID[journals]"
         }
       ]
@@ -4492,6 +4816,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "feat:collapse-wall",
+      "foundry": "Compendium.pf2e.feats-srd.Item.n1t6foOyrN48OVPK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "feat:come-at-me",
       "foundry": "Compendium.pf2e.feats-srd.Item.MfvkZ9efD013H34Z",
       "gaps": [
@@ -4511,6 +4847,30 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:construct-shell",
+      "foundry": "Compendium.pf2e.feats-srd.Item.Ls3MiZ5RcAWaiQ7f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:controlled-blast",
+      "foundry": "Compendium.pf2e.feats-srd.Item.yIDJTe4kimRoZN0L",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feats-srd] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -4649,6 +5009,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "feat:dazzling-bullet",
+      "foundry": "Compendium.pf2e.feats-srd.Item.8x3wqCZgYzJiSyR1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "feat:deep-freeze",
       "foundry": "Compendium.pf2e.feats-srd.Item.jNzjecRGyyAqkkrm",
       "gaps": [
@@ -4663,6 +5035,14 @@
             "property": "traits",
             "value": "unstable"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -4672,6 +5052,10 @@
       "slug": "feat:demolitionist-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.M0D2CQgASNfdZBrl",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Embed"
+        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -4889,6 +5273,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "feat:explosion",
+      "foundry": "Compendium.pf2e.feats-srd.Item.nluD4gFLWePrBK5f",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "feat:fire-savvy",
       "foundry": "Compendium.pf2e.feats-srd.Item.W5hgaJvaCrTKfYbC",
       "gaps": [
@@ -5047,6 +5443,22 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "feat:i-meant-to-do-that",
+      "foundry": "Compendium.pf2e.feats-srd.Item.aVzkG1UhNjQr22pE",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][statistic]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "feat:integrated-armament",
       "foundry": "Compendium.pf2e.feats-srd.Item.b8BZl7wbm83ObEtO",
       "gaps": [
@@ -5114,6 +5526,10 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[actionspf2e] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -5621,6 +6037,10 @@
             "predicate": ["self:effect:overdrive-critical-success"],
             "value": "@actor.system.abilities.int.mod"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[feat-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -5701,7 +6121,27 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:pistoleros-challenge",
+      "foundry": "Compendium.pf2e.feats-srd.Item.yOyMlFGAgLfRas8m",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -5804,6 +6244,10 @@
       "slug": "feat:reverse-engineer",
       "foundry": "Compendium.pf2e.feats-srd.Item.Na1qfHd6AFAXoN1A",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
         {
           "type": "enricher",
           "enricher": "[[/act]]"
@@ -5943,6 +6387,34 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:tamper",
+      "foundry": "Compendium.pf2e.feats-srd.Item.SheifYobjKqyK3Fv",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "feat:that-was-a-close-one-huh",
+      "foundry": "Compendium.pf2e.feats-srd.Item.KP5VugClDb7I8enS",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][statistic]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -6097,6 +6569,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "feat:whirling-knockdown",
+      "foundry": "Compendium.pf2e.feats-srd.Item.dloGUhZYG1xUPVE4",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "heritage:warrior-automaton",
       "foundry": "Compendium.pf2e.heritages.Item.y24ykEUfpIu5Gp6D",
       "gaps": [
@@ -6135,6 +6619,22 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spell-effects] Pathfinder Guns & Gears"
         }
       ]
     },
@@ -6465,6 +6965,18 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
+      "slug": "weapon:hyldarfs-fang",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.O7pgJB6M5UqUZ9Qq",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Guns & Gears"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
       "slug": "weapon:mace-multipistol",
       "foundry": "Compendium.pf2e.equipment-srd.Item.m3QMdlNxFyDFrkQX",
       "gaps": [
@@ -6608,6 +7120,122 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:screech-shooter",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.PVdl7StKFu6QPTVl",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:screech-shooter-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.1lZNaqqGOrza9BsG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:screech-shooter-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.v9smWWOsWFwhCZoB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:spider-gun",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.70H54rIRjO9fJkdt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:spider-gun-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ET88qMrIBXBCWI5J",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "guns-and-gears",
+      "slug": "weapon:spider-gun-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.LGbyZ4z6SLRC1cuB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[formula]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },

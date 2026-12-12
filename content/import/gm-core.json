@@ -7,6 +7,18 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "armor:electric-eelskin",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.8HxM35X8DDt2gw9d",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "consumable:explosive-ammunition",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rKknk8odXDBpON5l",
       "gaps": [
@@ -43,6 +55,134 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "consumable:frozen-lava",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5lpBiEqrxiyj48JB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-barrowsiege",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.ugxI9kH7osJ3J5qG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-blackpeak",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.bh3HJkgWC05VSXgs",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-droskars-crag",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.YS7LJSvooG7mfwH1",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-ka",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.gJboDbIGscCvSlFc",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-mhar-massif",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.X1KGaXLDUxNJ1XXB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-pale-mountain",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.QGgTedo2uMi6e9PR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "consumable:frozen-lava-of-sakalayo",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.lvsQe0qLzhnWYqa0",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "consumable:gecko-potion",
       "foundry": "Compendium.pf2e.equipment-srd.Item.hGw7Q1y2IEXRGAfv",
       "gaps": [
@@ -51,6 +191,10 @@
           "reason": "unresolved-reference",
           "field": "effect",
           "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Gecko Potion"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -199,6 +343,10 @@
           "reason": "unresolved-reference",
           "field": "effect",
           "raw": "Compendium.pf2e.equipment-effects.Item.Effect: Stone Fist Elixir"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -512,6 +660,18 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "effect:effect-potion-of-fire-resistance",
+      "foundry": "Compendium.pf2e.equipment-effects.Item.34gtdURRTZMS5bDK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-srd] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "effect:effect-powder-burst",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.6OpwHz0f55wPawHI",
       "gaps": [
@@ -669,6 +829,90 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "equipment:bands-of-force",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.02q8s6sSicMkhs1l",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:bands-of-force-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.8mhSUxEvNuXDP8Ki",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:bands-of-force-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.rqJzQawe3CbXiWnG",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:bracelet-of-dashing",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BKdzb8hu3kZtKH3Z",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:bracers-of-missile-deflection",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.eurAnvH8bK0ZctOR",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:bracers-of-missile-deflection-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.P5nasaE0JgvkZyZp",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Core Rulebook"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "equipment:channel-protection-amulet",
       "foundry": "Compendium.pf2e.equipment-srd.Item.3vxoffA4slKHXtj2",
       "gaps": [
@@ -756,6 +1000,30 @@
         {
           "type": "markup",
           "markup": "table[class]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:daredevil-boots",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.mmdnWrQsh7vDspLK",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:daredevil-boots-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.kjFFmqci69k2zMXF",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -868,6 +1136,18 @@
             "path": "inventory.bulk.maxAddend",
             "value": 1
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "equipment:lovers-gloves",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nZE16PtiyY7DWlzd",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@UUID[equipment-effects] Pathfinder Advanced Player's Guide"
         }
       ]
     },
@@ -1820,6 +2100,22 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "weapon:caterwaul-sling",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.2KNAip9W6IoBrfIU",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "weapon:chaplains-cudgel",
       "foundry": "Compendium.pf2e.equipment-srd.Item.yHtlXoXKPis7eTR0",
       "gaps": [
@@ -1951,6 +2247,70 @@
     {
       "type": "entry",
       "pack": "gm-core",
+      "slug": "weapon:glue-bomb-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.5Qkz4RVJr2Kx3RL6",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:glue-bomb-lesser",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.T6Appwwl6nUl56Xj",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:glue-bomb-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BxJNWWvpxacDIsdt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:glue-bomb-moderate",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.evBPzM1VsuYcoenn",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
       "slug": "weapon:hunters-anthem",
       "foundry": "Compendium.pf2e.equipment-srd.Item.4DnjM0PNivT2dlf9",
       "gaps": [
@@ -1976,6 +2336,14 @@
             "property": "property-runes",
             "value": "thundering"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2036,6 +2404,42 @@
             "type": "custom",
             "value": 10
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:staff-of-arcane-might",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.0mCj6HZcwFzVxVyM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:staff-of-arcane-might-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.L7FuscHIuzQ7FjnB",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "gm-core",
+      "slug": "weapon:staff-of-arcane-might-major",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.w2AxS7q8bjh77pp2",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     }

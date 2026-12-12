@@ -54,6 +54,22 @@
     {
       "type": "entry",
       "pack": "curtain-call",
+      "slug": "action:risen-nemesis-pained-retribution",
+      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.w4RUMCiHixgqJiy7",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "curtain-call",
       "slug": "creature:agadaz",
       "foundry": "Compendium.pf2e.curtain-call-bestiary.Actor.mNrZV72eUg7lfmqc",
       "gaps": [
@@ -552,6 +568,10 @@
             "option": "target:condition:off-guard",
             "toggleable": "totm"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -2182,6 +2202,18 @@
     {
       "type": "entry",
       "pack": "curtain-call",
+      "slug": "equipment:soulfeeding-mask",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.nYrOmi22AN0XDtCO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "curtain-call",
       "slug": "equipment:stage-magicians-cloak",
       "foundry": "Compendium.pf2e.equipment-srd.Item.N5jtL8lLKW0Yzd8e",
       "gaps": [
@@ -2194,6 +2226,22 @@
             "type": "item",
             "value": 2
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "curtain-call",
+      "slug": "feat:gladiators-roar",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YK7PLPoLGYGBivEt",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2272,6 +2320,18 @@
             "add": ["{item|flags.system.rulesSelections.persona}"],
             "key": "ActorTraits"
           }
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "curtain-call",
+      "slug": "feat:primadonna",
+      "foundry": "Compendium.pf2e.feats-srd.Item.pBP8KL1yPU3W1Kmh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },

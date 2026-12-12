@@ -608,6 +608,14 @@
       "gaps": [
         {
           "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
           "enricher": "@UUID[journals]"
         }
       ]
@@ -707,6 +715,22 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "feat:inflame-crowd",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YRjv9cxUAkeOiNAM",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },
@@ -819,6 +843,14 @@
       "slug": "feat:prophet-of-kalistrade-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.OGCb4N1RL0w6JkR8",
       "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
@@ -1024,6 +1056,38 @@
     {
       "type": "entry",
       "pack": "shining-kingdoms",
+      "slug": "rune:kolss-oath",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.tvFMexALNZ70NVwh",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
+      "slug": "rune:kolss-oath-greater",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.BuQsMeD7IP4mvDCQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "shining-kingdoms",
       "slug": "spell:equal-footing",
       "foundry": "Compendium.pf2e.spells-srd.Item.Z2oSFY2fT8zLkK4P",
       "gaps": [
@@ -1116,6 +1180,18 @@
             "key": "CriticalSpecialization",
             "predicate": ["item:id:{item|id}", "screaming-pinion-transcendent-shot"]
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     }

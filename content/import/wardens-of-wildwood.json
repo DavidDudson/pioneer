@@ -2919,12 +2919,84 @@
     {
       "type": "entry",
       "pack": "wardens-of-wildwood",
+      "slug": "feat:death-from-above",
+      "foundry": "Compendium.pf2e.feats-srd.Item.j8CLa6RoohfKCWoO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "wardens-of-wildwood",
+      "slug": "feat:irradiate",
+      "foundry": "Compendium.pf2e.feats-srd.Item.79GUhBznFfYqdwgO",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "wardens-of-wildwood",
+      "slug": "feat:release-spores",
+      "foundry": "Compendium.pf2e.feats-srd.Item.YePPw9Oc4JlDAmYD",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "wardens-of-wildwood",
       "slug": "feat:rotten-slurry",
       "foundry": "Compendium.pf2e.feats-srd.Item.ZJSkCrud1FZ7PMFk",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[type:deviant]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "wardens-of-wildwood",
+      "slug": "feat:the-thousand-lashes-of-the-weeping-willow",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PYRx4lCIQXyW8tz8",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "wardens-of-wildwood",
+      "slug": "feat:unleash-the-blight",
+      "foundry": "Compendium.pf2e.feats-srd.Item.PycaQsgfgOQc86UX",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Damage[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2949,6 +3021,10 @@
         {
           "type": "enricher",
           "enricher": "@Check[type:deviant]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3021,6 +3097,14 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][dc]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
         }
       ]
     },

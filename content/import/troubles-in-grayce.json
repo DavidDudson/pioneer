@@ -856,6 +856,26 @@
           }
         }
       ]
+    },
+    {
+      "type": "entry",
+      "pack": "troubles-in-grayce",
+      "slug": "equipment:sweet-hags-eye",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.HNzFnmRfpt2oz5qQ",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[options]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
     }
   ]
 }

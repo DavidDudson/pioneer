@@ -2142,6 +2142,18 @@
     {
       "type": "entry",
       "pack": "hellbreakers",
+      "slug": "equipment:robe-of-the-erinys",
+      "foundry": "Compendium.pf2e.equipment-srd.Item.Sdb13IJJMmryDqox",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hellbreakers",
       "slug": "feat:battle-scars",
       "foundry": "Compendium.pf2e.feats-srd.Item.97zURBF7RiVcbBsQ",
       "gaps": [
@@ -2210,6 +2222,26 @@
               "rank": "match(when(gte(@actor.level, 15), 4), when(gte(@actor.level, 7), 3),when(gte(@actor.level, 3), 2),1)"
             }
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]][skill]"
+        },
+        {
+          "type": "enricher",
+          "enricher": "[[/act]]"
+        }
+      ]
+    },
+    {
+      "type": "entry",
+      "pack": "hellbreakers",
+      "slug": "feat:opportune-trickster",
+      "foundry": "Compendium.pf2e.feats-srd.Item.B51a2EwAD84xVX1n",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[against]"
         }
       ]
     },
@@ -2230,6 +2262,10 @@
             "text": "{item|description}",
             "title": "{item|name}"
           }
+        },
+        {
+          "type": "enricher",
+          "enricher": "@Check[traits]"
         }
       ]
     },
