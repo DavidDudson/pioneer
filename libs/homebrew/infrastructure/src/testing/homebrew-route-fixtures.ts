@@ -14,7 +14,7 @@ import { CreateHomebrewPackBody } from '@pioneer/homebrew/domain';
 import { contentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 import * as z from 'zod';
@@ -65,31 +65,6 @@ export function app(
   return new Elysia().use(problemHandler).use(homebrewRoutes(services, new FakeAuthenticator()));
 }
 
-/** No signed-in user. */
-const anonymous = Symbol('anonymous');
-
-interface RequestOptions {
-  /** The acting user; `anonymous` sends none. */
-  readonly as?: UserId | typeof anonymous;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as = amiri, body }: RequestOptions = {}): Request {
-  const headers = new Headers(as === anonymous ? undefined : actingAs(as));
-  headers.set('content-type', 'application/json');
-
-  const init: RequestInit = {
-    method,
-    headers,
-  };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
 /** The fields of a pack the route specs read. */
 const PackJsonSchema = z.object({
   id: z.string(),
@@ -111,9 +86,9 @@ export async function makePack(
   as: UserId = amiri,
   body: CreateHomebrewPackBody = feats,
 ): Promise<PackJson> {
-  const response = await api.handle(request('POST', '/homebrew/packs', { as, body }));
+  const created = await routeClient(api).json('POST', '/homebrew/packs', { as, body });
 
-  return PackJsonSchema.parse(await response.json());
+  return PackJsonSchema.parse(created.body);
 }
 
 export const dependenciesPath = (pack: PackJson): string => `/homebrew/packs/${pack.id}/dependencies`;
