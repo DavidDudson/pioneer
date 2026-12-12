@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { CharacterId, CharacterName, PortraitStamp } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
+import { frontierMessages } from '@pioneer/frontier';
+import { provideI18n } from '@pioneer/shared/web';
 import { describe, expect, it } from 'vitest';
 
 import { CharacterNameCell } from './character-name-cell.component';
@@ -20,13 +22,13 @@ function kyra(portrait: number | undefined): Entity {
   return { id: KYRA, name: CharacterName.parse('Kyra'), document };
 }
 
-function render(entity: Entity): HTMLElement {
+async function render(entity: Entity): Promise<HTMLElement> {
   TestBed.configureTestingModule({
-    providers: [provideRouter([])],
+    providers: [provideRouter([]), provideI18n({ en: async () => frontierMessages })],
   });
   const fixture = TestBed.createComponent(CharacterNameCell);
   fixture.componentRef.setInput('entity', entity);
-  fixture.detectChanges();
+  await fixture.whenStable();
   const host: unknown = fixture.nativeElement;
 
   if (!(host instanceof HTMLElement)) {
@@ -37,17 +39,20 @@ function render(entity: Entity): HTMLElement {
 }
 
 describe(CharacterNameCell, () => {
-  it('loads the thumbnail, not the full portrait, of a character that has one', () => {
-    const image = render(kyra(1_792_000_000_000)).querySelector('img');
+  it('loads the thumbnail, not the full portrait, of a character that has one', async () => {
+    const cell = await render(kyra(1_792_000_000_000));
 
-    expect(image?.getAttribute('src')).toBe(
+    expect(cell.querySelector('img')?.getAttribute('src')).toBe(
       '/api/characters/11111111-1111-4111-8111-111111111111/portrait/thumb?v=1792000000000',
     );
   });
 
-  it('shows the initials and requests no image for a character with none', () => {
-    const cell = render(kyra(undefined));
+  it('shows the initials and requests no image for a character with none', async () => {
+    const cell = await render(kyra(undefined));
 
-    expect([cell.querySelectorAll('img').length, cell.textContent.includes('K')]).toStrictEqual([0, true]);
+    expect([cell.querySelectorAll('img').length, cell.querySelector('fr-avatar')?.textContent.trim()]).toStrictEqual([
+      0,
+      'K',
+    ]);
   });
 });
