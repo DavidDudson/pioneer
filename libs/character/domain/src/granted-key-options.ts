@@ -1,10 +1,11 @@
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, RootSlotDefinition } from '@pioneer/rules/grants';
-import { ContentKind, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ContentKind, Level } from '@pioneer/rules/sdk';
 import type { Attribute, ContentEntry, ContentRegistry } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MIN } from './character-fields';
+import { pickMap } from './tracked-choices';
 
 const FIRST_LEVEL = Level.parse(CHARACTER_LEVEL_MIN);
 
@@ -53,7 +54,7 @@ export function grantedKeyOptions({
       lookup: lookup(),
       level: FIRST_LEVEL,
       situation: [],
-      picks: new Map(Object.entries(document.build.choices).map(([key, value]) => [SlotKey.parse(key), value])),
+      picks: pickMap(document.build.choices),
       rootSlots,
       toggles: new Map(),
       namespaces: registry.rollOptionNamespaces(),

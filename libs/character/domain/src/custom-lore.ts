@@ -17,6 +17,7 @@ import * as z from 'zod';
 import type { CharacterDocument } from './character-document';
 import type { SkillContent, SkillOption } from './skill-content';
 import { SKILL_PREFIX } from './skill-content';
+import { summarizedPicks } from './tracked-choices';
 
 /** A Lore as the player names it: `Sailing`, `Sailing Lore`. */
 export const LoreName = z.string().trim().min(1).max(LORE_NAME_MAX_LENGTH).brand<'LoreName'>();
@@ -116,7 +117,10 @@ function topicName(topic: Slug): LoreName {
 
 /** `document`'s custom Lores, and those it picks without a name kept: they read by their topic. */
 function loresOf(document: CharacterDocument): LoreNames {
-  const picked = Object.values(document.build.choices).flatMap((pick) => loreTopicOfChoice(pick) ?? []);
+  const picked = summarizedPicks(document.build.choices, (picks) =>
+    picks.flatMap((pick) => loreTopicOfChoice(pick) ?? []),
+  );
+
   const unnamed = picked.filter((topic) => document.build.lores[topic] === undefined);
 
   return { ...document.build.lores, ...Object.fromEntries(unnamed.map((topic) => [topic, topicName(topic)])) };

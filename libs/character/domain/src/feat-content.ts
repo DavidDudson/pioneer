@@ -14,6 +14,8 @@ import type {
 } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
+import { summarizedValues } from './tracked-choices';
+
 /** A feat as its slots read it: its level, its archetype if it has one, and its prerequisites as printed and as a predicate. */
 export interface FeatRead {
   readonly level: ContentLevel;
@@ -96,7 +98,7 @@ function readFeats(registry: ContentRegistry): FeatContent {
 
 /** The companion tiers the feats among a character's `picks` earn the master. */
 export function companionTiersOfPicks(picks: ReadonlyMap<SlotKey, ChoiceValue>): ReadonlySet<CompanionTier> {
-  return companionTiersFromFeats(picks.values());
+  return new Set(summarizedValues(picks, (values) => [...companionTiersFromFeats(values)]));
 }
 
 /**
