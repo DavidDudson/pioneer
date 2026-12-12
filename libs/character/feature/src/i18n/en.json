@@ -1025,6 +1025,8 @@
       "setupHeading": "{name} check: choose what applies",
       "againstHeading": "Made against a source with the trait",
       "against": "Against a {trait} source",
+      "spellshapesHeading": "Spellshapes applied to this cast",
+      "finisherHeading": "Finisher this Strike is made as",
       "modifier": "Modifier {modifier}",
       "go": "Roll",
       "cancel": "Cancel",

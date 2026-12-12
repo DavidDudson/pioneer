@@ -1,7 +1,7 @@
 import type { RollAs } from '@pioneer/character/domain';
 import type { DamageApplication, DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RuleId, StatisticValue } from '@pioneer/rules/engine';
-import type { CheckNode, Dc, Selector, Trait } from '@pioneer/rules/sdk';
+import type { CheckNode, Dc, Selector, Slug, Trait } from '@pioneer/rules/sdk';
 
 /** The check as last rolled: what it was, the dice that fell, the toggles it was rolled with, worded. */
 export interface RolledCheck {
@@ -59,4 +59,8 @@ export interface PendingCheck {
   readonly as?: RollAs | undefined;
   /** The traits the roll is made against, as the player said. */
   readonly against: ReadonlySet<Trait>;
+  /** The spellshape feats applied to the cast, by slug. */
+  readonly applied: ReadonlySet<Slug>;
+  /** The kind of finisher the Strike is made as. */
+  readonly finisher?: Slug | undefined;
 }

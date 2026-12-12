@@ -1025,6 +1025,8 @@
       "setupHeading": "Test de {name} : choisissez ce qui s’applique",
       "againstHeading": "Contre une source ayant le trait",
       "against": "Contre une source ayant le trait {trait}",
+      "spellshapesHeading": "Formes de sort appliquées à ce lancer",
+      "finisherHeading": "Conclusion dont cette frappe relève",
       "modifier": "Modificateur {modifier}",
       "go": "Lancer",
       "cancel": "Annuler",

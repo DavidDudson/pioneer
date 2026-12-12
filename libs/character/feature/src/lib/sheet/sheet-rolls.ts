@@ -9,8 +9,8 @@ import { DiceExpressionText, NO_FORTUNE, parseDiceExpression, rollWithFortune, S
 import type { DiceExpression, FortunedRoll } from '@pioneer/rules/dice';
 import type { RollContext, RuleId, StatisticValue } from '@pioneer/rules/engine';
 import type { ToggleSlot } from '@pioneer/rules/grants';
-import type { CheckNode, Dc, DegreeOfSuccess, Selector, Trait } from '@pioneer/rules/sdk';
-import { conditionalLineText, STATISTIC_ROLLER } from '@pioneer/rules/ui';
+import type { CheckNode, Dc, DegreeOfSuccess, Selector, Slug, Trait } from '@pioneer/rules/sdk';
+import { STATISTIC_ROLLER } from '@pioneer/rules/ui';
 import type { ConditionWords, RollableStatistic, StatisticRoller } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
@@ -19,6 +19,8 @@ import { basicSaveDegree, savedDamage } from './sheet-basic-save';
 import { describeSaveError } from './sheet-field';
 import { rolledDegree } from './sheet-roll-degree';
 import { SheetRollHistory } from './sheet-roll-history/sheet-roll-history';
+import { rollReasons } from './sheet-roll-reasons';
+import type { CheckSetup } from './sheet-roll-reasons';
 import { checkContext, sheetRollSetup } from './sheet-roll-setup';
 import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
@@ -29,16 +31,6 @@ export interface LastRoll {
   readonly name: string;
   readonly statistic: StatisticValue | undefined;
   readonly view: RollView;
-}
-
-/** A check being set up: what it is, and the situations the roll has claimed so far. */
-export interface CheckSetup extends RollSetup {
-  readonly name: string;
-  readonly selector: Selector;
-  readonly chosen: ReadonlySet<RuleId>;
-  readonly as?: RollAs | undefined;
-  /** The traits the roll is made against. */
-  readonly against: ReadonlySet<Trait>;
 }
 
 /** `1d20+7`, `1d20-1`, or a bare `1d20` for a +0 check: the statistic's total added to one d20. */
@@ -108,11 +100,12 @@ export class SheetRolls implements StatisticRoller {
       return undefined;
     }
 
-    const { name, selector, chosen, as, against } = pending;
-    const context = against.size === 0 ? undefined : { traits: [...against] };
+    const { name, selector, chosen, as, against, applied, finisher } = pending;
+    const named = against.size > 0 || applied.size > 0 || finisher !== undefined;
+    const context = named ? { traits: [...against], applied: [...applied], finisher } : undefined;
     const offered = sheetRollSetup(registry, character, { selector, chosen, as, context });
 
-    return offered === undefined ? undefined : { ...offered, name, selector, chosen, as, against };
+    return offered === undefined ? undefined : { ...offered, name, selector, chosen, as, against, applied, finisher };
   });
 
   /**
@@ -137,7 +130,7 @@ export class SheetRolls implements StatisticRoller {
       return;
     }
 
-    const reasons = this.#reasons({ ...offered, name, selector, chosen, against: new Set() });
+    const reasons = this.#reasons({ ...offered, name, selector, chosen, against: new Set(), applied: new Set() });
     this.#finish({ name, statistic: offered.statistic, reasons, dc, check });
   }
 
@@ -182,7 +175,13 @@ export class SheetRolls implements StatisticRoller {
   public setUp({ name, statistic }: RollableStatistic): void {
     const { selector } = statistic;
     this.saveError.set(undefined);
-    this.#pending.set({ name, selector, chosen: new Set(this.#state.claims().get(selector)), against: new Set() });
+    this.#pending.set({
+      name,
+      selector,
+      chosen: new Set(this.#state.claims().get(selector)),
+      against: new Set(),
+      applied: new Set(),
+    });
   }
 
   /**
@@ -198,7 +197,7 @@ export class SheetRolls implements StatisticRoller {
     this.#state.release(selector);
 
     if (offered !== undefined) {
-      const reasons = this.#reasons({ ...offered, name, selector, chosen, as, against: new Set() });
+      const reasons = this.#reasons({ ...offered, name, selector, chosen, as, against: new Set(), applied: new Set() });
       this.#finish({ name, statistic: offered.statistic, reasons, dc: undefined });
     }
   }
@@ -216,6 +215,16 @@ export class SheetRolls implements StatisticRoller {
   /** Says the check being set up is made against a source with `trait`, or no longer is. */
   public against(trait: Trait, on: boolean): void {
     this.#pending.update((pending) => pending && { ...pending, against: switched(pending.against, trait, on) });
+  }
+
+  /** Says the cast being set up applies the spellshape `slug`, or no longer does. */
+  public applyCastFeat(slug: Slug, on: boolean): void {
+    this.#pending.update((pending) => pending && { ...pending, applied: switched(pending.applied, slug, on) });
+  }
+
+  /** Says the Strike being set up is made as a finisher of kind `slug`; none lets it go. */
+  public finishWith(slug: Slug | undefined): void {
+    this.#pending.update((pending) => pending && { ...pending, finisher: slug });
   }
 
   /** Sets a `RollOption` toggle on the character, who keeps it from roll to roll. */
@@ -263,19 +272,10 @@ export class SheetRolls implements StatisticRoller {
       : sheetRollSetup(registry, character, { selector, chosen, as, context });
   }
 
-  /** The toggles `setup` is rolled with, worded: the situations claimed, then the `RollOption` toggles that are on. */
-  #reasons({ conditional, toggles, chosen, against }: CheckSetup): ReadonlyArray<string> {
-    const words = this.#words();
-    const claimed = conditional.filter(({ modifier }) => chosen.has(modifier.id));
-    const kept = toggles.filter(({ on }) => on);
-
-    const traits = [...against].map((trait) => this.#i18n.translate('character.sheet.roll.against', { trait }));
-
-    return [
-      ...traits,
-      ...claimed.map((line) => conditionalLineText(line, words)),
-      ...kept.map(({ origin }) => words.names.entries.get(origin.entry) ?? origin.entry),
-    ];
+  #reasons(setup: CheckSetup): ReadonlyArray<string> {
+    return rollReasons(setup, this.#words(), (trait) =>
+      this.#i18n.translate('character.sheet.roll.against', { trait }),
+    );
   }
 
   #words(): ConditionWords {

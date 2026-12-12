@@ -1025,6 +1025,8 @@
       "setupHeading": "Probe auf {name}: Wählen Sie, was zutrifft",
       "againstHeading": "Gegen eine Quelle mit dem Merkmal",
       "against": "Gegen eine Quelle mit dem Merkmal {trait}",
+      "spellshapesHeading": "Zauberformen, die auf diesen Zauber wirken",
+      "finisherHeading": "Vollendung, als die dieser Schlag erfolgt",
       "modifier": "Modifikator {modifier}",
       "go": "Würfeln",
       "cancel": "Abbrechen",

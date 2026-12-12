@@ -20,6 +20,16 @@
         }
       </fr-stack>
     }
+    <pio-roll-feat-choice
+      [heading]="'character.sheet.roll.spellshapesHeading' | transloco"
+      [options]="shown.castFeats"
+      (chosen)="chooseCastFeat($event)"
+    />
+    <pio-roll-feat-choice
+      [heading]="'character.sheet.roll.finisherHeading' | transloco"
+      [options]="shown.finishers"
+      (chosen)="chooseFinisher($event)"
+    />
     @if (rolls.saveError(); as error) {
       <fr-alert>{{ error.key | transloco: error.params }}</fr-alert>
     }

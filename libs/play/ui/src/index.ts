@@ -8,6 +8,8 @@ export { RollToggles } from './lib/roll-toggles/roll-toggles.component';
 
 export type { RollToggleChange, RollToggleView } from './lib/roll-toggles/roll-toggles.component';
 
+export { RollFeatChoice } from './lib/roll-feat-choice/roll-feat-choice.component';
+
 export { default as rollMessages } from './i18n/en.json';
 
 export { DAMAGE_TYPE_KEYS } from './lib/roll-labels';
