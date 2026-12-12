@@ -1,22 +1,30 @@
+import {
+  AttributeSchema,
+  ContentId,
+  ContentText,
+  DamageAdjustmentTargetSchema,
+  DamageExceptions,
+  DamageTypeSchema,
+  DiceCount,
+  DieSize,
+  Feet,
+  Immunity,
+  Predicate,
+  SenseAcuitySchema,
+  SizeSchema,
+  SkillSelector,
+  Slug,
+  SpellRank,
+  Trait,
+  WeaponGroup,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { AttributeSchema } from './attribute';
-import { ContentId, Slug } from './content-id';
-import { ContentText } from './content-text';
-import { DamageAdjustmentTargetSchema, DamageExceptions, DamageTypeSchema } from './damage';
-import { Predicate } from './predicate';
 import { ruleElementBase, RuleElementKey, RuleValue } from './rule-element-base';
 import { DefenceValue } from './rule-element-defences';
 import { GrantedShield } from './rule-element-grant-shield';
 import { WeaponCategory } from './rule-element-proficiency';
-import { SkillSelector } from './selector';
-import { SenseAcuitySchema } from './sense';
-import { SizeSchema } from './size';
-import { SpellRank } from './spell-rank';
-import { Immunity, Trait } from './trait';
-import { Feet } from './units';
-import { DiceCount, DieSize, WeaponGroup } from './weapon';
 
 /** How many of each kind of thing a form lists: a bat has two Strikes, a dragon a handful of resistances. */
 const LIST_MAX = 16;

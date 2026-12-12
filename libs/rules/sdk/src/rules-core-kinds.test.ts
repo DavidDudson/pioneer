@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, EntrySlug, PackId, RulesMessage } from '@pioneer/rules/core';
+import type { JsonValue } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import { contentId, EntrySlug, PackId } from './content-id';
-import type { JsonValue } from './json-bounds';
-import { RulesMessage } from './messages';
-import type { JsonObject } from './testing/json-value';
 import { ContentEntry } from './typed-content-entry';
 
 function issues(value: JsonValue): ReadonlyArray<FieldIssue> {

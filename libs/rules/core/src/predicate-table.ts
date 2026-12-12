@@ -1,4 +1,3 @@
-/* oxlint-disable pioneer/no-primitive-domain-types -- the table is plain JSON read before any schema brands it: keys are strings and positions numbers */
 import type { JsonValue } from './json-bounds';
 
 /** A predicate written as a table: each node names its children by position, and `roots` are the statements that must all hold. */
@@ -160,7 +159,7 @@ export function flattenPredicate(statements: JsonValue): PredicateTableJson | un
   return table;
 }
 
-/* oxlint-disable anti-slop/no-runtime-typeof, anti-slop/no-unknown-parameters, quality/no-unknown-returns, quality/no-unsafe-dictionary-type, pioneer/no-primitive-domain-types -- importer boundary: rule JSON from Foundry is untyped until the rule schema parses it */
+/* oxlint-disable anti-slop/no-runtime-typeof, anti-slop/no-unknown-parameters, quality/no-unknown-returns, quality/no-unsafe-dictionary-type -- importer boundary: rule JSON from Foundry is untyped until the rule schema parses it */
 
 const PREDICATE_SLOTS: ReadonlySet<string> = new Set([
   'predicate',
@@ -217,4 +216,4 @@ export function tabledRule(rule: unknown): unknown {
   return tabledValue(rule, undefined);
 }
 
-/* oxlint-enable anti-slop/no-runtime-typeof, anti-slop/no-unknown-parameters, quality/no-unknown-returns, quality/no-unsafe-dictionary-type, pioneer/no-primitive-domain-types */
+/* oxlint-enable anti-slop/no-runtime-typeof, anti-slop/no-unknown-parameters, quality/no-unknown-returns, quality/no-unsafe-dictionary-type */

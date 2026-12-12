@@ -1,13 +1,10 @@
+import type { ActionData, ContentKind, Selector } from '@pioneer/rules/core';
+import { ActionCost, Trait } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
-import type { ActionData } from './action';
 import type { ContentEntryModel } from './content-entry';
-import type { ContentKind } from './content-kind';
 import type { FacetLeaf } from './facet';
 import { FeatCategory } from './feat';
-import { ActionCost } from './rich-text';
-import type { Selector } from './selector';
-import { Trait } from './trait';
 
 export type FeatEntry = Extract<ContentEntryModel, { readonly kind: typeof ContentKind.Feat }>;
 

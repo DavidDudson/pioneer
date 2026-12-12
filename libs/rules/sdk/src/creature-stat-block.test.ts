@@ -1,10 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, EntrySlug, PackId, RulesMessage } from '@pioneer/rules/core';
+import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 import { fieldIssues } from '@pioneer/shared/kernel';
 
-import { contentId, EntrySlug, PackId } from './content-id';
-import { RulesMessage } from './messages';
-import type { JsonObject, JsonValue } from './testing/json-value';
 import { ContentEntry } from './typed-content-entry';
 
 const text = (value: string): Array<JsonValue> => [{ type: 'paragraph', content: [{ type: 'text', text: value }] }];

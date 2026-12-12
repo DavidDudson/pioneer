@@ -1,7 +1,7 @@
+import { Dc } from '@pioneer/rules/core';
 import * as z from 'zod';
 
 import { ModifierTargets, ruleElementBase, RuleElementKey } from './rule-element-base';
-import { Dc } from './units';
 
 /**
  * A flat check the wearer makes each time a critical hit lands on a statistic `selectors` reaches (`ac`): against

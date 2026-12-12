@@ -1,4 +1,14 @@
 import {
+  ContentId,
+  ContentKindSchema,
+  ContentPackId,
+  ContentText,
+  jsonEntries,
+  PackId,
+  RichText,
+} from '@pioneer/rules/core';
+import type { JsonValue } from '@pioneer/rules/core';
+import {
   ContentLocale,
   Endpoint,
   HttpMethod,
@@ -9,14 +19,8 @@ import {
 } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentId, ContentPackId, PackId } from './content-id';
-import { ContentKindSchema } from './content-kind';
 import type { ContentPack } from './content-pack';
 import { ContentPackFile, contentPackFromTrustedContents } from './content-pack-file';
-import { ContentText } from './content-text';
-import { jsonEntries } from './json-bounds';
-import type { JsonValue } from './json-bounds';
-import { RichText } from './rich-text';
 import type { ContentEntry } from './typed-content-entry';
 
 /** JSON text written so equal values give equal text, whatever order their keys were written in. */

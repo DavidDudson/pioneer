@@ -1,13 +1,8 @@
+import { ContentId, ContentLevel, Feet, FormulaSource, Predicate, Trait, uniqueItems } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentId } from './content-id';
-import { FormulaSource } from './formula-source';
-import { Predicate } from './predicate';
 import { ruleElementBase, RuleElementKey, RuleSlug } from './rule-element-base';
-import { Trait } from './trait';
-import { uniqueItems } from './unique-items';
-import { ContentLevel, Feet } from './units';
 
 /** Who an aura's effect reaches, besides the bearer unless `includesSelf` says otherwise. */
 export const AuraAffects = { Allies: 'allies', Enemies: 'enemies', All: 'all' } as const;

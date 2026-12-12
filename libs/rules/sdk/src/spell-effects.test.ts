@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonObject } from '@pioneer/rules/core/testing';
+
 import { SpellData } from './spell';
-import type { JsonObject } from './testing/json-value';
 
 const BASE = { rank: 2, traditions: ['primal'], time: { type: 'actions', cost: 'two' }, damage: [] };
 const ANT = '0864651a-fc5b-52be-99a6-6f40369fa731';

@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentId, contentId, EntrySlug, PackId, RuleReferences, unconditionalGrants } from '@pioneer/rules/core';
+import type { JsonValue } from '@pioneer/rules/core';
 import { fieldIssues } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 
 import { ContentEntryModel } from './content-entry';
-import { ContentId, contentId, EntrySlug, PackId } from './content-id';
-import type { JsonValue } from './json-bounds';
-import { RuleReferences, unconditionalGrants } from './rule-reference';
 import { ContentEntry } from './typed-content-entry';
 
 function issuesOf(schema: z.ZodType, value: JsonValue): ReadonlyArray<FieldIssue> {

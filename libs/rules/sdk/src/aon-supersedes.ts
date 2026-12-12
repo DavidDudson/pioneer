@@ -1,6 +1,5 @@
+import { AonUrl } from '@pioneer/rules/core';
 import * as z from 'zod';
-
-import { AonUrl } from './source-ref';
 
 /**
  * `content/aon/supersedes/<book>.json`: for each legacy entry of a book that AoN marks as replaced (its `remaster_id`),

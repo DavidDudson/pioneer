@@ -4,15 +4,10 @@
  */
 export { ContentPackBuilder } from './content-pack-builder';
 
-export type { MagicItemFields } from './content-pack-fields';
-
-export { automaticEnding } from './condition-endings';
-
-export { fixedContent } from './fixed-content';
-
-export { installRulesFakes } from './fakes';
+export type { MagicItemFields, RuleJson, Plain, JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 
 export {
+  automaticEnding,
   actorFormulaText,
   actorReferencePath,
   itemReferencePath,
@@ -24,28 +19,22 @@ export {
   rollOptionText,
   unknownReferencePath,
   validFormulaText,
-} from './arbitraries';
+  richTextJson,
+  EntryIdentityJson,
+  slugText,
+  PLAYER_CORE_PROFICIENCY_BONUS,
+  CORE_NAMESPACES,
+  plain,
+} from '@pioneer/rules/core/testing';
+
+export { fixedContent } from './fixed-content';
+
+export { installRulesFakes } from './fakes';
 
 export { encodedEntries, encodedRule, predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
 
 export { ruleElementJson } from './rule-element-strike-arbitraries';
 
-export { richTextJson } from './rich-text-arbitraries';
-
 export { contentEntryJson } from './content-entry-arbitraries';
 
-export { EntryIdentityJson, slugText } from './json-arbitraries';
-
-export { PLAYER_CORE_PROFICIENCY_BONUS } from './proficiency-bonus';
-
-export { CORE_NAMESPACES } from './roll-option-namespaces';
-
-export type { RuleJson } from './rule-json';
-
-export { plain } from './plain';
-
-export type { Plain } from './plain';
-
-export type { JsonObject, JsonValue } from './json-value';
-
-export type { PredicateTableJson } from '../predicate-table';
+export type { PredicateTableJson } from '@pioneer/rules/core';

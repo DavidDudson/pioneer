@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonValue } from '@pioneer/rules/core';
 import { fieldIssues } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
-import type { JsonValue } from './json-bounds';
 import { RuleElement } from './rule-element';
 
 function issues(value: JsonValue): ReadonlyArray<FieldIssue> {

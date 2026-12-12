@@ -1,8 +1,7 @@
+import { DamageTypeSchema, Dc } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { Dc } from './units';
 
 const DAMAGE_TYPES_MAX = 16;
 

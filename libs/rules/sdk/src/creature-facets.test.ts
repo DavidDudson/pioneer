@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, PackId } from './content-id';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/core';
+
 import { facetValues } from './facet';
 import type { FacetDefinition } from './facet';
 import { facetsFor } from './kind-facets';

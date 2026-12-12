@@ -1,7 +1,7 @@
+import { contentId, contentKey } from '@pioneer/rules/core';
+import type { ContentKey, EntrySlug } from '@pioneer/rules/core';
 import type { Uuid } from '@pioneer/shared/kernel';
 
-import { contentId, contentKey } from './content-id';
-import type { ContentKey, EntrySlug } from './content-id';
 import type { ContentPack } from './content-pack';
 
 /**

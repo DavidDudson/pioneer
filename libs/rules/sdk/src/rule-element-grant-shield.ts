@@ -1,11 +1,7 @@
+import { DamageFormula, DamageTypeSchema, Hardness, HitPoints, SpellRank } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
-import { DamageFormula } from './damage-formula';
-import { Hardness } from './physical-item';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { SpellRank } from './spell-rank';
-import { HitPoints } from './units';
 
 /** The most damage types one Hardness bonus names. */
 const BONUS_TYPES_MAX = 20;

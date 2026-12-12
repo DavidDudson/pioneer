@@ -1,14 +1,20 @@
+import {
+  ContentId,
+  ContentLevel,
+  ContentText,
+  DisplayHints,
+  EntrySlug,
+  ExternalIds,
+  PackId,
+  RaritySchema,
+  RichText,
+  RuleReferences,
+  SourceRef,
+  Trait,
+} from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { ContentId, EntrySlug, PackId } from './content-id';
-import { ContentText } from './content-text';
-import { DisplayHints, ExternalIds, RaritySchema } from './entry-fields';
 import { ContentLicenseSchema } from './license';
-import { RichText } from './rich-text';
-import { RuleReferences } from './rule-reference';
-import { SourceRef } from './source-ref';
-import { Trait } from './trait';
-import { ContentLevel } from './units';
 
 const TRAITS_MAX = 32;
 const SOURCES_MAX = 8;

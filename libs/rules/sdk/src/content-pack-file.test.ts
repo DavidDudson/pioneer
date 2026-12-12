@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, PackId } from './content-id';
+import { contentId, EntrySlug, PackId, ProficiencyBonusTable } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
+
 import { contentPackFromFiles } from './content-pack-file';
-import { ProficiencyBonusTable } from './proficiency';
-import type { JsonObject } from './testing/json-value';
 
 const PACK = 'homebrew';
 const idOf = (slug: string, pack: string = PACK): string => contentId(PackId.parse(pack), EntrySlug.parse(slug));

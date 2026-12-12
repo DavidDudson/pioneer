@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { WeaponGroup } from '@pioneer/rules/core';
+
 import { criticalSpecializationOf } from './critical-specialization';
-import { WeaponGroup } from './weapon';
 
 const GROUPS: ReadonlyArray<WeaponGroup> = Object.values(WeaponGroup);
 

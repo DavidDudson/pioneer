@@ -1,7 +1,7 @@
+import { ContentKind } from '@pioneer/rules/core';
 import * as z from 'zod';
 
 import { checkEntry, checkKnownKind, ENTRY_ARMS } from './content-entry';
-import { ContentKind } from './content-kind';
 import { CreatureData, EntryRules } from './typed-content';
 
 /** One arm per registered kind, in the model's order, with `rules` parsed whole and a creature's abilities too. */

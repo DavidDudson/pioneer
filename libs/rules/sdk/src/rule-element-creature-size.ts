@@ -1,9 +1,8 @@
+import { Feet, SizeSchema } from '@pioneer/rules/core';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { SizeSchema } from './size';
-import { Feet } from './units';
 
 /** How many sizes a creature grows (positive) or shrinks (negative) at once; no creature moves further than three. */
 export const SIZE_STEPS_MAX = 3;

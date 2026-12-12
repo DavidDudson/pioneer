@@ -1,12 +1,9 @@
+import { jsonEntries, Rarity, Slug } from '@pioneer/rules/core';
+import type { ContentKind, JsonValue } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import type { ContentEntryModel } from './content-entry';
-import { Slug } from './content-id';
-import type { ContentKind } from './content-kind';
-import { Rarity } from './entry-fields';
-import { jsonEntries } from './json-bounds';
-import type { JsonValue } from './json-bounds';
 
 /**
  * How a facet narrows a list (content-model.md, "Filters"): `set` picks values (OR within, exclusions allowed),

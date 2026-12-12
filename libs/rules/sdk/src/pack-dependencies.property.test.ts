@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentPackId, PackId } from '@pioneer/rules/core';
+import type { ContentPackId } from '@pioneer/rules/core';
 import { array, assert, integer, property, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { contentPackId, PackId } from './content-id';
-import type { ContentPackId } from './content-id';
 import { loadOrder, reaches, wouldCycle } from './pack-dependencies';
 import type { PackDependencyEdge } from './pack-dependencies';
 

@@ -1,6 +1,5 @@
+import { AonUrl } from '@pioneer/rules/core';
 import * as z from 'zod';
-
-import { AonUrl } from './source-ref';
 
 /** The heading AoN lists an entry under (`Feats`, `Spells`), as written there. */
 const AonListingType = z.string().min(1).brand<'AonListingType'>();

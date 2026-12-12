@@ -1,16 +1,22 @@
+import {
+  contentId,
+  ContentKind,
+  ContentLevel,
+  entrySlug,
+  Level,
+  RulesMessage,
+  slugKind,
+  slugName,
+  unconditionalGrants,
+} from '@pioneer/rules/core';
+import type { Trait } from '@pioneer/rules/core';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { contentId, entrySlug, slugKind, slugName } from './content-id';
-import { ContentKind } from './content-kind';
 import { address, envelope } from './entry-envelope';
 import { EQUIPMENT_ARMS } from './equipment-entries';
 import { KIND_DATA_MODEL, REGISTERED_KINDS } from './kind-data';
-import { RulesMessage } from './messages';
-import { unconditionalGrants } from './rule-reference';
-import type { Trait } from './trait';
-import { ContentLevel, Level } from './units';
 
 const KNOWN_KINDS: ReadonlySet<unknown> = new Set(REGISTERED_KINDS);
 
@@ -297,13 +303,7 @@ export function checkKnownKind(context: z.core.ParsePayload): void {
   const unknown = kinded.success ? unknownKindMessage(kinded.data) : undefined;
 
   if (unknown !== undefined) {
-    context.issues.push({
-      code: 'custom',
-      input: context.value,
-      path: ['kind'],
-      abort: true,
-      ...issueParams(unknown),
-    });
+    context.issues.push({ code: 'custom', input: context.value, path: ['kind'], abort: true, ...issueParams(unknown) });
   }
 }
 

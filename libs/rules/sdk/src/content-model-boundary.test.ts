@@ -9,7 +9,6 @@ const ROOTS = [
   'creature-stat-block.ts',
   'companion-stat-block.ts',
   'armor.ts',
-  'weapon.ts',
   'ancestry.ts',
 ];
 

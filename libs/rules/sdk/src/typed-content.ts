@@ -1,6 +1,6 @@
+import { ContentKind } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { ContentKind } from './content-kind';
 import { CreatureDefinitionModel, NPC_ONLY, npcDetailsOnNpc } from './creature';
 import { creatureAbilityFields, LIST_MAX, REACTION_TRIGGER, reactionHasTrigger } from './creature-stat-block';
 import { KIND_DATA_MODEL } from './kind-data';

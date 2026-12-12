@@ -1,4 +1,5 @@
-import type { ContentPackId } from './content-id';
+import type { ContentPackId } from '@pioneer/rules/core';
+
 import type { ContentRegistry } from './content-registry';
 
 /**

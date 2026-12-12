@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ActionData } from './action';
-import type { JsonObject } from './testing/json-value';
+import { ActionData } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 
 const ANT = '0864651a-fc5b-52be-99a6-6f40369fa731';
 const BEAR = '848026fb-0722-5bea-b8de-834d61ed43c4';

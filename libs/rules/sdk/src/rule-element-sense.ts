@@ -1,9 +1,7 @@
+import { ContentId, Feet, SenseAcuitySchema } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { ContentId } from './content-id';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { SenseAcuitySchema } from './sense';
-import { Feet } from './units';
 
 /**
  * Gives the character a sense: a `sense` entry of the `core-rules` vocabulary (darkvision, scent, tremorsense), with

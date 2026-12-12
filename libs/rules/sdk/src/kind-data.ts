@@ -1,14 +1,19 @@
-// oxlint-disable import/max-dependencies -- This registry names the data schema of every content kind, so it grows with ContentKind.
-import { ActionData } from './action';
+import {
+  ActionData,
+  ConditionData,
+  ContentKind,
+  DamageTypeData,
+  SenseData,
+  StatisticData,
+  TraitData,
+} from '@pioneer/rules/core';
+
 import { AncestryData } from './ancestry';
 import { ArchetypeData } from './archetype';
 import { BackgroundData } from './background';
 import { ClassData } from './character-class';
 import { CompanionSpeciesData } from './companion-species';
-import { ConditionData } from './condition';
-import { ContentKind } from './content-kind';
 import { CreatureDataModel } from './creature';
-import { DamageTypeData } from './damage';
 import { DeityData } from './deity';
 import { EffectData } from './effect';
 import { EnvironmentData } from './environment';
@@ -17,9 +22,6 @@ import { AncestryFeatureData, ClassFeatureData, FeatData } from './feat';
 import { HeritageData } from './heritage';
 import { LanguageData } from './language';
 import { MAGIC_KIND_DATA } from './magic-kind-data';
-import { SenseData } from './sense';
-import { StatisticData } from './statistic';
-import { TraitData } from './trait';
 import { VariantRuleData } from './variant-rule';
 
 /**

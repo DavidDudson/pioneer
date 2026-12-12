@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ConditionRemoval } from './condition';
+import { ConditionRemoval } from '@pioneer/rules/core';
 
 const CONDITION = '4218b8f3-1756-50cd-a914-6ce750659a62';
 

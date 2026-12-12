@@ -1,8 +1,8 @@
+import { Feet } from '@pioneer/rules/core';
 import * as z from 'zod';
 
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { CriticalDuration } from './rule-element-critical-effect';
-import { Feet } from './units';
 
 /**
  * The element's owner counts as being in its own space or in an empty space of the player's choice within `feet` when

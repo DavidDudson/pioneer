@@ -1,8 +1,8 @@
-import { ContentKind } from './content-kind';
+import { ContentKind, Size } from '@pioneer/rules/core';
+
 import { CreatureRole } from './creature';
 import { FacetId, FacetLabel, facetLabels, FacetType } from './facet';
 import type { FacetDefinition } from './facet';
-import { Size } from './size';
 
 const CreatureFacetMessage = {
   Role: FacetLabel.parse('rules.facet.label.role'),

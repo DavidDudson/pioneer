@@ -1,6 +1,6 @@
+import { ContentId, Slug } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { ContentId, Slug } from './content-id';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
 
 /**

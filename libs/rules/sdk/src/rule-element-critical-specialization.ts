@@ -1,8 +1,7 @@
+import { PersistentDamage, RichText } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { RichText } from './rich-text';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { PersistentDamage } from './weapon';
 
 /**
  * Gives the Strikes it reaches the critical specialization effect of their weapon's group, as Foundry pf2e's

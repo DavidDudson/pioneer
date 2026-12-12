@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonObject } from '@pioneer/rules/core/testing';
+
 import { CastTime } from './spell-casting';
-import type { JsonObject } from './testing/json-value';
 
 const actions = { type: 'actions', cost: 'two' };
 const rounds = { type: 'time', count: 2, unit: 'round' };

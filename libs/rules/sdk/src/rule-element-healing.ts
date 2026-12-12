@@ -1,9 +1,8 @@
+import { DamageTypeSchema, uniqueItems } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { ModifierValue } from './rule-element-numbers';
-import { uniqueItems } from './unique-items';
 
 const DEACTIVATORS_MAX = 8;
 

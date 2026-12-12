@@ -1,17 +1,20 @@
+import {
+  Feet,
+  Predicate,
+  RulesMessage,
+  Slug,
+  Trait,
+  uniqueItems,
+  WeaponDamage,
+  WeaponGroup,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { Slug } from './content-id';
-import { RulesMessage } from './messages';
-import { Predicate } from './predicate';
 import { ruleElementBase, RuleElementKey, RuleValue } from './rule-element-base';
 import { NumericAlterationMode, TraitAlterationMode } from './rule-element-item-alteration';
 import { WeaponCategory } from './rule-element-proficiency';
-import { Trait } from './trait';
-import { uniqueItems } from './unique-items';
-import { Feet } from './units';
-import { WeaponDamage, WeaponGroup } from './weapon';
 
 /** The most traits one Strike gives its attack: a jaws attack has a handful. */
 const TRAITS_MAX = 16;

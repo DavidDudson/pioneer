@@ -1,16 +1,14 @@
+import { DamageType, DegreeChange, Size } from '@pioneer/rules/core';
+import { validFormulaText } from '@pioneer/rules/core/testing';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 import { array, boolean, constant, constantFrom, integer, oneof, record, uniqueArray, uuid } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { DamageType } from '../damage';
-import { DegreeChange } from '../degree-of-success';
 import { AuraAffects, AuraEvent } from '../rule-element-aura';
 import { SIZE_STEPS_MAX } from '../rule-element-creature-size';
 import { FastHealingType, TurnStartSaveTarget } from '../rule-element-healing';
 import { AdjustedCheck, RollKept } from '../rule-element-rolls';
 import { SpecialStatisticType } from '../rule-element-special-statistic';
-import { Size } from '../size';
-import { validFormulaText } from './arbitraries';
-import type { JsonObject } from './json-value';
 import {
   anyOf,
   element,

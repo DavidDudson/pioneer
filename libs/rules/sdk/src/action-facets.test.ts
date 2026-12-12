@@ -1,14 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, EntrySlug, PackId, slugName } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
+
 import { ACTION_FACETS, FEAT_FACETS, prerequisitesMetFacet } from './action-facets';
 import type { PrerequisiteValue } from './action-facets';
-import { contentId, EntrySlug, PackId, slugName } from './content-id';
 import { COMMON_FACETS, facetValues, UNKNOWN } from './facet';
 import type { FacetDefinition } from './facet';
 import { filterEntries } from './facet-filter';
 import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import { facetsFor } from './kind-facets';
-import type { JsonObject } from './testing/json-value';
 import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';

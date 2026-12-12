@@ -1,16 +1,18 @@
+import {
+  AttributeSchema,
+  DamageTypeSchema,
+  FormulaSource,
+  Modifier,
+  ModifierType,
+  RulesMessage,
+  Selector,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { AttributeSchema } from './attribute';
-import { DamageTypeSchema } from './damage';
-import { FormulaSource } from './formula-source';
-import { RulesMessage } from './messages';
-import { ModifierType } from './modifier-type';
 import { ModifierTargets, ruleElementBase, RuleElementKey, RuleSlug, RuleValue } from './rule-element-base';
 import { ChoiceSelector } from './rule-element-proficiency';
-import { Selector } from './selector';
-import { Modifier } from './units';
 
 /** A modifier's amount: a whole number, or a formula that evaluates to one. */
 export const ModifierValue = z.union([Modifier, FormulaSource]);

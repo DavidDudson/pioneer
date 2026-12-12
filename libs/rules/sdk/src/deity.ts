@@ -1,14 +1,16 @@
+import {
+  Attributes,
+  BaseWeapon,
+  ContentId,
+  RulesMessage,
+  SkillSelector,
+  SPELL_RANK_MAX,
+  SpellRank,
+  uniqueItems,
+} from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { Attributes } from './attribute';
-import { ContentId } from './content-id';
-import { RulesMessage } from './messages';
-import { SkillSelector } from './selector';
-import { SPELL_RANK_MAX, SpellRank } from './spell-rank';
-import { uniqueItems } from './unique-items';
-import { BaseWeapon } from './weapon';
 
 /** What a deity entry is, as Foundry pf2e sorts them. */
 export const DeityCategory = {

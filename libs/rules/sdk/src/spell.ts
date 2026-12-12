@@ -1,22 +1,28 @@
+import {
+  ContentText,
+  DamageCategorySchema,
+  DamageException,
+  DamageFormula,
+  DamageTypeSchema,
+  Feet,
+  FormEffects,
+  MagicTraditionSchema,
+  removesConditions,
+  RichText,
+  RulesMessage,
+  Slug,
+  SPELL_RANK_MAX,
+  SpellDamageFormula,
+  SpellRank,
+  Trait,
+  uniqueItems,
+} from '@pioneer/rules/core';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { removesConditions } from './condition';
-import { Slug } from './content-id';
-import { ContentText } from './content-text';
-import { DamageTypeSchema } from './damage';
-import { DamageFormula, SpellDamageFormula } from './damage-formula';
-import { FormEffects } from './form-effects';
-import { RulesMessage } from './messages';
-import { DamageCategorySchema, RichText } from './rich-text';
 import { castingFields, CastTime, SpellArea, SpellDefense, SpellDuration, SpellRange } from './spell-casting';
-import { SPELL_RANK_MAX, SpellRank } from './spell-rank';
 import { SpellTargets } from './spell-targets';
-import { MagicTraditionSchema } from './spellcasting-tradition';
-import { DamageException, Trait } from './trait';
-import { uniqueItems } from './unique-items';
-import { Feet } from './units';
 
 /** Whether a damage part harms, heals, or both (Heal on the living and the undead). */
 export const DamageKind = { Damage: 'damage', Healing: 'healing' } as const;

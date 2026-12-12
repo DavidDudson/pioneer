@@ -1,12 +1,8 @@
+import { DamageTypeSchema, Predicate, RichText, Slug, Trait } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { Slug } from './content-id';
-import { DamageTypeSchema } from './damage';
-import { Predicate } from './predicate';
-import { RichText } from './rich-text';
 import { ruleElementBase, RuleElementKey, RuleValue } from './rule-element-base';
-import { Trait } from './trait';
 
 /** How an item alteration changes a number. */
 export const NumericAlterationMode = {

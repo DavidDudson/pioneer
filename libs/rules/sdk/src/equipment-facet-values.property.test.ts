@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { Bulk, BulkWeight, Price } from '@pioneer/rules/core';
 import { assert, constantFrom, integer, oneof, option, property, record } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
 import { bulkInTenths, CopperValue, priceInCopper } from './equipment-facet-values';
-import { Bulk, BulkWeight, Price } from './physical-item';
 
 const COINS_MAX = 2000;
 const BULK_MAX = 100;

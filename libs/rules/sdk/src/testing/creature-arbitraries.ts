@@ -1,28 +1,31 @@
-import { array, constant, constantFrom, integer, oneof, record, stringMatching, uniqueArray } from 'fast-check';
-import type { Arbitrary } from 'fast-check';
-
-import { FrequencyPeriod } from '../action';
-import { ATTRIBUTE_MODIFIER_MAX, ATTRIBUTE_MODIFIER_MIN } from '../attribute';
-import { CreatureRole } from '../creature';
-import { MovementType, StrikeRange } from '../creature-stat-block';
-import { ActionCost } from '../rich-text';
-import { SpellPreparation } from '../rule-element-spellcasting';
-import { SenseAcuity } from '../sense';
-import { SPELL_RANK_MAX } from '../spell-rank';
-import { MagicTradition } from '../spellcasting-tradition';
-import { DieSize } from '../weapon';
+import {
+  ActionCost,
+  ATTRIBUTE_MODIFIER_MAX,
+  ATTRIBUTE_MODIFIER_MIN,
+  DieSize,
+  FrequencyPeriod,
+  MagicTradition,
+  SenseAcuity,
+  SPELL_RANK_MAX,
+} from '@pioneer/rules/core';
 import {
   contentIdJson,
   damageType,
   LIST_MAX,
   positive,
+  richTextJson,
   size,
   slugText,
   smallint,
   withOptional,
-} from './json-arbitraries';
-import type { JsonObject } from './json-value';
-import { richTextJson } from './rich-text-arbitraries';
+} from '@pioneer/rules/core/testing';
+import type { JsonObject } from '@pioneer/rules/core/testing';
+import { array, constant, constantFrom, integer, oneof, record, stringMatching, uniqueArray } from 'fast-check';
+import type { Arbitrary } from 'fast-check';
+
+import { CreatureRole } from '../creature';
+import { MovementType, StrikeRange } from '../creature-stat-block';
+import { SpellPreparation } from '../rule-element-spellcasting';
 import { ruleElementJson } from './rule-element-arbitraries';
 
 const USES_MAX = 9;

@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentId, contentId, EntrySlug, PackId, SourceKind } from '@pioneer/rules/core';
 import { UserId } from '@pioneer/shared/kernel';
 
-import { ContentId, contentId, EntrySlug, PackId } from './content-id';
-import { SourceKind } from './source-ref';
 import { resolveSupersession } from './supersession';
 import type { SupersedingEntry } from './supersession';
 

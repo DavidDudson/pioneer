@@ -1,9 +1,8 @@
+import { DegreeChangeSchema, RulesMessage } from '@pioneer/rules/core';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { DegreeChangeSchema } from './degree-of-success';
-import { RulesMessage } from './messages';
 import { ModifierTargets, ruleElementBase, RuleElementKey, RuleSlug } from './rule-element-base';
 
 /** How an `AdjustDegreeOfSuccess` reads which degrees it changes: all of them, or one named degree. */

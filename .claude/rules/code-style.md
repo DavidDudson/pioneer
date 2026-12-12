@@ -10,8 +10,8 @@ Lint is strict (`oxlint.config.ts`, extending `@cloudflare/oxlint-config`, every
 source of truth; fix the code, never relax a rule without a reason recorded beside it. Lint states its own fixes, so
 these are the rules it does not state or cannot check:
 
-- Domain code has no bare `string`/`number` (`libs/*/domain`, `libs/rules/sdk`). Ids and quantities are Zod brands
-  (`CharacterId`, `Feet`, `Level`, `Milliseconds`); closed sets are const objects (`Attribute`, `DamageType`,
+- Domain code has no bare `string`/`number` (`libs/*/domain`, `libs/rules/core`, `libs/rules/sdk`). Ids and quantities are
+  Zod brands (`CharacterId`, `Feet`, `Level`, `Milliseconds`); closed sets are const objects (`Attribute`, `DamageType`,
   `ProblemType`). Build a brand with `Brand.parse(...)`, never `as`.
 - A brand carries the unit, so names don't repeat it: `REVERT_WINDOW: Milliseconds`, `speed: Feet`.
 - Text is a message key in the `en` bundle (`src/i18n/en.json`), spelled out in full: never build a key at

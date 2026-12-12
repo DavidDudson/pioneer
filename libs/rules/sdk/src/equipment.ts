@@ -1,10 +1,16 @@
+import {
+  AttributeSchema,
+  Bulk,
+  BulkCount,
+  ContentId,
+  ItemCount,
+  physicalFields,
+  Price,
+  StaffSpells,
+  Usage,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { AttributeSchema } from './attribute';
-import { ContentId } from './content-id';
-import { Bulk, BulkCount, ItemCount, physicalFields, Price, Usage } from './physical-item';
-import { StaffSpells } from './staff';
 
 /**
  * What a container holds, with no limit when `capacity` is absent; how much of it doesn't count, however the

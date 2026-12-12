@@ -1,14 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, ContentKey, ContentText, EntrySlug, PackId, Selector, StatisticId } from '@pioneer/rules/core';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
 import { AncestryId } from './ancestry';
-import { contentId, ContentKey, EntrySlug, PackId } from './content-id';
 import type { ContentPack } from './content-pack';
 import { ContentRegistry } from './content-registry';
-import { ContentText } from './content-text';
-import { Selector } from './selector';
-import { StatisticId } from './statistic';
 import { ContentPackBuilder } from './testing';
 
 const pack = new ContentPackBuilder().withAncestry('tester').build();

@@ -1,11 +1,9 @@
+import { ConditionValue, ContentId, Feet, Modifier, Slug } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentId, Slug } from './content-id';
-import { ConditionValue } from './origin';
 import { ModifierTargets, ruleElementBase, RuleElementKey } from './rule-element-base';
 import { CriticalDuration, CriticalSave, CriticalTrigger } from './rule-element-critical-effect';
-import { Feet, Modifier } from './units';
 
 export const HitEffectKind = {
   Condition: 'condition',

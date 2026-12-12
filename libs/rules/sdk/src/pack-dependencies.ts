@@ -1,4 +1,4 @@
-import type { ContentPackId } from './content-id';
+import type { ContentPackId } from '@pioneer/rules/core';
 
 /** One pack extending another: `pack` may reference anything in `dependsOn`. */
 export interface PackDependencyEdge {

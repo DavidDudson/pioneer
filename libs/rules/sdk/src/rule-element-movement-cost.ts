@@ -1,8 +1,8 @@
+import { Feet } from '@pioneer/rules/core';
 import * as z from 'zod';
 
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
 import { FormMovement } from './rule-element-battle-form';
-import { Feet } from './units';
 
 /** The most kinds of movement one element names: all of them. */
 const MOVEMENTS_MAX = Object.keys(FormMovement).length;

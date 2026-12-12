@@ -1,19 +1,24 @@
+import {
+  ActionCostSchema,
+  ActionCount,
+  AmmunitionType,
+  ContentId,
+  DamageFormula,
+  DamageTypeSchema,
+  isVariableCost,
+  physicalFields,
+  removesConditions,
+  RulesMessage,
+  SpellRank,
+  uniqueItems,
+  Usage,
+  Uses,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ActionCount, isVariableCost, Uses } from './action';
-import { removesConditions } from './condition';
-import { ContentId } from './content-id';
-import { DamageTypeSchema } from './damage';
-import { DamageFormula } from './damage-formula';
-import { RulesMessage } from './messages';
-import { physicalFields, Usage } from './physical-item';
-import { ActionCostSchema } from './rich-text';
 import { DamageKind } from './spell';
-import { SpellRank } from './spell-rank';
-import { uniqueItems } from './unique-items';
-import { AmmunitionType } from './weapon';
 
 /** What a consumable is, as Foundry pf2e sorts them; `ammunition` is Foundry's `ammo` item type. */
 export const ConsumableCategory = {

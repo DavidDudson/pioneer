@@ -1,30 +1,23 @@
 // oxlint-disable max-lines -- one fluent builder with a method per kind; splitting it would scatter the test API
-import { capitalise } from '@pioneer/shared/utils';
-import * as z from 'zod';
-
-import type { AncestryDefinition } from '../ancestry';
-import { contentId, EntrySlug, PackId } from '../content-id';
-import { ContentKind } from '../content-kind';
-import { ContentPack } from '../content-pack';
-import { ContentLicense } from '../license';
-import type { ProficiencyBonusTable } from '../proficiency';
-import type { NamespaceKind } from '../roll-option-namespace';
-import { Size } from '../size';
-import { SourceKind } from '../source-ref';
-import type { SourceRef } from '../source-ref';
-import type { StatisticDefinition } from '../statistic';
-import { StatisticKind } from '../statistic';
-import type { CreatureDefinition, VariantRuleDefinition } from '../typed-content';
+import { contentId, ContentKind, EntrySlug, PackId, Size, SourceKind, StatisticKind } from '@pioneer/rules/core';
+import type { NamespaceKind, ProficiencyBonusTable, SourceRef, StatisticDefinition } from '@pioneer/rules/core';
 import type {
   ActionFields,
   ClassFeatureFields,
   ClassFields,
   ConditionFields,
   DeityFields,
+  JsonObject,
   MagicItemFields,
   SpellFields,
-} from './content-pack-fields';
-import type { JsonObject } from './json-value';
+} from '@pioneer/rules/core/testing';
+import { capitalise } from '@pioneer/shared/utils';
+import * as z from 'zod';
+
+import type { AncestryDefinition } from '../ancestry';
+import { ContentPack } from '../content-pack';
+import { ContentLicense } from '../license';
+import type { CreatureDefinition, VariantRuleDefinition } from '../typed-content';
 
 /** Who wrote the test pack's homebrew; a fixed id so packs built twice are equal. */
 const TEST_AUTHOR = '00000000-0000-4000-8000-000000000001';

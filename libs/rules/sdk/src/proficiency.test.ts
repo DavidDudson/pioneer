@@ -1,18 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentId, contentId, EntrySlug, PackId, ProficiencyBonusTable, RulesMessage } from '@pioneer/rules/core';
+import type { JsonValue } from '@pioneer/rules/core';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 
-import { ContentId, contentId, EntrySlug, PackId } from './content-id';
 import { ContentPack, ContentPackSchema } from './content-pack';
 import { ContentRegistry } from './content-registry';
-import type { JsonValue } from './json-bounds';
-import { RulesMessage } from './messages';
-import { ProficiencyBonusTable } from './proficiency';
 import { RuleElement } from './rule-element';
 import { ContentPackBuilder } from './testing';
-import type { JsonObject } from './testing/json-value';
 import { VariantRuleId } from './variant-rule';
 
 const PLAYER_CORE = {

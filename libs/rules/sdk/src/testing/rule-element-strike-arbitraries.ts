@@ -1,9 +1,9 @@
+import { predicateJson, validFormulaText } from '@pioneer/rules/core/testing';
+import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 import { array, constant, constantFrom, double, oneof, option, record, stringMatching } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
 import { NumericAlterationMode, TraitAlterationMode } from '../rule-element-item-alteration';
-import { predicateJson, validFormulaText } from './arbitraries';
-import type { JsonObject, JsonValue } from './json-value';
 import { ruleElementJson as otherElementJson } from './rule-element-arbitraries';
 
 const SLUG_WORDS_MAX = 3;

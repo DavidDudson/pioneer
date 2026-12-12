@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, entrySlug, PackId, Slug } from './content-id';
-import { ContentKind } from './content-kind';
+import { contentId, ContentKind, entrySlug, PackId, Slug } from '@pioneer/rules/core';
+
 import { ContentEntry } from './typed-content-entry';
 
 const slug = entrySlug(ContentKind.CompanionSpecies, Slug.parse('wolf'));

@@ -1,3 +1,4 @@
+import { ContentKindSchema, ContentPackId } from '@pioneer/rules/core';
 import {
   commaList,
   ContentLocale,
@@ -16,8 +17,6 @@ import {
 import type { FilterProperties, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentPackId } from './content-id';
-import { ContentKindSchema } from './content-kind';
 import { SearchLimit, SearchOffset, SearchText, SearchTotal } from './content-search';
 import { FacetType } from './facet';
 import { REGISTERED_KINDS } from './kind-data';

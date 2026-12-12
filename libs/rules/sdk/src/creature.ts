@@ -1,16 +1,24 @@
+import {
+  ArmorClass,
+  ATTRIBUTE_MODIFIER_MIN,
+  ContentText,
+  DamageAdjustment,
+  EntrySlug,
+  Feet,
+  HitPoints,
+  Immunity,
+  Level,
+  Modifier,
+  RulesMessage,
+  SizeSchema,
+  Slug,
+  Trait,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg, Uuid } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ATTRIBUTE_MODIFIER_MIN } from './attribute';
-import { EntrySlug, Slug } from './content-id';
-import { ContentText } from './content-text';
 import { creatureStatBlockFields } from './creature-stat-block';
-import { DamageAdjustment } from './damage';
-import { RulesMessage } from './messages';
-import { SizeSchema } from './size';
-import { Immunity, Trait } from './trait';
-import { ArmorClass, Feet, HitPoints, Level, Modifier } from './units';
 
 /** The highest attribute modifier a stat block prints: an ancient dragon's Strength is +12, past a character's +7. */
 const CREATURE_ATTRIBUTE_MAX = 15;

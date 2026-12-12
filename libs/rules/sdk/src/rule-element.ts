@@ -1,9 +1,9 @@
 // oxlint-disable import/max-dependencies -- The union of every rule element schema, so it grows with RuleElementKey.
+import { RULES_MAX, RulesMessage } from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { RulesMessage } from './messages';
 import { ActorTraitsElement } from './rule-element-actor-traits';
 import { AuraElement } from './rule-element-aura';
 import { RuleElementKey } from './rule-element-base';
@@ -57,7 +57,6 @@ import {
 } from './rule-element-spellcasting';
 import { AdjustStrikeElement, StrikeElement } from './rule-element-strike';
 import { ChoiceSetElement, GrantItemElement, RollOptionElement } from './rule-element-structure';
-import { RULES_MAX } from './rule-reference';
 
 const KNOWN_KEYS: ReadonlySet<unknown> = new Set(Object.values(RuleElementKey));
 

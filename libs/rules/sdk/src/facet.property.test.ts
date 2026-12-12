@@ -1,11 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, ContentKind, EntrySlug, PackId, Rarity } from '@pioneer/rules/core';
 import { array, assert, constantFrom, integer, option, property, record, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { contentId, EntrySlug, PackId } from './content-id';
-import { ContentKind } from './content-kind';
-import { Rarity } from './entry-fields';
 import { COMMON_FACETS, FacetType, FacetValue, facetValues, RangeBound } from './facet';
 import type { FacetDefinition, FacetId } from './facet';
 import { facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';

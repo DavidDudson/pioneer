@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentText, RichTextString } from '@pioneer/rules/core';
 import { ContentLocale, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 
 import { BundleFile, bundleLocale } from './content-bundle';
 import { contentBundles } from './content-bundle-write';
 import type { ContentBundles, LocaleTexts } from './content-bundle-write';
 import { packContentsFromFiles } from './content-pack-file';
-import { ContentText } from './content-text';
-import { RichTextString } from './rich-text';
 import {
   ancestry,
   bodyOf,

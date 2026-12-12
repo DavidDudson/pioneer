@@ -1,3 +1,5 @@
+import { keyPathText, predicateJson, validFormulaText } from '@pioneer/rules/core/testing';
+import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 import {
   array,
   boolean,
@@ -12,9 +14,6 @@ import {
   tuple,
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
-
-import { keyPathText, predicateJson, validFormulaText } from './arbitraries';
-import type { JsonObject, JsonValue } from './json-value';
 
 export const LIST_MAX = 3;
 export const SMALLINT_MAX = 32_767;

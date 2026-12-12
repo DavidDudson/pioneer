@@ -1,8 +1,7 @@
+import { MagicTraditionSchema, Predicate } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { Predicate } from './predicate';
 import { ruleElementBase, RuleElementKey, RuleSlug } from './rule-element-base';
-import { MagicTraditionSchema } from './spellcasting-tradition';
 
 /**
  * What a special statistic is: a check the character rolls against a DC (`attack-roll`, `check`). Foundry's

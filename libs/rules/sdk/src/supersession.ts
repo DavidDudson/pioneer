@@ -1,7 +1,7 @@
-import { ContentId, contentId, contentPackId } from './content-id';
+import { ContentId, contentId, contentPackId, SourceKind } from '@pioneer/rules/core';
+
 import type { ContentPack } from './content-pack';
 import type { ContentRegistry } from './content-registry';
-import { SourceKind } from './source-ref';
 import type { ContentEntry } from './typed-content-entry';
 import { unsupportedPacksOf } from './unsupported-packs';
 

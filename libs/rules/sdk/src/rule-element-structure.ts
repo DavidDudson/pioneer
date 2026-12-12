@@ -1,18 +1,22 @@
+import {
+  ChoiceValue,
+  ConditionValue,
+  ContentId,
+  ContentKindSchema,
+  ContentText,
+  Domain,
+  Predicate,
+  RollOption,
+  RollOptionNamespace,
+  RulesMessage,
+  Slug,
+} from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ChoiceValue, ContentId, Slug } from './content-id';
-import { ContentKindSchema } from './content-kind';
-import { ContentText } from './content-text';
-import { RulesMessage } from './messages';
-import { ConditionValue } from './origin';
-import { Predicate } from './predicate';
-import { RollOption } from './roll-option';
-import { RollOptionNamespace } from './roll-option-namespace';
 import { ruleElementBase, RuleElementKey, RuleSlug } from './rule-element-base';
-import { Domain } from './selector';
 
-export { ChoiceValue } from './content-id';
+export { ChoiceValue } from '@pioneer/rules/core';
 
 /** Grants the selection a `ChoiceSet` stored under `choice`, rather than a fixed entry. */
 export const ChoiceRef = z.strictObject({ choice: RuleSlug });

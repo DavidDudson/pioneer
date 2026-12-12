@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, entrySlug, PackId, Slug } from './content-id';
-import { ContentKind } from './content-kind';
+import { contentId, ContentKind, entrySlug, PackId, Slug } from '@pioneer/rules/core';
+
 import { entryFacets } from './entry-facets';
 import { CommonFacet } from './facet';
 import { ContentEntry } from './typed-content-entry';

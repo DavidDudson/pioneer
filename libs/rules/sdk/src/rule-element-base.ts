@@ -1,14 +1,8 @@
+import { ContentText, Domain, FormulaSource, Predicate, Selector } from '@pioneer/rules/core';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentText } from './content-text';
-import { FormulaSource } from './formula-source';
-import { Predicate } from './predicate';
-import { Domain, Selector } from './selector';
-
-export { RuleElementKey } from './rule-key';
-
-export { RuleSlug } from './rule-slug';
+export { RuleElementKey, RuleSlug } from '@pioneer/rules/core';
 
 /**
  * When an element runs relative to others of its phase; lower runs first. Optional: each element

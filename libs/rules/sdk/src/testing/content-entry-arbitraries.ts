@@ -1,4 +1,39 @@
 import {
+  ActionCategory,
+  ActionCost,
+  Attribute,
+  ConditionGroup,
+  CONTENT_LEVEL_MAX,
+  contentId,
+  ContentKind,
+  DisplayCategory,
+  DurationUnit,
+  entrySlug,
+  FrequencyPeriod,
+  LEVEL_MAX,
+  LEVEL_MIN,
+  PackId,
+  Rarity,
+  Slug,
+  UP_TO_MAX,
+} from '@pioneer/rules/core';
+import {
+  contentIdJson,
+  impliedGrants,
+  LIST_MAX,
+  onlyLevel1,
+  positive,
+  predicateJson,
+  richTextJson,
+  senseData,
+  skillSelectorText,
+  slugText,
+  statisticData,
+  withOptional,
+  withTrigger,
+} from '@pioneer/rules/core/testing';
+import type { JsonObject } from '@pioneer/rules/core/testing';
+import {
   array,
   boolean,
   constant,
@@ -14,18 +49,8 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { ActionCategory, FrequencyPeriod, UP_TO_MAX } from '../action';
-import { Attribute } from '../attribute';
-import { ConditionGroup } from '../condition';
-import { contentId, entrySlug, PackId, Slug } from '../content-id';
-import { ContentKind } from '../content-kind';
-import { DisplayCategory, Rarity } from '../entry-fields';
 import { FeatCategory, UNLIMITED } from '../feat';
 import type { RegisteredKind } from '../kind-data';
-import { ActionCost, DurationUnit } from '../rich-text';
-import { CONTENT_LEVEL_MAX, LEVEL_MAX, LEVEL_MIN } from '../units';
-import { predicateJson, skillSelectorText, withTrigger } from './arbitraries';
-import type { JsonObject } from './arbitraries';
 import {
   ancestryData,
   archetypeData,
@@ -36,19 +61,8 @@ import {
 } from './build-kind-arbitraries';
 import { creatureData } from './creature-arbitraries';
 import { EQUIPMENT_KIND_ARBITRARIES } from './equipment-kind-arbitraries';
-import {
-  contentIdJson,
-  impliedGrants,
-  LIST_MAX,
-  onlyLevel1,
-  positive,
-  slugText,
-  withOptional,
-} from './json-arbitraries';
 import { effectData, ritualData, spellcastingTraditionData, spellData } from './magic-kind-arbitraries';
-import { richTextJson } from './rich-text-arbitraries';
 import { ruleElementJson } from './rule-element-arbitraries';
-import { senseData, statisticData } from './rules-core-kind-arbitraries';
 
 const AON_ID_MAX = 99_999;
 

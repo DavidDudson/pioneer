@@ -1,10 +1,8 @@
+import { RulesMessage, Trait, uniqueItems } from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { RulesMessage } from './messages';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { Trait } from './trait';
-import { uniqueItems } from './unique-items';
 
 /** The most traits one element adds or removes: a plant heritage removes four. */
 const TRAITS_MAX = 8;

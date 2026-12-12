@@ -1,13 +1,19 @@
+import {
+  ConditionValue,
+  DamageTypeSchema,
+  Dc,
+  DiceCount,
+  DieSize,
+  DurationCount,
+  DurationUnitSchema,
+  Feet,
+  Modifier,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
-import { ConditionValue } from './origin';
-import { DurationCount, DurationUnitSchema } from './rich-text';
 import { ModifierTargets, ruleElementBase, RuleElementKey } from './rule-element-base';
-import { Dc, Feet, Modifier } from './units';
-import { DiceCount, DieSize } from './weapon';
 
 /** The conditions a critical hit can put on its target; the Strike words each from its own message key (ADR-0009). */
 export const CriticalCondition = {

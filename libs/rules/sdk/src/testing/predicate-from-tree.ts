@@ -1,12 +1,10 @@
+import type { JsonValue, PredicateTableJson } from '@pioneer/rules/core';
+import { flattenPredicate, Predicate, PredicateStatement } from '@pioneer/rules/core';
+import type { RuleJson } from '@pioneer/rules/core/testing';
 import * as z from 'zod';
 
-import type { JsonValue } from '../json-bounds';
-import { Predicate, PredicateStatement } from '../predicate';
-import { flattenPredicate } from '../predicate-table';
-import type { PredicateTableJson } from '../predicate-table';
 import { RuleElement } from '../rule-element';
 import { ContentEntry } from '../typed-content-entry';
-import type { RuleJson } from './rule-json';
 
 /** A predicate written in Foundry's nested spelling, as the table it is stored as. */
 export function predicateTable(tree: JsonValue): PredicateTableJson {

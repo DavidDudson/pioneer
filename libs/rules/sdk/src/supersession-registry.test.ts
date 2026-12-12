@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, contentPackId, PackId } from './content-id';
-import { ContentKind } from './content-kind';
+import { ContentId, ContentKind, contentPackId, PackId } from '@pioneer/rules/core';
+
 import { ContentRegistry } from './content-registry';
 import { supersessionOf } from './supersession';
 import { ContentPackBuilder } from './testing/content-pack-builder';

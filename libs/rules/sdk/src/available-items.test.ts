@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { contentId, EntrySlug, Level, PackId } from '@pioneer/rules/core';
+
 import { availableItems } from './available-items';
-import { contentId, EntrySlug, PackId } from './content-id';
 import { filterEntries } from './facet-filter';
 import { facetsFor } from './kind-facets';
 import { ContentEntry } from './typed-content-entry';
-import { Level } from './units';
 
 const PACK = 'player-core';
 const prose = [{ type: 'paragraph', content: [{ type: 'text', text: 'A sword.' }] }];

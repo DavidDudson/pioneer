@@ -1,18 +1,20 @@
+import {
+  AttributeSchema,
+  ContentId,
+  MagicTraditionSchema,
+  RulesMessage,
+  SOURCE_SLUG_MAX,
+  SpellPreparation,
+  SpellRank,
+  uniqueItems,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { AttributeSchema } from './attribute';
-import { ContentId } from './content-id';
-import { RulesMessage } from './messages';
 import { ruleElementBase, RuleElementKey, RuleSlug } from './rule-element-base';
-import { SpellPreparation } from './spell-preparation';
-import { SpellRank } from './spell-rank';
-import { MagicTraditionSchema } from './spellcasting-tradition';
-import { SOURCE_SLUG_MAX } from './statistic';
-import { uniqueItems } from './unique-items';
 
-export { SpellPreparation } from './spell-preparation';
+export { SpellPreparation } from '@pioneer/rules/core';
 
 const SpellPreparationSchema = z.enum(SpellPreparation);
 

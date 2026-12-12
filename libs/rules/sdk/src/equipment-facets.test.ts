@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, PackId, slugName } from './content-id';
+import { Bulk, BulkWeight, contentId, EntrySlug, PackId, Price, slugName } from '@pioneer/rules/core';
+
 import { itemCosts } from './equipment-facet-values';
 import { EQUIPMENT_FACETS } from './equipment-facets';
 import { facetValues, UNKNOWN } from './facet';
@@ -9,7 +10,6 @@ import { facetCounts, filterEntries } from './facet-filter';
 import { filterStateOf as filterFromQuery } from './facet-state-testing';
 import type { RegisteredKind } from './kind-data';
 import { facetsFor } from './kind-facets';
-import { Bulk, BulkWeight, Price } from './physical-item';
 import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';

@@ -1,3 +1,5 @@
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/core';
+
 import {
   BundleHash,
   bundlePath,
@@ -15,7 +17,6 @@ import type {
 } from '../content-bundle';
 import { contentBundles } from '../content-bundle-write';
 import type { ContentBundles } from '../content-bundle-write';
-import { ContentId, contentId, EntrySlug, PackId } from '../content-id';
 import type { ContentPack } from '../content-pack';
 import { packContentsFromFiles } from '../content-pack-file';
 

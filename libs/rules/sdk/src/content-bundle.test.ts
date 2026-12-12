@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { ContentId, RichText } from '@pioneer/rules/core';
+import { RichTextString } from '@pioneer/rules/core';
+
 import {
   bundlePath,
   ByteCount,
@@ -11,10 +14,7 @@ import {
 } from './content-bundle';
 import type { BundleFile } from './content-bundle';
 import type { ContentBundles } from './content-bundle-write';
-import type { ContentId } from './content-id';
 import { contentPackFromFiles } from './content-pack-file';
-import { RichTextString } from './rich-text';
-import type { RichText } from './rich-text';
 import {
   ancestry,
   bodyOf,

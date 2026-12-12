@@ -1,10 +1,7 @@
+import { DamageAdjustmentSubject, DamageAmount, DamageExceptions, FormulaSource, Immunity } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { DamageAdjustmentSubject, DamageExceptions } from './damage';
-import { FormulaSource } from './formula-source';
 import { ruleElementBase, RuleElementKey } from './rule-element-base';
-import { Immunity } from './trait';
-import { DamageAmount } from './units';
 
 const TYPES_MAX = 16;
 

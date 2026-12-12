@@ -1,4 +1,28 @@
 import {
+  ActionCost,
+  AreaKind,
+  DamageCategory,
+  DieSize,
+  DurationUnit,
+  MagicTradition,
+  Proficiency,
+  SPELL_RANK_MAX,
+} from '@pioneer/rules/core';
+import {
+  damageFormulaText,
+  damageType,
+  LIST_MAX,
+  positive,
+  richTextJson,
+  saveSelectorText,
+  skillSelectorText,
+  slugText,
+  smallint,
+  withOptional,
+  withTrigger,
+} from '@pioneer/rules/core/testing';
+import type { JsonObject } from '@pioneer/rules/core/testing';
+import {
   array,
   boolean,
   constant,
@@ -13,8 +37,6 @@ import {
 import type { Arbitrary } from 'fast-check';
 
 import { BadgeReevaluation, EffectBadgeType, EffectCategory, EffectDurationType, EffectExpiry } from '../effect';
-import { Proficiency } from '../proficiency';
-import { ActionCost, AreaKind, DamageCategory, DurationUnit } from '../rich-text';
 import { DamageKind, HeighteningType } from '../spell';
 import {
   CastTimeType,
@@ -24,14 +46,7 @@ import {
   SpellTimeUnit,
   TurnOwner,
 } from '../spell-casting';
-import { SPELL_RANK_MAX } from '../spell-rank';
 import { TargetCountWord, TargetKind, TargetQualifier, TargetWithin, TargetYou } from '../spell-targets';
-import { MagicTradition } from '../spellcasting-tradition';
-import { DieSize } from '../weapon';
-import { saveSelectorText, skillSelectorText, withTrigger } from './arbitraries';
-import { damageType, LIST_MAX, positive, slugText, smallint, withOptional } from './json-arbitraries';
-import type { JsonObject } from './json-value';
-import { damageFormulaText, richTextJson } from './rich-text-arbitraries';
 
 const spellRank: Arbitrary<number> = integer({ min: 1, max: SPELL_RANK_MAX });
 

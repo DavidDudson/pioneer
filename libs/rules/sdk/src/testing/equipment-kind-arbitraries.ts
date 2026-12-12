@@ -1,4 +1,34 @@
 import {
+  Attribute,
+  ATTRIBUTE_MODIFIER_MAX,
+  ATTRIBUTE_MODIFIER_MIN,
+  BulkWeight,
+  Coin,
+  CONTENT_LEVEL_MAX,
+  ContentKind,
+  DieSize,
+  FundamentalRune,
+  MaterialGrade,
+  RunedItem,
+  RuneType,
+  SPELL_RANK_MAX,
+  UsageHands,
+  UsageType,
+  WeaponGroup,
+} from '@pioneer/rules/core';
+import {
+  contentIdJson,
+  damageFormulaText,
+  damageType,
+  LIST_MAX,
+  positive,
+  size,
+  slugText,
+  smallint,
+  withOptional,
+} from '@pioneer/rules/core/testing';
+import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
+import {
   array,
   boolean,
   constant,
@@ -13,29 +43,10 @@ import {
 import type { Arbitrary } from 'fast-check';
 
 import { ArmorGroup, ArmorItemCategory } from '../armor';
-import { Attribute, ATTRIBUTE_MODIFIER_MAX, ATTRIBUTE_MODIFIER_MIN } from '../attribute';
 import { ConsumableCategory } from '../consumable';
-import { ContentKind } from '../content-kind';
 import { TreasureCategory } from '../equipment';
-import { BulkWeight, Coin, MaterialGrade, UsageHands, UsageType } from '../physical-item';
 import { WeaponCategory } from '../rule-element-proficiency';
-import { FundamentalRune, RunedItem, RuneType } from '../rune';
 import { DamageKind } from '../spell';
-import { SPELL_RANK_MAX } from '../spell-rank';
-import { CONTENT_LEVEL_MAX } from '../units';
-import { DieSize, WeaponGroup } from '../weapon';
-import {
-  contentIdJson,
-  damageType,
-  LIST_MAX,
-  positive,
-  size,
-  slugText,
-  smallint,
-  withOptional,
-} from './json-arbitraries';
-import type { JsonObject, JsonValue } from './json-value';
-import { damageFormulaText } from './rich-text-arbitraries';
 
 const RUNE_GRADE_MAX = 4;
 const REINFORCING_GRADE_MAX = 6;

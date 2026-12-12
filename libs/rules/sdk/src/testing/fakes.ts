@@ -1,11 +1,18 @@
 import { faker } from '@faker-js/faker';
+import {
+  Attribute,
+  AttributeBoost,
+  Attributes,
+  ContentKind,
+  EntrySlug,
+  LORE_CHOICE_PREFIX,
+  LoreChoice,
+  SlotKey,
+  Slug,
+} from '@pioneer/rules/core';
 import { registerFake } from '@pioneer/shared/kernel/testing';
 
 import { LanguageList } from '../ancestry';
-import { Attribute, AttributeBoost, Attributes } from '../attribute';
-import { EntrySlug, LORE_CHOICE_PREFIX, LoreChoice, Slug } from '../content-id';
-import { ContentKind } from '../content-kind';
-import { SlotKey } from '../selector';
 
 const SLUG_WORDS = 2;
 

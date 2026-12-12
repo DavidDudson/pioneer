@@ -1,3 +1,4 @@
+import type { ContentId, ContentKind, ContentText, JsonValue, PackId, RichText } from '@pioneer/rules/core';
 import { SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { ContentLocale } from '@pioneer/shared/kernel';
 
@@ -14,12 +15,7 @@ import type {
   PackBundles,
 } from './content-bundle';
 import type { ContentEntryModel } from './content-entry';
-import type { ContentId, PackId } from './content-id';
-import type { ContentKind } from './content-kind';
 import type { PackContents } from './content-pack-file';
-import type { ContentText } from './content-text';
-import type { JsonValue } from './json-bounds';
-import type { RichText } from './rich-text';
 
 /** What a locale has of one entry's text; a field it lacks falls back to the source locale's. */
 export interface EntryTexts {

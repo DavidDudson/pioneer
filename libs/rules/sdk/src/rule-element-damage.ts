@@ -1,13 +1,10 @@
+import { DamageTypeSchema, DiceCount, DieSize, FormulaSource, RulesMessage } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
-import { FormulaSource } from './formula-source';
-import { RulesMessage } from './messages';
 import { ModifierTargets, ruleElementBase, RuleElementKey, RuleSlug, RuleValue } from './rule-element-base';
 import { NumericAlterationMode } from './rule-element-item-alteration';
-import { DiceCount, DieSize } from './weapon';
 
 /** How damage is dealt besides its type: `precision` bonuses stack by their own rule, `persistent` damage lasts. */
 export const DamageDiceCategory = { Persistent: 'persistent', Precision: 'precision', Splash: 'splash' } as const;

@@ -1,6 +1,5 @@
+import { ContentId } from '@pioneer/rules/core';
 import * as z from 'zod';
-
-import { ContentId } from './content-id';
 
 /**
  * A heritage's `data` on the `ContentEntry` envelope (Foundry pf2e's `ancestry`). What it grants is in `rules`.

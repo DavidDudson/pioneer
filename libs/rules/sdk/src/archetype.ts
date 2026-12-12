@@ -1,8 +1,6 @@
+import { ContentId, ContentLevel } from '@pioneer/rules/core';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { ContentId } from './content-id';
-import { ContentLevel } from './units';
 
 /** How many other feats of an archetype a character needs before another dedication. */
 export const DedicationLock = Pg.smallint().positive().brand<'DedicationLock'>();

@@ -13,6 +13,7 @@ const ENGINE_PATHS = [
   'libs/rules/engine/',
   'libs/rules/grants/',
   'libs/rules/predicate/',
+  'libs/rules/core/',
   'libs/rules/sdk/',
   'libs/character/domain/',
   'libs/character/application/',

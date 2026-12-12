@@ -9,9 +9,6 @@ export {
   TriggerEventType,
   UP_TO_MAX,
   Uses,
-} from './action';
-
-export {
   FamiliarAbilityData,
   FamiliarAbilityPrerequisite,
   familiarAbilityOf,
@@ -20,13 +17,9 @@ export {
   FamiliarKind,
   FamiliarPrerequisiteType,
   UNMAPPED_PREREQUISITES,
-} from './familiar-ability';
-
-export { Activation, ActivationName, Activations } from './activation';
-
-export { AncestryData, AncestryDefinition, AncestryId, LanguageList } from './ancestry';
-
-export {
+  Activation,
+  ActivationName,
+  Activations,
   ATTRIBUTE_MODIFIER_MAX,
   ATTRIBUTE_MODIFIER_MIN,
   Attribute,
@@ -35,7 +28,248 @@ export {
   AttributeModifiers,
   AttributeModifiersWire,
   AttributeSchema,
-} from './attribute';
+  Charges,
+  STAFF_CANTRIP,
+  StaffRank,
+  staffCharges,
+  StaffSpells,
+  Bulk,
+  BulkCount,
+  BulkWeight,
+  Coin,
+  Hardness,
+  ItemCount,
+  MaterialGrade,
+  Price,
+  Usage,
+  UsageHands,
+  UsageType,
+  EtchingRestriction,
+  FUNDAMENTAL_RUNE_ITEMS,
+  FundamentalRune,
+  PropertyRuneEnergies,
+  PROPERTY_RUNES_MAX,
+  PropertyRunes,
+  ReinforcingGrade,
+  RuneData,
+  RunedItem,
+  RUNE_GRADE_MAX,
+  RuneGrade,
+  RuneType,
+  AmmunitionType,
+  BaseWeapon,
+  DiceCount,
+  DieSize,
+  PersistentDamage,
+  WeaponDamage,
+  WeaponData,
+  WeaponGroup,
+  ItemBonus,
+  FormEffects,
+  spellEffectId,
+  DamageFormula,
+  SpellDamageFormula,
+  SPELL_RANK_MAX,
+  SpellRank,
+  uniqueItems,
+  MagicTradition,
+  MagicTraditionSchema,
+  SpellcastingTraditionData,
+  ConditionChange,
+  ConditionData,
+  ConditionDc,
+  ConditionEffect,
+  ConditionEnding,
+  ConditionRemoval,
+  ConditionRemovalEffect,
+  removesConditions,
+  ConditionGroup,
+  ConditionStage,
+  ConditionValues,
+  ConditionTrigger,
+  CompanionKind,
+  companionRollOption,
+  ContentKind,
+  ContentKindSchema,
+  contentId,
+  ContentId,
+  contentIdOf,
+  ContentKey,
+  contentKey,
+  ContentPackId,
+  contentPackId,
+  EntrySlug,
+  entrySlug,
+  LORE_CHOICE_PREFIX,
+  LORE_NAME_MAX_LENGTH,
+  LORE_TOPIC_MAX,
+  LoreChoice,
+  LoreText,
+  loreTopicSlug,
+  PackId,
+  Slug,
+  slugKind,
+  slugName,
+  ContentText,
+  EntryTextField,
+  DAMAGE_GROUP_TYPES,
+  DamageAdjustment,
+  DamageAdjustmentTarget,
+  DamageAdjustmentSubject,
+  DamageAdjustmentTargetSchema,
+  DamageContext,
+  DamageContextSchema,
+  DamageGroup,
+  DamageGroupSchema,
+  DamageType,
+  DamageTypeData,
+  DamageTypeSchema,
+  DegreeChange,
+  DegreeChangeSchema,
+  DegreeOfSuccess,
+  DegreeOfSuccessSchema,
+  DamageException,
+  Immunity,
+  Trait,
+  TraitData,
+  traitId,
+  SenseAcuity,
+  SenseData,
+  DisplayCategory,
+  DisplayCategorySchema,
+  DisplayHints,
+  ExternalId,
+  ExternalIds,
+  Rarity,
+  RaritySchema,
+  StatisticData,
+  StatisticDefinition,
+  StatisticId,
+  StatisticKind,
+  StatisticKindSchema,
+  SOURCE_SLUG_MAX,
+  StatisticPer,
+  Proficiency,
+  ProficiencyBonusFormula,
+  ProficiencyBonusTable,
+  ProficiencySchema,
+  Size,
+  SizeSchema,
+  ArmorClass,
+  CONTENT_LEVEL_MAX,
+  ContentLevel,
+  DamageAmount,
+  Dc,
+  Feet,
+  HitPoints,
+  Level,
+  LEVEL_MAX,
+  LEVEL_MIN,
+  Miles,
+  Modifier,
+  RulesMessage,
+  ConditionValue,
+  EventRef,
+  InventoryItemId,
+  ItemState,
+  Origin,
+  OriginHop,
+  OriginHopKind,
+  OverrideNote,
+  parentOptions,
+  RuleIndex,
+  type ComparisonOperands,
+  isPredicateComparison,
+  isRollOptionOperand,
+  isRollOptionStatement,
+  Predicate,
+  type PredicateComparison,
+  type PredicateCompound,
+  PREDICATE_DEPTH_MAX,
+  PredicateNumber,
+  PredicateStatement,
+  predicateOf,
+  flattenPredicate,
+  tabledRule,
+  RollOption,
+  RollOptionTail,
+  NamespaceKind,
+  NamespaceKindSchema,
+  RollOptionNamespace,
+  RollOptionNamespaces,
+  Domain,
+  Selector,
+  SkillSelector,
+  SlotKey,
+  ToggleKey,
+  AonUrl,
+  BookId,
+  PageNumber,
+  SourceKind,
+  SourceRef,
+  SourceTitle,
+  WebUrl,
+  ActorFormulaSource,
+  type FormulaProblem,
+  formulaProblems,
+  FormulaSource,
+  FOUNDRY_REFERENCES,
+  type FoundryReference,
+  FoundryReferencePattern,
+  fromFoundryBadgePath,
+  fromFoundryPath,
+  isSourceReference,
+  type KnownReference,
+  knownReference,
+  REFERENCE_CATALOGUE,
+  type ReferenceDefinition,
+  ReferenceKind,
+  ReferencePattern,
+  ReferenceScope,
+  type SourceReference,
+  ModifierType,
+  ModifierTypeSchema,
+  ActionCost,
+  ActionCostSchema,
+  type ActionCostNode,
+  AreaKind,
+  AreaKindSchema,
+  BlockKind,
+  type BlockNode,
+  CheckDc,
+  type CheckNode,
+  type CheckOutcomes,
+  DamageCategory,
+  DamageCategorySchema,
+  DamageInstance,
+  type DamageNode,
+  DurationCount,
+  type DurationNode,
+  DurationUnit,
+  DurationUnitSchema,
+  type HeadingNode,
+  type InlineContent,
+  InlineKind,
+  InlineLabel,
+  type InlineNode,
+  type LineBreakNode,
+  type ListNode,
+  type ParagraphNode,
+  type RefNode,
+  RICH_TEXT_CONTAINERS_MAX,
+  RICH_TEXT_DEPTH_MAX,
+  RichText,
+  RichTextHeadingLevel,
+  RichTextString,
+  type RuleNode,
+  type TableNode,
+  TextMark,
+  TextMarkSchema,
+  type TemplateNode,
+  type TextNode,
+} from '@pioneer/rules/core';
+
+export { AncestryData, AncestryDefinition, AncestryId, LanguageList } from './ancestry';
 
 export {
   DeityCategory,
@@ -62,9 +296,7 @@ export { ArmorData, CheckPenalty, ArmorGroup, ArmorItemCategory, ShieldData } fr
 
 export { ConsumableActivation, ConsumableCategory, ConsumableData } from './consumable';
 
-export { Charges, STAFF_CANTRIP, StaffRank, staffCharges, StaffSpells } from './staff';
-
-export type { StaffRankSpells } from './staff';
+export type { StaffRankSpells, SpellEffectEntry, JsonValue } from '@pioneer/rules/core';
 
 export { EquipmentData, type ItemContainer, KitData, TreasureCategory, TreasureData } from './equipment';
 
@@ -80,56 +312,9 @@ export {
   TENTHS_PER_BULK,
 } from './equipment-facet-values';
 
-export {
-  Bulk,
-  BulkCount,
-  BulkWeight,
-  Coin,
-  Hardness,
-  ItemCount,
-  MaterialGrade,
-  Price,
-  Usage,
-  UsageHands,
-  UsageType,
-} from './physical-item';
-
-export {
-  EtchingRestriction,
-  FUNDAMENTAL_RUNE_ITEMS,
-  FundamentalRune,
-  PropertyRuneEnergies,
-  PROPERTY_RUNES_MAX,
-  PropertyRunes,
-  ReinforcingGrade,
-  RuneData,
-  RunedItem,
-  RUNE_GRADE_MAX,
-  RuneGrade,
-  RuneType,
-} from './rune';
-
-export {
-  AmmunitionType,
-  BaseWeapon,
-  DiceCount,
-  DieSize,
-  PersistentDamage,
-  WeaponDamage,
-  WeaponData,
-  WeaponGroup,
-  ItemBonus,
-} from './weapon';
-
-export { FormEffects, spellEffectId } from './form-effects';
-
-export type { SpellEffectEntry } from './form-effects';
-
 export { DamageKind, HeighteningType, SpellData } from './spell';
 
 export type { Heightening, SpellDamage, SpellVariant } from './spell';
-
-export { DamageFormula, SpellDamageFormula } from './damage-formula';
 
 export { CastTimeType, SpellDurationEnd, SpellDurationType, SpellRangeType, SpellTimeUnit } from './spell-casting';
 
@@ -137,30 +322,7 @@ export { SingleCastTime, TurnOwner } from './spell-casting';
 
 export { TargetCountWord, TargetKind, TargetQualifier, TargetWithin, TargetYou } from './spell-targets';
 
-export { SPELL_RANK_MAX, SpellRank } from './spell-rank';
-
-export { uniqueItems } from './unique-items';
-
-export { MagicTradition, MagicTraditionSchema, SpellcastingTraditionData } from './spellcasting-tradition';
-
 export { FeatCategory, PrerequisiteClause, Take, UNLIMITED } from './feat';
-
-export {
-  ConditionChange,
-  ConditionData,
-  ConditionDc,
-  ConditionEffect,
-  ConditionEnding,
-  ConditionRemoval,
-  ConditionRemovalEffect,
-  removesConditions,
-  ConditionGroup,
-  ConditionStage,
-  ConditionValues,
-  ConditionTrigger,
-} from './condition';
-
-export { CompanionKind, companionRollOption } from './companion-kind';
 
 export {
   COMPANION_MOUNTED,
@@ -188,8 +350,6 @@ export {
   CompanionStatBlock,
 } from './companion-stat-block';
 
-export { ContentKind, ContentKindSchema } from './content-kind';
-
 export {
   EnvironmentConsequence,
   EnvironmentData,
@@ -208,25 +368,6 @@ export {
   PackStatistic,
   PackVisibility,
 } from './content-pack';
-
-export { contentId, ContentId, contentIdOf, ContentKey, contentKey, ContentPackId, contentPackId } from './content-id';
-
-export {
-  EntrySlug,
-  entrySlug,
-  LORE_CHOICE_PREFIX,
-  LORE_NAME_MAX_LENGTH,
-  LORE_TOPIC_MAX,
-  LoreChoice,
-  LoreText,
-  loreTopicSlug,
-  PackId,
-  Slug,
-  slugKind,
-  slugName,
-} from './content-id';
-
-export { ContentText, EntryTextField } from './content-text';
 
 export {
   CONTENT_FILTER_PROPERTIES,
@@ -249,28 +390,7 @@ export {
 
 export { loadOrder, reaches, wouldCycle, type PackDependencyEdge } from './pack-dependencies';
 
-export {
-  DAMAGE_GROUP_TYPES,
-  DamageAdjustment,
-  DamageAdjustmentTarget,
-  DamageAdjustmentSubject,
-  DamageAdjustmentTargetSchema,
-  DamageContext,
-  DamageContextSchema,
-  DamageGroup,
-  DamageGroupSchema,
-  DamageType,
-  DamageTypeData,
-  DamageTypeSchema,
-} from './damage';
-
-export { DegreeChange, DegreeChangeSchema, DegreeOfSuccess, DegreeOfSuccessSchema } from './degree-of-success';
-
-export { DamageException, Immunity, Trait, TraitData, traitId } from './trait';
-
 export { LanguageData, LanguageScript } from './language';
-
-export { SenseAcuity, SenseData } from './sense';
 
 export { VariantRuleData, VariantRuleId, VariantStructure } from './variant-rule';
 
@@ -325,16 +445,6 @@ export {
 } from './content-pack-file';
 
 export type { PackContents, PackContentsLoader } from './content-pack-file';
-
-export {
-  DisplayCategory,
-  DisplayCategorySchema,
-  DisplayHints,
-  ExternalId,
-  ExternalIds,
-  Rarity,
-  RaritySchema,
-} from './entry-fields';
 
 export { AdditionalFeat, ArchetypeData, DEDICATION_LOCK_DEFAULT, DedicationLock } from './archetype';
 
@@ -435,10 +545,6 @@ export {
   type SupersedingEntry,
 } from './supersession';
 
-export { StatisticData, StatisticDefinition, StatisticId, StatisticKind, StatisticKindSchema } from './statistic';
-
-export { SOURCE_SLUG_MAX, StatisticPer } from './statistic';
-
 export { CreatureId, CreatureRole, DamageTarget, NO_DEFENCES, NpcDetails, NpcLevelRange } from './creature';
 
 export { CREATURE_FACETS } from './creature-facets';
@@ -485,62 +591,6 @@ export type { SourceTypeInput } from './source-type';
 
 export { ContentLicense, ContentLicenseSchema, effectiveLicense, isLegacyLicense } from './license';
 
-export { Proficiency, ProficiencyBonusFormula, ProficiencyBonusTable, ProficiencySchema } from './proficiency';
-
-export { Size, SizeSchema } from './size';
-
-export {
-  ArmorClass,
-  CONTENT_LEVEL_MAX,
-  ContentLevel,
-  DamageAmount,
-  Dc,
-  Feet,
-  HitPoints,
-  Level,
-  LEVEL_MAX,
-  LEVEL_MIN,
-  Miles,
-  Modifier,
-} from './units';
-
-export { RulesMessage } from './messages';
-
-export {
-  ConditionValue,
-  EventRef,
-  InventoryItemId,
-  ItemState,
-  Origin,
-  OriginHop,
-  OriginHopKind,
-  OverrideNote,
-  parentOptions,
-  RuleIndex,
-} from './origin';
-
-export {
-  type ComparisonOperands,
-  isPredicateComparison,
-  isRollOptionOperand,
-  isRollOptionStatement,
-  Predicate,
-  type PredicateComparison,
-  type PredicateCompound,
-  PREDICATE_DEPTH_MAX,
-  PredicateNumber,
-  PredicateStatement,
-  predicateOf,
-} from './predicate';
-
-export { flattenPredicate, tabledRule } from './predicate-table';
-
-export { RollOption, RollOptionTail } from './roll-option';
-
-export { NamespaceKind, NamespaceKindSchema, RollOptionNamespace, RollOptionNamespaces } from './roll-option-namespace';
-
-export { Domain, Selector, SkillSelector, SlotKey, ToggleKey } from './selector';
-
 export { AonListedEntry, AonListingFile } from './aon-listing';
 
 export { AonPagesFile } from './aon-pages';
@@ -548,32 +598,6 @@ export { AonPagesFile } from './aon-pages';
 export { AonSupersedesFile } from './aon-supersedes';
 
 export { EnrichmentMapping, EnrichmentMappingFile } from './enrichment-mapping';
-
-export { AonUrl, BookId, PageNumber, SourceKind, SourceRef, SourceTitle, WebUrl } from './source-ref';
-
-export { ActorFormulaSource, type FormulaProblem, formulaProblems, FormulaSource } from './formula-source';
-
-export {
-  FOUNDRY_REFERENCES,
-  type FoundryReference,
-  FoundryReferencePattern,
-  fromFoundryBadgePath,
-  fromFoundryPath,
-} from './foundry-reference';
-
-export {
-  isSourceReference,
-  type KnownReference,
-  knownReference,
-  REFERENCE_CATALOGUE,
-  type ReferenceDefinition,
-  ReferenceKind,
-  ReferencePattern,
-  ReferenceScope,
-  type SourceReference,
-} from './formula-reference';
-
-export { ModifierType, ModifierTypeSchema } from './modifier-type';
 
 export { RuleElement, RuleElements } from './rule-element';
 
@@ -750,47 +774,6 @@ export {
   WeaponCategory,
 } from './rule-element-proficiency';
 
-export {
-  ActionCost,
-  ActionCostSchema,
-  type ActionCostNode,
-  AreaKind,
-  AreaKindSchema,
-  BlockKind,
-  type BlockNode,
-  CheckDc,
-  type CheckNode,
-  type CheckOutcomes,
-  DamageCategory,
-  DamageCategorySchema,
-  DamageInstance,
-  type DamageNode,
-  DurationCount,
-  type DurationNode,
-  DurationUnit,
-  DurationUnitSchema,
-  type HeadingNode,
-  type InlineContent,
-  InlineKind,
-  InlineLabel,
-  type InlineNode,
-  type LineBreakNode,
-  type ListNode,
-  type ParagraphNode,
-  type RefNode,
-  RICH_TEXT_CONTAINERS_MAX,
-  RICH_TEXT_DEPTH_MAX,
-  RichText,
-  RichTextHeadingLevel,
-  RichTextString,
-  type RuleNode,
-  type TableNode,
-  TextMark,
-  TextMarkSchema,
-  type TemplateNode,
-  type TextNode,
-} from './rich-text';
-
 export { contentBundles } from './content-bundle-write';
 
 export type { ContentBundles, EntryTexts, LocaleTexts } from './content-bundle-write';
@@ -798,5 +781,3 @@ export type { ContentBundles, EntryTexts, LocaleTexts } from './content-bundle-w
 export { putUnsupportedPacks, unsupportedPacksOf } from './unsupported-packs';
 
 export { LEGACY_CONTENT_VARIANT } from './legacy-content';
-
-export type { JsonValue } from './json-bounds';

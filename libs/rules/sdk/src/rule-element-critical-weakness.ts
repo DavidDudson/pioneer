@@ -1,8 +1,7 @@
+import { DamageAmount, DamageTypeSchema } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { DamageTypeSchema } from './damage';
 import { ModifierTargets, ruleElementBase, RuleElementKey } from './rule-element-base';
-import { DamageAmount } from './units';
 
 /**
  * The weakness a critical hit with a Strike `selectors` reaches gives its target, to `type` damage at `value`, until

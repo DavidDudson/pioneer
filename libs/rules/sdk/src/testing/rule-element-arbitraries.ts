@@ -1,4 +1,25 @@
 import {
+  Attribute,
+  ContentKind,
+  DamageAdjustmentTarget,
+  DamageType,
+  DegreeOfSuccess,
+  DieSize,
+  MagicTradition,
+  ModifierType,
+  Proficiency,
+  SenseAcuity,
+  SPELL_RANK_MAX,
+} from '@pioneer/rules/core';
+import {
+  keyPathText,
+  predicateJson,
+  richTextJson,
+  rollOptionText,
+  validFormulaText,
+} from '@pioneer/rules/core/testing';
+import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
+import {
   array,
   boolean,
   constant,
@@ -12,24 +33,11 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { Attribute } from '../attribute';
-import { ContentKind } from '../content-kind';
-import { DamageAdjustmentTarget, DamageType } from '../damage';
-import { DegreeOfSuccess } from '../degree-of-success';
-import { ModifierType } from '../modifier-type';
-import { Proficiency } from '../proficiency';
 import { DamageDiceCategory, DamageProperty } from '../rule-element-damage';
 import { NumericAlterationMode, NumericItemProperty, TraitAlterationMode } from '../rule-element-item-alteration';
 import { AdjustMode, ChangeMode } from '../rule-element-numbers';
 import { ArmorCategory, MartialKind, WeaponCategory } from '../rule-element-proficiency';
 import { SlotRank, SpellPreparation } from '../rule-element-spellcasting';
-import { SenseAcuity } from '../sense';
-import { SPELL_RANK_MAX } from '../spell-rank';
-import { MagicTradition } from '../spellcasting-tradition';
-import { DieSize } from '../weapon';
-import { keyPathText, predicateJson, rollOptionText, validFormulaText } from './arbitraries';
-import type { JsonObject, JsonValue } from './arbitraries';
-import { richTextJson } from './rich-text-arbitraries';
 import {
   anyOf,
   contentText,

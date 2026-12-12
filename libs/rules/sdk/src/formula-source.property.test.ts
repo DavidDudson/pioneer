@@ -1,12 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import { knownReference, RulesMessage } from '@pioneer/rules/core';
 import { FormulaMessage, ReferencePath } from '@pioneer/rules/formula';
 import { fieldIssues } from '@pioneer/shared/kernel';
 import { assert, constantFrom, oneof, property } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { knownReference } from './formula-reference';
-import { RulesMessage } from './messages';
 import { RuleElement } from './rule-element';
 import { knownReferencePath, ruleElementJson, unknownReferencePath, validFormulaText } from './testing';
 

@@ -1,9 +1,8 @@
+import { ContentKind, ContentLevel } from '@pioneer/rules/core';
 import * as z from 'zod';
 
-import { ContentKind } from './content-kind';
 import { address, envelope } from './entry-envelope';
 import { KIND_DATA_MODEL } from './kind-data';
-import { ContentLevel } from './units';
 
 /** An item always has a level, 0 to 30, as in Foundry pf2e. */
 const item = { ...envelope, level: ContentLevel };

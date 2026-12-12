@@ -1,19 +1,20 @@
+import {
+  ContentText,
+  PackId,
+  ProficiencyBonusTable,
+  RollOptionNamespaces,
+  RulesMessage,
+  StatisticDefinition,
+} from '@pioneer/rules/core';
+import type { EntrySlug, Selector } from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { AncestryDefinition } from './ancestry';
-import { PackId } from './content-id';
-import type { EntrySlug } from './content-id';
-import { ContentText } from './content-text';
 import { NPC_ONLY, npcDetailsOnNpc } from './creature';
 import { envelope } from './entry-envelope';
 import { ContentLicenseSchema } from './license';
-import { RulesMessage } from './messages';
-import { ProficiencyBonusTable } from './proficiency';
-import { RollOptionNamespaces } from './roll-option-namespace';
-import type { Selector } from './selector';
-import { StatisticDefinition } from './statistic';
 import { CreatureDefinition, EntryRules, VariantRuleDefinition } from './typed-content';
 import { ContentEntry } from './typed-content-entry';
 

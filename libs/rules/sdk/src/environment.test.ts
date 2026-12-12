@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonValue } from '@pioneer/rules/core';
+import { RulesMessage } from '@pioneer/rules/core';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 
 import { EnvironmentData } from './environment';
-import type { JsonValue } from './json-bounds';
-import { RulesMessage } from './messages';
 
 function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = EnvironmentData.safeParse(value);

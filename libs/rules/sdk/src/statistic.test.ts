@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonValue } from '@pioneer/rules/core';
+import { RulesMessage, StatisticData, StatisticDefinition, StatisticKind, StatisticPer } from '@pioneer/rules/core';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 
 import { ContentPackSchema } from './content-pack';
-import type { JsonValue } from './json-bounds';
-import { RulesMessage } from './messages';
-import { StatisticData, StatisticDefinition, StatisticKind, StatisticPer } from './statistic';
 import { ContentPackBuilder } from './testing';
 
 const armorClass = {

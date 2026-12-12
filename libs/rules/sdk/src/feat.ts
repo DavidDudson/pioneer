@@ -1,15 +1,19 @@
+import {
+  ActionData,
+  AttributeBoost,
+  ContentId,
+  ContentText,
+  Predicate,
+  removesConditions,
+  RichText,
+  Skills,
+  Slug,
+  uniqueItems,
+  Uses,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { ActionData, Skills, Uses } from './action';
-import { AttributeBoost } from './attribute';
-import { removesConditions } from './condition';
-import { ContentId, Slug } from './content-id';
-import { ContentText } from './content-text';
-import { Predicate } from './predicate';
-import { RichText } from './rich-text';
-import { uniqueItems } from './unique-items';
 
 /** Which slot a feat fills, as Foundry pf2e files it. An archetype feat is a class feat with the archetype trait. */
 export const FeatCategory = {
