@@ -93,15 +93,18 @@ describe(VirtualRows, () => {
     expect(second?.style.transform).toMatch(/^translateY\([1-9]\d*px\)$/v);
   });
 
-  it('keeps the highlight, its neighbours and the picked row rendered far from the window', async () => {
+  it('keeps the picked row, then the highlight and its neighbours, rendered far from the window', async () => {
     const fixture = render();
-    fixture.componentInstance.activeIndex.set(250);
+    await settle(fixture);
+    expect(indexes(fixture)).not.toContain(400);
+
     fixture.componentInstance.pickedIndex.set(400);
     await settle(fixture);
+    expect(indexes(fixture)).toContain(400);
 
-    await vi.waitFor(() => {
-      expect(indexes(fixture)).toStrictEqual(expect.arrayContaining([249, 250, 251, 400]));
-    });
+    fixture.componentInstance.activeIndex.set(250);
+    await settle(fixture);
+    expect(indexes(fixture)).toStrictEqual(expect.arrayContaining([249, 250, 251, 400]));
   });
 
   it('scrolls back to the top when resetOn changes, and not otherwise', async () => {
