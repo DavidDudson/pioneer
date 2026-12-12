@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079929379,
+  "lastUpdate": 1797079938167,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13018,6 +13018,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 228,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d174b7c04afd14775b6aabf97a89d7d56b2edf08",
+          "message": "fix: unbreak main (companion rules boundary, sheet spec harness) (#2966)\n\n* fix(rules): keep companion support rules out of the content model\n\nCompanionStatBlock.supportRules held RuleElement, so the content model\nreached the rule elements and content-model-boundary.test.ts failed on\nmain. Hold them as RuleReferences like an entry's rules; the sheet parses\neach into a RuleElement where it puts them in play.\n\nCompanionAttack.traits defaults to [], so the companion-species fixture\nencoded back with traits the input lacked. Give the fixture attack\nexplicit traits.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): answer the companions read on every sheet tab\n\nSince the content registry follows the companions (build companion-aware\nslot content), every sheet reads them, but the spec harness answered the\nread on the Encounter and Downtime tabs only. The unanswered read held\nthe sheet open on the other tabs, so the character-sheet specs timed out\nin openSheet on main. Answer it on every tab.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(character): list the Formula book and Crafting regions on Downtime\n\nThe Downtime tab gained those two sections with the formula book and\ncrafting projects; the sheet page spec still listed five regions.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test: bring the stale contexts specs in line with main\n\n- Ancestry feat slots carry ownTrait: 'ancestry' since the heritage feats change, not a trait filter.\n- A repeated gradual boost counts again and is flagged as a rule break (ADR-0064), so the closed-form oracle and the group test count every boost.\n- The generated-patch property test leaves out the starting-formulas edit: the fake draws an empty list that its min(1) refuses, and the service refuses a starting book there anyway.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test: answer companions in the inventory harness, list runes with \"and\"\n\n- The inventory sheet harness opens a sheet without answering the companions read every sheet makes, so the key-item and acknowledge specs waited for rows that never came.\n- The campaign key-item spec expects the rune list as the locale formats it now, with \"and\" before the last rune.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(character): count partial boosts over every boost in the property oracle\n\nWith repeated picks kept, level-1 boosts can pass +4, so the closed form\ncounts all boosts together: +1 each until +4, then one per two.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:47:41+10:00",
+          "tree_id": "c718db678aa825e42c5e3623999a6dad74d80744",
+          "url": "https://github.com/DavidDudson/pioneer/commit/d174b7c04afd14775b6aabf97a89d7d56b2edf08"
+        },
+        "date": 1797079933258,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1372,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7267,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
