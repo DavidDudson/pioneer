@@ -91,14 +91,15 @@ const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
 });
 
 /**
- * A character's portrait, one row once it has one: the image at the size the sheet shows and a small thumbnail for
- * lists, both WebP. Apart from `characters.document`, so a list never reads them. Never part of the character's
- * version: a new portrait does not bump it. Deleting the character deletes its row too.
+ * A character's portrait, one row once it has one: the sheet's WebP image and a list thumbnail, apart from the
+ * document and never bumping its version. `id` is the row's own, for the audit trail; the upsert uses the character.
  */
 export const characterPortraits = pgTable('character_portraits', {
+  id: uuid().primaryKey().defaultRandom(),
   characterId: uuid()
     .$type<CharacterId>()
-    .primaryKey()
+    .notNull()
+    .unique()
     .references(() => characters.id, { onDelete: 'cascade' }),
   full: bytea().notNull(),
   thumb: bytea().notNull(),

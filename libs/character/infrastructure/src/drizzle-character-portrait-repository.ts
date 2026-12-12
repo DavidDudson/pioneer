@@ -27,7 +27,7 @@ export class DrizzleCharacterPortraitRepository extends CharacterPortraitReposit
       : { full: row.full, thumb: row.thumb, updatedAt: Temporal.Instant.from(row.updatedAt) };
   }
 
-  /** One upsert on the primary key, so two uploads at once cannot both insert. */
+  /** One upsert on the unique character, so two uploads at once cannot both insert. */
   public override async save(id: CharacterId, { full, thumb, updatedAt }: StoredPortrait): Promise<void> {
     const stamp = updatedAt.toString();
     await this.#db
