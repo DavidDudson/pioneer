@@ -13,9 +13,9 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, CharacterPatch, Companion } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { CompanionKind, ContentKind, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, ValidationError, Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

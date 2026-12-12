@@ -1058,6 +1058,8 @@
   },
   "validation": {
     "unknownAncestry": "Diese Abstammung ist nicht verfügbar. Wählen Sie eine andere.",
+    "unknownCompanion": "Dieser Gefährte ist nicht bei dir. Wähle einen deiner Gefährten.",
+    "collarFamiliarTaken": "Ein Silvanshee-Halsband bringt ein Tier mit, das den Platz des Vertrauten einnimmt. Entlasse zuerst deinen Vertrauten.",
     "exportUnnamedContent": "{count, plural, one {# Sache, die dieser Charakter verwendet, ist} other {# Dinge, die dieser Charakter verwendet, sind}} in keinem geladenen Inhaltspaket enthalten, deshalb ginge {count, plural, one {sie} other {sie}} in der Datei verloren.",
     "slotNotOpen": "Dieser Charakter hat auf keiner Stufe eine solche Wahl, daher kann dafür nichts gewählt werden.",
     "selectionNotOffered": "Diese Option steht für diese Wahl auf keiner Stufe zur Verfügung. Wählen Sie eine andere.",
