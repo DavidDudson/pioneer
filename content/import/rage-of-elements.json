@@ -263,18 +263,6 @@
             "slug": "kinetic-aura",
             "traits": ["primal"]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -396,18 +384,6 @@
               "range": 30
             }
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -426,14 +402,6 @@
             "path": "flags.system.eidolon.tradition",
             "value": "primal"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "span[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },
@@ -620,14 +588,6 @@
             "type": "custom",
             "value": "@actor.flags.system.ragingResistance"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "h2[class]"
         }
       ]
     },
@@ -792,18 +752,6 @@
             "slug": "kinetic-aura",
             "traits": ["primal"]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -913,16 +861,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.impulseExpand}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ForkThePath.Rename"
         }
       ]
     },
@@ -1051,16 +989,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.impulseExpand}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ForkThePath.Rename"
         }
       ]
     },
@@ -1268,18 +1196,6 @@
             "slug": "kinetic-aura",
             "traits": ["primal"]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -1389,16 +1305,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.impulseExpand}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ForkThePath.Rename"
         }
       ]
     },
@@ -1508,16 +1414,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.impulseExpand}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ExpandThePortal.Rename"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.SpecificRule.Kineticist.KineticGate.ForkThePath.Rename"
         }
       ]
     },
@@ -1670,18 +1566,6 @@
             "slug": "kinetic-aura",
             "traits": ["primal"]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -1822,18 +1706,6 @@
             "slug": "kinetic-aura",
             "traits": ["primal"]
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "th[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[style]"
         }
       ]
     },
@@ -1872,18 +1744,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "consumable:octopus-potion-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.igJxUzuMlYdrwSU2",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "consumable:octopus-potion-lesser",
       "foundry": "Compendium.pf2e.equipment-srd.Item.QWKDGY62Buq9dryf",
       "gaps": [
@@ -1894,22 +1754,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
-      "slug": "consumable:octopus-potion-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.0jhX5ibOIt77UmPP",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -3729,11 +3573,6 @@
             "type": "custom",
             "value": "max(1, floor(@item.level/2))"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-placeholder",
-          "key": "PF2E.IWR.Custom.ImpulseFireFrom"
         }
       ]
     },
@@ -6990,10 +6829,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

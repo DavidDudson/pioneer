@@ -4311,10 +4311,6 @@
           "reason": "unmapped-value",
           "field": "bulk.capacity",
           "raw": 0
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -7025,10 +7021,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

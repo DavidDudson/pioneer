@@ -3598,11 +3598,6 @@
             "label": "PF2E.Weapon.Base.{actor|flags.system.echoWeapon}",
             "value": "ternary(gte(@actor.level,13),2,1)"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.Weapon.Base.{actor|flags.system.echoWeapon}"
         }
       ]
     },
@@ -4354,18 +4349,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:chromotherapy",
-      "foundry": "Compendium.pf2e.feats-srd.Item.RlFZ648UR0Q0YECL",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:chronoskimmer-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.ygdbkfPPgSoWxaBa",
       "gaps": [
@@ -4586,18 +4569,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:eerie-proclamation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Ob4w36tsd1WKSxZo",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

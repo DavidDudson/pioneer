@@ -16,8 +16,9 @@ import { enrichedRun } from './translate-enricher';
 
 /**
  * Foundry's HTML descriptions as Pioneer rich text (content-model.md, "Foundry import"). The converter knows the
- * block, list, table and mark elements Foundry writes; any other element, and every attribute, is reported by name,
- * and the text inside it is kept. Enrichers (`@UUID[...]`, `@Check[...]`) become inline nodes (`enrichedRun`) and
+ * block, list, table and mark elements Foundry writes, and `div`, `section` and `span` as the wrappers they are; any
+ * other element, and every attribute that is not page styling (`class`, `style`, a table's `border`), is reported by
+ * name, and the text inside it is kept. Enrichers (`@UUID[...]`, `@Check[...]`) become inline nodes (`enrichedRun`) and
  * action glyph spans `ActionCost` nodes.
  */
 
@@ -55,6 +56,13 @@ const MARK_ORDER: ReadonlyArray<TextMark> = Object.values(TextMark);
 
 /** Parts of a list or table, read where they belong; met anywhere else, each is a block. */
 const STRUCTURE: ReadonlySet<string> = new Set(['li', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td', 'caption']);
+
+/** Containers that group blocks and add nothing to them: their content is read as if they were not there. */
+const BLOCK_CONTAINERS: ReadonlySet<string> = new Set(['div', 'section']);
+
+/** Inline wrappers that only carry attributes: their content joins the run. */
+const INLINE_WRAPPERS: ReadonlySet<string> = new Set(['span']);
+
 const LIST_ITEM = 'li';
 const ORDERED_LIST = 'ol';
 const LINE_BREAK = 'br';
@@ -127,14 +135,29 @@ function flush(sink: Sink): void {
   }
 }
 
+/** The element name that stands for every element in `PRESENTATION_ATTRIBUTES`. */
+const ANY_ELEMENT = '*';
+
 /** Attributes that only style the Foundry page, by element: left out on purpose, not reported. */
-const PRESENTATION_ATTRIBUTES: ReadonlyMap<string, ReadonlySet<string>> = new Map([['table', new Set(['class'])]]);
+const PRESENTATION_ATTRIBUTES: ReadonlyMap<string, ReadonlySet<string>> = new Map([
+  [ANY_ELEMENT, new Set(['class', 'style'])],
+  ['table', new Set(['border'])],
+  ['td', new Set(['data-colwidth'])],
+  ['th', new Set(['data-colwidth'])],
+]);
+
+function isPresentation(element: Element, attribute: string): boolean {
+  return (
+    PRESENTATION_ATTRIBUTES.get(ANY_ELEMENT)?.has(attribute) === true ||
+    PRESENTATION_ATTRIBUTES.get(element.name)?.has(attribute) === true
+  );
+}
 
 function reportAttributes(element: Element, { unknown, dropped }: Context): void {
   for (const attribute of Object.keys(element.attribs)) {
     const markup = `${element.name}[${attribute}]`;
 
-    if (PRESENTATION_ATTRIBUTES.get(element.name)?.has(attribute) === true) {
+    if (isPresentation(element, attribute)) {
       dropped.add(droppedEntry(markup, DropReason.Presentation));
     } else {
       unknown.add(markup);
@@ -207,7 +230,7 @@ function blockElement(element: Element, context: Context): Array<BlockNode> | un
     return headingOf(element, level, context);
   }
 
-  if (STRUCTURE.has(element.name)) {
+  if (STRUCTURE.has(element.name) || BLOCK_CONTAINERS.has(element.name)) {
     return blocksOf(element.children, context);
   }
 
@@ -245,7 +268,7 @@ function visitInline(element: Element, sink: Sink, context: Context): void {
 
   const mark = MARKS.get(element.name);
 
-  if (mark === undefined) {
+  if (mark === undefined && !INLINE_WRAPPERS.has(element.name)) {
     context.unknown.add(element.name);
   }
 

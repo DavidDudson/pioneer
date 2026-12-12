@@ -26,26 +26,6 @@
     {
       "type": "entry",
       "pack": "npc-core",
-      "slug": "action:leshy-verdant-burst",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.mMfvpqD6hqrjqKEz",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[border]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "tr[style]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "npc-core",
       "slug": "action:martial-artist-competitive-taunt",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.03L72Xz3efBz7fSJ",
       "gaps": [

@@ -20,7 +20,7 @@ function feat(id: string, name: string, system: Fields = {}): DocumentFixture {
 
 const PLAIN = feat('plainFeat0000001', 'Plain');
 const IMAGE = feat('imageFeat0000001', 'Image', { rules: [{ key: 'TokenImage', value: 'token.webp' }] });
-const MARKED = feat('markedFeat000001', 'Marked', { description: { value: '<p><span>Hi</span></p>' } });
+const MARKED = feat('markedFeat000001', 'Marked', { description: { value: '<p><mark>Hi</mark></p>' } });
 
 /** A condition whose system does not translate, so it has no data and is left out. */
 const ODD = { id: 'oddCondition0001', name: 'Odd', type: 'condition' };

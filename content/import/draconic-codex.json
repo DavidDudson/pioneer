@@ -1206,18 +1206,6 @@
             "key": "RollOption",
             "option": "draconic-benefactor:tradition:{actor|flags.system.draconicBenefactor.tradition}"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[border]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "tr[style]"
         }
       ]
     },

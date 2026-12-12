@@ -235,12 +235,12 @@ describe('translateEnvelopes: description', () => {
 
   test('reports markup it keeps only the text of, against the entry', () => {
     const { unknownMarkup } = translateOne({
-      description: { value: '<p>Stride <span style="float:right">1</span></p>' },
+      description: { value: '<p>Stride <mark rel="x">1</mark></p>' },
     });
 
     expect(unknownMarkup).toEqual([
-      { entry: toughnessId, markup: 'span[style]' },
-      { entry: toughnessId, markup: 'span' },
+      { entry: toughnessId, markup: 'mark[rel]' },
+      { entry: toughnessId, markup: 'mark' },
     ]);
   });
 });
@@ -288,7 +288,7 @@ describe('translationReport', () => {
           'a',
         ),
         selected(
-          { traits: { value: ['fortune'] }, rules: [foundryRule], description: { value: '<div>Hi</div>' } },
+          { traits: { value: ['fortune'] }, rules: [foundryRule], description: { value: '<mark>Hi</mark>' } },
           'Two',
           'b',
         ),
@@ -309,7 +309,7 @@ describe('translationReport', () => {
         { key: 'fortune', count: 2 },
         { key: 'mental', count: 1 },
       ],
-      unknownMarkup: [{ key: 'div', count: 1 }],
+      unknownMarkup: [{ key: 'mark', count: 1 }],
       untranslatedEnrichers: [],
       droppedEnrichers: [],
       unresolvedText: [{ key: 'missing-key PF2E.Nope', count: 1 }],

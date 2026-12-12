@@ -15,6 +15,7 @@ const lang: FoundryLang = {
       HuntPrey: { Label: 'Hunted Prey' },
       Numbers: { Ordinals: { First: 'First' } },
       PlayingItem: 'Playing {item}',
+      GateRename: "Gate's Threshold ({element})",
       OriginLabel: 'Granted by {origin}',
       Note: 'You hum @Localize[PF2E.SpecificRule.HuntPrey.Label].',
     },
@@ -131,6 +132,36 @@ describe('translateRules: lang keys', () => {
     expect(envelopes.unresolvedText).toEqual([
       { entry, key: 'PF2E.Skill.Occultism', reason: UnresolvedTextReason.MissingKey },
     ]);
+  });
+
+  test("does not resolve or report a ChoiceSet's adjustName, which Pioneer drops", () => {
+    const renamed = { ...choiceSet, adjustName: 'PF2E.SpecificRule.GateRename' };
+    const { entries, envelopes } = translate([feat([renamed])], { lang });
+
+    expect(entries[0]?.envelope.rules).toEqual([
+      RuleElement.parse({
+        key: 'ChoiceSet',
+        flag: 'skill',
+        prompt: 'Select a skill.',
+        choices: [
+          { value: 'arcana', label: 'Arcana' },
+          { value: 'nature', label: 'Nature' },
+        ],
+      }),
+    ]);
+    expect(envelopes.unresolvedText).toEqual([]);
+  });
+
+  test('an element kept in the backlog reports only a key the lang table lacks', () => {
+    const kept = { key: 'Note', selector: 'perception', text: 'PF2E.SpecificRule.{actor|class.slug}.Text' };
+    const missing = { key: 'Note', selector: 'perception', text: 'PF2E.Nope' };
+    const { envelopes } = translate([feat([kept, missing])], { lang });
+
+    expect(envelopes.untranslatedRules).toEqual([
+      { entry, key: 'Note', raw: kept },
+      { entry, key: 'Note', raw: missing },
+    ]);
+    expect(envelopes.unresolvedText).toEqual([{ entry, key: 'PF2E.Nope', reason: UnresolvedTextReason.MissingKey }]);
   });
 
   test("keeps Foundry's raw JSON, keys and all, for an element that does not translate", () => {
