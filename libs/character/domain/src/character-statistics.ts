@@ -1,24 +1,14 @@
-import {
-  deriveStatistics,
-  LineStatusKind,
-  NO_SITUATION,
-  variantRulesInPlay,
-  vitalsInPlay,
-} from '@pioneer/rules/engine';
+import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
 import type {
-  BreakdownLine,
   RollContext,
   RuleId,
   StatisticContent,
   StatisticInputs,
   StatisticResult,
-  StatisticValue,
   StrikeRulesInput,
   VitalsInPlay,
 } from '@pioneer/rules/engine';
-import type { ToggleSlot } from '@pioneer/rules/grants';
-import { predicateOptions } from '@pioneer/rules/predicate';
-import { AncestryId, Trait } from '@pioneer/rules/sdk';
+import { AncestryId } from '@pioneer/rules/sdk';
 import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
@@ -36,12 +26,17 @@ import { grantedStrikes } from './granted-strikes';
 import type { RollAs } from './initiative-roll';
 import { itemContent } from './inventory-content';
 import type { ItemContent } from './inventory-content';
+import { heldRollFeats } from './roll-feats';
 import { offerFor } from './roll-offer';
+import { sourceTraitsOf } from './roll-setup';
+import type { RollSetup } from './roll-setup';
 import type { SlotContent } from './slot-offer';
 import { characterSpellcasting } from './spellcasting-build';
 import { rolledWithSpecial } from './with-special-statistics';
 
 export { MAX_HP_SELECTOR, maxHitPoints, rulesInPlay } from './character-rules-in-play';
+
+export type { RollSetup } from './roll-setup';
 
 /** What the ancestry gives: `@ancestry.hp` and `@ancestry.speed`. Nothing while it is unpicked or not loaded. */
 function ancestryInputs(registry: ContentRegistry, document: CharacterDocument): Pick<StatisticInputs, 'ancestry'> {
@@ -156,21 +151,6 @@ export function characterStatistics(
   return deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, { ...inPlay, situation });
 }
 
-/** What a roll of one statistic offers, and what it makes of the choices so far (rules-engine.md, "Conditional lines"). */
-export interface RollSetup {
-  /** The statistic with the situation chosen counted, and the `RollOption` toggles as the character has them. */
-  readonly statistic: StatisticValue;
-  /** The conditional lines the roll may claim the situation of, as the sheet shows them, whatever is chosen. */
-  readonly conditional: ReadonlyArray<BreakdownLine>;
-  /** The character's `RollOption` toggles that move a line of the statistic, with their state. */
-  readonly toggles: ReadonlyArray<ToggleSlot>;
-  /**
-   * The traits a source may carry that a line of the statistic reads (`option:fear`), for the player to say what the
-   * roll is made against, with the traits the context already carries. Empty when no line reads one.
-   */
-  readonly sourceTraits: ReadonlyArray<Trait>;
-}
-
 /** The statistic a roll is for, and the rules whose situation it has claimed. */
 export interface RollRequest {
   readonly selector: Selector;
@@ -213,6 +193,8 @@ interface Rederivation {
   readonly inputs: StatisticInputs;
   readonly rules: EquippedRules;
   readonly context: RollContext | undefined;
+  readonly document: CharacterDocument;
+  readonly sources: StatisticSources;
 }
 
 /**
@@ -237,6 +219,8 @@ export function rollSetups(
     inputs: sources.inputs,
     rules,
     context,
+    document,
+    sources,
   };
 
   const setups = [...claims].flatMap(([selector, chosen]): Array<[Selector, RollSetup]> => {
@@ -252,7 +236,7 @@ export function rollSetups(
 function setupFor(
   sheet: StatisticResult | undefined,
   chosen: ReadonlySet<RuleId>,
-  { content, inputs, rules, context }: Rederivation,
+  { content, inputs, rules, context, document, sources }: Rederivation,
 ): RollSetup | undefined {
   if (sheet?.ok !== true) {
     return undefined;
@@ -275,24 +259,14 @@ function setupFor(
       : deriveStatistics(content, inputs, { ...rules, situation: claimed, context }).get(sheet.selector);
 
   return statistic?.ok === true
-    ? { statistic, conditional, toggles, sourceTraits: sourceTraitsOf(offerFor(sheet, rules).conditional, context) }
+    ? {
+        statistic,
+        conditional,
+        toggles,
+        sourceTraits: sourceTraitsOf(offerFor(sheet, rules).conditional, context),
+        ...heldRollFeats(document, sources, sheet.selector),
+      }
     : undefined;
-}
-
-/** The traits the conditional `lines` read as `option:<trait>`, then the ones `context` carries, each once. */
-function sourceTraitsOf(lines: ReadonlyArray<BreakdownLine>, context: RollContext | undefined): ReadonlyArray<Trait> {
-  const read = lines.flatMap(({ status }) =>
-    status.kind === LineStatusKind.Conditional ? [...predicateOptions(status.when)] : [],
-  );
-
-  const named = read.flatMap((option) => {
-    const [namespace, name, ...rest] = option.split(':');
-    const trait = Trait.safeParse(name);
-
-    return namespace === 'option' && rest.length === 0 && trait.success ? [trait.data] : [];
-  });
-
-  return [...new Set([...named, ...(context?.traits ?? [])])];
 }
 
 /**

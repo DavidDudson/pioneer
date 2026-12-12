@@ -1179,6 +1179,10 @@ export { RollTable, RollTableEntry, RollTableId, rollOn } from './roll-table';
 
 export { type Persona, rollPersona } from './roll-persona';
 
+export { heldRollFeats, NO_ROLL_FEATS, RollKind, rollKindOf } from './roll-feats';
+
+export type { RollFeat, RollFeats } from './roll-feats';
+
 export {
   favouring,
   FAVOURED,
