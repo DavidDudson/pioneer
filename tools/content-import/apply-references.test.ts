@@ -70,6 +70,77 @@ describe('withFilledReferences', () => {
   });
 });
 
+describe('a deity spell list', () => {
+  const deity = BacklogItem.parse({
+    type: BacklogItemType.Entry,
+    pack: PACK,
+    slug: 'deity:ah-pook',
+    gaps: [
+      { type: BacklogGapType.Field, reason: KindDataGapReason.UnresolvedReference, field: 'spells.3', raw: 'x' },
+      { type: BacklogGapType.Field, reason: KindDataGapReason.UnresolvedReference, field: 'spells.9', raw: 'y' },
+    ],
+  });
+
+  const wanted = wantedReferences([deity], PACK, new Set(['spells']));
+
+  test('wants each ranked gap under the spells field, and none when spells is not asked for', () => {
+    expect([...wanted]).toStrictEqual([['deity:ah-pook', new Set(['spells.3', 'spells.9'])]]);
+    expect([...wantedReferences([deity], PACK, FIELDS)]).toStrictEqual([]);
+  });
+
+  test("takes the import's spell of a missing rank in rank order, keeps held ranks, and leaves a rank the import lacks", () => {
+    const entries = [
+      {
+        slug: 'deity:ah-pook',
+        data: {
+          spells: [
+            { rank: 1, spell: 'a' },
+            { rank: 5, spell: 'e' },
+          ],
+        },
+      },
+    ];
+
+    const fresh = new Map<string, unknown>([
+      [
+        'deity:ah-pook',
+        {
+          spells: [
+            { rank: 1, spell: 'other' },
+            { rank: 3, spell: 'c' },
+            { rank: 5, spell: 'e' },
+          ],
+        },
+      ],
+    ]);
+
+    const merge = withFilledReferences(entries, fresh, wanted);
+
+    expect(merge.entries).toStrictEqual([
+      {
+        slug: 'deity:ah-pook',
+        data: {
+          spells: [
+            { rank: 1, spell: 'a' },
+            { rank: 3, spell: 'c' },
+            { rank: 5, spell: 'e' },
+          ],
+        },
+      },
+    ]);
+    expect([...merge.filled]).toStrictEqual(['deity:ah-pook|spells.3']);
+  });
+
+  test('answers a gap for a rank the entry already holds without changing its spell', () => {
+    const entries = [{ slug: 'deity:ah-pook', data: { spells: [{ rank: 3, spell: 'mine' }] } }];
+    const fresh = new Map<string, unknown>([['deity:ah-pook', { spells: [{ rank: 3, spell: 'other' }] }]]);
+    const merge = withFilledReferences(entries, fresh, wanted);
+
+    expect(merge.entries).toStrictEqual(entries);
+    expect([...merge.filled]).toStrictEqual(['deity:ah-pook|spells.3']);
+  });
+});
+
 describe('withoutFilledGaps', () => {
   test('drops the answered gap and keeps the entry for its other gaps; a left-out entry stays', () => {
     const [answered, leftOut] = withoutFilledGaps(BACKLOG, PACK, new Set(['feat:arcana-of-iron|archetype']));
