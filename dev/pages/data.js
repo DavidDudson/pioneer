@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079803750,
+  "lastUpdate": 1797079823327,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12838,6 +12838,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b77350eb40911a67dec0c2cd223e5de21c63a781",
+          "message": "feat(interop): carry the crafting formulas a Pathbuilder export lists (#2963)\n\n* feat(interop): carry the crafting formulas a Pathbuilder export lists\n\nRead the export's formula rows, match each against loaded items and put\nthe matches in the character's formula book as manual entries. Names\nthat match nothing show up as unmatched formulas in the import report.\n\nRefs #2572\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(interop): share the item lookup between items and formulas\n\nHoist the legacy item names and item entries both kinds index, and add\na spec that a formula resolves a pre-remaster item name.\n\nRefs #2572\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:45:58+10:00",
+          "tree_id": "5b4ee830090bcbb07c0770a2f9583e1465112e09",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b77350eb40911a67dec0c2cd223e5de21c63a781"
+        },
+        "date": 1797079817846,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7267,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
