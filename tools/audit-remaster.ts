@@ -32,11 +32,13 @@ const BOOKS: ReadonlyArray<string> = [
 
 const CLASSES: ReadonlyArray<RemasterClass> = [
   'activation',
+  'embedded',
   'variant',
   'missing-kind',
   'modelled',
   'out-of-scope',
   'non-entry',
+  'tracked',
   'typo',
   'review',
 ];
@@ -50,18 +52,23 @@ function variants(name: string): ReadonlyArray<string> {
   return [name, withoutParenthetical, withoutParenthetical.replace(/,.*$/u, '')];
 }
 
-async function readPackNames(): Promise<ReadonlySet<string>> {
+/** What the packs hold: the folded names of their entries, and their folded text for the actions an entry carries. */
+interface PackIndex {
+  readonly names: ReadonlySet<string>;
+  readonly text: string;
+}
+
+async function readPacks(): Promise<PackIndex> {
   const paths = await Array.fromAsync(new Glob('*/*.json').scan({ cwd: PACKS, absolute: true }));
-
-  const files = await Promise.all(
-    paths
-      .filter((file) => path.basename(file) !== 'pack.json')
-      .map(async (file) => ContentEntryFile.parse(JsonArray.parse(await Bun.file(file).json()))),
-  );
-
+  const entryPaths = paths.filter((file) => path.basename(file) !== 'pack.json');
+  const texts = await Promise.all(entryPaths.map(async (file) => Bun.file(file).text()));
+  const files = texts.map((text) => ContentEntryFile.parse(JsonArray.parse(JSON.parse(text))));
   const entries = files.flat();
 
-  return new Set(entries.flatMap(({ name }) => variants(name).map((variant) => foldName(variant))));
+  return {
+    names: new Set(entries.flatMap(({ name }) => variants(name).map((variant) => foldName(variant)))),
+    text: ` ${foldName(texts.join(' '))} `,
+  };
 }
 
 /** An AoN listing row, as the audit reads it. */
@@ -85,14 +92,14 @@ const only = bookFlag === -1 ? undefined : args[bookFlag + 1];
 
 // SAFETY: widening the `CLASSES` tuple of string literals to `readonly string[]` is always sound; it only lets `includes` take any CLI argument.
 const show = args.find((arg) => (CLASSES as ReadonlyArray<string>).includes(arg));
-const packNames = await readPackNames();
+const packs = await readPacks();
 const books = BOOKS.filter((candidate) => only === undefined || candidate === only);
 
 /** The report lines of one book: its counts per class and, when a class is asked for, that class's rows. */
 async function report(book: string): Promise<ReadonlyArray<string>> {
   const rows = await readRows(book);
-  const missing = rows.filter((row) => !variants(row.name).some((variant) => packNames.has(foldName(variant))));
-  const classified = missing.map((row) => ({ row, class: classifyRemasterCandidate(row, packNames) }));
+  const missing = rows.filter((row) => !variants(row.name).some((variant) => packs.names.has(foldName(variant))));
+  const classified = missing.map((row) => ({ row, class: classifyRemasterCandidate(row, packs.names, packs.text) }));
   const counts = CLASSES.map((name) => `${name} ${classified.filter((item) => item.class === name).length}`);
 
   const listed =
