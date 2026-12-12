@@ -648,6 +648,14 @@
       "weapons": ["spear"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "25fe372e-06e2-554b-9642-0a73ebb681d0"
+        },
+        {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
+        },
+        {
           "rank": 6,
           "spell": "062680d1-edd9-5d3d-b358-fc861d29d3ff"
         }
@@ -1437,6 +1445,10 @@
           "spell": "c9d16d82-fcfd-5431-9d05-06caca157602"
         },
         {
+          "rank": 3,
+          "spell": "83ece757-2367-5a31-9c61-ae553c36448b"
+        },
+        {
           "rank": 5,
           "spell": "c6cea9c6-25dd-5c7c-8056-4c7bac1dceba"
         }
@@ -1744,6 +1756,10 @@
         {
           "rank": 4,
           "spell": "2b65b470-1daa-53ca-ab03-e8816b93c235"
+        },
+        {
+          "rank": 8,
+          "spell": "daac087d-e763-508e-8ce1-129ea0cb79ba"
         }
       ]
     }
@@ -1899,6 +1915,10 @@
         {
           "rank": 3,
           "spell": "5fb93f91-726d-5d6e-ab28-aff2b88db7ee"
+        },
+        {
+          "rank": 7,
+          "spell": "cdcfa307-acce-5bca-bc84-76881f04a8a1"
         }
       ]
     }
@@ -2878,6 +2898,10 @@
         {
           "rank": 4,
           "spell": "2a6fa0af-fee4-5103-ac4c-460c30e51918"
+        },
+        {
+          "rank": 6,
+          "spell": "949d3db5-c68c-5628-b1c4-8d232d2d546f"
         }
       ]
     }
@@ -3204,6 +3228,10 @@
         {
           "rank": 1,
           "spell": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+        },
+        {
+          "rank": 2,
+          "spell": "280b3776-eafa-5d3d-b57c-bc2ba7ea9a4f"
         },
         {
           "rank": 3,
@@ -3984,6 +4012,10 @@
         {
           "rank": 1,
           "spell": "1183cee6-c278-5b7d-b7d2-4b72902854c7"
+        },
+        {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
         },
         {
           "rank": 5,
@@ -5271,6 +5303,10 @@
         {
           "rank": 2,
           "spell": "57003239-0bcf-5e13-9b4f-8dfd8e31ba40"
+        },
+        {
+          "rank": 8,
+          "spell": "1269b5df-e034-504c-bacf-3413a051ac9e"
         }
       ]
     }
@@ -6135,6 +6171,10 @@
           "spell": "c7eb6251-286a-5188-a071-eabce4497407"
         },
         {
+          "rank": 4,
+          "spell": "b0596304-ecc4-5b5b-b922-0c66b08ad6e6"
+        },
+        {
           "rank": 7,
           "spell": "99651215-11b0-5244-8514-74c05a562385"
         }
@@ -6288,6 +6328,10 @@
         {
           "rank": 2,
           "spell": "c24eb0e9-88d5-5c06-a6ae-52976dd0e66e"
+        },
+        {
+          "rank": 5,
+          "spell": "d69f061f-e2dc-54c4-a456-bda7e37f313c"
         }
       ]
     }
@@ -6755,6 +6799,10 @@
           "spell": "f94a3b5e-8e3c-5781-81a5-5eca9bd19421"
         },
         {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
+        },
+        {
           "rank": 6,
           "spell": "64000c62-eeaa-5b2e-a340-0a6842e50a1e"
         }
@@ -6906,6 +6954,10 @@
         {
           "rank": 1,
           "spell": "16c68123-97c7-5b43-9789-d4983552b8d3"
+        },
+        {
+          "rank": 3,
+          "spell": "b67f6b85-06e9-5272-9187-18746c8a0394"
         },
         {
           "rank": 6,
@@ -7687,6 +7739,10 @@
           "spell": "2e1a723b-ad9f-53b0-bee3-21b8401988f0"
         },
         {
+          "rank": 3,
+          "spell": "b67f6b85-06e9-5272-9187-18746c8a0394"
+        },
+        {
           "rank": 4,
           "spell": "e377968a-b6db-5100-a6fe-373caa017ce3"
         }
@@ -7996,6 +8052,10 @@
       "skills": ["skill:society"],
       "weapons": ["staff"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "a71af6db-2ce2-5813-8401-b4db56f80681"
+        },
         {
           "rank": 3,
           "spell": "22b62dab-5ef5-5d09-8c09-2f7bcfc88be1"
@@ -8922,6 +8982,10 @@
       "weapons": ["staff"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "f5a8514d-7f5e-5ac6-9221-b9e7745b07d9"
+        },
+        {
           "rank": 2,
           "spell": "d649aded-ca36-5663-ba2c-edc97e35bd6c"
         },
@@ -9247,6 +9311,10 @@
         {
           "rank": 4,
           "spell": "04ad7d29-a93e-5d13-9563-5e013d6ca611"
+        },
+        {
+          "rank": 6,
+          "spell": "949d3db5-c68c-5628-b1c4-8d232d2d546f"
         }
       ]
     }
@@ -10017,6 +10085,10 @@
       "weapons": ["polytool"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "21556dd4-8b94-55e3-80d7-7ed0e61f36d5"
+        },
+        {
           "rank": 3,
           "spell": "22b62dab-5ef5-5d09-8c09-2f7bcfc88be1"
         },
@@ -10492,6 +10564,10 @@
         {
           "rank": 2,
           "spell": "88a7eae6-f2cf-572b-8d9a-4a038426d29a"
+        },
+        {
+          "rank": 3,
+          "spell": "8f135631-36c3-5312-b93d-1b39f24f5283"
         }
       ]
     }
@@ -10647,6 +10723,10 @@
         {
           "rank": 2,
           "spell": "14ef4b6a-5640-523d-ae50-9e3f4fbf860b"
+        },
+        {
+          "rank": 5,
+          "spell": "ed77735d-9534-5091-8424-c6b22d151080"
         }
       ]
     }
@@ -11147,6 +11227,10 @@
         {
           "rank": 3,
           "spell": "bd03779f-21b9-55bd-8656-887b25c8f8dd"
+        },
+        {
+          "rank": 5,
+          "spell": "d69f061f-e2dc-54c4-a456-bda7e37f313c"
         }
       ]
     }
@@ -11592,6 +11676,10 @@
         {
           "rank": 3,
           "spell": "5fb93f91-726d-5d6e-ab28-aff2b88db7ee"
+        },
+        {
+          "rank": 7,
+          "spell": "cdcfa307-acce-5bca-bc84-76881f04a8a1"
         }
       ]
     }
@@ -12056,6 +12144,10 @@
       "skills": ["skill:crafting"],
       "weapons": ["flintlock-musket"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "248bb8df-49f3-51db-ae05-afebdded8c5c"
+        },
         {
           "rank": 5,
           "spell": "f3141756-1e05-510a-b997-772d9ada7ecd"
@@ -12962,6 +13054,10 @@
         {
           "rank": 4,
           "spell": "2b65b470-1daa-53ca-ab03-e8816b93c235"
+        },
+        {
+          "rank": 5,
+          "spell": "d319486e-3c1b-5b4d-9d1a-ef306a929907"
         }
       ]
     }
@@ -13272,6 +13368,10 @@
         {
           "rank": 1,
           "spell": "2e8fa114-9eeb-5deb-850d-60eded1b2255"
+        },
+        {
+          "rank": 3,
+          "spell": "94cedcb9-7178-5cd9-a215-4579bd82142f"
         },
         {
           "rank": 5,
@@ -15502,6 +15602,14 @@
       "weapons": ["shield-spikes"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "76c1b77f-5a24-58fa-8666-064a16646bc0"
+        },
+        {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
+        },
+        {
           "rank": 5,
           "spell": "aab61556-b7d8-59f6-b488-8f0c9d31aeef"
         }
@@ -16168,6 +16276,10 @@
         {
           "rank": 3,
           "spell": "6c93157e-4fb6-5e3e-aef5-23f59651c049"
+        },
+        {
+          "rank": 7,
+          "spell": "5cb487bf-febc-5828-94ae-8a9ae99bfc6e"
         }
       ]
     }
@@ -17258,6 +17370,10 @@
           "spell": "80b48120-353b-5f69-b1bb-3e35afc9066a"
         },
         {
+          "rank": 3,
+          "spell": "d43a60ee-8419-54b3-88fb-3218b97c11e3"
+        },
+        {
           "rank": 5,
           "spell": "181e4585-23a9-597f-9012-16fd329a352e"
         }
@@ -17571,6 +17687,10 @@
         {
           "rank": 4,
           "spell": "e25a3eab-3b7d-56fd-90e2-98d892fdc8fd"
+        },
+        {
+          "rank": 6,
+          "spell": "0fd979d6-a692-5b61-842e-2d91df3d51cc"
         }
       ]
     }
@@ -17726,6 +17846,10 @@
         {
           "rank": 3,
           "spell": "9dfded9c-826b-57e9-989b-6b4ea568d4b8"
+        },
+        {
+          "rank": 5,
+          "spell": "8fb24cd8-447a-5448-81fa-ed49647a5e07"
         }
       ]
     }
@@ -17869,7 +17993,20 @@
       "attributes": ["con", "wis"],
       "skills": ["skill:athletics"],
       "weapons": ["pick"],
-      "spells": []
+      "spells": [
+        {
+          "rank": 1,
+          "spell": "248bb8df-49f3-51db-ae05-afebdded8c5c"
+        },
+        {
+          "rank": 3,
+          "spell": "7eee8d89-12a6-580e-8d31-9fc9d86f18ab"
+        },
+        {
+          "rank": 4,
+          "spell": "8592bca6-0f4f-55d8-b72f-b043c13f4eb5"
+        }
+      ]
     },
     "supersedes": ["008fa9bf-65af-58c0-8d93-dc9a2038627b"]
   },
@@ -18192,6 +18329,10 @@
         {
           "rank": 4,
           "spell": "19a34df3-2235-5e84-8597-17cc1cc9f505"
+        },
+        {
+          "rank": 9,
+          "spell": "e217747e-e1cd-5657-aa3c-b79e45ebb8b0"
         }
       ]
     }
@@ -19420,6 +19561,10 @@
           "spell": "1183cee6-c278-5b7d-b7d2-4b72902854c7"
         },
         {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
+        },
+        {
           "rank": 3,
           "spell": "1ecf6743-b3a6-5a1f-beb9-192eaa89ce02"
         }
@@ -20178,6 +20323,10 @@
         {
           "rank": 1,
           "spell": "2e1a723b-ad9f-53b0-bee3-21b8401988f0"
+        },
+        {
+          "rank": 2,
+          "spell": "4c0412dc-b4ca-590a-a106-8ec470fb8e22"
         },
         {
           "rank": 4,
@@ -21460,6 +21609,10 @@
           "spell": "558fee2f-c337-5e8b-80c0-644cc8557521"
         },
         {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
+        },
+        {
           "rank": 6,
           "spell": "062680d1-edd9-5d3d-b358-fc861d29d3ff"
         }
@@ -21585,6 +21738,10 @@
         {
           "rank": 1,
           "spell": "f94a3b5e-8e3c-5781-81a5-5eca9bd19421"
+        },
+        {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
         },
         {
           "rank": 4,
@@ -21903,6 +22060,10 @@
         {
           "rank": 2,
           "spell": "6a92fc43-23d9-559f-a7fd-f25a6735ef9a"
+        },
+        {
+          "rank": 4,
+          "spell": "9cadc1dc-3bd0-5895-a21c-cc446b0f1ae8"
         }
       ]
     }
@@ -22063,6 +22224,10 @@
         {
           "rank": 1,
           "spell": "16c68123-97c7-5b43-9789-d4983552b8d3"
+        },
+        {
+          "rank": 3,
+          "spell": "febe6c1a-73a3-5897-9a31-ee2ba7bc05d9"
         },
         {
           "rank": 5,
@@ -22386,6 +22551,14 @@
         {
           "rank": 1,
           "spell": "116b853e-5340-5bb3-9e60-b3195e7bcd58"
+        },
+        {
+          "rank": 3,
+          "spell": "d463be96-fdf4-58b2-b560-2489ad2ca28f"
+        },
+        {
+          "rank": 5,
+          "spell": "b7590d62-8fa9-50fd-bb45-ec571e99a09a"
         }
       ]
     }
@@ -23481,6 +23654,10 @@
       "weapons": ["khopesh"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "21556dd4-8b94-55e3-80d7-7ed0e61f36d5"
+        },
+        {
           "rank": 3,
           "spell": "ad0650c3-31d5-51c2-8226-045ac8442ae8"
         },
@@ -24119,6 +24296,10 @@
       "skills": ["skill:stealth"],
       "weapons": ["claw", "fist"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "ad37a511-ac9d-586d-9230-1bacdfe00fc2"
+        },
         {
           "rank": 4,
           "spell": "1bf15f4b-9369-5136-b3f1-cd18d01b9233"
@@ -25185,6 +25366,10 @@
           "spell": "558fee2f-c337-5e8b-80c0-644cc8557521"
         },
         {
+          "rank": 2,
+          "spell": "cebff10b-5a86-5cb6-ab2c-c175edabad09"
+        },
+        {
           "rank": 4,
           "spell": "e3806b57-09e6-5cdc-962f-f30e20f43104"
         }
@@ -25501,6 +25686,10 @@
         {
           "rank": 2,
           "spell": "6a92fc43-23d9-559f-a7fd-f25a6735ef9a"
+        },
+        {
+          "rank": 3,
+          "spell": "b67f6b85-06e9-5272-9187-18746c8a0394"
         },
         {
           "rank": 4,
@@ -25839,6 +26028,10 @@
         {
           "rank": 3,
           "spell": "2b79f5bd-e9d5-59cd-81f8-b1362ed0b59a"
+        },
+        {
+          "rank": 5,
+          "spell": "2c4d3243-6191-51ef-b82e-c8570859ba91"
         }
       ]
     }
@@ -25996,6 +26189,10 @@
       "skills": ["skill:nature"],
       "weapons": ["scythe"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "25fe372e-06e2-554b-9642-0a73ebb681d0"
+        },
         {
           "rank": 3,
           "spell": "9dfded9c-826b-57e9-989b-6b4ea568d4b8"
@@ -26311,6 +26508,10 @@
         {
           "rank": 1,
           "spell": "f94a3b5e-8e3c-5781-81a5-5eca9bd19421"
+        },
+        {
+          "rank": 2,
+          "spell": "a2415dbf-1f1b-5585-80ac-d6b2053f3ce1"
         },
         {
           "rank": 5,
@@ -27596,6 +27797,10 @@
           "spell": "2e8fa114-9eeb-5deb-850d-60eded1b2255"
         },
         {
+          "rank": 4,
+          "spell": "c5126384-c459-5312-88b5-530c478d006d"
+        },
+        {
           "rank": 6,
           "spell": "64000c62-eeaa-5b2e-a340-0a6842e50a1e"
         }
@@ -27907,6 +28112,14 @@
       "weapons": ["halberd"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "dc081051-bbad-5d77-84d5-1495bd8756b1"
+        },
+        {
+          "rank": 4,
+          "spell": "b36fbc56-f8d6-58ef-be6c-a614d2d35549"
+        },
+        {
           "rank": 5,
           "spell": "5ef525c7-aa38-50e5-be37-fd89dd22be19"
         }
@@ -28064,6 +28277,10 @@
         {
           "rank": 2,
           "spell": "e8221b18-c4c7-5d99-a604-a3cf119d41b1"
+        },
+        {
+          "rank": 3,
+          "spell": "b67f6b85-06e9-5272-9187-18746c8a0394"
         }
       ]
     }
@@ -28202,8 +28419,16 @@
       "weapons": ["sling"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "f5a8514d-7f5e-5ac6-9221-b9e7745b07d9"
+        },
+        {
           "rank": 2,
           "spell": "18659a99-19d9-5b85-b03e-fe697787662e"
+        },
+        {
+          "rank": 3,
+          "spell": "d83c67fd-63b2-5a59-82cc-2db06ecc9db3"
         }
       ]
     }
@@ -28353,6 +28578,10 @@
         {
           "rank": 1,
           "spell": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+        },
+        {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
         },
         {
           "rank": 3,
@@ -28824,6 +29053,10 @@
         {
           "rank": 3,
           "spell": "cfa1a3f3-2450-52eb-95d6-875232fd5219"
+        },
+        {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
         }
       ]
     }
@@ -30549,6 +30782,10 @@
       "weapons": ["alchemical-bomb"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "fd7f09d9-b4a2-5a6e-8588-839d28c53fd6"
+        },
+        {
           "rank": 2,
           "spell": "6e9347ad-d1fa-59e4-b4cf-0cfbb9ca698c"
         },
@@ -30913,6 +31150,10 @@
       "skills": ["skill:performance"],
       "weapons": ["dancers-spear"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "aa47ebf7-e53f-5912-9e16-a98b844dbd25"
+        },
         {
           "rank": 4,
           "spell": "04ad7d29-a93e-5d13-9563-5e013d6ca611"
@@ -31575,6 +31816,14 @@
         {
           "rank": 1,
           "spell": "116b853e-5340-5bb3-9e60-b3195e7bcd58"
+        },
+        {
+          "rank": 4,
+          "spell": "5b25c582-4563-5ebf-b903-1c160177d845"
+        },
+        {
+          "rank": 6,
+          "spell": "949d3db5-c68c-5628-b1c4-8d232d2d546f"
         }
       ]
     }
@@ -32048,6 +32297,10 @@
           "spell": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
         },
         {
+          "rank": 3,
+          "spell": "d6ed5640-5807-53d1-b64c-91d73e089557"
+        },
+        {
           "rank": 5,
           "spell": "0a99e0bd-3ca9-579f-afaf-23a331e40c93"
         }
@@ -32203,6 +32456,10 @@
           "spell": "18394b0b-f757-59b4-8366-dfd2f7d4e033"
         },
         {
+          "rank": 3,
+          "spell": "e17f23ee-b810-51d9-9d64-60631a609405"
+        },
+        {
           "rank": 7,
           "spell": "0e5984dc-6b02-5ee0-81df-9b1749de8f65"
         }
@@ -32341,7 +32598,20 @@
       "attributes": ["cha", "wis"],
       "skills": ["skill:society"],
       "weapons": ["longsword"],
-      "spells": []
+      "spells": [
+        {
+          "rank": 1,
+          "spell": "cf79d691-52cb-5343-b5d0-e6480a997025"
+        },
+        {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
+        },
+        {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
+        }
+      ]
     }
   },
   {
@@ -32643,6 +32913,10 @@
           "spell": "9d83db58-4a62-5f49-b04a-55d6b4f18e7b"
         },
         {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
+        },
+        {
           "rank": 5,
           "spell": "8f96da2d-86f2-5d01-880b-1a2466bb279a"
         }
@@ -32792,6 +33066,10 @@
         {
           "rank": 1,
           "spell": "558fee2f-c337-5e8b-80c0-644cc8557521"
+        },
+        {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
         },
         {
           "rank": 6,
@@ -33283,6 +33561,14 @@
         {
           "rank": 1,
           "spell": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+        },
+        {
+          "rank": 3,
+          "spell": "68f9dc27-4d1b-5796-a9fe-454cdbdbda8c"
+        },
+        {
+          "rank": 5,
+          "spell": "1dcd2d20-0268-546c-b11e-d81febed8845"
         }
       ]
     }
@@ -33759,6 +34045,14 @@
         {
           "rank": 1,
           "spell": "b7d21825-2e85-5035-8646-0fdbc7c00e05"
+        },
+        {
+          "rank": 3,
+          "spell": "68f04a14-989b-50d7-b62e-1945489208c9"
+        },
+        {
+          "rank": 4,
+          "spell": "c732805b-7d3c-5c77-a653-0ca3434d79da"
         }
       ]
     }
@@ -34219,6 +34513,10 @@
           "spell": "00e0e118-4aed-5cd2-a95c-f92b16910d26"
         },
         {
+          "rank": 2,
+          "spell": "280b3776-eafa-5d3d-b57c-bc2ba7ea9a4f"
+        },
+        {
           "rank": 5,
           "spell": "72597ff4-3a09-5802-9fd2-d42b78034487"
         }
@@ -34363,6 +34661,10 @@
         {
           "rank": 1,
           "spell": "4f616729-3f27-5aee-a02e-426f121c6fa3"
+        },
+        {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
         },
         {
           "rank": 6,
@@ -34514,6 +34816,10 @@
         {
           "rank": 1,
           "spell": "c57d1921-24da-5951-93e6-5aee2f7f83fe"
+        },
+        {
+          "rank": 2,
+          "spell": "31ac17ae-303f-5814-bf3c-7cf706fad103"
         },
         {
           "rank": 7,
@@ -34832,6 +35138,10 @@
         {
           "rank": 3,
           "spell": "0474b135-7232-52c1-beff-221dccc82e78"
+        },
+        {
+          "rank": 4,
+          "spell": "be0c9bfb-41e4-51b2-8f30-ec74e5d2043d"
         }
       ]
     }
@@ -35459,6 +35769,10 @@
         {
           "rank": 3,
           "spell": "bd03779f-21b9-55bd-8656-887b25c8f8dd"
+        },
+        {
+          "rank": 4,
+          "spell": "b0596304-ecc4-5b5b-b922-0c66b08ad6e6"
         }
       ]
     }
@@ -35614,6 +35928,10 @@
         {
           "rank": 4,
           "spell": "2e797ff1-fcb3-5e23-af04-bc8fc9271425"
+        },
+        {
+          "rank": 6,
+          "spell": "ddb17c70-63fb-50e6-a176-cba80f6a95d8"
         }
       ]
     }
@@ -35754,6 +36072,10 @@
         {
           "rank": 3,
           "spell": "3c7ef298-5d47-58c4-a650-2bec5d4bda5d"
+        },
+        {
+          "rank": 8,
+          "spell": "daac087d-e763-508e-8ce1-129ea0cb79ba"
         }
       ]
     }
@@ -35918,6 +36240,10 @@
         {
           "rank": 7,
           "spell": "43055a38-2f08-5fbf-b5bc-4766acc9cd14"
+        },
+        {
+          "rank": 8,
+          "spell": "ab15f9e1-57cc-547f-8ced-10736d58a76d"
         },
         {
           "rank": 9,
@@ -36376,6 +36702,10 @@
         {
           "rank": 4,
           "spell": "f16d1dce-4fec-5ce3-982c-beead5f20615"
+        },
+        {
+          "rank": 5,
+          "spell": "ee3daff9-f73e-5b19-a7aa-4645ff9093d2"
         }
       ]
     }
@@ -36520,6 +36850,10 @@
         {
           "rank": 5,
           "spell": "07ae3cd7-dcbd-519c-a9f0-6c9c385a5139"
+        },
+        {
+          "rank": 6,
+          "spell": "e5e87724-011c-5872-99d7-0b9e343c82e6"
         }
       ]
     }
@@ -36660,6 +36994,10 @@
         {
           "rank": 1,
           "spell": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+        },
+        {
+          "rank": 2,
+          "spell": "cebff10b-5a86-5cb6-ab2c-c175edabad09"
         },
         {
           "rank": 4,
@@ -36815,6 +37153,10 @@
         {
           "rank": 1,
           "spell": "9d047a36-41e0-52cd-b23c-ef49e7d4ebf6"
+        },
+        {
+          "rank": 3,
+          "spell": "356d82cd-e0ba-5799-a0f3-93855be3d78d"
         },
         {
           "rank": 5,
@@ -38262,6 +38604,10 @@
           "spell": "80b48120-353b-5f69-b1bb-3e35afc9066a"
         },
         {
+          "rank": 2,
+          "spell": "4c0412dc-b4ca-590a-a106-8ec470fb8e22"
+        },
+        {
           "rank": 4,
           "spell": "9d2d34b7-d94e-51d0-b169-e6cb9f4f0b2a"
         }
@@ -38415,6 +38761,10 @@
         {
           "rank": 1,
           "spell": "c9d16d82-fcfd-5431-9d05-06caca157602"
+        },
+        {
+          "rank": 3,
+          "spell": "83ece757-2367-5a31-9c61-ae553c36448b"
         },
         {
           "rank": 9,
@@ -38914,6 +39264,10 @@
           "spell": "a3f9a255-5673-5df8-91ea-24b02bb4d503"
         },
         {
+          "rank": 8,
+          "spell": "daac087d-e763-508e-8ce1-129ea0cb79ba"
+        },
+        {
           "rank": 9,
           "spell": "e551a4eb-8b73-5a89-979e-a15f470a28ce"
         }
@@ -39087,6 +39441,10 @@
         {
           "rank": 7,
           "spell": "1748638c-efed-5899-a084-68570d86b128"
+        },
+        {
+          "rank": 8,
+          "spell": "c4dfdf84-0d97-5c26-95fc-35a4f59cc7a7"
         },
         {
           "rank": 9,
@@ -39421,6 +39779,10 @@
         {
           "rank": 1,
           "spell": "97783e4b-e320-541f-ba49-ad21ffb2de2f"
+        },
+        {
+          "rank": 4,
+          "spell": "7c7305ee-92f1-582a-be94-7851e8becfae"
         },
         {
           "rank": 7,
@@ -39897,8 +40259,16 @@
       "weapons": ["halberd"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "6e1cd1fd-d87e-5a39-b8fe-5de73bad8880"
+        },
+        {
           "rank": 4,
           "spell": "06dcb2ac-6b0e-512e-bcc4-7dd4abe5d503"
+        },
+        {
+          "rank": 5,
+          "spell": "328a0133-e342-50da-b3ad-866269d5da54"
         }
       ]
     }
@@ -40201,6 +40571,10 @@
         {
           "rank": 1,
           "spell": "c57d1921-24da-5951-93e6-5aee2f7f83fe"
+        },
+        {
+          "rank": 3,
+          "spell": "e17f23ee-b810-51d9-9d64-60631a609405"
         },
         {
           "rank": 5,
@@ -41461,6 +41835,10 @@
           "spell": "abc8341d-d437-58de-9cd6-8c2611ad591f"
         },
         {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
+        },
+        {
           "rank": 7,
           "spell": "99651215-11b0-5244-8514-74c05a562385"
         }
@@ -41855,6 +42233,14 @@
         {
           "rank": 1,
           "spell": "d48dec21-80e1-54cf-b921-78e34b6cf72e"
+        },
+        {
+          "rank": 6,
+          "spell": "f114430f-40b5-5d20-82b8-28d1eeeb02b7"
+        },
+        {
+          "rank": 8,
+          "spell": "e63be8c2-c9cf-5e4f-94f2-2012eeb04ef7"
         }
       ]
     }
@@ -42008,6 +42394,10 @@
           "spell": "ce5ba457-89bd-5a85-8d45-2faa300f9d49"
         },
         {
+          "rank": 5,
+          "spell": "ed77735d-9534-5091-8424-c6b22d151080"
+        },
+        {
           "rank": 6,
           "spell": "fdafb7f2-fde7-571a-89b5-7c2aba17e259"
         }
@@ -42154,6 +42544,10 @@
         {
           "rank": 2,
           "spell": "18377ab1-5227-575a-9895-fa1920850f0d"
+        },
+        {
+          "rank": 4,
+          "spell": "810878b5-e264-5dff-a417-e8ee5bbe60ea"
         }
       ]
     }
@@ -42300,6 +42694,10 @@
         {
           "rank": 2,
           "spell": "18659a99-19d9-5b85-b03e-fe697787662e"
+        },
+        {
+          "rank": 3,
+          "spell": "b7d25c6d-c88b-574c-84aa-23f3952994d0"
         }
       ]
     }
@@ -42564,6 +42962,10 @@
         {
           "rank": 1,
           "spell": "34da213b-dfe6-5e19-b7f5-bfc627cadded"
+        },
+        {
+          "rank": 2,
+          "spell": "de6964f6-21ea-5d08-9664-b7c877a7678f"
         },
         {
           "rank": 3,
@@ -45900,6 +46302,10 @@
           "spell": "272d555d-f777-5439-b02b-cc5325c0a648"
         },
         {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
+        },
+        {
           "rank": 3,
           "spell": "e2594f4d-2f11-588b-a4b3-5a9afe11dd4f"
         }
@@ -46050,6 +46456,14 @@
       "skills": ["skill:performance"],
       "weapons": ["blowgun"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "eab4ef48-4623-5589-b027-26d3a7e90c0f"
+        },
+        {
+          "rank": 4,
+          "spell": "184bfcdd-a178-5c10-95fe-b959762d1392"
+        },
         {
           "rank": 5,
           "spell": "888ee328-702c-5823-8023-5f7b1c6f813c"
@@ -46459,8 +46873,16 @@
       "weapons": ["warhammer"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "fd7f09d9-b4a2-5a6e-8588-839d28c53fd6"
+        },
+        {
           "rank": 5,
           "spell": "efcbeb7d-28bc-5644-abad-cbccad85de79"
+        },
+        {
+          "rank": 8,
+          "spell": "e63be8c2-c9cf-5e4f-94f2-2012eeb04ef7"
         }
       ]
     }
@@ -46612,6 +47034,10 @@
         {
           "rank": 1,
           "spell": "7264ffaf-5901-5f4c-a5f8-cd0beee2873b"
+        },
+        {
+          "rank": 3,
+          "spell": "e41dc2ca-d676-5564-9b7e-685c3bf794ca"
         },
         {
           "rank": 5,
@@ -47235,6 +47661,10 @@
           "spell": "ae2f9970-d348-5f2c-9a98-b87119990dbe"
         },
         {
+          "rank": 3,
+          "spell": "febe6c1a-73a3-5897-9a31-ee2ba7bc05d9"
+        },
+        {
           "rank": 5,
           "spell": "f97e48c5-f8dc-5888-83c8-67ed63b03f23"
         }
@@ -47563,6 +47993,10 @@
       "weapons": ["club"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "b71f10a1-dfaa-5f94-bb40-b14efcee0c95"
+        },
+        {
           "rank": 2,
           "spell": "6e9347ad-d1fa-59e4-b4cf-0cfbb9ca698c"
         },
@@ -47721,6 +48155,10 @@
         {
           "rank": 3,
           "spell": "2b79f5bd-e9d5-59cd-81f8-b1362ed0b59a"
+        },
+        {
+          "rank": 7,
+          "spell": "a12a8dde-819d-5b13-84ba-0e509380f1d7"
         }
       ]
     }
@@ -48187,6 +48625,10 @@
       "skills": ["skill:survival"],
       "weapons": ["longsword"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "ad1e1de3-8197-5592-a0b0-b0b988ed3f36"
+        },
         {
           "rank": 3,
           "spell": "cfa1a3f3-2450-52eb-95d6-875232fd5219"
@@ -49570,6 +50012,10 @@
           "spell": "e673a0e8-38da-5948-a453-86b2baba2d4d"
         },
         {
+          "rank": 4,
+          "spell": "b0596304-ecc4-5b5b-b922-0c66b08ad6e6"
+        },
+        {
           "rank": 5,
           "spell": "181e4585-23a9-597f-9012-16fd329a352e"
         }
@@ -50009,6 +50455,10 @@
         {
           "rank": 1,
           "spell": "a3738cb8-aa5d-5084-b250-86fe19b7498d"
+        },
+        {
+          "rank": 5,
+          "spell": "ed77735d-9534-5091-8424-c6b22d151080"
         }
       ]
     }
@@ -50303,6 +50753,10 @@
         {
           "rank": 4,
           "spell": "e25a3eab-3b7d-56fd-90e2-98d892fdc8fd"
+        },
+        {
+          "rank": 5,
+          "spell": "d319486e-3c1b-5b4d-9d1a-ef306a929907"
         }
       ]
     }
@@ -50589,6 +51043,10 @@
         {
           "rank": 4,
           "spell": "2e797ff1-fcb3-5e23-af04-bc8fc9271425"
+        },
+        {
+          "rank": 6,
+          "spell": "1d31b2b6-adf1-584a-a3f9-2564fb2bb195"
         }
       ]
     }
@@ -50729,6 +51187,10 @@
         {
           "rank": 1,
           "spell": "2e8fa114-9eeb-5deb-850d-60eded1b2255"
+        },
+        {
+          "rank": 3,
+          "spell": "b67f6b85-06e9-5272-9187-18746c8a0394"
         },
         {
           "rank": 4,
@@ -51037,8 +51499,16 @@
       "weapons": ["bola"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "aa47ebf7-e53f-5912-9e16-a98b844dbd25"
+        },
+        {
           "rank": 3,
           "spell": "180df159-6732-56a6-858a-5dfbb9a88be2"
+        },
+        {
+          "rank": 4,
+          "spell": "3c0bd81e-ac5b-54b2-a3da-198bb730eda6"
         }
       ]
     }
@@ -51366,6 +51836,14 @@
         {
           "rank": 1,
           "spell": "193cd153-9b8b-5415-8d18-949ff386cd16"
+        },
+        {
+          "rank": 3,
+          "spell": "356d82cd-e0ba-5799-a0f3-93855be3d78d"
+        },
+        {
+          "rank": 7,
+          "spell": "a8fa51c5-f5b8-548f-8be4-367df447523e"
         }
       ]
     }
@@ -51677,6 +52155,10 @@
         {
           "rank": 1,
           "spell": "7264ffaf-5901-5f4c-a5f8-cd0beee2873b"
+        },
+        {
+          "rank": 3,
+          "spell": "d6ed5640-5807-53d1-b64c-91d73e089557"
         },
         {
           "rank": 6,
@@ -52148,6 +52630,10 @@
         {
           "rank": 2,
           "spell": "8a83becc-07c0-52c9-92ce-77546175cc07"
+        },
+        {
+          "rank": 6,
+          "spell": "0a0e1c23-e177-5ead-bac2-5b87c3f377a0"
         }
       ]
     }
@@ -52607,6 +53093,10 @@
           "spell": "9d047a36-41e0-52cd-b23c-ef49e7d4ebf6"
         },
         {
+          "rank": 2,
+          "spell": "a2415dbf-1f1b-5585-80ac-d6b2053f3ce1"
+        },
+        {
           "rank": 3,
           "spell": "0474b135-7232-52c1-beff-221dccc82e78"
         }
@@ -52863,6 +53353,10 @@
         {
           "rank": 4,
           "spell": "b9c6ff5d-7757-5750-8536-1486fd82c8a7"
+        },
+        {
+          "rank": 6,
+          "spell": "949d3db5-c68c-5628-b1c4-8d232d2d546f"
         }
       ]
     }
@@ -53161,6 +53655,10 @@
         {
           "rank": 3,
           "spell": "ed8ad89d-b5e6-5f93-9e80-1368a1e0b8dc"
+        },
+        {
+          "rank": 5,
+          "spell": "ed77735d-9534-5091-8424-c6b22d151080"
         }
       ]
     }
@@ -53303,6 +53801,10 @@
         {
           "rank": 1,
           "spell": "00e0e118-4aed-5cd2-a95c-f92b16910d26"
+        },
+        {
+          "rank": 3,
+          "spell": "a930cd14-910e-5bac-95dd-a66537af2b25"
         },
         {
           "rank": 5,
@@ -53458,6 +53960,14 @@
         {
           "rank": 1,
           "spell": "2912dc70-d45f-5b60-bdb4-919d43f7e199"
+        },
+        {
+          "rank": 5,
+          "spell": "438d2d39-35d8-563e-96e8-e898fad6028d"
+        },
+        {
+          "rank": 7,
+          "spell": "b3dcd979-4b76-5644-9270-45fa805a7d73"
         }
       ]
     }
@@ -53770,6 +54280,10 @@
           "spell": "80b48120-353b-5f69-b1bb-3e35afc9066a"
         },
         {
+          "rank": 3,
+          "spell": "6f98ea33-d33f-538a-b833-0debd3fe3687"
+        },
+        {
           "rank": 5,
           "spell": "72597ff4-3a09-5802-9fd2-d42b78034487"
         }
@@ -53916,6 +54430,10 @@
       "skills": ["skill:intimidation"],
       "weapons": ["spear"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "4de5ff4f-99c5-5900-8a63-13f852832366"
+        },
         {
           "rank": 3,
           "spell": "2b79f5bd-e9d5-59cd-81f8-b1362ed0b59a"
@@ -54989,6 +55507,10 @@
       "weapons": ["halberd"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "4de5ff4f-99c5-5900-8a63-13f852832366"
+        },
+        {
           "rank": 4,
           "spell": "f0b4d595-f619-5a11-973d-a30a7c9523ad"
         },
@@ -55471,6 +55993,10 @@
       "weapons": ["tekko-kagi"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "25fe372e-06e2-554b-9642-0a73ebb681d0"
+        },
+        {
           "rank": 2,
           "spell": "d649aded-ca36-5663-ba2c-edc97e35bd6c"
         },
@@ -55780,6 +56306,10 @@
       "skills": ["skill:athletics"],
       "weapons": ["spiked-gauntlet"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "6e1cd1fd-d87e-5a39-b8fe-5de73bad8880"
+        },
         {
           "rank": 2,
           "spell": "cc0007ff-7563-5b06-9c0e-4684799d48cb"
@@ -56095,8 +56625,16 @@
       "weapons": ["scimitar"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "ad37a511-ac9d-586d-9230-1bacdfe00fc2"
+        },
+        {
           "rank": 3,
           "spell": "6c93157e-4fb6-5e3e-aef5-23f59651c049"
+        },
+        {
+          "rank": 6,
+          "spell": "ddb17c70-63fb-50e6-a176-cba80f6a95d8"
         }
       ]
     }
@@ -56252,6 +56790,10 @@
         {
           "rank": 4,
           "spell": "55e77e9d-6ce5-5891-b707-4dd41cb99017"
+        },
+        {
+          "rank": 5,
+          "spell": "ed77735d-9534-5091-8424-c6b22d151080"
         }
       ]
     }
@@ -56564,6 +57106,10 @@
         {
           "rank": 4,
           "spell": "e018ff32-7d6a-5cc0-aa29-8b165aa40663"
+        },
+        {
+          "rank": 6,
+          "spell": "3222fae2-c633-5e0f-9a52-7e71447b79b0"
         }
       ]
     }
@@ -56715,6 +57261,10 @@
         {
           "rank": 3,
           "spell": "22b62dab-5ef5-5d09-8c09-2f7bcfc88be1"
+        },
+        {
+          "rank": 6,
+          "spell": "a718090b-9917-514d-ac33-8a374b87c831"
         }
       ]
     }
@@ -56866,6 +57416,10 @@
         {
           "rank": 1,
           "spell": "abc8341d-d437-58de-9cd6-8c2611ad591f"
+        },
+        {
+          "rank": 3,
+          "spell": "e17f23ee-b810-51d9-9d64-60631a609405"
         },
         {
           "rank": 4,
@@ -57176,6 +57730,10 @@
         {
           "rank": 4,
           "spell": "2e797ff1-fcb3-5e23-af04-bc8fc9271425"
+        },
+        {
+          "rank": 7,
+          "spell": "5cb487bf-febc-5828-94ae-8a9ae99bfc6e"
         }
       ]
     }
@@ -57327,6 +57885,10 @@
         {
           "rank": 1,
           "spell": "a3738cb8-aa5d-5084-b250-86fe19b7498d"
+        },
+        {
+          "rank": 3,
+          "spell": "6f98ea33-d33f-538a-b833-0debd3fe3687"
         },
         {
           "rank": 5,
@@ -57635,8 +58197,16 @@
       "weapons": ["sickle"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "25fe372e-06e2-554b-9642-0a73ebb681d0"
+        },
+        {
           "rank": 2,
           "spell": "d649aded-ca36-5663-ba2c-edc97e35bd6c"
+        },
+        {
+          "rank": 6,
+          "spell": "ddb17c70-63fb-50e6-a176-cba80f6a95d8"
         }
       ]
     },
@@ -58121,6 +58691,10 @@
       "weapons": ["longsword"],
       "spells": [
         {
+          "rank": 1,
+          "spell": "cf79d691-52cb-5343-b5d0-e6480a997025"
+        },
+        {
           "rank": 2,
           "spell": "b76d119e-0d8d-52ad-8cca-1a224c3077ae"
         },
@@ -58274,6 +58848,14 @@
         {
           "rank": 1,
           "spell": "116b853e-5340-5bb3-9e60-b3195e7bcd58"
+        },
+        {
+          "rank": 3,
+          "spell": "68f9dc27-4d1b-5796-a9fe-454cdbdbda8c"
+        },
+        {
+          "rank": 8,
+          "spell": "15fa0ab5-2243-5bce-aba4-273a92fc2f21"
         }
       ]
     }
@@ -58756,6 +59338,10 @@
         {
           "rank": 4,
           "spell": "55e77e9d-6ce5-5891-b707-4dd41cb99017"
+        },
+        {
+          "rank": 5,
+          "spell": "436022dd-9958-5c2b-87b9-536f83d88517"
         }
       ]
     }
@@ -59691,6 +60277,10 @@
         {
           "rank": 3,
           "spell": "3c7ef298-5d47-58c4-a650-2bec5d4bda5d"
+        },
+        {
+          "rank": 4,
+          "spell": "184bfcdd-a178-5c10-95fe-b959762d1392"
         }
       ]
     }
@@ -60179,6 +60769,10 @@
           "spell": "e48e01db-df29-5558-b6a3-a78233bae1d1"
         },
         {
+          "rank": 3,
+          "spell": "68f9dc27-4d1b-5796-a9fe-454cdbdbda8c"
+        },
+        {
           "rank": 5,
           "spell": "efcbeb7d-28bc-5644-abad-cbccad85de79"
         }
@@ -60491,6 +61085,14 @@
         {
           "rank": 1,
           "spell": "1183cee6-c278-5b7d-b7d2-4b72902854c7"
+        },
+        {
+          "rank": 2,
+          "spell": "28ae02dc-3562-52d5-a42b-50cba8e8b970"
+        },
+        {
+          "rank": 7,
+          "spell": "a8fa51c5-f5b8-548f-8be4-367df447523e"
         }
       ]
     }
@@ -60787,6 +61389,14 @@
       "skills": ["skill:crafting"],
       "weapons": ["halberd"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "6e1cd1fd-d87e-5a39-b8fe-5de73bad8880"
+        },
+        {
+          "rank": 4,
+          "spell": "9cadc1dc-3bd0-5895-a21c-cc446b0f1ae8"
+        },
         {
           "rank": 7,
           "spell": "c4f7f267-8526-5dd9-9ff8-2ef5d29ac387"
@@ -61085,6 +61695,10 @@
         {
           "rank": 1,
           "spell": "00e0e118-4aed-5cd2-a95c-f92b16910d26"
+        },
+        {
+          "rank": 2,
+          "spell": "280b3776-eafa-5d3d-b57c-bc2ba7ea9a4f"
         },
         {
           "rank": 4,
@@ -61553,7 +62167,20 @@
       "attributes": ["wis", "con"],
       "skills": ["skill:society"],
       "weapons": ["spiked-chain"],
-      "spells": []
+      "spells": [
+        {
+          "rank": 1,
+          "spell": "a71af6db-2ce2-5813-8401-b4db56f80681"
+        },
+        {
+          "rank": 4,
+          "spell": "91c263c8-4b3c-51e1-bd8a-849422990bf9"
+        },
+        {
+          "rank": 6,
+          "spell": "0fd979d6-a692-5b61-842e-2d91df3d51cc"
+        }
+      ]
     }
   },
   {
@@ -61696,6 +62323,10 @@
       "skills": ["skill:nature"],
       "weapons": ["katar", "fangs"],
       "spells": [
+        {
+          "rank": 1,
+          "spell": "4de5ff4f-99c5-5900-8a63-13f852832366"
+        },
         {
           "rank": 2,
           "spell": "cc0007ff-7563-5b06-9c0e-4684799d48cb"
@@ -62181,6 +62812,10 @@
         {
           "rank": 5,
           "spell": "f97e48c5-f8dc-5888-83c8-67ed63b03f23"
+        },
+        {
+          "rank": 7,
+          "spell": "a12a8dde-819d-5b13-84ba-0e509380f1d7"
         }
       ]
     }
@@ -62515,6 +63150,14 @@
         {
           "rank": 7,
           "spell": "8001267e-7972-5d1d-868f-eaba30e2c938"
+        },
+        {
+          "rank": 8,
+          "spell": "1269b5df-e034-504c-bacf-3413a051ac9e"
+        },
+        {
+          "rank": 9,
+          "spell": "38aa071a-ca7b-5341-b835-137996df18ed"
         }
       ]
     }
@@ -64249,6 +64892,10 @@
         {
           "rank": 1,
           "spell": "14e2abdf-052f-5a62-a6a0-8b4191474b38"
+        },
+        {
+          "rank": 3,
+          "spell": "68f9dc27-4d1b-5796-a9fe-454cdbdbda8c"
         },
         {
           "rank": 5,

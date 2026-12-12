@@ -157,6 +157,7 @@ const PACK_KINDS: ReadonlyMap<string, ReadonlyArray<ContentKind>> = new Map([
   ['feat-effects', [ContentKind.Effect]],
   ['feats-srd', [ContentKind.Feat]],
   ['spell-effects', [ContentKind.Effect]],
+  ['spells-srd', [ContentKind.Spell]],
   [
     'equipment-srd',
     [

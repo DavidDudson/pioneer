@@ -51,12 +51,11 @@ describe('entryReferences', () => {
     const glossary = document('bestiary-ability-glossary-srd', 'Heal', 'glossaryId');
 
     const references = entryReferences(DIVINE_MYSTERIES, new Map(), {
-      known: [heal, known('spell:shield')],
-      release: [glossary, document('spells-srd', 'Shield', 'shieldId')],
+      known: [heal],
+      release: [glossary],
     });
 
     expect(resolveUuid(references, uuid('bestiary-ability-glossary-srd', 'Heal'))).toBeUndefined();
-    expect(resolveUuid(references, uuid('spells-srd', 'Shield'))).toBeUndefined();
   });
 
   test("resolves a name-form UUID to the one entry of its pack's kinds with that slug, when no entry keeps the UUID", () => {
@@ -84,6 +83,18 @@ describe('entryReferences', () => {
 
     expect(resolveUuid(clashing, uuid('equipment-srd', 'Tough Skin'))).toBeUndefined();
     expect(resolveUuid(references, uuid('bestiary-ability-glossary-srd', 'Clan Pistol'))).toBeUndefined();
+  });
+
+  test.each([
+    ["Moth's Supper", 'spell:moths-supper'],
+    ['Déjà Vu', 'spell:deja-vu'],
+    ['Animal Vision', 'spell:animal-vision'],
+  ])('resolves the spell %s a deity grants by its name-form spells-srd UUID', (name, slug) => {
+    const spell = known(slug);
+    const references = entryReferences(DIVINE_MYSTERIES, new Map(), { known: [spell] });
+
+    expect(resolveUuid(references, uuid('spells-srd', name))).toBe(spell.id);
+    expect(resolveUuid(references, uuid('spells-srd', 'Wall of Radiance'))).toBeUndefined();
   });
 
   test("resolves the import's own document to its entry over a known one", () => {

@@ -9,8 +9,18 @@ import type { BacklogItem } from '@pioneer/interop/foundry';
 
 type JsonRecord = Readonly<Record<string, unknown>>;
 
-/** The fields `--apply-references` can fill: the references of a feat to its archetype and of a heritage to its ancestry. */
-export const REFERENCE_FIELDS: ReadonlySet<string> = new Set(['archetype', 'ancestry']);
+/**
+ * The fields `--apply-references` can fill: the references of a feat to its archetype, of a heritage to its ancestry and
+ * of a deity to the spells it grants (a gap per rank, `spells.3`).
+ */
+export const REFERENCE_FIELDS: ReadonlySet<string> = new Set(['archetype', 'ancestry', 'spells']);
+
+const RANKED_GAP = /^(?<base>[a-z]+)\.(?<rank>\d+)$/u;
+
+/** The field a gap is filled under: `spells` for `spells.3`, else the gap's own field. */
+function fillField(gapField: string): string {
+  return RANKED_GAP.exec(gapField)?.groups?.['base'] ?? gapField;
+}
 
 /** The fields to fill, by the slug of the entry whose backlog lists them. */
 export type WantedReferences = ReadonlyMap<string, ReadonlySet<string>>;
@@ -36,7 +46,9 @@ export function wantedReferences(
     }
 
     const named = item.gaps.flatMap((gap) =>
-      gap.type === BacklogGapType.Field && gap.reason === KindDataGapReason.UnresolvedReference && fields.has(gap.field)
+      gap.type === BacklogGapType.Field &&
+      gap.reason === KindDataGapReason.UnresolvedReference &&
+      fields.has(fillField(gap.field))
         ? [gap.field]
         : [],
     );
@@ -51,6 +63,68 @@ export function wantedReferences(
 export interface ReferenceMerge {
   readonly entries: ReadonlyArray<unknown>;
   readonly filled: ReadonlyArray<string>;
+}
+
+interface RankedSpell {
+  readonly rank: number;
+}
+
+function isRankedSpell(node: unknown): node is RankedSpell {
+  return isRecord(node) && typeof node['rank'] === 'number';
+}
+
+function rankedList(node: unknown): ReadonlyArray<RankedSpell> {
+  return Array.isArray(node) ? node.filter((each) => isRankedSpell(each)) : [];
+}
+
+/** The data of an entry after its wanted fields are taken, and the gaps taken. */
+interface FilledData {
+  readonly data: JsonRecord;
+  readonly taken: ReadonlyArray<string>;
+}
+
+/** `held` with the import's spell of the ranked gap `field` (`spells.3`) added in rank order; `held` itself when the list already has that rank, which answers the gap. */
+function withRankedSpell(held: JsonRecord, incoming: JsonRecord, field: string): JsonRecord | undefined {
+  const ranked = RANKED_GAP.exec(field)?.groups;
+  const base = ranked?.['base'] ?? field;
+  const rank = Number(ranked?.['rank']);
+  const have = rankedList(held[base]);
+  const fresh = rankedList(incoming[base]).find((each) => each.rank === rank);
+
+  if (have.some((each) => each.rank === rank)) {
+    return held;
+  }
+
+  return fresh === undefined
+    ? undefined
+    : { ...held, [base]: [...have, fresh].toSorted((left, right) => left.rank - right.rank) };
+}
+
+/** `held` with `field` set to the import's, when the entry lacks it and the import has it. */
+function withPlainField(held: JsonRecord, incoming: JsonRecord, field: string): JsonRecord | undefined {
+  return held[field] === undefined && incoming[field] !== undefined ? { ...held, [field]: incoming[field] } : undefined;
+}
+
+/**
+ * `held` with each wanted field it lacks taken from `incoming`, and the gaps taken. A ranked gap (`spells.3`) takes the
+ * import's spell of that rank into the held list, in rank order, when the list has none of that rank.
+ */
+function filledData(held: JsonRecord, incoming: JsonRecord, fields: ReadonlySet<string>): FilledData {
+  let data = held;
+  const taken: Array<string> = [];
+
+  for (const field of fields) {
+    const next = RANKED_GAP.test(field)
+      ? withRankedSpell(data, incoming, field)
+      : withPlainField(data, incoming, field);
+
+    if (next !== undefined) {
+      data = next;
+      taken.push(field);
+    }
+  }
+
+  return { data, taken };
 }
 
 /**
@@ -74,15 +148,13 @@ export function withFilledReferences(
       return entry;
     }
 
-    const taken = [...fields].filter((field) => held[field] === undefined && incoming[field] !== undefined);
+    const { data, taken } = filledData(held, incoming, fields);
 
     for (const field of taken) {
       filled.push(gapKey(slug, field));
     }
 
-    return taken.length === 0
-      ? entry
-      : { ...entry, data: { ...held, ...Object.fromEntries(taken.map((field) => [field, incoming[field]])) } };
+    return taken.length === 0 ? entry : { ...entry, data };
   });
 
   return { entries: merged, filled };
