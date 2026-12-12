@@ -2,8 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
-import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
+import type { JsonObject, PredicateTableJson, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { deriveStatistics } from './derive-statistics';
 import { StatisticInputsJson } from './statistic-inputs';
@@ -42,7 +42,7 @@ const LONGSWORD = {
 const SWORD = { ...LONGSWORD, group: 'sword', rollOptions: ['group:sword', 'melee'] };
 const ELEMENT = { key: 'CriticalSpecialization' };
 
-const only = (option: string): RuleJson => ({ ...ELEMENT, predicate: [option] });
+const only = (option: string): RuleJson => ({ ...ELEMENT, predicate: predicateTable([option]) });
 
 /** The roll options the character has, and its proficiency ranks by selector. */
 interface Given {
@@ -100,7 +100,10 @@ describe('CriticalSpecialization', () => {
   test('a weapon listed by base gets it from the level the element gates on', () => {
     const gated = {
       ...ELEMENT,
-      predicate: [{ gte: ['self:level', 5] }, { or: ['item:base:longsword', 'item:base:katana'] }],
+      predicate: {
+        nodes: [{ gte: ['self:level', 5] }, 'item:base:longsword', 'item:base:katana', { or: [1, 2] }],
+        roots: [0, 3],
+      },
     };
 
     const listed = { ...SWORD, rollOptions: ['base:longsword'] };
@@ -152,7 +155,7 @@ describe('CriticalSpecialization', () => {
 
   test('the epithet pair shows only while its toggle is on: the group effect, and the alternate beside it', () => {
     const toggle = 'option:epithet-critical-specialization';
-    const base = { ...ELEMENT, predicate: [toggle] };
+    const base = { ...ELEMENT, predicate: predicateTable([toggle]) };
 
     const alternate = {
       ...base,
@@ -169,7 +172,7 @@ describe('CriticalSpecialization', () => {
   });
 
   test('a rank-gated element reaches a weapon the character is expert with, and not one it is trained with', () => {
-    const gated = { ...ELEMENT, predicate: [{ gte: ['item:proficiency:rank', 2] }] };
+    const gated = { ...ELEMENT, predicate: { nodes: [{ gte: ['item:proficiency:rank', 2] }], roots: [0] } };
     const options = ['self:level:5'];
 
     expect(strikeOf([gated], SWORD, { options, ranks: { 'attack:martial': 'expert' } })?.notes).toHaveLength(1);
@@ -178,7 +181,7 @@ describe('CriticalSpecialization', () => {
   });
 
   test('a rank-gated element reads a favoured weapon at the better of its category rank and the favoured weapon rank', () => {
-    const gated = { ...ELEMENT, predicate: [{ gte: ['item:proficiency:rank', 3] }] };
+    const gated = { ...ELEMENT, predicate: { nodes: [{ gte: ['item:proficiency:rank', 3] }], roots: [0] } };
     const ranks = { 'attack:martial': 'expert', 'attack:favored-weapon': 'master' };
 
     expect(strikeOf([gated], { ...SWORD, favored: true }, { options: [], ranks })?.notes).toHaveLength(1);
@@ -220,7 +223,7 @@ const weaponOf = (options: ReadonlyArray<string>): JsonObject => ({
 describe('CriticalSpecialization gated on actor and target state', () => {
   const STATES: ReadonlyArray<{
     readonly name: string;
-    readonly predicate: ReadonlyArray<JsonObject | string>;
+    readonly predicate: PredicateTableJson;
     /** The actor and target options that must hold. */
     readonly holds: ReadonlyArray<string>;
     /** The roll options of a weapon the predicate reaches; the sword when absent. */
@@ -230,41 +233,56 @@ describe('CriticalSpecialization gated on actor and target state', () => {
   }> = [
     {
       name: 'Ruffian: a sneak attack weapon against an off-guard target',
-      predicate: ['item:tag:sneak-attack', 'target:condition:off-guard', { not: 'item:category:unarmed' }],
+      predicate: {
+        nodes: ['item:tag:sneak-attack', 'target:condition:off-guard', 'item:category:unarmed', { not: 2 }],
+        roots: [0, 1, 3],
+      },
       holds: ['target:condition:off-guard'],
       weapon: ['group:sword', 'tag:sneak-attack'],
       without: ['group:sword', 'tag:sneak-attack', 'category:unarmed'],
     },
     {
       name: 'Weapon Tricks: an agile or finesse weapon against an off-guard target',
-      predicate: ['target:condition:off-guard', { or: ['item:trait:agile', 'item:trait:finesse'] }],
+      predicate: {
+        nodes: ['target:condition:off-guard', 'item:trait:agile', 'item:trait:finesse', { or: [1, 2] }],
+        roots: [0, 3],
+      },
       holds: ['target:condition:off-guard'],
       weapon: ['group:sword', 'trait:finesse'],
       without: ['group:sword'],
     },
     {
       name: 'Ranger Weapon Expertise: hunted prey',
-      predicate: ['target:mark:hunted-prey', { or: ['item:category:simple', 'item:category:martial'] }],
+      predicate: {
+        nodes: ['target:mark:hunted-prey', 'item:category:simple', 'item:category:martial', { or: [1, 2] }],
+        roots: [0, 3],
+      },
       holds: ['target:mark:hunted-prey'],
       weapon: ['group:sword', 'category:martial'],
       without: ['group:sword', 'category:advanced'],
     },
     {
       name: 'Lesser Creed: the weapon of the deity',
-      predicate: ['item:deity-favored'],
+      predicate: { nodes: ['item:deity-favored'], roots: [0] },
       holds: [],
       weapon: ['group:sword', 'deity-favored'],
       without: ['group:sword'],
     },
     {
       name: 'Swashbuckler Weapon Expertise: the class and a rank',
-      predicate: [{ gte: ['item:proficiency:rank', 2] }, 'class:swashbuckler', { not: 'item:category:unarmed' }],
+      predicate: {
+        nodes: [{ gte: ['item:proficiency:rank', 2] }, 'class:swashbuckler', 'item:category:unarmed', { not: 2 }],
+        roots: [0, 1, 3],
+      },
       holds: ['class:swashbuckler'],
       without: ['group:sword', 'category:unarmed'],
     },
     {
       name: 'Aristocratic Arms: a noble house, a rank and a weapon group',
-      predicate: ['chelaxian-noble-house:narikopolus', { gte: ['item:proficiency:rank', 2] }, 'item:group:bow'],
+      predicate: {
+        nodes: ['chelaxian-noble-house:narikopolus', { gte: ['item:proficiency:rank', 2] }, 'item:group:bow'],
+        roots: [0, 1, 2],
+      },
       holds: ['chelaxian-noble-house:narikopolus'],
       weapon: ['group:bow'],
       without: ['group:sword'],

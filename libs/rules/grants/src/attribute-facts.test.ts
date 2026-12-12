@@ -49,7 +49,10 @@ describe('the attribute facts', () => {
   });
 
   test('are what a grant predicate reads', () => {
-    const feature = entry('brute-force', [{ ...grantOf('trained'), predicate: [{ gte: ['attribute:str:mod', 3] }] }]);
+    const feature = entry('brute-force', [
+      { ...grantOf('trained'), predicate: { nodes: [{ gte: ['attribute:str:mod', 3] }], roots: [0] } },
+    ]);
+
     const trained = entry('trained');
 
     const items = (attributes: AttributeModifiers | undefined): ReadonlyArray<string> =>

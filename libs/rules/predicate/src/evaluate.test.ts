@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { NamespaceKind, Predicate, RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
 import type { JsonValue } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateFrom } from '@pioneer/rules/sdk/testing';
 
 import { evaluatePredicate } from './evaluate';
 import { PredicateFacts } from './facts';
@@ -18,7 +18,7 @@ function facts(...options: ReadonlyArray<string>): PredicateFacts {
 }
 
 function verdict(predicate: JsonValue, given: PredicateFacts): Truth {
-  return evaluatePredicate(Predicate.parse(predicate), given);
+  return evaluatePredicate(predicateFrom(predicate), given);
 }
 
 describe('evaluatePredicate', () => {
@@ -147,7 +147,11 @@ describe('evaluatePredicate', () => {
 
 describe('tracePredicate', () => {
   test('keeps every statement verdict, nested ones included', () => {
-    const predicate = Predicate.parse(['self:effect:rage', { or: ['terrain:forest', 'feat:power-attack'] }]);
+    const predicate = Predicate.parse({
+      nodes: ['self:effect:rage', 'terrain:forest', 'feat:power-attack', { or: [1, 2] }],
+      roots: [0, 3],
+    });
+
     const trace = tracePredicate(predicate, facts('self:effect:rage'));
 
     expect(trace.truth).toBe(Truth.Unknown);

@@ -1,9 +1,10 @@
+import { predicateJson } from './example-json';
 import type { JsonObject } from './example-json';
 
 const JSON_INDENT = 2;
 
 const grantOf = (slug: string, more: JsonObject = {}): JsonObject => ({ key: 'GrantItem', item: slug, ...more });
-const levelAtLeast = (level: number): JsonObject => ({ predicate: [{ gte: ['self:level', level] }] });
+const levelAtLeast = (level: number): JsonObject => ({ predicate: predicateJson([{ gte: ['self:level', level] }]) });
 const option = (value: string, label: string): JsonObject => ({ value, label });
 
 const featOf = (slug: string, name: string, rollOptions: ReadonlyArray<string>): JsonObject => ({
@@ -38,7 +39,10 @@ export const EXAMPLE_GRANT_ENTRIES = JSON.stringify(
           key: 'ChoiceSet',
           flag: 'class-feat',
           prompt: 'Fighter feat',
-          choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+          choices: {
+            kind: 'feat',
+            filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+          },
         },
         { key: 'GrantItem', item: { choice: 'class-feat' } },
         {
@@ -64,7 +68,7 @@ export const EXAMPLE_GRANT_ENTRIES = JSON.stringify(
     {
       slug: 'woodland-elf',
       name: 'Woodland Elf',
-      rules: [grantOf('forest-climb', { predicate: ['terrain:forest'] })],
+      rules: [grantOf('forest-climb', { predicate: { nodes: ['terrain:forest'], roots: [0] } })],
     },
     { slug: 'forest-climb', name: 'Climb in forest', rules: [] },
   ],

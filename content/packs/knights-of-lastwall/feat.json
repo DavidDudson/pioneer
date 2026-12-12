@@ -126,7 +126,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:all-undead"]
+        "predicate": {
+          "nodes": ["option:all-undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -215,7 +218,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:assassin-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:assassin-dedication"],
+        "roots": [0]
+      },
       "action": {
         "requirementsText": [
           {
@@ -291,35 +297,47 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:knight-reclaimant-dedication",
-        {
-          "gte": ["skill:religion:rank", 2]
-        },
-        {
-          "gte": ["skill:stealth:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-reclaimant-dedication",
+          {
+            "gte": ["skill:religion:rank", 2]
+          },
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [0, 1, 2]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -522,7 +540,10 @@
             "label": "Vitality"
           }
         ],
-        "predicate": ["spellshape:consecrate-spell"]
+        "predicate": {
+          "nodes": ["spellshape:consecrate-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -689,7 +710,10 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "ability to cast focus spells"
@@ -896,7 +920,10 @@
       "prerequisiteClauses": [
         {
           "text": "a familiar",
-          "predicate": ["self:companion:familiar"]
+          "predicate": {
+            "nodes": ["self:companion:familiar"],
+            "roots": [0]
+          }
         },
         {
           "text": "you follow a good-aligned deity or patron"
@@ -982,15 +1009,21 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "worship a deity with a divine font that grants heal"
@@ -1081,7 +1114,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:bastion-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:bastion-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -1188,30 +1224,43 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "or": ["feat:assassin-dedication", "feat:scout-dedication"]
-        },
-        {
-          "gte": ["skill:stealth:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:assassin-dedication",
+          "feat:scout-dedication",
+          {
+            "or": [0, 1]
+          },
+          {
+            "gte": ["skill:stealth:rank", 3]
+          }
+        ],
+        "roots": [2, 3]
+      },
       "prerequisiteClauses": [
         {
           "text": "Assassin Dedication or Scout Dedication",
-          "predicate": [
-            {
-              "or": ["feat:assassin-dedication", "feat:scout-dedication"]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              "feat:assassin-dedication",
+              "feat:scout-dedication",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         },
         {
           "text": "master in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "c0e5ae56-68b3-5de7-8f82-3730b5f99a22"
@@ -1268,24 +1317,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:knight-vigilant-dedication",
-        {
-          "gte": ["skill:diplomacy:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-vigilant-dedication",
+          {
+            "gte": ["skill:diplomacy:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Diplomacy",
-          "predicate": [
-            {
-              "gte": ["skill:diplomacy:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:diplomacy:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1381,24 +1439,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:knight-vigilant-dedication",
-        {
-          "gte": ["skill:religion:rank", 4]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-vigilant-dedication",
+          {
+            "gte": ["skill:religion:rank", 4]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
@@ -1453,18 +1520,20 @@
         },
         {
           "text": "expert in Religion or Undead Lore",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:religion:rank", 2]
-                },
-                {
-                  "gte": ["skill:lore:undead:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 2]
+              },
+              {
+                "gte": ["skill:lore:undead:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -1706,7 +1775,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-reclaimant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication"],
+        "roots": [0]
+      },
       "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
     }
   },
@@ -1921,24 +1993,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:herbalist-dedication",
-        {
-          "gte": ["skill:religion:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:herbalist-dedication",
+          {
+            "gte": ["skill:religion:rank", 1]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Herbalist Dedication",
-          "predicate": ["feat:herbalist-dedication"]
+          "predicate": {
+            "nodes": ["feat:herbalist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Trained in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "b6db30bb-587e-57ad-9a1e-8f757a05774f"
@@ -2003,7 +2084,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -2039,7 +2123,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:melee"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:melee"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "versatile-b"
@@ -2061,7 +2148,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-reclaimant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication"],
+        "roots": [0]
+      },
       "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
     }
   },
@@ -2266,7 +2356,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
     }
   },
@@ -2313,15 +2406,24 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication", "feat:interrupt-charge"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication", "feat:interrupt-charge"],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Interrupt Charge",
-          "predicate": ["feat:interrupt-charge"]
+          "predicate": {
+            "nodes": ["feat:interrupt-charge"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
@@ -2446,7 +2548,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "requirementsText": [
@@ -2563,7 +2668,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "action": {
         "requirementsText": [
           {
@@ -2679,11 +2787,14 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "gte": ["skill:athletics:rank", 1]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          {
+            "gte": ["skill:athletics:rank", 1]
+          }
+        ],
+        "roots": [0]
+      },
       "action": {
         "cost": "reaction",
         "trigger": [
@@ -2788,7 +2899,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "two"
       },
@@ -2987,22 +3101,33 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:death", "item:trait:disease", "item:trait:evil"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:disease",
+            "item:trait:evil",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["all"],
         "mode": "add",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["penalty:slug:drained", "penalty:slug:sickened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "penalty:slug:drained",
+            "penalty:slug:sickened",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3275,15 +3400,24 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:medic-dedication", "feat:treat-condition"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:medic-dedication", "feat:treat-condition"],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Medic Dedication",
-          "predicate": ["feat:medic-dedication"]
+          "predicate": {
+            "nodes": ["feat:medic-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Treat Condition",
-          "predicate": ["feat:treat-condition"]
+          "predicate": {
+            "nodes": ["feat:treat-condition"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "192f6e54-09a1-5617-9625-a153383d0ca9"
@@ -3435,7 +3569,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:marshal-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:marshal-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -3592,7 +3729,10 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "ability to cast divine spells"
@@ -3634,7 +3774,10 @@
         "selectors": ["attack", "skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3642,7 +3785,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3650,7 +3796,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3777,7 +3926,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "resilient-mind",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3785,7 +3937,10 @@
         "slug": "resilient-mind",
         "mode": "override",
         "value": 2,
-        "predicate": ["origin:mode:undead"]
+        "predicate": {
+          "nodes": ["origin:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4033,11 +4188,16 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        {
-          "or": ["feat:soulsight-bard", "feat:soulsight-sorcerer"]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:soulsight-bard",
+          "feat:soulsight-sorcerer",
+          {
+            "or": [0, 1]
+          }
+        ],
+        "roots": [2]
+      },
       "action": {
         "cost": "one"
       }
@@ -4103,15 +4263,24 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-reclaimant-dedication", "feat:survivor-of-desolation"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication", "feat:survivor-of-desolation"],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Survivor of Desolation",
-          "predicate": ["feat:survivor-of-desolation"]
+          "predicate": {
+            "nodes": ["feat:survivor-of-desolation"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "24e0c86a-ef76-50c0-92b0-52fe0f9aaf78"
@@ -4265,7 +4434,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:archer-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:archer-dedication"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -4347,15 +4519,24 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:cavaliers-banner", "feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:cavaliers-banner", "feat:knight-vigilant-dedication"],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Cavalier's Banner",
-          "predicate": ["feat:cavaliers-banner"]
+          "predicate": {
+            "nodes": ["feat:cavaliers-banner"],
+            "roots": [0]
+          }
         },
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -4479,15 +4660,24 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-reclaimant-dedication", "feat:invoke-the-crimson-oath"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-reclaimant-dedication", "feat:invoke-the-crimson-oath"],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Invoke the Crimson Oath",
-          "predicate": ["feat:invoke-the-crimson-oath"]
+          "predicate": {
+            "nodes": ["feat:invoke-the-crimson-oath"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -4576,11 +4766,14 @@
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -4662,7 +4855,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:knight-vigilant-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:knight-vigilant-dedication"],
+        "roots": [0]
+      },
       "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
     }
   },
@@ -4722,7 +4918,10 @@
         "selectors": ["strike-damage"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:united-assault"]
+        "predicate": {
+          "nodes": ["option:united-assault"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5009,7 +5208,10 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "alignment permitted by the chosen deity"
@@ -5091,7 +5293,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:viking-dedication"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:viking-dedication"],
+        "roots": [0]
+      },
       "archetype": "9ba58280-864c-5b4a-8999-055a3077f8fc"
     }
   },
@@ -5189,24 +5394,33 @@
           ]
         }
       ],
-      "prerequisitePredicate": [
-        "feat:knight-reclaimant-dedication",
-        {
-          "gte": ["skill:intimidation:rank", 3]
-        }
-      ],
+      "prerequisitePredicate": {
+        "nodes": [
+          "feat:knight-reclaimant-dedication",
+          {
+            "gte": ["skill:intimidation:rank", 3]
+          }
+        ],
+        "roots": [0, 1]
+      },
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -5269,7 +5483,10 @@
           ]
         }
       ],
-      "prerequisitePredicate": ["feat:cavaliers-banner"],
+      "prerequisitePredicate": {
+        "nodes": ["feat:cavaliers-banner"],
+        "roots": [0]
+      },
       "action": {
         "cost": "one"
       },
@@ -5325,7 +5542,10 @@
         },
         {
           "text": "Necromantic Resistance",
-          "predicate": ["feat:necromantic-resistance-undead-slayer"]
+          "predicate": {
+            "nodes": ["feat:necromantic-resistance-undead-slayer"],
+            "roots": [0]
+          }
         }
       ]
     }

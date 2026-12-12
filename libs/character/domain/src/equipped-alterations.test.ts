@@ -14,7 +14,7 @@ import {
   Slug,
   Trait,
 } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, installRulesFakes, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { equippedInputs } from './equipped-inputs';
@@ -62,7 +62,7 @@ interface Change {
 
 const alteration = (items: ReadonlyArray<string>, { property, mode, value }: Change): RuleJson => ({
   key: 'ItemAlteration',
-  items,
+  items: predicateTable(items),
   property,
   mode,
   value,
@@ -155,7 +155,7 @@ describe('equipped items with ItemAlteration elements', () => {
 
 /** An `AdjustStrike` of `property`, reaching the Strikes whose roll options satisfy `strikes`. */
 function adjusting(strikes: ReadonlyArray<string>, { property, mode, value }: Change): RuleJson {
-  return { key: 'AdjustStrike', strikes, property, mode, value };
+  return { key: 'AdjustStrike', strikes: predicateTable(strikes), property, mode, value };
 }
 
 describe('equipped weapons with AdjustStrike elements', () => {

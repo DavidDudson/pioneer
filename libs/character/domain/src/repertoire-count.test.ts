@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import type { PreparedSlot } from './prepared-spells';
@@ -27,7 +27,7 @@ for (const [name, rank] of [
   pack.withSpell(name, { rank, traditions: ['occult'] });
 }
 
-const fromLevel = (level: number): JsonObject => ({ predicate: [{ gte: ['self:level', level] }] });
+const fromLevel = (level: number): JsonObject => ({ predicate: predicateTable([{ gte: ['self:level', level] }]) });
 
 const slots = (rank: number, value: number, level = 1): JsonObject => {
   const rule = { key: 'SpellSlots', entry: 'sorcerer', rank, value };

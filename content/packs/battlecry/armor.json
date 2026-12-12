@@ -659,7 +659,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:bismuth-armor"]
+        "predicate": {
+          "nodes": ["option:bismuth-armor"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -798,7 +801,10 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": "floor(@stat.speed.land / 2)",
-        "predicate": ["option:buoyant-buckle"]
+        "predicate": {
+          "nodes": ["option:buoyant-buckle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1390,7 +1396,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["eagle-wing:in-the-air"]
+        "predicate": {
+          "nodes": ["eagle-wing:in-the-air"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2439,11 +2448,17 @@
         "selectors": ["save:reflex"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:swarming-bites", "action:swarming-stings", "option:locust-leather"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:swarming-bites",
+            "action:swarming-stings",
+            "option:locust-leather",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

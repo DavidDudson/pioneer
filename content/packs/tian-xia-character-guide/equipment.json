@@ -90,14 +90,20 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 60,
-        "predicate": ["cut-air-and-sea:swim"]
+        "predicate": {
+          "nodes": ["cut-air-and-sea:swim"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 40,
-        "predicate": ["cut-air-and-sea:fly"]
+        "predicate": {
+          "nodes": ["cut-air-and-sea:fly"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

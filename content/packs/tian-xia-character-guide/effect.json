@@ -220,7 +220,10 @@
         "selectors": ["ac", "saving-throw"],
         "type": "untyped",
         "value": 1,
-        "predicate": ["origin:mark:avowed-insight"]
+        "predicate": {
+          "nodes": ["origin:mark:avowed-insight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -292,110 +295,146 @@
           {
             "value": "corrosive",
             "label": "Corrosive",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-corrosive",
             "label": "Greater Corrosive",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "flaming",
             "label": "Flaming",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-flaming",
             "label": "Greater Flaming",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "frost",
             "label": "Frost",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-frost",
             "label": "Greater Frost",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "shock",
             "label": "Shock",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-shock",
             "label": "Greater Shock",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "thundering",
             "label": "Thundering",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-thundering",
             "label": "Greater Thundering",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "disrupting",
             "label": "Vitalizing",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-disrupting",
             "label": "Greater Vitalizing",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -406,206 +445,314 @@
           {
             "value": "corrosive",
             "label": "Corrosive",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-corrosive",
             "label": "Greater Corrosive",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "flaming",
             "label": "Flaming",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-flaming",
             "label": "Greater Flaming",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "frost",
             "label": "Frost",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-frost",
             "label": "Greater Frost",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "shock",
             "label": "Shock",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-shock",
             "label": "Greater Shock",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "thundering",
             "label": "Thundering",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-thundering",
             "label": "Greater Thundering",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "disrupting",
             "label": "Vitalizing",
-            "predicate": [
-              {
-                "lt": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "greater-disrupting",
             "label": "Greater Vitalizing",
-            "predicate": [
-              {
-                "gte": ["self:level", 16]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 16]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "rollOption": "effect-blade-of-the-heart-rune"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:corrosive"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:corrosive"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "corrosive"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-corrosive"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-corrosive"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-corrosive"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:flaming"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:flaming"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "flaming"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-flaming"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-flaming"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-flaming"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:frost"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:frost"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "frost"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-frost"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-frost"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-frost"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:shock"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:shock"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "shock"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-shock"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-shock"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-shock"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:thundering"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:thundering"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "thundering"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-thundering"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-thundering"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-thundering"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:disrupting"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:disrupting"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "disrupting"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:tag:starlit-sentinel-weapon"],
-        "predicate": ["effect-blade-of-the-heart-rune:greater-disrupting"],
+        "strikes": {
+          "nodes": ["item:tag:starlit-sentinel-weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-blade-of-the-heart-rune:greater-disrupting"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-disrupting"
@@ -862,7 +1009,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:maneuver-in-flight"]
+        "predicate": {
+          "nodes": ["action:maneuver-in-flight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1153,7 +1303,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:frost-fair-yanyuedao"],
+        "strikes": {
+          "nodes": ["item:slug:frost-fair-yanyuedao"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "greater-frost"
@@ -1297,11 +1450,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": "ternary(gte(@level, 14), 3, 2)",
-        "predicate": [
-          {
-            "or": ["inflicts:doomed", "inflicts:frightened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:doomed",
+            "inflicts:frightened",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1475,7 +1633,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["inflicts:petrified"]
+        "predicate": {
+          "nodes": ["inflicts:petrified"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -1926,7 +2087,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "electricity",
-        "predicate": ["item:tag:hungerseed-horns"]
+        "predicate": {
+          "nodes": ["item:tag:hungerseed-horns"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2062,7 +2226,10 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "max(20, @stat.speed.land)",
-        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:fly"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "legendary-monster-boost:fly"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -2070,7 +2237,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "spirit",
-        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:damage"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "legendary-monster-boost:damage"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
@@ -2151,7 +2321,10 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon or unarmed strike."
       }
@@ -2285,7 +2458,10 @@
         "selector": "reach",
         "mode": "add",
         "value": 5,
-        "predicate": ["feat:greater-transformation"]
+        "predicate": {
+          "nodes": ["feat:greater-transformation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2497,16 +2673,24 @@
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["parent:origin:item:tag:energy-fortification"]
+            "predicate": {
+              "nodes": ["parent:origin:item:tag:energy-fortification"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "prepare-elemental-medicine:skill",
-        "predicate": [
-          {
-            "or": ["parent:origin:item:tag:energy-fortification", "feat:intensified-element-stance"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:origin:item:tag:energy-fortification",
+            "feat:intensified-element-stance",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -2595,7 +2779,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:void"]
+        "predicate": {
+          "nodes": ["item:trait:void"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2743,31 +2930,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": "floor(@item.origin.level / 2)",
-        "predicate": ["effect-protective-pose-damage-type:acid"]
+        "predicate": {
+          "nodes": ["effect-protective-pose-damage-type:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "floor(@item.origin.level / 2)",
-        "predicate": ["effect-protective-pose-damage-type:cold"]
+        "predicate": {
+          "nodes": ["effect-protective-pose-damage-type:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "floor(@item.origin.level / 2)",
-        "predicate": ["effect-protective-pose-damage-type:electricity"]
+        "predicate": {
+          "nodes": ["effect-protective-pose-damage-type:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "floor(@item.origin.level / 2)",
-        "predicate": ["effect-protective-pose-damage-type:fire"]
+        "predicate": {
+          "nodes": ["effect-protective-pose-damage-type:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "floor(@item.origin.level / 2)",
-        "predicate": ["effect-protective-pose-damage-type:sonic"]
+        "predicate": {
+          "nodes": ["effect-protective-pose-damage-type:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2897,19 +3099,28 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["target:trait:vampire", "dice:tag:rainbow-vinegar-acid"]
+        "predicate": {
+          "nodes": ["target:trait:vampire", "dice:tag:rainbow-vinegar-acid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 10,
-        "predicate": ["rainbow-vinegar:rainbow-vinegar-moderate"]
+        "predicate": {
+          "nodes": ["rainbow-vinegar:rainbow-vinegar-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 15,
-        "predicate": ["rainbow-vinegar:rainbow-vinegar-greater"]
+        "predicate": {
+          "nodes": ["rainbow-vinegar:rainbow-vinegar-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -2918,30 +3129,36 @@
           {
             "value": "2852bf9d-1aa9-5cab-9b66-0b293a38693a",
             "label": "Rainbow Vinegar (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rainbow-vinegar-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rainbow-vinegar-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ad5bcd5b-47ef-5167-a127-4af40527c872",
             "label": "Rainbow Vinegar (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rainbow-vinegar-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rainbow-vinegar-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -3184,106 +3401,126 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "regional-specialty:wood",
-                  {
-                    "or": ["item:trait:disease", "item:trait:poison", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:fire",
-                  {
-                    "or": ["inflicts:doomed", "inflicts:frightened", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:earth",
-                  {
-                    "or": ["inflicts:enfeebled", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:metal",
-                  {
-                    "or": ["inflicts:stupefied", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:water",
-                  {
-                    "or": ["inflicts:deafened", "inflicts:drained", "option:regional-specialty-bonus"]
-                  }
-                ]
-              }
-            ]
-          },
-          "effect-regional-specialty-bonus:3"
-        ]
+        "predicate": {
+          "nodes": [
+            "regional-specialty:wood",
+            "item:trait:disease",
+            "item:trait:poison",
+            "option:regional-specialty-bonus",
+            {
+              "or": [1, 2, 3]
+            },
+            {
+              "and": [0, 4]
+            },
+            "regional-specialty:fire",
+            "inflicts:doomed",
+            "inflicts:frightened",
+            "option:regional-specialty-bonus",
+            {
+              "or": [7, 8, 9]
+            },
+            {
+              "and": [6, 10]
+            },
+            "regional-specialty:earth",
+            "inflicts:enfeebled",
+            "option:regional-specialty-bonus",
+            {
+              "or": [13, 14]
+            },
+            {
+              "and": [12, 15]
+            },
+            "regional-specialty:metal",
+            "inflicts:stupefied",
+            "option:regional-specialty-bonus",
+            {
+              "or": [18, 19]
+            },
+            {
+              "and": [17, 20]
+            },
+            "regional-specialty:water",
+            "inflicts:deafened",
+            "inflicts:drained",
+            "option:regional-specialty-bonus",
+            {
+              "or": [23, 24, 25]
+            },
+            {
+              "and": [22, 26]
+            },
+            {
+              "or": [5, 11, 16, 21, 27]
+            },
+            "effect-regional-specialty-bonus:3"
+          ],
+          "roots": [28, 29]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "regional-specialty:wood",
-                  {
-                    "or": ["item:trait:disease", "item:trait:poison", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:fire",
-                  {
-                    "or": ["inflicts:doomed", "inflicts:frightened", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:earth",
-                  {
-                    "or": ["inflicts:enfeebled", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:metal",
-                  {
-                    "or": ["inflicts:stupefied", "option:regional-specialty-bonus"]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "regional-specialty:water",
-                  {
-                    "or": ["inflicts:deafened", "inflicts:drained", "option:regional-specialty-bonus"]
-                  }
-                ]
-              }
-            ]
-          },
-          "effect-regional-specialty-bonus:4"
-        ]
+        "predicate": {
+          "nodes": [
+            "regional-specialty:wood",
+            "item:trait:disease",
+            "item:trait:poison",
+            "option:regional-specialty-bonus",
+            {
+              "or": [1, 2, 3]
+            },
+            {
+              "and": [0, 4]
+            },
+            "regional-specialty:fire",
+            "inflicts:doomed",
+            "inflicts:frightened",
+            "option:regional-specialty-bonus",
+            {
+              "or": [7, 8, 9]
+            },
+            {
+              "and": [6, 10]
+            },
+            "regional-specialty:earth",
+            "inflicts:enfeebled",
+            "option:regional-specialty-bonus",
+            {
+              "or": [13, 14]
+            },
+            {
+              "and": [12, 15]
+            },
+            "regional-specialty:metal",
+            "inflicts:stupefied",
+            "option:regional-specialty-bonus",
+            {
+              "or": [18, 19]
+            },
+            {
+              "and": [17, 20]
+            },
+            "regional-specialty:water",
+            "inflicts:deafened",
+            "inflicts:drained",
+            "option:regional-specialty-bonus",
+            {
+              "or": [23, 24, 25]
+            },
+            {
+              "and": [22, 26]
+            },
+            {
+              "or": [5, 11, 16, 21, 27]
+            },
+            "effect-regional-specialty-bonus:4"
+          ],
+          "roots": [28, 29]
+        }
       }
     ],
     "externalIds": {
@@ -3462,7 +3699,10 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:sheltering-pulse"]
+        "predicate": {
+          "nodes": ["option:sheltering-pulse"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3523,34 +3763,58 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:picked:weapon"]
+        "predicate": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:weapon"],
-        "predicate": ["option:improved-signature-weapon"],
+        "strikes": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:improved-signature-weapon"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "dawnsilver"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:weapon"],
-        "predicate": ["option:improved-signature-weapon"],
+        "strikes": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:improved-signature-weapon"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "duskwood"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:weapon"],
-        "predicate": ["option:improved-signature-weapon"],
+        "strikes": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:improved-signature-weapon"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "peachwood"
@@ -3873,7 +4137,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4026,7 +4293,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["change-shape:yaoguai", "self:heritage:born-of-animal"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "self:heritage:born-of-animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Aura",
@@ -4037,13 +4307,19 @@
             "affects": "allies"
           }
         ],
-        "predicate": ["change-shape:yaoguai", "self:heritage:born-of-celestial"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "self:heritage:born-of-celestial"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:unleash-elements-concealed",
         "toggleable": true,
-        "predicate": ["self:heritage:born-of-elements"],
+        "predicate": {
+          "nodes": ["self:heritage:born-of-elements"],
+          "roots": [0]
+        },
         "display": {
           "label": "Used action that has the move trait."
         }
@@ -4051,17 +4327,26 @@
       {
         "key": "GrantItem",
         "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
-        "predicate": ["option:unleash-elements-concealed"]
+        "predicate": {
+          "nodes": ["option:unleash-elements-concealed"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 5,
-        "predicate": ["change-shape:yaoguai", "self:heritage:born-of-vegetation"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "self:heritage:born-of-vegetation"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["change-shape:yaoguai"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -4069,7 +4354,10 @@
         "type": "status",
         "value": 2,
         "slug": "unleash-yaoguai-bonus",
-        "predicate": ["change-shape:yaoguai"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -4077,7 +4365,10 @@
         "slug": "unleash-yaoguai-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -4098,37 +4389,49 @@
         ],
         "prompt": "Select a damage type.",
         "rollOption": "effect-unleash-yaoguai-might-object-resistance-type",
-        "predicate": ["change-shape:yaoguai", "self:heritage:born-of-item"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "self:heritage:born-of-item"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": 5,
-        "predicate": [
-          "change-shape:yaoguai",
-          "self:heritage:born-of-item",
-          "effect-unleash-yaoguai-might-object-resistance-type:bludgeoning"
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:yaoguai",
+            "self:heritage:born-of-item",
+            "effect-unleash-yaoguai-might-object-resistance-type:bludgeoning"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": 5,
-        "predicate": [
-          "change-shape:yaoguai",
-          "self:heritage:born-of-item",
-          "effect-unleash-yaoguai-might-object-resistance-type:piercing"
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:yaoguai",
+            "self:heritage:born-of-item",
+            "effect-unleash-yaoguai-might-object-resistance-type:piercing"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["slashing"],
         "value": 5,
-        "predicate": [
-          "change-shape:yaoguai",
-          "self:heritage:born-of-item",
-          "effect-unleash-yaoguai-might-object-resistance-type:slashing"
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:yaoguai",
+            "self:heritage:born-of-item",
+            "effect-unleash-yaoguai-might-object-resistance-type:slashing"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "CreatureSize",
@@ -4137,12 +4440,16 @@
         "reach": {
           "override": 10
         },
-        "predicate": [
-          "change-shape:yaoguai",
-          {
-            "not": "legendary-monster-boost:enlarge"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:yaoguai",
+            "legendary-monster-boost:enlarge",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "CreatureSize",
@@ -4151,7 +4458,10 @@
         "reach": {
           "override": 15
         },
-        "predicate": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"]
+        "predicate": {
+          "nodes": ["change-shape:yaoguai", "legendary-monster-boost:enlarge"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4297,15 +4607,17 @@
         "key": "RollOption",
         "option": "option:intensified-element-stance-construct-damage",
         "toggleable": true,
-        "predicate": [
-          {
-            "or": [
-              "prepare-elemental-medicine:fire",
-              "prepare-elemental-medicine:metal",
-              "prepare-elemental-medicine:wood"
-            ]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "prepare-elemental-medicine:fire",
+            "prepare-elemental-medicine:metal",
+            "prepare-elemental-medicine:wood",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "priority": 51,
         "display": {
           "label": "Intensified Element Stance — Damage vs. Constructs"
@@ -4318,27 +4630,42 @@
           {
             "value": "acid",
             "label": "Earth",
-            "predicate": ["prepare-elemental-medicine:earth"]
+            "predicate": {
+              "nodes": ["prepare-elemental-medicine:earth"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["prepare-elemental-medicine:fire"]
+            "predicate": {
+              "nodes": ["prepare-elemental-medicine:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "electricity",
             "label": "Metal",
-            "predicate": ["prepare-elemental-medicine:metal"]
+            "predicate": {
+              "nodes": ["prepare-elemental-medicine:metal"],
+              "roots": [0]
+            }
           },
           {
             "value": "sonic",
             "label": "Water",
-            "predicate": ["prepare-elemental-medicine:water"]
+            "predicate": {
+              "nodes": ["prepare-elemental-medicine:water"],
+              "roots": [0]
+            }
           },
           {
             "value": "cold",
             "label": "Wood",
-            "predicate": ["prepare-elemental-medicine:wood"]
+            "predicate": {
+              "nodes": ["prepare-elemental-medicine:wood"],
+              "roots": [0]
+            }
           }
         ],
         "rollOption": "stance-intensified-element-stance-damage-type"
@@ -4615,28 +4942,40 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:fortitude"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",

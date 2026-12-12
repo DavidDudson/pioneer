@@ -206,7 +206,7 @@ describe('class features by level', () => {
       {
         key: 'GrantItem',
         item: pack.idOf(ContentKind.ClassFeature, 'bravery'),
-        predicate: [{ gte: ['self:level', 3] }],
+        predicate: { nodes: [{ gte: ['self:level', 3] }], roots: [0] },
       },
       { key: 'GrantItem', item: pack.idOf(ContentKind.ClassFeature, 'armor-training') },
     ],

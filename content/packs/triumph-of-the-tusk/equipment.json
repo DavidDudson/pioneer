@@ -95,7 +95,10 @@
         "slug": "amulet-of-kinships-strength",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1505,7 +1508,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1518,7 +1524,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:unexpected-strike"]
+        "predicate": {
+          "nodes": ["option:unexpected-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1663,7 +1672,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1676,7 +1688,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:unexpected-strike"]
+        "predicate": {
+          "nodes": ["option:unexpected-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1868,7 +1883,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2249,7 +2267,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:trait:orc", "target:tag:honors-flood-truce"]
+        "predicate": {
+          "nodes": ["target:trait:orc", "target:tag:honors-flood-truce"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2378,7 +2399,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:trait:orc", "target:tag:honors-flood-truce"]
+        "predicate": {
+          "nodes": ["target:trait:orc", "target:tag:honors-flood-truce"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2507,7 +2531,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:trait:orc", "target:tag:honors-flood-truce"]
+        "predicate": {
+          "nodes": ["target:trait:orc", "target:tag:honors-flood-truce"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3185,12 +3212,16 @@
         "selectors": ["skill:deception", "skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "target:trait:undead",
-          {
-            "not": "target:trait:mindless"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:undead",
+            "target:trait:mindless",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -3384,7 +3415,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4174,7 +4208,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4346,7 +4383,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4518,7 +4558,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 3,
-        "predicate": ["target:trait:undead"]
+        "predicate": {
+          "nodes": ["target:trait:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -203,7 +203,7 @@ describe('a rune that raises potency', () => {
     rules: [
       RuleElement.parse({
         key: 'ItemAlteration',
-        items: [],
+        items: { nodes: [], roots: [] },
         etched: true,
         property: 'potency',
         mode: 'upgrade',

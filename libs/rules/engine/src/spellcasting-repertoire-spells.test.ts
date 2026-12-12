@@ -96,8 +96,8 @@ describe('spellcastingInPlay: repertoire spells', () => {
   test('an element gives its spells only while it holds', () => {
     const placed: Array<readonly [RuleJson, string]> = [
       [entry('spontaneous'), 'sorcerer-spellcasting'],
-      [gifts([[2, FEAR]], { predicate: ['draconic-exemplar:diabolic'] }), 'bloodline-draconic'],
-      [gifts([[2, HEAL]], { predicate: ['draconic-exemplar:imperial'] }), 'bloodline-draconic'],
+      [gifts([[2, FEAR]], { predicate: { nodes: ['draconic-exemplar:diabolic'], roots: [0] } }), 'bloodline-draconic'],
+      [gifts([[2, HEAL]], { predicate: { nodes: ['draconic-exemplar:imperial'], roots: [0] } }), 'bloodline-draconic'],
     ];
 
     expect(ranked(entriesOf(placed, ['draconic-exemplar:imperial'])[0])).toStrictEqual([[2, HEAL]]);

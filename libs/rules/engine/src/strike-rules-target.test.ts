@@ -47,7 +47,7 @@ describe('rule elements conditioned on the target', () => {
     dieSize: 'd6',
     damageType: 'vitality',
     category: 'persistent',
-    predicate: ['target:trait:undead'],
+    predicate: { nodes: ['target:trait:undead'], roots: [0] },
   };
 
   /** The Strike with `element` in play, `options` known about the target, and `claimed` rules claimed for the roll, or for the Strike of a selector. */

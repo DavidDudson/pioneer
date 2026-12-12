@@ -101,7 +101,10 @@
       {
         "key": "GrantItem",
         "item": "08a74b86-56a5-585d-b549-35894d502db7",
-        "predicate": ["feat:emboldened-with-glorious-purpose"]
+        "predicate": {
+          "nodes": ["feat:emboldened-with-glorious-purpose"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -277,11 +280,16 @@
         "selectors": ["save:will"],
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:emotion", "item:trait:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:emotion",
+            "item:trait:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -410,7 +418,10 @@
         "slug": "enforce-oath-defense",
         "mode": "upgrade",
         "value": 1,
-        "predicate": ["origin:mark:enforce-oath"]
+        "predicate": {
+          "nodes": ["origin:mark:enforce-oath"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -432,7 +443,10 @@
         "slug": "enforce-oath-attack",
         "mode": "upgrade",
         "value": 1,
-        "predicate": ["target:mark:enforce-oath"]
+        "predicate": {
+          "nodes": ["target:mark:enforce-oath"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -820,12 +834,18 @@
           {
             "value": "brilliant",
             "label": "Brilliant",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "corrosive",
             "label": "Corrosive",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "fearsome",
@@ -834,12 +854,18 @@
           {
             "value": "flaming",
             "label": "Flaming",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "frost",
             "label": "Frost",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "ghost-touch",
@@ -848,7 +874,10 @@
           {
             "value": "holy",
             "label": "Holy",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "returning",
@@ -861,17 +890,26 @@
           {
             "value": "shock",
             "label": "Shock",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "thundering",
             "label": "Thundering",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "unholy",
             "label": "Unholy",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "disrupting",
@@ -886,12 +924,18 @@
           {
             "value": "brilliant",
             "label": "Brilliant",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "corrosive",
             "label": "Corrosive",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "fearsome",
@@ -900,12 +944,18 @@
           {
             "value": "flaming",
             "label": "Flaming",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "frost",
             "label": "Frost",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "ghost-touch",
@@ -914,7 +964,10 @@
           {
             "value": "holy",
             "label": "Holy",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "returning",
@@ -927,17 +980,26 @@
           {
             "value": "shock",
             "label": "Shock",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "thundering",
             "label": "Thundering",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "unholy",
             "label": "Unholy",
-            "predicate": ["feat:greater-armament"]
+            "predicate": {
+              "nodes": ["feat:greater-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "disrupting",
@@ -948,91 +1010,130 @@
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:brilliant"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:brilliant"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "brilliant"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:corrosive"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:corrosive"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "corrosive"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:fearsome"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:fearsome"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "fearsome"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:flaming"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:flaming"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "flaming"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:frost"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:frost"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "frost"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:ghost-touch"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:ghost-touch"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:holy"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:holy"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "holy"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:returning"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:returning"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "returning"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:shifting"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:shifting"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "shifting"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:shock"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:shock"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "shock"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:thundering"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:thundering"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "thundering"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:unholy"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:unholy"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "unholy"
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["effect-harbinger-s-armament-rune:disrupting"],
+        "predicate": {
+          "nodes": ["effect-harbinger-s-armament-rune:disrupting"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "disrupting"
@@ -1243,19 +1344,28 @@
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-invoke-defense-resistance:bludgeoning"]
+        "predicate": {
+          "nodes": ["effect-invoke-defense-resistance:bludgeoning"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-invoke-defense-resistance:piercing"]
+        "predicate": {
+          "nodes": ["effect-invoke-defense-resistance:piercing"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["slashing"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-invoke-defense-resistance:slashing"]
+        "predicate": {
+          "nodes": ["effect-invoke-defense-resistance:slashing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1340,7 +1450,10 @@
         "selector": "speed:burrow",
         "mode": "upgrade",
         "value": "floor(@stat.speed.land / 2)",
-        "predicate": ["invoke-movement:burrow", "self:effect:enter-spirit-trance"]
+        "predicate": {
+          "nodes": ["invoke-movement:burrow", "self:effect:enter-spirit-trance"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1594,7 +1707,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["option:one-with-the-spirits-damage"]
+        "predicate": {
+          "nodes": ["option:one-with-the-spirits-damage"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
@@ -1695,19 +1811,28 @@
         "key": "Resistance",
         "type": ["fire"],
         "value": 10,
-        "predicate": ["effect-pale-horse-resistance:fire"]
+        "predicate": {
+          "nodes": ["effect-pale-horse-resistance:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["poison"],
         "value": 10,
-        "predicate": ["effect-pale-horse-resistance:poison"]
+        "predicate": {
+          "nodes": ["effect-pale-horse-resistance:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": 10,
-        "predicate": ["effect-pale-horse-resistance:void"]
+        "predicate": {
+          "nodes": ["effect-pale-horse-resistance:void"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1856,7 +1981,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["adapt-self:darkvision"]
+        "predicate": {
+          "nodes": ["adapt-self:darkvision"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1879,7 +2007,10 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": "round(@stat.speed.land / 2)",
-        "predicate": ["adapt-self:swim"]
+        "predicate": {
+          "nodes": ["adapt-self:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1967,31 +2098,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": "5 + 5 * floor((@item.level - 4) / 2)",
-        "predicate": ["spell-effect-adaptive-ablation-adaptive-ablation:acid"]
+        "predicate": {
+          "nodes": ["spell-effect-adaptive-ablation-adaptive-ablation:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "5 + 5 * floor((@item.level - 4) / 2)",
-        "predicate": ["spell-effect-adaptive-ablation-adaptive-ablation:cold"]
+        "predicate": {
+          "nodes": ["spell-effect-adaptive-ablation-adaptive-ablation:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "5 + 5 * floor((@item.level - 4) / 2)",
-        "predicate": ["spell-effect-adaptive-ablation-adaptive-ablation:electricity"]
+        "predicate": {
+          "nodes": ["spell-effect-adaptive-ablation-adaptive-ablation:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "5 + 5 * floor((@item.level - 4) / 2)",
-        "predicate": ["spell-effect-adaptive-ablation-adaptive-ablation:fire"]
+        "predicate": {
+          "nodes": ["spell-effect-adaptive-ablation-adaptive-ablation:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "5 + 5 * floor((@item.level - 4) / 2)",
-        "predicate": ["spell-effect-adaptive-ablation-adaptive-ablation:sonic"]
+        "predicate": {
+          "nodes": ["spell-effect-adaptive-ablation-adaptive-ablation:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2239,7 +2385,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -1,
-        "predicate": ["item:trait:electricity"]
+        "predicate": {
+          "nodes": ["item:trait:electricity"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2297,35 +2446,35 @@
         "selectors": ["attack-roll"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "item:trait:electricity",
-              {
-                "and": [
-                  {
-                    "or": [
-                      "item:material:abysium",
-                      "item:material:adamantine",
-                      "item:material:cold-iron",
-                      "item:material:dawnsilver",
-                      "item:material:djezet",
-                      "item:material:inubrix",
-                      "item:material:keep-stone",
-                      "item:material:metal",
-                      "item:material:noqual",
-                      "item:material:orichalcum",
-                      "item:material:siccatite",
-                      "item:material:silver",
-                      "item:material:sovereign-steel"
-                    ]
-                  },
-                  "item:type:weapon"
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:electricity",
+            "item:material:abysium",
+            "item:material:adamantine",
+            "item:material:cold-iron",
+            "item:material:dawnsilver",
+            "item:material:djezet",
+            "item:material:inubrix",
+            "item:material:keep-stone",
+            "item:material:metal",
+            "item:material:noqual",
+            "item:material:orichalcum",
+            "item:material:siccatite",
+            "item:material:silver",
+            "item:material:sovereign-steel",
+            {
+              "or": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+            },
+            "item:type:weapon",
+            {
+              "and": [14, 15]
+            },
+            {
+              "or": [0, 16]
+            }
+          ],
+          "roots": [17]
+        }
       }
     ],
     "externalIds": {
@@ -2515,11 +2664,15 @@
         "selectors": ["attack-roll", "damage", "skill-check"],
         "type": "status",
         "value": "-floor((@item.level - 1) / 3)",
-        "predicate": [
-          {
-            "not": "target:mark:dutiful-challenge"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:dutiful-challenge",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -2755,260 +2908,299 @@
         "selectors": ["saving-throw", "skill:arcana"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:arcana"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:arcana"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:crafting"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:crafting"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:crafting"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:deception"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:deception"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:deception"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:diplomacy"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:diplomacy"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:diplomacy"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:intimidation"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:intimidation"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:intimidation"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "lore-skill-check"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:lore-skill-check"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:lore-skill-check"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:medicine"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:medicine"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:medicine"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:nature"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:nature"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:nature"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:occultism"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:occultism"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:occultism"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:performance"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:performance"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:performance"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:religion"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:religion"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:religion"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:society"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:society"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:society"
+          ],
+          "roots": [6, 7]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw", "skill:survival"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:curse",
-              "item:trait:death",
-              "item:trait:emotion",
-              "item:trait:fear",
-              {
-                "not": "check:type:saving-throw"
-              }
-            ]
-          },
-          "spell-effect-entreat-spirit-skill:survival"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:curse",
+            "item:trait:death",
+            "item:trait:emotion",
+            "item:trait:fear",
+            "check:type:saving-throw",
+            {
+              "not": 4
+            },
+            {
+              "or": [0, 1, 2, 3, 5]
+            },
+            "spell-effect-entreat-spirit-skill:survival"
+          ],
+          "roots": [6, 7]
+        }
       }
     ],
     "externalIds": {
@@ -3073,7 +3265,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": "ternary(gte(@item.level, 4), 2, 1)",
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3134,11 +3329,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": "ternary(gte(@item.level, 4), 2, 1)",
-        "predicate": [
-          {
-            "or": ["item:trait:emotion", "item:trait:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:emotion",
+            "item:trait:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3564,12 +3764,17 @@
         "selectors": ["skill:stealth"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 4, ternary(gte(@item.level, 6), 3, ternary(gte(@item.level, 4), 2, 1)))",
-        "predicate": [
-          "action:hide",
-          {
-            "or": ["lighting:darkness", "lighting:dim-light"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "lighting:darkness",
+            "lighting:dim-light",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3694,7 +3899,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:trait:dragon", "option:roar-of-the-dragon-area"]
+        "predicate": {
+          "nodes": ["target:trait:dragon", "option:roar-of-the-dragon-area"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3755,7 +3963,10 @@
         "flag": "serrate-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -4093,7 +4304,10 @@
         "key": "RollOption",
         "domain": "strike-attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["option:divine-presence"]
+        "predicate": {
+          "nodes": ["option:divine-presence"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

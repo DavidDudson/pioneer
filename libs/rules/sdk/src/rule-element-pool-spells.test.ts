@@ -23,7 +23,7 @@ const examples: Array<object> = [
     entry: 'cleric',
     pool: 'divine-font',
     spells: [HEAL],
-    predicate: ['divine-font:heal'],
+    predicate: { nodes: ['divine-font:heal'], roots: [0] },
   },
   {
     key: 'PoolSpells',

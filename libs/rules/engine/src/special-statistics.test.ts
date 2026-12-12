@@ -48,7 +48,7 @@ describe('specialStatistics', () => {
   test('an element whose predicate fails gives nothing, and a slug is given once', () => {
     const element = { key: 'SpecialStatistic', slug: 'impulse', extends: 'class-dc' };
 
-    expect(given([{ ...element, predicate: ['self:effect:calm'] }])).toEqual([]);
+    expect(given([{ ...element, predicate: { nodes: ['self:effect:calm'], roots: [0] } }])).toEqual([]);
     expect(given([element, element])).toEqual(['impulse-attack-roll', 'impulse-dc']);
   });
 });

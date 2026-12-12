@@ -4,8 +4,8 @@ import { slotContent } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, ContentRegistry, ContentText } from '@pioneer/rules/sdk';
+import type { JsonObject, PredicateTableJson } from '@pioneer/rules/sdk/testing';
 import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
-import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
 import { ImportKind, PathbuilderName } from './import-kind';
@@ -37,7 +37,7 @@ const entry = (slug: string): JsonObject => ({
 interface Gift {
   readonly spell: string;
   readonly rank: number;
-  readonly predicate?: ReadonlyArray<string>;
+  readonly predicate?: PredicateTableJson;
 }
 
 const gives = (slug: string, { spell, rank, predicate }: Gift): JsonObject => {
@@ -63,8 +63,8 @@ pack
           { value: 'gremlin', label: 'Gremlin' },
         ],
       },
-      gives('fey-gift', { spell: 'ill-omen', rank: 1, predicate: ['fey-gift:bluebird'] }),
-      gives('fey-gift', { spell: 'bane', rank: 1, predicate: ['fey-gift:gremlin'] }),
+      gives('fey-gift', { spell: 'ill-omen', rank: 1, predicate: { nodes: ['fey-gift:bluebird'], roots: [0] } }),
+      gives('fey-gift', { spell: 'bane', rank: 1, predicate: { nodes: ['fey-gift:gremlin'], roots: [0] } }),
     ],
   })
   .withClassFeature('oak-gift', {

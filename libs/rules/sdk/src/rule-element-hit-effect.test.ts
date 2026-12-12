@@ -18,7 +18,7 @@ const valid: Array<object> = [
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'effect', effect: EFFECT } },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'speed-penalty', feet: 10 } },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'attack-penalty', penalty: -1 } },
-  { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'no-step' }, predicate: ['x:y'] },
+  { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'no-step' }, predicate: { nodes: ['x:y'], roots: [0] } },
   { key: 'HitEffect', selectors: SELECTORS, effect: { kind: 'first-square-difficult-terrain' } },
 ];
 

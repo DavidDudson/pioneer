@@ -199,19 +199,30 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": [
-            "item:equipped",
-            {
-              "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:equipped",
+              "item:damage:type:piercing",
+              "item:damage:type:slashing",
+              {
+                "or": [1, 2]
+              }
+            ],
+            "roots": [0, 3]
+          }
         },
         "prompt": "Select a weapon."
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:weapon"],
-        "predicate": ["blood-and-spirit:holy"],
+        "strikes": {
+          "nodes": ["item:picked:weapon"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["blood-and-spirit:holy"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "holy"
@@ -283,12 +294,17 @@
         "type": "status",
         "value": 1,
         "slug": "channel-draconic-essence-bonus",
-        "predicate": [
-          "option:spectral-dragon",
-          {
-            "or": ["item:trait:sleep", "inflicts:paralyzed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:spectral-dragon",
+            "item:trait:sleep",
+            "inflicts:paralyzed",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -341,7 +357,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": 0,
-        "predicate": ["damage:type:electricity"]
+        "predicate": {
+          "nodes": ["damage:type:electricity"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -502,14 +521,20 @@
         "selectors": ["ac"],
         "mode": "subtract",
         "value": 2,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "mode": "upgrade",
         "value": 0,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -678,52 +703,64 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:breathe-fire",
-          {
-            "gte": ["item:rank", 3]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:breathe-fire",
+            {
+              "gte": ["item:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "emotion"
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:breathe-fire",
-          {
-            "gte": ["item:rank", 3]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:breathe-fire",
+            {
+              "gte": ["item:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "fear"
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:breathe-fire",
-          {
-            "gte": ["item:rank", 3]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:breathe-fire",
+            {
+              "gte": ["item:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "mental"
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          "item:slug:breathe-fire",
-          {
-            "gte": ["item:rank", 3]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:breathe-fire",
+            {
+              "gte": ["item:rank", 3]
+            }
+          ],
+          "roots": [0, 1, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1325,22 +1362,29 @@
         "option": "option:graceless-domain-failure-first",
         "toggleable": true,
         "value": true,
-        "predicate": ["graceless-domain:failure"]
+        "predicate": {
+          "nodes": ["graceless-domain:failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollTwice",
         "selectors": ["skill:athletics", "skill:acrobatics", "skill:performance"],
         "keep": "lower",
-        "predicate": [
-          {
-            "or": [
-              "graceless-domain:critical-failure",
-              {
-                "and": ["graceless-domain:failure", "option:graceless-domain-failure-first"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "graceless-domain:critical-failure",
+            "graceless-domain:failure",
+            "option:graceless-domain-failure-first",
+            {
+              "and": [1, 2]
+            },
+            {
+              "or": [0, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -1548,63 +1592,90 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 1,
-        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:1"]
+        "predicate": {
+          "nodes": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:1"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "status",
         "value": 2,
-        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:2"]
+        "predicate": {
+          "nodes": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "status",
         "value": 3,
-        "predicate": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:3"]
+        "predicate": {
+          "nodes": ["inspire-envoy:atk", "effect-inspire-envoy-bonus-value:3"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "status",
         "value": 1,
-        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:1"]
+        "predicate": {
+          "nodes": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:1"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "status",
         "value": 2,
-        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:2"]
+        "predicate": {
+          "nodes": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "status",
         "value": 3,
-        "predicate": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:3"]
+        "predicate": {
+          "nodes": ["inspire-envoy:ac", "effect-inspire-envoy-bonus-value:3"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["cha-based", "perception", "save:will"],
         "type": "status",
         "value": 1,
-        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:1"]
+        "predicate": {
+          "nodes": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:1"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["cha-based", "perception", "save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:2"]
+        "predicate": {
+          "nodes": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["cha-based", "perception", "save:will"],
         "type": "status",
         "value": 3,
-        "predicate": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:3"]
+        "predicate": {
+          "nodes": ["inspire-envoy:perc-will-cha", "effect-inspire-envoy-bonus-value:3"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1839,11 +1910,14 @@
           {
             "value": "adamantine",
             "label": "Adamantine",
-            "predicate": [
-              {
-                "gte": ["self:level", 17]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 17]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a material."
@@ -1882,11 +1956,14 @@
           {
             "value": "adamantine",
             "label": "Adamantine",
-            "predicate": [
-              {
-                "gte": ["self:level", 17]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 17]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a material.",
@@ -1914,72 +1991,126 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:claw"],
-        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:claw"],
+        "strikes": {
+          "nodes": ["item:base:claw"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:claw"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:jaws"],
-        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:jaws"],
+        "strikes": {
+          "nodes": ["item:base:jaws"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:jaws"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:tail"],
-        "predicate": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:tail"],
+        "strikes": {
+          "nodes": ["item:base:tail"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:cold-iron", "effect-mineral-deposits-attack:tail"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:claw"],
-        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:claw"],
+        "strikes": {
+          "nodes": ["item:base:claw"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:claw"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:jaws"],
-        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:jaws"],
+        "strikes": {
+          "nodes": ["item:base:jaws"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:jaws"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:tail"],
-        "predicate": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:tail"],
+        "strikes": {
+          "nodes": ["item:base:tail"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:silver", "effect-mineral-deposits-attack:tail"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:claw"],
-        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:claw"],
+        "strikes": {
+          "nodes": ["item:base:claw"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:claw"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "adamantine"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:jaws"],
-        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:jaws"],
+        "strikes": {
+          "nodes": ["item:base:jaws"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:jaws"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "adamantine"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:tail"],
-        "predicate": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:tail"],
+        "strikes": {
+          "nodes": ["item:base:tail"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["effect-mineral-deposits-material:adamantine", "effect-mineral-deposits-attack:tail"],
+          "roots": [0, 1]
+        },
         "property": "materials",
         "mode": "add",
         "value": "adamantine"
@@ -2083,11 +2214,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "nonlethal",
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2186,11 +2323,16 @@
         "type": "status",
         "value": -5,
         "slug": "radiate-cold-penalty",
-        "predicate": [
-          {
-            "or": ["radiate-cold:success", "radiate-cold:failure"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "radiate-cold:success",
+            "radiate-cold:failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2198,23 +2340,35 @@
         "slug": "radiate-cold-penalty",
         "mode": "override",
         "value": -10,
-        "predicate": ["radiate-cold:failure"]
+        "predicate": {
+          "nodes": ["radiate-cold:failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
-        "predicate": ["radiate-cold:failure"]
+        "predicate": {
+          "nodes": ["radiate-cold:failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
         "value": 2,
-        "predicate": ["radiate-cold:critical-failure"]
+        "predicate": {
+          "nodes": ["radiate-cold:critical-failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
-        "predicate": ["radiate-cold:critical-failure"]
+        "predicate": {
+          "nodes": ["radiate-cold:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2367,7 +2521,10 @@
         "selectors": ["ac", "saving-throw"],
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["feat:dragons-flight", "bonus:tag:sheltering-wing"]
+        "predicate": {
+          "nodes": ["feat:dragons-flight", "bonus:tag:sheltering-wing"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2507,7 +2664,10 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10,
-        "predicate": ["self:condition:persistent-damage:fire"]
+        "predicate": {
+          "nodes": ["self:condition:persistent-damage:fire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

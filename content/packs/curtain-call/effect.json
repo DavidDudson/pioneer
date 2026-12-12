@@ -137,25 +137,38 @@
         "slug": "clinging-smoke-penalty",
         "mode": "override",
         "value": -10,
-        "predicate": [
-          {
-            "or": ["clinging-smoke:failure", "clinging-smoke:critical-failure"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "clinging-smoke:failure",
+            "clinging-smoke:critical-failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": [
-          {
-            "or": ["clinging-smoke:failure", "clinging-smoke:critical-failure"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "clinging-smoke:failure",
+            "clinging-smoke:critical-failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-        "predicate": ["clinging-smoke:critical-failure"]
+        "predicate": {
+          "nodes": ["clinging-smoke:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -465,7 +478,10 @@
         "key": "AdjustModifier",
         "selectors": ["all-speeds"],
         "suppress": true,
-        "predicate": ["penalty:type:circumstance"]
+        "predicate": {
+          "nodes": ["penalty:type:circumstance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -571,13 +587,19 @@
         "key": "Weakness",
         "type": ["poison"],
         "value": 10,
-        "predicate": ["effect-venomous-aura-weakness:10"]
+        "predicate": {
+          "nodes": ["effect-venomous-aura-weakness:10"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["poison"],
         "value": 15,
-        "predicate": ["effect-venomous-aura-weakness:15"]
+        "predicate": {
+          "nodes": ["effect-venomous-aura-weakness:15"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -777,7 +799,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["musical-shift:flat"]
+        "predicate": {
+          "nodes": ["musical-shift:flat"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -807,17 +832,25 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          },
-          "musical-shift:sharp"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [0, 1]
+            },
+            "musical-shift:sharp"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
-        "predicate": ["musical-shift:double"]
+        "predicate": {
+          "nodes": ["musical-shift:double"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -825,18 +858,26 @@
         "type": "status",
         "value": -2,
         "slug": "musical-shift-attack",
-        "predicate": [
-          {
-            "or": ["musical-shift:natural", "musical-shift:quadruple"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "musical-shift:natural",
+            "musical-shift:quadruple",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac", "save:reflex"],
         "type": "status",
         "value": 2,
-        "predicate": ["musical-shift:triple"]
+        "predicate": {
+          "nodes": ["musical-shift:triple"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -844,7 +885,10 @@
         "slug": "musical-shift-attack",
         "mode": "multiply",
         "value": -1,
-        "predicate": ["musical-shift:quadruple"]
+        "predicate": {
+          "nodes": ["musical-shift:quadruple"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -921,7 +965,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -929,16 +976,26 @@
         "slug": "song-of-silver",
         "mode": "add",
         "value": 2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "strikes": [
-          {
-            "not": "item:unarmed"
-          }
-        ],
-        "predicate": ["song-of-silver:critical-success"],
+        "strikes": {
+          "nodes": [
+            "item:unarmed",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
+        "predicate": {
+          "nodes": ["song-of-silver:critical-success"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"

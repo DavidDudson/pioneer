@@ -227,7 +227,10 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["option:use-all-limbs"]
+        "predicate": {
+          "nodes": ["option:use-all-limbs"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -424,7 +427,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:religion", "skill:occultism"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -562,44 +568,53 @@
           {
             "value": "a0161fd4-4610-593b-bb88-00acf57c5f84",
             "label": "Beastmaster's Sigil",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3a0358c7-c05b-5839-9d99-c6797e9cb035",
             "label": "Beastmaster's Sigil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "92548077-f47d-52e7-a677-4cc74caba614",
             "label": "Beastmaster's Sigil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -611,7 +626,10 @@
         "type": "item",
         "value": 1,
         "slug": "sigil-bonus-armor",
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -619,7 +637,10 @@
         "slug": "sigil-bonus-armor",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["beastmasters-sigil:beastmasters-sigil-major"]
+        "predicate": {
+          "nodes": ["beastmasters-sigil:beastmasters-sigil-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -703,44 +724,53 @@
           {
             "value": "a0161fd4-4610-593b-bb88-00acf57c5f84",
             "label": "Beastmaster's Sigil",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3a0358c7-c05b-5839-9d99-c6797e9cb035",
             "label": "Beastmaster's Sigil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "92548077-f47d-52e7-a677-4cc74caba614",
             "label": "Beastmaster's Sigil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -752,7 +782,10 @@
         "type": "item",
         "value": 1,
         "slug": "sigil-bonus-weapon",
-        "predicate": ["action:trip"]
+        "predicate": {
+          "nodes": ["action:trip"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -760,7 +793,10 @@
         "slug": "sigil-bonus-weapon",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["beastmasters-sigil:beastmasters-sigil-major"]
+        "predicate": {
+          "nodes": ["beastmasters-sigil:beastmasters-sigil-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -854,44 +890,53 @@
           {
             "value": "a0161fd4-4610-593b-bb88-00acf57c5f84",
             "label": "Beastmaster's Sigil",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3a0358c7-c05b-5839-9d99-c6797e9cb035",
             "label": "Beastmaster's Sigil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "92548077-f47d-52e7-a677-4cc74caba614",
             "label": "Beastmaster's Sigil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:beastmasters-sigil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:beastmasters-sigil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -910,7 +955,10 @@
         "flag": "effect-beastmasters-sigil-ranged-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:ranged"]
+          "filter": {
+            "nodes": ["item:ranged"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -921,12 +969,17 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": [
-          "option:adjacent-sigil-summon",
-          {
-            "or": ["beastmasters-sigil:beastmasters-sigil", "beastmasters-sigil:beastmasters-sigil-greater"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:adjacent-sigil-summon",
+            "beastmasters-sigil:beastmasters-sigil",
+            "beastmasters-sigil:beastmasters-sigil-greater",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "DamageDice",
@@ -935,7 +988,10 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": ["option:adjacent-sigil-summon", "beastmasters-sigil:beastmasters-sigil-major"]
+        "predicate": {
+          "nodes": ["option:adjacent-sigil-summon", "beastmasters-sigil:beastmasters-sigil-major"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1018,11 +1074,17 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze", "action:tumble-through"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            "action:tumble-through",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1114,11 +1176,17 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze", "action:tumble-through"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            "action:tumble-through",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1210,11 +1278,17 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze", "action:tumble-through"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            "action:tumble-through",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1306,11 +1380,17 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze", "action:tumble-through"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            "action:tumble-through",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1378,7 +1458,10 @@
         "type": "status",
         "value": 2,
         "slug": "betwitching-bloom-lotus",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1607,44 +1690,53 @@
           {
             "value": "6fccdee2-50bf-516c-9251-4d8c08167384",
             "label": "Blade Byrnie",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blade-byrnie",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blade-byrnie",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "a37db214-03b1-541a-87bd-0c9ad3da1458",
             "label": "Blade Byrnie (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blade-byrnie-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blade-byrnie-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "37078d82-e03d-5207-baf9-b10d8b0dcfa5",
             "label": "Blade Byrnie (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blade-byrnie-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blade-byrnie-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1657,16 +1749,24 @@
           {
             "value": "1",
             "label": "+1",
-            "predicate": ["blade-byrnie:blade-byrnie"]
+            "predicate": {
+              "nodes": ["blade-byrnie:blade-byrnie"],
+              "roots": [0]
+            }
           },
           {
             "value": "2",
             "label": "+2",
-            "predicate": [
-              {
-                "or": ["blade-byrnie:blade-byrnie", "blade-byrnie:blade-byrnie-greater"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "blade-byrnie:blade-byrnie",
+                "blade-byrnie:blade-byrnie-greater",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "3",
@@ -1675,11 +1775,15 @@
         ],
         "prompt": "Select a bonus.",
         "rollOption": "effect-blade-byrnie-bonus",
-        "predicate": [
-          {
-            "not": "parent:origin:item"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:origin:item",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1756,44 +1860,53 @@
           {
             "value": "6b233954-350f-5dda-9525-e87157254454",
             "label": "Blood Booster (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blood-booster-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blood-booster-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "d395573f-1862-529a-805e-2b74586490bc",
             "label": "Blood Booster (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blood-booster-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blood-booster-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "249776a7-6822-5ee3-aea6-d7dede5f8566",
             "label": "Blood Booster (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:blood-booster-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:blood-booster-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1803,19 +1916,28 @@
         "key": "Resistance",
         "type": ["bleed"],
         "value": 5,
-        "predicate": ["blood-booster:blood-booster-lesser"]
+        "predicate": {
+          "nodes": ["blood-booster:blood-booster-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["bleed"],
         "value": 10,
-        "predicate": ["blood-booster:blood-booster-moderate"]
+        "predicate": {
+          "nodes": ["blood-booster:blood-booster-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["bleed"],
         "value": 20,
-        "predicate": ["blood-booster:blood-booster-greater"]
+        "predicate": {
+          "nodes": ["blood-booster:blood-booster-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1972,19 +2094,28 @@
         "key": "Resistance",
         "type": ["spirit"],
         "value": 10,
-        "predicate": ["effect-book-of-warding-prayers-resistance:spirit"]
+        "predicate": {
+          "nodes": ["effect-book-of-warding-prayers-resistance:spirit"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["holy"],
         "value": 10,
-        "predicate": ["effect-book-of-warding-prayers-resistance:holy"]
+        "predicate": {
+          "nodes": ["effect-book-of-warding-prayers-resistance:holy"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["unholy"],
         "value": 10,
-        "predicate": ["effect-book-of-warding-prayers-resistance:unholy"]
+        "predicate": {
+          "nodes": ["effect-book-of-warding-prayers-resistance:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2049,7 +2180,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2166,17 +2300,26 @@
           {
             "value": "adf93c63-19d7-50d3-9d3b-7bc709a7abbe",
             "label": "Blessed Armament",
-            "predicate": ["feature:blessed-armament"]
+            "predicate": {
+              "nodes": ["feature:blessed-armament"],
+              "roots": [0]
+            }
           },
           {
             "value": "b2a06c9b-6958-54f7-850d-c858bcc09cb2",
             "label": "Blessed Shield",
-            "predicate": ["feature:blessed-shield"]
+            "predicate": {
+              "nodes": ["feature:blessed-shield"],
+              "roots": [0]
+            }
           },
           {
             "value": "c687ff5f-f8d6-5e70-ae19-670ec2b7fb7b",
             "label": "Blessed Swiftness",
-            "predicate": ["feature:blessed-swiftness"]
+            "predicate": {
+              "nodes": ["feature:blessed-swiftness"],
+              "roots": [0]
+            }
           }
         ],
         "rollOption": "bracers-of-devotion"
@@ -2186,7 +2329,10 @@
         "option": "option:bracers-of-devotion-disarm-bonus",
         "toggleable": true,
         "value": true,
-        "predicate": ["bracers-of-devotion:blessed-armament"],
+        "predicate": {
+          "nodes": ["bracers-of-devotion:blessed-armament"],
+          "roots": [0]
+        },
         "display": {
           "label": "Bracers of Devotion — Bonus against Disarm"
         }
@@ -2196,7 +2342,10 @@
         "selectors": ["reflex-dc"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:disarm", "option:bracers-of-devotion-disarm-bonus"]
+        "predicate": {
+          "nodes": ["action:disarm", "option:bracers-of-devotion-disarm-bonus"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2204,30 +2353,44 @@
         "slug": "blessed-swiftness",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["bracers-of-devotion:blessed-swiftness"]
+        "predicate": {
+          "nodes": ["bracers-of-devotion:blessed-swiftness"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["holy"],
         "value": 10,
-        "predicate": ["option:bracers-of-devotion-resistance", "self:trait:unholy"]
+        "predicate": {
+          "nodes": ["option:bracers-of-devotion-resistance", "self:trait:unholy"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["unholy"],
         "value": 10,
-        "predicate": ["option:bracers-of-devotion-resistance", "self:trait:holy"]
+        "predicate": {
+          "nodes": ["option:bracers-of-devotion-resistance", "self:trait:holy"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["holy", "unholy"],
         "value": 5,
-        "predicate": [
-          "option:bracers-of-devotion-resistance",
-          {
-            "nor": ["self:trait:holy", "self:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bracers-of-devotion-resistance",
+            "self:trait:holy",
+            "self:trait:unholy",
+            {
+              "nor": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2362,7 +2525,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2441,44 +2607,53 @@
           {
             "value": "ea967b27-d076-54a1-978c-cb7c08f07251",
             "label": "Chromatic Jellyfish Oil (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:chromatic-jellyfish-oil-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:chromatic-jellyfish-oil-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "108fdd5d-c4cd-5fb9-8add-e4a939e944c3",
             "label": "Chromatic Jellyfish Oil (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:chromatic-jellyfish-oil-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:chromatic-jellyfish-oil-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "f58b35c9-9b07-5a85-ad69-45e79d0e56da",
             "label": "Chromatic Jellyfish Oil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:chromatic-jellyfish-oil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:chromatic-jellyfish-oil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -2488,19 +2663,28 @@
         "key": "Resistance",
         "type": ["critical-hits", "precision"],
         "value": 5,
-        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-lesser"]
+        "predicate": {
+          "nodes": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["critical-hits", "precision"],
         "value": 10,
-        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-moderate"]
+        "predicate": {
+          "nodes": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["critical-hits", "precision"],
         "value": 15,
-        "predicate": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-greater"]
+        "predicate": {
+          "nodes": ["chromatic-jellyfish-oil:chromatic-jellyfish-oil-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2561,7 +2745,10 @@
         "selectors": ["skill:arcana", "skill:occultism", "skill:nature", "skill:religion", "lore"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2845,11 +3032,16 @@
         "selectors": ["saving-throw"],
         "type": "untyped",
         "value": "@item.value",
-        "predicate": [
-          {
-            "or": ["item:trait:auditory", "item:trait:sonic"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:auditory",
+            "item:trait:sonic",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3053,22 +3245,34 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["fortitude-dc", "reflex-dc"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "option:forced-movement", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "option:forced-movement",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "GrantItem",
@@ -3184,22 +3388,34 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["fortitude-dc", "reflex-dc"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "option:forced-movement", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "option:forced-movement",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "GrantItem",
@@ -3315,22 +3531,34 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["fortitude-dc", "reflex-dc"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "option:forced-movement", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "option:forced-movement",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "GrantItem",
@@ -3446,22 +3674,34 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["fortitude-dc", "reflex-dc"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip", "option:forced-movement", "inflicts:prone"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            "option:forced-movement",
+            "inflicts:prone",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "GrantItem",
@@ -3548,11 +3788,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3633,44 +3878,53 @@
           {
             "value": "e9ce154d-a784-568a-86b8-ba25c92e2bcb",
             "label": "Desolation Locket",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:desolation-locket",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:desolation-locket",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ed794516-5592-5fb5-9072-3568a0e96ef0",
             "label": "Desolation Locket (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:desolation-locket-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:desolation-locket-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "8fec6829-a123-59c0-90f0-c2a075a34f8b",
             "label": "Desolation Locket (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:desolation-locket-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:desolation-locket-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -3682,7 +3936,10 @@
         "type": "item",
         "value": 2,
         "slug": "desolation-locket-bonus",
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3690,7 +3947,10 @@
         "slug": "desolation-locket-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["desolation-locket:desolation-locket-greater"]
+        "predicate": {
+          "nodes": ["desolation-locket:desolation-locket-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3698,7 +3958,10 @@
         "slug": "desolation-locket-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["desolation-locket:desolation-locket-major"]
+        "predicate": {
+          "nodes": ["desolation-locket:desolation-locket-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3706,7 +3969,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["desolation-locket:desolation-locket-major", "item:trait:emotion"]
+        "predicate": {
+          "nodes": ["desolation-locket:desolation-locket-major", "item:trait:emotion"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3840,11 +4106,16 @@
         "selectors": ["skill:diplomacy", "perception"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:sense-motive"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:sense-motive",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3972,11 +4243,16 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -4116,24 +4392,36 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          "egg-cream-fizz:chocolate",
-          {
-            "or": ["action:balance", "action:maneuver-in-flight", "action:squeeze"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "egg-cream-fizz:chocolate",
+            "action:balance",
+            "action:maneuver-in-flight",
+            "action:squeeze",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          "egg-cream-fizz:strawberry",
-          {
-            "or": ["action:climb", "action:leap", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "egg-cream-fizz:strawberry",
+            "action:climb",
+            "action:leap",
+            "action:swim",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       }
     ],
     "externalIds": {
@@ -4329,7 +4617,10 @@
         "diceNumber": 6,
         "dieSize": "d6",
         "damageType": "force",
-        "predicate": ["option:release-energy"]
+        "predicate": {
+          "nodes": ["option:release-energy"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -4361,7 +4652,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:release-energy"]
+        "predicate": {
+          "nodes": ["option:release-energy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4538,41 +4832,57 @@
         "key": "Weakness",
         "type": ["acid"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:acid"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:acid",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:cold"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:cold",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["electricity"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:electricity"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:electricity",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:fire"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:fire",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -4675,41 +4985,57 @@
         "key": "Weakness",
         "type": ["acid"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:acid"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:acid",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:cold"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:cold",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["electricity"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:electricity"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:electricity",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:fire"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:fire",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -4812,41 +5138,57 @@
         "key": "Weakness",
         "type": ["acid"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:acid"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:acid",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:cold"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:cold",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["electricity"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:electricity"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:electricity",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:fire"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:fire",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -4949,41 +5291,57 @@
         "key": "Weakness",
         "type": ["acid"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:acid"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:acid",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:cold"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:cold",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["electricity"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:electricity"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:electricity",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": 5,
-        "predicate": [
-          {
-            "not": "energy-mutagen:fire"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "energy-mutagen:fire",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -5044,18 +5402,26 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "unarmed-attack-roll"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5286,24 +5652,34 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": 5,
-        "predicate": ["fury-cocktail-greater:double"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:double"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": 10,
-        "predicate": [
-          "fury-cocktail-greater:mournful",
-          {
-            "not": "self:negative-healing"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "fury-cocktail-greater:mournful",
+            "self:negative-healing",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["vitality"],
         "value": 10,
-        "predicate": ["fury-cocktail-greater:mournful", "self:negative-healing"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:mournful", "self:negative-healing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -5311,18 +5687,27 @@
         "type": "item",
         "value": 3,
         "slug": "fury-cocktail-greater-skeptic",
-        "predicate": ["fury-cocktail-greater:skeptical", "option:magical"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:skeptical", "option:magical"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid", "cold", "electricity", "fire", "poison"],
         "value": 10,
-        "predicate": ["fury-cocktail-greater:wyrmhide"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:wyrmhide"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["fury-cocktail-greater:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:titanic"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -5339,7 +5724,10 @@
         ],
         "prompt": "Select an unarmed attack.",
         "rollOption": "fury-cocktail-greater-animal",
-        "predicate": ["fury-cocktail-greater:animalistic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:animalistic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -5352,7 +5740,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["fury-cocktail-greater-animal:jaws"],
+        "predicate": {
+          "nodes": ["fury-cocktail-greater-animal:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -5368,7 +5759,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["fury-cocktail-greater-animal:claw"],
+        "predicate": {
+          "nodes": ["fury-cocktail-greater-animal:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -5380,7 +5774,10 @@
         "reach": {
           "upgrade": 10
         },
-        "predicate": ["fury-cocktail-greater:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-greater:titanic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5611,24 +6008,34 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": 1,
-        "predicate": ["fury-cocktail-lesser:double"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:double"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": 1,
-        "predicate": [
-          "fury-cocktail-lesser:mournful",
-          {
-            "not": "self:negative-healing"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "fury-cocktail-lesser:mournful",
+            "self:negative-healing",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["vitality"],
         "value": 1,
-        "predicate": ["fury-cocktail-lesser:mournful", "self:negative-healing"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:mournful", "self:negative-healing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -5636,18 +6043,27 @@
         "type": "item",
         "value": 1,
         "slug": "fury-cocktail-lesser-skeptic",
-        "predicate": ["fury-cocktail-lesser:skeptical", "option:magical"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:skeptical", "option:magical"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid", "cold", "electricity", "fire", "poison"],
         "value": 1,
-        "predicate": ["fury-cocktail-lesser:wyrmhide"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:wyrmhide"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["fury-cocktail-lesser:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:titanic"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -5664,7 +6080,10 @@
         ],
         "prompt": "Select an unarmed attack.",
         "rollOption": "fury-cocktail-lesser-animal",
-        "predicate": ["fury-cocktail-lesser:animalistic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:animalistic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -5677,7 +6096,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["fury-cocktail-lesser-animal:jaws"],
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser-animal:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -5693,7 +6115,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["fury-cocktail-lesser-animal:claw"],
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser-animal:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -5705,7 +6130,10 @@
         "reach": {
           "upgrade": 10
         },
-        "predicate": ["fury-cocktail-lesser:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-lesser:titanic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5936,24 +6364,34 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": 2,
-        "predicate": ["fury-cocktail-moderate:double"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:double"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["void"],
         "value": 5,
-        "predicate": [
-          "fury-cocktail-moderate:mournful",
-          {
-            "not": "self:negative-healing"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "fury-cocktail-moderate:mournful",
+            "self:negative-healing",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["vitality"],
         "value": 5,
-        "predicate": ["fury-cocktail-moderate:mournful", "self:negative-healing"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:mournful", "self:negative-healing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -5961,18 +6399,27 @@
         "type": "item",
         "value": 2,
         "slug": "fury-cocktail-moderate-skeptic",
-        "predicate": ["fury-cocktail-moderate:skeptical", "option:magical"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:skeptical", "option:magical"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid", "cold", "electricity", "fire", "poison"],
         "value": 5,
-        "predicate": ["fury-cocktail-moderate:wyrmhide"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:wyrmhide"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["fury-cocktail-moderate:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:titanic"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -5989,7 +6436,10 @@
         ],
         "prompt": "Select an unarmed attack.",
         "rollOption": "fury-cocktail-moderate-animal",
-        "predicate": ["fury-cocktail-moderate:animalistic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:animalistic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -6002,7 +6452,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["fury-cocktail-moderate-animal:jaws"],
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate-animal:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -6018,7 +6471,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["fury-cocktail-moderate-animal:claw"],
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate-animal:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -6030,7 +6486,10 @@
         "reach": {
           "upgrade": 10
         },
-        "predicate": ["fury-cocktail-moderate:titanic"]
+        "predicate": {
+          "nodes": ["fury-cocktail-moderate:titanic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6247,30 +6706,36 @@
           {
             "value": "881d7751-3ef7-51f3-97cc-37b5e921e63b",
             "label": "Ghostcaller's Planchette",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ghostcallers-planchette",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ghostcallers-planchette",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0d3ebf38-e32a-57f2-87d5-03faccdbfe5e",
             "label": "Ghostcaller's Planchette (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ghostcallers-planchette-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ghostcallers-planchette-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -6372,30 +6837,36 @@
           {
             "value": "881d7751-3ef7-51f3-97cc-37b5e921e63b",
             "label": "Ghostcaller's Planchette",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ghostcallers-planchette",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ghostcallers-planchette",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0d3ebf38-e32a-57f2-87d5-03faccdbfe5e",
             "label": "Ghostcaller's Planchette (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ghostcallers-planchette-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ghostcallers-planchette-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -6460,7 +6931,10 @@
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 1,
-        "predicate": ["inflicts:sickened"]
+        "predicate": {
+          "nodes": ["inflicts:sickened"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6637,7 +7111,10 @@
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["self:effect:ursine-avenger-form"]
+        "predicate": {
+          "nodes": ["self:effect:ursine-avenger-form"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6708,30 +7185,36 @@
           {
             "value": "b12ef188-7660-546b-b588-438089d2950e",
             "label": "Grudgestone",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:grudgestone",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:grudgestone",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "da21d145-eb99-5ef7-ad39-6c5c316f0496",
             "label": "Grudgestone (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:grudgestone-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:grudgestone-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -6880,7 +7363,10 @@
         "slug": "hexing-jar",
         "mode": "override",
         "value": 2,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7147,44 +7633,53 @@
           {
             "value": "2ae0f9b2-0d39-5581-bcde-ece00ce3d1b4",
             "label": "Insight Coffee (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:insight-coffee-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:insight-coffee-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "e963a50b-364f-5f03-aa5c-73104e04148e",
             "label": "Insight Coffee (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:insight-coffee-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:insight-coffee-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "5939a68a-bce0-521f-8523-e96ead8d9840",
             "label": "Insight Coffee (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:insight-coffee-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:insight-coffee-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -7228,7 +7723,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:arcana"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:arcana"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7236,7 +7734,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:medicine"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:medicine"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7244,7 +7745,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:nature"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:nature"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7252,7 +7756,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:occultism"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:occultism"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7260,7 +7767,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:religion"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:religion"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7268,7 +7778,10 @@
         "type": "item",
         "value": 2,
         "slug": "insight-coffee-bonus",
-        "predicate": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:society"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "effect-insight-coffee-insight-coffee:society"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7276,7 +7789,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:arcana"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:arcana"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7284,7 +7800,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:medicine"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:medicine"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7292,7 +7811,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:nature"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:nature"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7300,7 +7822,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:occultism"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:occultism"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7308,7 +7833,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:religion"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:religion"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7316,7 +7844,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:society"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-moderate", "effect-insight-coffee-insight-coffee:society"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7324,7 +7855,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:arcana"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:arcana"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7332,7 +7866,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:medicine"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:medicine"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7340,7 +7877,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:nature"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:nature"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7348,7 +7888,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:occultism"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:occultism"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7356,7 +7899,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:religion"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:religion"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -7364,7 +7910,10 @@
         "slug": "insight-coffee-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:society"]
+        "predicate": {
+          "nodes": ["insight-coffee:insight-coffee-greater", "effect-insight-coffee-insight-coffee:society"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7545,72 +8094,87 @@
           {
             "value": "30166e95-9d22-54ff-96fe-a6c78ff00496",
             "label": "Animal Instinct",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:instinct-crown-animal",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:instinct-crown-animal",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ee0ad64e-66be-5b63-8d7f-b1568cdfb1cd",
             "label": "Fury Instinct",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:instinct-crown-fury",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:instinct-crown-fury",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "584fc2ce-e31e-522b-9a0d-a850d2aa5059",
             "label": "Giant Instinct",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:instinct-crown-giant",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:instinct-crown-giant",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3a41cde9-265b-5d24-b584-5e36c068d393",
             "label": "Spirit Instinct",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:instinct-crown-spirit",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:instinct-crown-spirit",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0ebd8f7f-c43e-5809-a1f6-61a504e94504",
             "label": "Superstition Instinct",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:instinct-crown-superstition",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:instinct-crown-superstition",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an instinct.",
@@ -7622,25 +8186,37 @@
         "type": "untyped",
         "value": 3,
         "slug": "instinct-crown-animal",
-        "predicate": [
-          "item:tag:instinct-unarmed-strike",
-          "instinct-crown-boon:animal-instinct",
-          "feature:animal-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:tag:instinct-unarmed-strike",
+            "instinct-crown-boon:animal-instinct",
+            "feature:animal-instinct"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:instinct-unarmed-strike"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d8",
-        "predicate": ["instinct-crown-boon:animal-instinct", "feature:animal-instinct"],
+        "predicate": {
+          "nodes": ["instinct-crown-boon:animal-instinct", "feature:animal-instinct"],
+          "roots": [0, 1]
+        },
         "priority": 121
       },
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
-        "predicate": ["instinct-crown-boon:fury-instinct", "feature:fury-instinct", "self:effect:rage"]
+        "predicate": {
+          "nodes": ["instinct-crown-boon:fury-instinct", "feature:fury-instinct", "self:effect:rage"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -7649,29 +8225,43 @@
           {
             "value": "tiny",
             "label": "Tiny",
-            "predicate": ["self:size:tiny"]
+            "predicate": {
+              "nodes": ["self:size:tiny"],
+              "roots": [0]
+            }
           },
           {
             "value": "medium-or-small",
             "label": "Small",
-            "predicate": [
-              {
-                "or": ["self:size:medium", "self:size:small"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:size:medium",
+                "self:size:small",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "large-or-larger",
             "label": "Large",
-            "predicate": [
-              {
-                "gt": ["self:size", 3]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gt": ["self:size", 3]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "rollOption": "instinct-crown-boon:giant-instinct:initial-size",
-        "predicate": ["feature:giant-instinct", "instinct-crown-boon:giant-instinct", "self:effect:rage"]
+        "predicate": {
+          "nodes": ["feature:giant-instinct", "instinct-crown-boon:giant-instinct", "self:effect:rage"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "CreatureSize",
@@ -7680,7 +8270,10 @@
         "reach": {
           "add": 10
         },
-        "predicate": ["instinct-crown-boon:giant-instinct:initial-size:tiny"]
+        "predicate": {
+          "nodes": ["instinct-crown-boon:giant-instinct:initial-size:tiny"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -7689,7 +8282,10 @@
         "reach": {
           "add": 5
         },
-        "predicate": ["instinct-crown-boon:giant-instinct:initial-size:medium-or-small"]
+        "predicate": {
+          "nodes": ["instinct-crown-boon:giant-instinct:initial-size:medium-or-small"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -7697,71 +8293,89 @@
         "type": "untyped",
         "value": 2,
         "slug": "instinct-crown-giant",
-        "predicate": [
-          "item:oversized",
-          "self:effect:rage",
-          "feature:giant-instinct",
-          "instinct-crown-boon:giant-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:oversized",
+            "self:effect:rage",
+            "feature:giant-instinct",
+            "instinct-crown-boon:giant-instinct"
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical", "poison"],
         "value": "@attr.con + 3",
         "exceptions": ["magical"],
-        "predicate": [
-          "self:effect:rage",
-          "instinct-crown-boon:spirit-instinct",
-          "feature:raging-resistance",
-          "feature:spirit-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "instinct-crown-boon:spirit-instinct",
+            "feature:raging-resistance",
+            "feature:spirit-instinct"
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical", "poison"],
         "value": "@attr.con + 8",
         "exceptions": ["magical"],
-        "predicate": [
-          "self:effect:rage",
-          "feat:unstoppable-juggernaut",
-          "instinct-crown-boon:spirit-instinct",
-          "feature:raging-resistance",
-          "feature:spirit-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feat:unstoppable-juggernaut",
+            "instinct-crown-boon:spirit-instinct",
+            "feature:raging-resistance",
+            "feature:spirit-instinct"
+          ],
+          "roots": [0, 1, 2, 3, 4]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical", "poison"],
         "value": "floor((@attr.con + 3) / 2)",
-        "predicate": [
-          "self:effect:rage",
-          "instinct-crown-boon:spirit-instinct",
-          "feature:raging-resistance",
-          "feature:spirit-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "instinct-crown-boon:spirit-instinct",
+            "feature:raging-resistance",
+            "feature:spirit-instinct"
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical", "poison"],
         "value": "floor((@attr.con + 8) / 2)",
-        "predicate": [
-          "self:effect:rage",
-          "feat:unstoppable-juggernaut",
-          "instinct-crown-boon:spirit-instinct",
-          "feature:raging-resistance",
-          "feature:spirit-instinct"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feat:unstoppable-juggernaut",
+            "instinct-crown-boon:spirit-instinct",
+            "feature:raging-resistance",
+            "feature:spirit-instinct"
+          ],
+          "roots": [0, 1, 2, 3, 4]
+        }
       },
       {
         "key": "RollTwice",
         "selectors": ["saving-throw"],
         "keep": "higher",
-        "predicate": [
-          "feature:superstition-instinct",
-          "instinct-crown-boon:superstition-instinct",
-          "item:magical",
-          "self:effect:rage"
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:superstition-instinct",
+            "instinct-crown-boon:superstition-instinct",
+            "item:magical",
+            "self:effect:rage"
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       }
     ],
     "externalIds": {
@@ -7840,44 +8454,53 @@
           {
             "value": "6117940b-6a89-5e65-a9bc-3e6fce49676d",
             "label": "Jolt Coil",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "bfad060a-cbdf-5fd8-8d41-171ca9ca0964",
             "label": "Jolt Coil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fccab321-87c0-57b0-9024-0d20df3ce109",
             "label": "Jolt Coil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -7887,19 +8510,28 @@
         "key": "Resistance",
         "type": ["electricity"],
         "value": 2,
-        "predicate": ["jolt-coil:jolt-coil"]
+        "predicate": {
+          "nodes": ["jolt-coil:jolt-coil"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 3,
-        "predicate": ["jolt-coil:jolt-coil-greater"]
+        "predicate": {
+          "nodes": ["jolt-coil:jolt-coil-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 5,
-        "predicate": ["jolt-coil:jolt-coil-major"]
+        "predicate": {
+          "nodes": ["jolt-coil:jolt-coil-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7975,44 +8607,53 @@
           {
             "value": "6117940b-6a89-5e65-a9bc-3e6fce49676d",
             "label": "Jolt Coil",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "bfad060a-cbdf-5fd8-8d41-171ca9ca0964",
             "label": "Jolt Coil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fccab321-87c0-57b0-9024-0d20df3ce109",
             "label": "Jolt Coil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jolt-coil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jolt-coil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -8077,18 +8718,27 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:force-open", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:force-open",
+            "action:swim",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:fortitude"],
         "type": "item",
         "value": 1,
-        "predicate": ["inflicts:sickened"]
+        "predicate": {
+          "nodes": ["inflicts:sickened"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8167,44 +8817,53 @@
           {
             "value": "5b5be6e4-b8f6-51f7-9004-6235fbf13a6d",
             "label": "Jyoti's Feather",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "8c2881d0-f996-5753-bdad-9d26c02f3b1c",
             "label": "Jyoti's Feather (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "56a95e0a-32b7-5939-a234-0bccbeb04c01",
             "label": "Jyoti's Feather (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -8216,11 +8875,16 @@
         "type": "item",
         "value": 2,
         "slug": "jyotis-feather-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:death", "item:trait:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8228,7 +8892,10 @@
         "slug": "jyotis-feather-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["jyotis-feather:jyotis-feather-greater"]
+        "predicate": {
+          "nodes": ["jyotis-feather:jyotis-feather-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8236,7 +8903,10 @@
         "slug": "jyotis-feather-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["jyotis-feather:jyotis-feather-major"]
+        "predicate": {
+          "nodes": ["jyotis-feather:jyotis-feather-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8339,44 +9009,53 @@
           {
             "value": "5b5be6e4-b8f6-51f7-9004-6235fbf13a6d",
             "label": "Jyoti's Feather",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "8c2881d0-f996-5753-bdad-9d26c02f3b1c",
             "label": "Jyoti's Feather (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "56a95e0a-32b7-5939-a234-0bccbeb04c01",
             "label": "Jyoti's Feather (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:jyotis-feather-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:jyotis-feather-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -8464,58 +9143,70 @@
           {
             "value": "7626781b-0681-5ebb-b998-89b9e56d30ed",
             "label": "Life-Boosting Oil (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-boosting-oil-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-boosting-oil-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "083ddeb3-3748-568c-a6b4-7bdb89c1e8ce",
             "label": "Life-Boosting Oil (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-boosting-oil-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-boosting-oil-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "9fd930fd-fb03-5720-ba3f-1c71ab1048ef",
             "label": "Life-Boosting Oil (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-boosting-oil-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-boosting-oil-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "b7bdd760-d4b4-5d1f-bb04-0e4144c9e205",
             "label": "Life-Boosting Oil (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-boosting-oil-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-boosting-oil-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -8524,22 +9215,34 @@
       {
         "key": "FastHealing",
         "value": 3,
-        "predicate": ["life-boosting-oil:life-boosting-oil-lesser"]
+        "predicate": {
+          "nodes": ["life-boosting-oil:life-boosting-oil-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 6,
-        "predicate": ["life-boosting-oil:life-boosting-oil-moderate"]
+        "predicate": {
+          "nodes": ["life-boosting-oil:life-boosting-oil-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 10,
-        "predicate": ["life-boosting-oil:life-boosting-oil-greater"]
+        "predicate": {
+          "nodes": ["life-boosting-oil:life-boosting-oil-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 15,
-        "predicate": ["life-boosting-oil:life-boosting-oil-major"]
+        "predicate": {
+          "nodes": ["life-boosting-oil:life-boosting-oil-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8642,86 +9345,104 @@
           {
             "value": "f8baaa0a-4004-5f38-9f29-bd94f79571ea",
             "label": "Life Shot (Minor)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-minor",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-minor",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "082d8c58-1285-57e6-ad88-258191b910ad",
             "label": "Life Shot (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "469dba01-e265-5ba7-b257-07a2975d2b80",
             "label": "Life Shot (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0a47ccee-9e4e-5c4f-88e7-9937a8d06318",
             "label": "Life Shot (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "326b6ada-a186-5174-a9ed-ff29f9383aed",
             "label": "Life Shot (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "095f37dc-6394-54a4-97df-12f83ec8ec46",
             "label": "Life Shot (True)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:life-shot-true",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:life-shot-true",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "rollOption": "life-shot"
@@ -8732,11 +9453,16 @@
         "type": "item",
         "value": 1,
         "slug": "life-shot-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8744,11 +9470,16 @@
         "slug": "life-shot-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["life-shot:life-shot-moderate", "life-shot:life-shot-greater"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "life-shot:life-shot-moderate",
+            "life-shot:life-shot-greater",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8756,7 +9487,10 @@
         "slug": "life-shot-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["life-shot:life-shot-major"]
+        "predicate": {
+          "nodes": ["life-shot:life-shot-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8764,7 +9498,10 @@
         "slug": "life-shot-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["life-shot:life-shot-true"]
+        "predicate": {
+          "nodes": ["life-shot:life-shot-true"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8843,44 +9580,53 @@
           {
             "value": "3efd46c1-f9a7-5605-88a3-51847430a097",
             "label": "Lightweave Scarf",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:lightweave-scarf",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:lightweave-scarf",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "a6ef91bb-f880-5711-9e4d-65cb37c8dd63",
             "label": "Lightweave Scarf (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:lightweave-scarf-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:lightweave-scarf-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "904da15c-201b-5761-8829-2d1e50e0ec38",
             "label": "Lightweave Scarf (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:lightweave-scarf-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:lightweave-scarf-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -8892,7 +9638,10 @@
         "type": "item",
         "value": 2,
         "slug": "lightweave-against-illusion-bonus",
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -8900,7 +9649,10 @@
         "type": "item",
         "value": 2,
         "slug": "lightweave-deception-bonus",
-        "predicate": ["action:create-a-diversion"]
+        "predicate": {
+          "nodes": ["action:create-a-diversion"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8908,7 +9660,10 @@
         "slug": "lightweave-against-illusion-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["lightweave-scarf:lightweave-scarf-major"]
+        "predicate": {
+          "nodes": ["lightweave-scarf:lightweave-scarf-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8916,7 +9671,10 @@
         "slug": "lightweave-deception-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["lightweave-scarf:lightweave-scarf-major"]
+        "predicate": {
+          "nodes": ["lightweave-scarf:lightweave-scarf-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8974,7 +9732,10 @@
         "flag": "effect-merciful-balm-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       }
@@ -9192,86 +9953,104 @@
           {
             "value": "7e9da21e-0217-5fd2-b23a-5d06469a09fc",
             "label": "Numbing Tonic (Minor)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-minor",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-minor",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "12764d61-3956-56e2-97aa-858a1b4cbcce",
             "label": "Numbing Tonic (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "1d13c8c7-8789-5c18-8bd8-703230227a8e",
             "label": "Numbing Tonic (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "2f7c4d42-6ad8-5e7a-a2fb-ec86d20d8931",
             "label": "Numbing Tonic (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "23d6acab-6479-5005-9d4e-29874be1db5c",
             "label": "Numbing Tonic (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "e4e3d207-b28f-545e-b470-ffc1ad4468eb",
             "label": "Numbing Tonic (True)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:numbing-tonic-true",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:numbing-tonic-true",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -9284,7 +10063,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-minor"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-minor"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -9293,7 +10075,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-lesser"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -9302,7 +10087,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-moderate"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -9311,7 +10099,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-greater"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -9320,7 +10111,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-major"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -9329,7 +10123,10 @@
           "onCreate": true,
           "onTurnStart": true
         },
-        "predicate": ["numbing-tonic:numbing-tonic-true"]
+        "predicate": {
+          "nodes": ["numbing-tonic:numbing-tonic-true"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9416,62 +10213,74 @@
           {
             "value": "d32edf19-b4d0-56de-89b0-0fe20d62815c",
             "label": "Ooze Ammunition (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ooze-ammunition-lesser",
-                  "parent:origin:item:ammo:slug:ooze-ammunition-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ooze-ammunition-lesser",
+                "parent:origin:item:ammo:slug:ooze-ammunition-lesser",
+                "parent:origin:item",
+                {
+                  "not": 2
+                },
+                {
+                  "or": [0, 1, 3]
+                }
+              ],
+              "roots": [4]
+            }
           },
           {
             "value": "af4b698d-a258-5a62-93db-62b4172cdcf8",
             "label": "Ooze Ammunition (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ooze-ammunition-moderate",
-                  "parent:origin:item:ammo:slug:ooze-ammunition-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ooze-ammunition-moderate",
+                "parent:origin:item:ammo:slug:ooze-ammunition-moderate",
+                "parent:origin:item",
+                {
+                  "not": 2
+                },
+                {
+                  "or": [0, 1, 3]
+                }
+              ],
+              "roots": [4]
+            }
           },
           {
             "value": "61e1470a-f864-5438-b8dd-8922339ed820",
             "label": "Ooze Ammunition (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ooze-ammunition-greater",
-                  "parent:origin:item:ammo:slug:ooze-ammunition-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ooze-ammunition-greater",
+                "parent:origin:item:ammo:slug:ooze-ammunition-greater",
+                "parent:origin:item",
+                {
+                  "not": 2
+                },
+                {
+                  "or": [0, 1, 3]
+                }
+              ],
+              "roots": [4]
+            }
           },
           {
             "value": "c2db0210-c46c-5198-b86b-656a4d216bb2",
             "label": "Ooze Ammunition (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:ooze-ammunition-major",
-                  "parent:origin:item:ammo:slug:ooze-ammunition-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:ooze-ammunition-major",
+                "parent:origin:item:ammo:slug:ooze-ammunition-major",
+                "parent:origin:item",
+                {
+                  "not": 2
+                },
+                {
+                  "or": [0, 1, 3]
+                }
+              ],
+              "roots": [4]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -9490,11 +10299,16 @@
         "slug": "ooze-ammunition-penalty",
         "mode": "override",
         "value": -10,
-        "predicate": [
-          {
-            "or": ["ooze-ammunition:ooze-ammunition-moderate", "ooze-ammunition:ooze-ammunition-greater"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "ooze-ammunition:ooze-ammunition-moderate",
+            "ooze-ammunition:ooze-ammunition-greater",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -9502,7 +10316,10 @@
         "slug": "ooze-ammunition-penalty",
         "mode": "override",
         "value": -15,
-        "predicate": ["ooze-ammunition:ooze-ammunition-major"]
+        "predicate": {
+          "nodes": ["ooze-ammunition:ooze-ammunition-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9719,44 +10536,53 @@
           {
             "value": "2817dfe9-6f3c-57d2-9d6d-d40f84d6d9d5",
             "label": "Phantasmal Doorknob",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "15ed512d-a3b4-5866-8e7a-ad49fd4c2db0",
             "label": "Phantasmal Doorknob (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "b4abe0bb-12f7-5032-9957-c29d6c1c22e8",
             "label": "Phantasmal Doorknob (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -9768,7 +10594,10 @@
         "type": "item",
         "value": 1,
         "slug": "phantasmal-doorknob-bonus",
-        "predicate": ["action:pick-a-lock"]
+        "predicate": {
+          "nodes": ["action:pick-a-lock"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -9776,11 +10605,16 @@
         "slug": "phantasmal-doorknob-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["phantasmal-doorknob:phantasmal-doorknob-greater", "phantasmal-doorknob:phantasmal-doorknob-major"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "phantasmal-doorknob:phantasmal-doorknob-greater",
+            "phantasmal-doorknob:phantasmal-doorknob-major",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -9840,44 +10674,53 @@
           {
             "value": "2817dfe9-6f3c-57d2-9d6d-d40f84d6d9d5",
             "label": "Phantasmal Doorknob",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "15ed512d-a3b4-5866-8e7a-ad49fd4c2db0",
             "label": "Phantasmal Doorknob (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "b4abe0bb-12f7-5032-9957-c29d6c1c22e8",
             "label": "Phantasmal Doorknob (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:phantasmal-doorknob-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:phantasmal-doorknob-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -9957,44 +10800,53 @@
           {
             "value": "88386a85-f7ab-5c54-99e6-1cee5b006f9e",
             "label": "Poison Fizz (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poison-fizz-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poison-fizz-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "5e97b5fd-a609-5fb9-9522-1910becf87e9",
             "label": "Poison Fizz (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poison-fizz-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poison-fizz-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "4da4d7a3-9aca-5fef-aa05-02de898f7669",
             "label": "Poison Fizz (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:poison-fizz-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:poison-fizz-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10006,11 +10858,16 @@
         "type": "item",
         "value": 2,
         "slug": "poison-fizz-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:poison", "inflicts:petrified"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "inflicts:petrified",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -10018,7 +10875,10 @@
         "slug": "poison-fizz-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["poison-fizz:poison-fizz-greater"]
+        "predicate": {
+          "nodes": ["poison-fizz:poison-fizz-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10084,7 +10944,10 @@
         "selectors": ["attack-roll", "skill-check"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:pucker-pickle"]
+        "predicate": {
+          "nodes": ["option:pucker-pickle"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10160,44 +11023,53 @@
           {
             "value": "598f95cc-3d2f-556a-9b07-3a3d8fd8d180",
             "label": "Resonating Fork",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:resonating-fork",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:resonating-fork",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "6f39e1ee-81bd-58fe-bc5b-c3547461c36c",
             "label": "Resonating Fork (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:resonating-fork-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:resonating-fork-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "48784b8f-81ac-5598-a5fa-b74e4ecdac0f",
             "label": "Resonating Fork (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:resonating-fork-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:resonating-fork-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10207,19 +11079,28 @@
         "key": "Resistance",
         "type": ["sonic"],
         "value": 2,
-        "predicate": ["resonating-fork:resonating-fork"]
+        "predicate": {
+          "nodes": ["resonating-fork:resonating-fork"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 5,
-        "predicate": ["resonating-fork:resonating-fork-greater"]
+        "predicate": {
+          "nodes": ["resonating-fork:resonating-fork-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 10,
-        "predicate": ["resonating-fork:resonating-fork-major"]
+        "predicate": {
+          "nodes": ["resonating-fork:resonating-fork-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -10227,11 +11108,16 @@
         "type": "item",
         "value": 1,
         "slug": "resonating-fork-armor-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:auditory", "item:trait:sonic"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:auditory",
+            "item:trait:sonic",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -10239,11 +11125,16 @@
         "slug": "resonating-fork-armor-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["resonating-fork:resonating-fork-greater", "resonating-fork:resonating-fork-major"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "resonating-fork:resonating-fork-greater",
+            "resonating-fork:resonating-fork-major",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -10319,44 +11210,53 @@
           {
             "value": "c21f4ac3-4701-5438-96da-02255ee7339e",
             "label": "Rime Crystal",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "7f36140e-4230-5641-ac0d-8568406b8262",
             "label": "Rime Crystal (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "6a2c210f-52e8-5c30-bb32-e0d7f4f98a27",
             "label": "Rime Crystal (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10366,19 +11266,28 @@
         "key": "Resistance",
         "type": ["cold"],
         "value": 2,
-        "predicate": ["rime-crystal:rime-crystal"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crystal"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": 5,
-        "predicate": ["rime-crystal:rime-crystal-greater"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crystal-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": 10,
-        "predicate": ["rime-crystal:rime-crysta-majorl"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crysta-majorl"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10454,44 +11363,53 @@
           {
             "value": "c21f4ac3-4701-5438-96da-02255ee7339e",
             "label": "Rime Crystal",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "7f36140e-4230-5641-ac0d-8568406b8262",
             "label": "Rime Crystal (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "6a2c210f-52e8-5c30-bb32-e0d7f4f98a27",
             "label": "Rime Crystal (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:rime-crystal-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:rime-crystal-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10503,7 +11421,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "cold",
-        "predicate": ["rime-crystal:rime-crystal"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crystal"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -10511,7 +11432,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": ["rime-crystal:rime-crystal-greater"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crystal-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -10519,14 +11443,20 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "cold",
-        "predicate": ["rime-crystal:rime-crystal-major"]
+        "predicate": {
+          "nodes": ["rime-crystal:rime-crystal-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "rime-crystal-weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       }
@@ -10597,7 +11527,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:incapacitation"]
+        "predicate": {
+          "nodes": ["option:incapacitation"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10676,44 +11609,53 @@
           {
             "value": "e120ce11-7bf7-515b-86f2-9b028c94ea9e",
             "label": "Sanguine Fang",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "da3f4caf-0f58-535e-bae5-3fe01bc858af",
             "label": "Sanguine Fang (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "d7756565-a2b0-59e2-91cf-16aceb4dc5c0",
             "label": "Sanguine Fang (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10723,19 +11665,28 @@
         "key": "Resistance",
         "type": ["bleed"],
         "value": 3,
-        "predicate": ["sanguine-fang:sanguine-fang"]
+        "predicate": {
+          "nodes": ["sanguine-fang:sanguine-fang"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["bleed"],
         "value": 5,
-        "predicate": ["sanguine-fang:sanguine-fang-greater"]
+        "predicate": {
+          "nodes": ["sanguine-fang:sanguine-fang-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["bleed"],
         "value": 10,
-        "predicate": ["sanguine-fang:sanguine-fang-major"]
+        "predicate": {
+          "nodes": ["sanguine-fang:sanguine-fang-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -10743,7 +11694,10 @@
         "type": "item",
         "value": 2,
         "slug": "sanguine-fang-bonus",
-        "predicate": ["item:trait:void"]
+        "predicate": {
+          "nodes": ["item:trait:void"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -10751,7 +11705,10 @@
         "slug": "sanguine-fang-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["sanguine-fang:sanguine-fang-major"]
+        "predicate": {
+          "nodes": ["sanguine-fang:sanguine-fang-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10836,44 +11793,53 @@
           {
             "value": "e120ce11-7bf7-515b-86f2-9b028c94ea9e",
             "label": "Sanguine Fang",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "da3f4caf-0f58-535e-bae5-3fe01bc858af",
             "label": "Sanguine Fang (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "d7756565-a2b0-59e2-91cf-16aceb4dc5c0",
             "label": "Sanguine Fang (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sanguine-fang-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sanguine-fang-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -10972,11 +11938,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison", "inflicts:fatigued"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Effect: Sanguine Mutagen (Greater) vs Disease, Poison, Fatigue"
         }
@@ -11009,11 +11981,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -11021,11 +11998,17 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["option:poison", "option:disease", "inflicts:fatigued"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:disease",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -11111,11 +12094,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison", "inflicts:fatigued"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Effect: Sanguine Mutagen (Lesser) vs Disease, Poison, Fatigue"
         }
@@ -11148,11 +12137,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -11261,11 +12255,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -11274,11 +12273,17 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["option:poison", "option:disease", "inflicts:fatigued"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:disease",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -11364,11 +12369,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:poison", "inflicts:fatigued"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:poison",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Effect: Sanguine Mutagen (Moderate) vs Disease, Poison, Fatigue"
         }
@@ -11401,11 +12412,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -11493,44 +12509,53 @@
           {
             "value": "ba605349-b210-5c3c-af2c-056d6515c0c0",
             "label": "Saurian Spike",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:saurian-spike",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:saurian-spike",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "2c98ed6b-7583-57cf-b366-22f273027471",
             "label": "Saurian Spike (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:saurian-spike-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:saurian-spike-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "44f69e25-a767-5bfa-92dc-874443dc2001",
             "label": "Saurian Spike (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:saurian-spike-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:saurian-spike-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -11541,21 +12566,30 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["saurian-spike:saurian-spike"]
+        "predicate": {
+          "nodes": ["saurian-spike:saurian-spike"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 60,
-        "predicate": ["saurian-spike:saurian-spike-greater"]
+        "predicate": {
+          "nodes": ["saurian-spike:saurian-spike-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "precise",
         "range": 60,
-        "predicate": ["saurian-spike:saurian-spike-major"]
+        "predicate": {
+          "nodes": ["saurian-spike:saurian-spike-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11613,11 +12647,17 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["option:visual", "option:olfactory", "option:auditory"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:visual",
+            "option:olfactory",
+            "option:auditory",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -11684,11 +12724,17 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:visual", "option:olfactory", "option:auditory"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:visual",
+            "option:olfactory",
+            "option:auditory",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -11760,7 +12806,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:dizzying-colors"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:dizzying-colors"],
+          "roots": [0, 1]
+        },
         "property": "area-size",
         "mode": "upgrade",
         "value": 20
@@ -11840,44 +12889,53 @@
           {
             "value": "24ea79fa-fb9b-5dc9-8689-052372b50b3f",
             "label": "Silver Crescent (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:silver-crescent-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:silver-crescent-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "db1b5138-3b48-5f0f-81bb-243fa109b485",
             "label": "Silver Crescent (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:silver-crescent-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:silver-crescent-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "a5b7defd-6288-5d3e-8ef5-130a3cd81fef",
             "label": "Silver Crescent (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:silver-crescent-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:silver-crescent-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -11889,7 +12947,10 @@
         "type": "item",
         "value": 1,
         "slug": "silver-crescent-bonus",
-        "predicate": ["item:trait:olfactory"]
+        "predicate": {
+          "nodes": ["item:trait:olfactory"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -11897,7 +12958,10 @@
         "slug": "silver-crescent-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["silver-crescent:silver-crescent-moderate"]
+        "predicate": {
+          "nodes": ["silver-crescent:silver-crescent-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -11905,7 +12969,10 @@
         "slug": "silver-crescent-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["silver-crescent:silver-crescent-greater"]
+        "predicate": {
+          "nodes": ["silver-crescent:silver-crescent-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12151,58 +13218,70 @@
           {
             "value": "dd8b559f-43b0-5e3e-b745-31aa62bf270e",
             "label": "Soothing Tonic (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soothing-tonic-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soothing-tonic-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "dbac65a5-904a-56f5-932a-077772abce57",
             "label": "Soothing Tonic (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soothing-tonic-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soothing-tonic-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "5bf6e78a-f1bd-505b-83ea-66926b8d9c20",
             "label": "Soothing Tonic (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soothing-tonic-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soothing-tonic-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3f177d43-7181-543a-996b-12584b178a0e",
             "label": "Soothing Tonic (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:soothing-tonic-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:soothing-tonic-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -12211,22 +13290,34 @@
       {
         "key": "FastHealing",
         "value": 1,
-        "predicate": ["soothing-tonic:soothing-tonic-lesser"]
+        "predicate": {
+          "nodes": ["soothing-tonic:soothing-tonic-lesser"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 3,
-        "predicate": ["soothing-tonic:soothing-tonic-moderate"]
+        "predicate": {
+          "nodes": ["soothing-tonic:soothing-tonic-moderate"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 5,
-        "predicate": ["soothing-tonic:soothing-tonic-greater"]
+        "predicate": {
+          "nodes": ["soothing-tonic:soothing-tonic-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "FastHealing",
         "value": 10,
-        "predicate": ["soothing-tonic:soothing-tonic-major"]
+        "predicate": {
+          "nodes": ["soothing-tonic:soothing-tonic-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12340,7 +13431,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
@@ -12407,7 +13501,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
@@ -12474,7 +13571,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
@@ -13479,44 +14579,53 @@
           {
             "value": "19eb54fa-b973-5b97-86c4-71cd37b6921f",
             "label": "Tome of Restorative Cleansing (Lesser)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:tome-of-restorative-cleansing-lesser",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:tome-of-restorative-cleansing-lesser",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "5477ca5d-1a37-50b4-9f21-6e5d9db13a19",
             "label": "Tome of Restorative Cleansing (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:tome-of-restorative-cleansing-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:tome-of-restorative-cleansing-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "c0781331-8794-596d-9390-0fad8c732c27",
             "label": "Tome of Restorative Cleansing (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:tome-of-restorative-cleansing-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:tome-of-restorative-cleansing-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -13589,11 +14698,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:track", "action:cover-tracks"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:track",
+            "action:cover-tracks",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -13852,7 +14966,10 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["self:condition:concealed"]
+        "predicate": {
+          "nodes": ["self:condition:concealed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13923,30 +15040,36 @@
           {
             "value": "b3618266-1a0c-58d0-8811-b77ecf5dde1b",
             "label": "Warding Statuette",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:warding-statuette",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:warding-statuette",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "20d3a4d9-d06a-5eb2-a243-ea467d2a0ee6",
             "label": "Warding Statuette (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:warding-statuette-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:warding-statuette-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -14183,13 +15306,19 @@
         "key": "RollTwice",
         "selectors": ["saving-throw"],
         "keep": "higher",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollTwice",
         "selectors": ["skill-check"],
         "keep": "higher",
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14440,13 +15569,19 @@
         "flag": "effect-wounding-oil",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:effect-wounding-oil"],
+        "strikes": {
+          "nodes": ["item:picked:effect-wounding-oil"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "wounding"
@@ -14597,44 +15732,53 @@
           {
             "value": "8346f7b1-32aa-5f23-aa30-6959b120c0b0",
             "label": "Wyrm Spindle",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:wyrm-spindle",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:wyrm-spindle",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "4698cc9c-2eb7-55b3-8eab-48a4383d531a",
             "label": "Wyrm Spindle (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:wyrm-spindle-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:wyrm-spindle-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "af77aa90-8a1a-5908-9f70-e93f7915cb1d",
             "label": "Wyrm Spindle (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:wyrm-spindle-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:wyrm-spindle-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -14644,19 +15788,28 @@
         "key": "Resistance",
         "type": ["fire", "force", "mental", "spirit"],
         "value": 5,
-        "predicate": ["wyrm-spindle:wyrm-spindle"]
+        "predicate": {
+          "nodes": ["wyrm-spindle:wyrm-spindle"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "force", "mental", "spirit"],
         "value": 10,
-        "predicate": ["wyrm-spindle:wyrm-spindle-greater"]
+        "predicate": {
+          "nodes": ["wyrm-spindle:wyrm-spindle-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire", "force", "mental", "spirit"],
         "value": 15,
-        "predicate": ["wyrm-spindle:wyrm-spindle-major"]
+        "predicate": {
+          "nodes": ["wyrm-spindle:wyrm-spindle-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

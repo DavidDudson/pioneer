@@ -455,7 +455,10 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:disarm", "option:disarming-interception"]
+        "predicate": {
+          "nodes": ["action:disarm", "option:disarming-interception"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1173,7 +1176,10 @@
         "key": "RollOption",
         "option": "option:overwhelming-combination",
         "toggleable": true,
-        "predicate": ["feat:kaiju-defense-oath"]
+        "predicate": {
+          "nodes": ["feat:kaiju-defense-oath"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

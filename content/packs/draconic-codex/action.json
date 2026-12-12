@@ -728,7 +728,10 @@
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": "@level",
-        "predicate": ["option:bounce-away"]
+        "predicate": {
+          "nodes": ["option:bounce-away"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2199,7 +2202,10 @@
         "key": "Resistance",
         "type": ["void"],
         "value": "floor(@level / 2)",
-        "predicate": ["option:sacrificial-shield"]
+        "predicate": {
+          "nodes": ["option:sacrificial-shield"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3452,7 +3458,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:teleportation"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:teleportation"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3466,7 +3475,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:second-glance"],
+        "predicate": {
+          "nodes": ["option:spellshape:second-glance"],
+          "roots": [0]
+        },
         "display": {
           "label": "Second Glance"
         }

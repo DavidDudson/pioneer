@@ -57,7 +57,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:possession"]
+        "predicate": {
+          "nodes": ["option:possession"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -120,7 +123,10 @@
         "domain": "all",
         "option": "awakening:bone-spikes:reach:active",
         "toggleable": true,
-        "predicate": ["awakening:bone-spikes:reach"],
+        "predicate": {
+          "nodes": ["awakening:bone-spikes:reach"],
+          "roots": [0]
+        },
         "display": {
           "label": "Extend bone spikes"
         }
@@ -537,11 +543,16 @@
         "type": "untyped",
         "value": -2,
         "slug": "time-curse-minor",
-        "predicate": [
-          {
-            "or": ["inflicts:fatigued", "inflicts:slowed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:fatigued",
+            "inflicts:slowed",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -549,7 +560,10 @@
         "slug": "time-curse-ac-bonus",
         "mode": "override",
         "value": 2,
-        "predicate": ["class:oracle", "parent:badge:value:2"]
+        "predicate": {
+          "nodes": ["class:oracle", "parent:badge:value:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -557,22 +571,28 @@
         "slug": "time-curse-ac-bonus",
         "mode": "override",
         "value": 4,
-        "predicate": [
-          {
-            "gte": ["parent:badge:value", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["parent:badge:value", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["initiative"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          {
-            "gte": ["parent:badge:value", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["parent:badge:value", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -580,7 +600,10 @@
         "slug": "time-curse-minor",
         "mode": "override",
         "value": -3,
-        "predicate": ["parent:badge:value:2"]
+        "predicate": {
+          "nodes": ["parent:badge:value:2"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -588,11 +611,14 @@
         "slug": "time-curse-minor",
         "mode": "override",
         "value": -4,
-        "predicate": [
-          {
-            "gte": ["parent:badge:value", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["parent:badge:value", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -603,11 +629,14 @@
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
         "allowDuplicate": true,
-        "predicate": [
-          {
-            "gte": ["parent:badge:value", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["parent:badge:value", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -664,7 +693,10 @@
         "type": "status",
         "value": 2,
         "slug": "daydream-trance-mental",
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -679,7 +711,10 @@
         "slug": "daydream-trance-mental",
         "mode": "override",
         "value": 3,
-        "predicate": ["skill:occ:rank:4"]
+        "predicate": {
+          "nodes": ["skill:occ:rank:4"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -740,13 +775,19 @@
         "selectors": ["land-speed", "fly-speed"],
         "type": "status",
         "value": 20,
-        "predicate": ["awakening:distant-wandering:fly"]
+        "predicate": {
+          "nodes": ["awakening:distant-wandering:fly"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
         "allowDuplicate": false,
-        "predicate": ["awakening:distant-wandering:quick"]
+        "predicate": {
+          "nodes": ["awakening:distant-wandering:quick"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1231,7 +1272,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1279,7 +1323,10 @@
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 15,
-        "predicate": ["awakening:propulsive-leap:speed"]
+        "predicate": {
+          "nodes": ["awakening:propulsive-leap:speed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1394,7 +1441,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1755,7 +1805,10 @@
         "type": "status",
         "value": 2,
         "slug": "effect-wine-of-the-blood-emotion",
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1876,12 +1929,16 @@
         "value": "@item.value",
         "slug": "entropic-wheel-fire",
         "damageType": "fire",
-        "predicate": [
-          "item:damage:type:cold",
-          {
-            "not": "item:damage:type:persistent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:cold",
+            "item:damage:type:persistent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1890,12 +1947,16 @@
         "value": "@item.value",
         "slug": "entropic-wheel-cold",
         "damageType": "cold",
-        "predicate": [
-          "item:damage:type:fire",
-          {
-            "not": "item:damage:type:persistent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:fire",
+            "item:damage:type:persistent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -2104,7 +2165,10 @@
         "diceNumber": "ceil(@item.level / 2)",
         "dieSize": "d4",
         "category": "precision",
-        "predicate": ["parent:origin:item:tag:amped"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:amped"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2112,7 +2176,10 @@
         "slug": "glimpse-weakness",
         "mode": "downgrade",
         "value": "ceil(@item.level / 2)",
-        "predicate": ["parent:origin:item:tag:amped"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:amped"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2170,14 +2237,20 @@
         "selectors": ["ac"],
         "mode": "subtract",
         "value": 2,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "mode": "upgrade",
         "value": 0,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2437,7 +2510,10 @@
         "slug": "warp-step",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["parent:origin:item:tag:psi-cantrip"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:psi-cantrip"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

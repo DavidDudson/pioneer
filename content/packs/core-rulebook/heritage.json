@@ -183,7 +183,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:coloration-matches"],
+        "predicate": {
+          "nodes": ["option:coloration-matches"],
+          "roots": [0]
+        },
         "display": {
           "label": "Chameleon Gnome (coloration matches environment)"
         }
@@ -287,7 +290,10 @@
             ]
           }
         ],
-        "predicate": ["option:necromancy"]
+        "predicate": {
+          "nodes": ["option:necromancy"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -296,7 +302,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:necromancy"]
+        "predicate": {
+          "nodes": ["option:necromancy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -419,7 +428,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -633,12 +645,17 @@
         "type": "circumstance",
         "value": 2,
         "slug": "irongut-save-bonus",
-        "predicate": [
-          "option:ingested",
-          {
-            "or": ["option:affliction", "option:sickened"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:ingested",
+            "option:affliction",
+            "option:sickened",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Irongut Goblin (vs. afflictions & sickened)"
         }
@@ -658,12 +675,17 @@
             ]
           }
         ],
-        "predicate": [
-          "option:ingested",
-          {
-            "or": ["option:affliction", "option:sickened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:ingested",
+            "option:affliction",
+            "option:sickened",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -843,11 +865,16 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "vs. Shove or Trip"
         }
@@ -857,7 +884,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["inflicts:prone"],
+        "predicate": {
+          "nodes": ["inflicts:prone"],
+          "roots": [0]
+        },
         "display": {
           "label": "vs. Prone effects"
         }
@@ -935,11 +965,16 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:identify-magic", "action:decipher-writing"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:identify-magic",
+            "action:decipher-writing",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Seer Elf (Identity Magic or Decipher Writing)"
         }
@@ -993,7 +1028,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:undetected", "target:within-30-feet"],
+        "predicate": {
+          "nodes": ["target:undetected", "target:within-30-feet"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Sensate Gnome (locate undetected by smell)"
         }
@@ -1128,7 +1166,10 @@
             ]
           }
         ],
-        "predicate": ["option:poison"]
+        "predicate": {
+          "nodes": ["option:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -1427,7 +1468,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:undetected", "target:within-30-feet", "target:audible"],
+        "predicate": {
+          "nodes": ["target:undetected", "target:within-30-feet", "target:audible"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Whisper Elf (locate audible undetected within range)"
         }
@@ -1550,7 +1594,10 @@
             ]
           }
         ],
-        "predicate": ["action:climb", "option:plants"]
+        "predicate": {
+          "nodes": ["action:climb", "option:plants"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

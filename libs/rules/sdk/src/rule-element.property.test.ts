@@ -12,14 +12,13 @@ import { ruleElementJson } from './testing';
 const KNOWN_KEYS: ReadonlySet<string> = new Set(Object.values(RuleElementKey));
 
 describe('rule elements (properties)', () => {
-  test('valid elements parse to themselves and encode back unchanged', () => {
+  test('valid elements encode back unchanged and read again to themselves', () => {
     assert(
       property(ruleElementJson, (json) => {
         const parsed = RuleElement.parse(json);
-        const asParsed: unknown = parsed;
         const encoded: unknown = z.encode(RuleElement, parsed);
-        expect(asParsed).toStrictEqual(json);
         expect(encoded).toStrictEqual(json);
+        expect(RuleElement.parse(encoded)).toStrictEqual(parsed);
       }),
     );
   });

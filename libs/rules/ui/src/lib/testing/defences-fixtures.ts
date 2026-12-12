@@ -47,14 +47,14 @@ const APPLIED: DefenceStatus = { kind: DefenceStatusKind.Applied };
 /** Conditional on an authored summary, as `display.summary` gives one. */
 export const WHILE_RAGING: DefenceStatus = {
   kind: DefenceStatusKind.Conditional,
-  when: Predicate.parse(['self:effect:rage']),
+  when: Predicate.parse({ nodes: ['self:effect:rage'], roots: [0] }),
   summary: { kind: SummaryKind.Authored, text: ContentText.parse('you are raging') },
 };
 
 /** Conditional on a generated phrase. */
 export const IN_DARKNESS: DefenceStatus = {
   kind: DefenceStatusKind.Conditional,
-  when: Predicate.parse(['lighting:darkness']),
+  when: Predicate.parse({ nodes: ['lighting:darkness'], roots: [0] }),
   summary: {
     kind: SummaryKind.Phrase,
     message: message(PredicateMessage.Lighting, { negated: Negated.No, name: 'darkness' }),

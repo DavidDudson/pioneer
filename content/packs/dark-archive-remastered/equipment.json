@@ -1517,14 +1517,20 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge", "option:hoax-hunter"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:hoax-hunter"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:track", "option:hoax-hunter"]
+        "predicate": {
+          "nodes": ["action:track", "option:hoax-hunter"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3101,21 +3107,30 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:storytelling"]
+        "predicate": {
+          "nodes": ["option:storytelling"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["deception-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

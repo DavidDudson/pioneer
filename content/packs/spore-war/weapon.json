@@ -542,17 +542,21 @@
         "selectors": ["skill:survival", "saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": [
-              "inflicts:dazzled",
-              "inflicts:blinded",
-              {
-                "and": ["action:sense-direction", "option:using-stars"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:dazzled",
+            "inflicts:blinded",
+            "action:sense-direction",
+            "option:using-stars",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [0, 1, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {
@@ -880,7 +884,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "target:trait:fiend"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "target:trait:fiend"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1493,7 +1500,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 3,
-        "predicate": ["action:recall-knowledge", "target:trait:fiend"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "target:trait:fiend"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1520,21 +1530,30 @@
         "selectors": ["demon-lore"],
         "type": "item",
         "value": 4,
-        "predicate": ["fiendbreaker-heroic-skill:demon-lore"]
+        "predicate": {
+          "nodes": ["fiendbreaker-heroic-skill:demon-lore"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 4,
-        "predicate": ["fiendbreaker-heroic-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["fiendbreaker-heroic-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 4,
-        "predicate": ["fiendbreaker-heroic-skill:religion"]
+        "predicate": {
+          "nodes": ["fiendbreaker-heroic-skill:religion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1792,11 +1811,15 @@
         "key": "RollOption",
         "option": "option:lit-morning-glow",
         "toggleable": true,
-        "predicate": [
-          {
-            "not": "self:effect:morning-glow"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:morning-glow",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        },
         "display": {
           "label": "Morning Glow is lit"
         }
@@ -2346,7 +2369,10 @@
         "slug": "soulcutter",
         "mode": "add",
         "value": 2,
-        "predicate": ["item:trait:possession"]
+        "predicate": {
+          "nodes": ["item:trait:possession"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2813,7 +2839,10 @@
         "slug": "soulcutter",
         "mode": "add",
         "value": 2,
-        "predicate": ["item:trait:possession"]
+        "predicate": {
+          "nodes": ["item:trait:possession"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -2840,21 +2869,30 @@
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 4,
-        "predicate": ["soulcutter-heroic-skill:nature"]
+        "predicate": {
+          "nodes": ["soulcutter-heroic-skill:nature"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 4,
-        "predicate": ["soulcutter-heroic-skill:religion"]
+        "predicate": {
+          "nodes": ["soulcutter-heroic-skill:religion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 4,
-        "predicate": ["soulcutter-heroic-skill:survival"]
+        "predicate": {
+          "nodes": ["soulcutter-heroic-skill:survival"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3920,21 +3958,30 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 4,
-        "predicate": ["wintershot-heroic-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["wintershot-heroic-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 4,
-        "predicate": ["wintershot-heroic-skill:intimidation"]
+        "predicate": {
+          "nodes": ["wintershot-heroic-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 4,
-        "predicate": ["wintershot-heroic-skill:survival"]
+        "predicate": {
+          "nodes": ["wintershot-heroic-skill:survival"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

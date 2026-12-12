@@ -184,7 +184,10 @@
         "type": "circumstance",
         "value": -1,
         "slug": "cloud-of-allergens-skill-penalty",
-        "predicate": ["item:trait:concentrate"]
+        "predicate": {
+          "nodes": ["item:trait:concentrate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

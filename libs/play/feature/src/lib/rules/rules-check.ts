@@ -137,7 +137,7 @@ const EXAMPLE_VALUES: Readonly<Record<RulesSchema, JsonValue>> = {
     selectors: ['ac'],
     type: 'circumstance',
     value: RAISED_SHIELD_BONUS,
-    predicate: ['self:effect:raise-a-shield'],
+    predicate: { nodes: ['self:effect:raise-a-shield'], roots: [0] },
   },
   [RulesSchema.Statistic]: {
     slug: 'statistic:armor-class',

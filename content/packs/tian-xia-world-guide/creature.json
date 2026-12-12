@@ -146,16 +146,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -361,16 +363,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -605,16 +609,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -1397,7 +1403,10 @@
               "diceNumber": 2,
               "dieSize": "d4",
               "damageType": "fire",
-              "predicate": ["phantom-flames:fire"]
+              "predicate": {
+                "nodes": ["phantom-flames:fire"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -1405,7 +1414,10 @@
               "diceNumber": 2,
               "dieSize": "d4",
               "damageType": "spirit",
-              "predicate": ["phantom-flames:spirit"]
+              "predicate": {
+                "nodes": ["phantom-flames:spirit"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -2604,35 +2616,50 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:earth", "color-shift:earth"]
+              "predicate": {
+                "nodes": ["option:earth", "color-shift:earth"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:fire", "color-shift:fire"]
+              "predicate": {
+                "nodes": ["option:fire", "color-shift:fire"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:water", "color-shift:water"]
+              "predicate": {
+                "nodes": ["option:water", "color-shift:water"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:metal", "color-shift:metal"]
+              "predicate": {
+                "nodes": ["option:metal", "color-shift:metal"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:wood", "color-shift:wood"]
+              "predicate": {
+                "nodes": ["option:wood", "color-shift:wood"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -2836,11 +2863,15 @@
               "key": "Resistance",
               "type": ["bludgeoning", "piercing"],
               "value": 5,
-              "predicate": [
-                {
-                  "not": "option:full-belly"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:full-belly",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -2864,18 +2895,26 @@
               "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
               "acuity": "imprecise",
               "range": 60,
-              "predicate": ["subsumed-trait:animal"]
+              "predicate": {
+                "nodes": ["subsumed-trait:animal"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:swim",
               "mode": "upgrade",
               "value": 25,
-              "predicate": [
-                {
-                  "or": ["subsumed-trait:amphibious", "subsumed-trait:aquatic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "subsumed-trait:amphibious",
+                  "subsumed-trait:aquatic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -3405,7 +3444,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "bludgeoning",
-              "predicate": ["option:hopping"]
+              "predicate": {
+                "nodes": ["option:hopping"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -4790,7 +4832,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5203,32 +5248,46 @@
               "type": ["all"],
               "value": 10,
               "exceptions": ["force", "ghost-touch", "void"],
-              "predicate": ["option:shifting-form"]
+              "predicate": {
+                "nodes": ["option:shifting-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": ["option:shifting-form"]
+              "predicate": {
+                "nodes": ["option:shifting-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["poison"],
               "value": 15,
-              "predicate": [
-                {
-                  "not": "option:shifting-form"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:shifting-form",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "Resistance",
               "type": ["void"],
               "value": 15,
-              "predicate": [
-                {
-                  "not": "option:shifting-form"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:shifting-form",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -5285,7 +5344,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "damageType": "void",
-              "predicate": ["target:mode:living"]
+              "predicate": {
+                "nodes": ["target:mode:living"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -5293,7 +5355,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "damageType": "vitality",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -5730,15 +5795,24 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:heart-of-darkness"]
+              "predicate": {
+                "nodes": ["option:heart-of-darkness"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "unholy",
-              "predicate": ["option:heart-of-darkness"]
+              "predicate": {
+                "nodes": ["option:heart-of-darkness"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6118,19 +6192,26 @@
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 80,
-              "predicate": ["option:separated-body"]
+              "predicate": {
+                "nodes": ["option:separated-body"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["skill:deception"],
               "type": "status",
               "value": 4,
-              "predicate": [
-                "action:impersonate",
-                {
-                  "not": "option:separated-body"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "action:impersonate",
+                  "option:separated-body",
+                  {
+                    "not": 1
+                  }
+                ],
+                "roots": [0, 2]
+              }
             }
           ]
         },
@@ -6418,7 +6499,10 @@
               "selectors": ["skill:deception"],
               "type": "untyped",
               "value": 4,
-              "predicate": ["option:cloud-form"]
+              "predicate": {
+                "nodes": ["option:cloud-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",

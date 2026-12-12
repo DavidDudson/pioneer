@@ -106,33 +106,45 @@
         "key": "GrantItem",
         "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "nor": ["aquatic-combat:not-off-guard", "speed:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "aquatic-combat:not-off-guard",
+            "speed:swim",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["item:damage:type:slashing", "item:damage:type:bludgeoning"]
-          },
-          {
-            "nand": [
-              {
-                "or": ["self:trait:amphibious", "self:trait:aquatic"]
-              },
-              "self:type:npc"
-            ]
-          },
-          {
-            "not": "item:rune:property:underwater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:slashing",
+            "item:damage:type:bludgeoning",
+            {
+              "or": [0, 1]
+            },
+            "self:trait:amphibious",
+            "self:trait:aquatic",
+            {
+              "or": [3, 4]
+            },
+            "self:type:npc",
+            {
+              "nand": [5, 6]
+            },
+            "item:rune:property:underwater",
+            {
+              "not": 8
+            }
+          ],
+          "roots": [2, 7, 9]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -140,14 +152,20 @@
         "property": "dice-number",
         "mode": "override",
         "value": 0,
-        "predicate": [
-          {
-            "or": ["item:damage:persistent:fire", "item:damage:fire"]
-          },
-          {
-            "not": "item:trait:impulse"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:persistent:fire",
+            "item:damage:fire",
+            {
+              "or": [0, 1]
+            },
+            "item:trait:impulse",
+            {
+              "not": 3
+            }
+          ],
+          "roots": [2, 4]
+        }
       },
       {
         "key": "Note",
@@ -163,11 +181,15 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "not": "item:rune:property:underwater"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:rune:property:underwater",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "RollOption",
@@ -325,11 +347,15 @@
       {
         "key": "MovementCost",
         "extra": 5,
-        "predicate": [
-          {
-            "not": "self:immunity:difficult-terrain"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:immunity:difficult-terrain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "data": {
@@ -369,11 +395,15 @@
       {
         "key": "MovementCost",
         "extra": 10,
-        "predicate": [
-          {
-            "not": "self:immunity:greater-difficult-terrain"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:immunity:greater-difficult-terrain",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "data": {

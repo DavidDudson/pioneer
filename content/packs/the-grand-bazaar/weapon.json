@@ -318,7 +318,10 @@
         "selectors": ["etched-attack"],
         "type": "untyped",
         "value": -1,
-        "predicate": ["option:bomb-attached"]
+        "predicate": {
+          "nodes": ["option:bomb-attached"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1602,7 +1605,10 @@
         "selectors": ["etched-damage"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1858,7 +1864,10 @@
         "selectors": ["etched-damage"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2222,7 +2231,10 @@
         "selectors": ["etched-damage"],
         "type": "circumstance",
         "value": 3,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2440,7 +2452,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["terrain:dreamlands"]
+        "predicate": {
+          "nodes": ["terrain:dreamlands"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2744,7 +2759,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["terrain:dreamlands"]
+        "predicate": {
+          "nodes": ["terrain:dreamlands"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3134,7 +3152,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["terrain:dreamlands"]
+        "predicate": {
+          "nodes": ["terrain:dreamlands"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

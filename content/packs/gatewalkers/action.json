@@ -355,7 +355,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:spiritual-aid"]
+        "predicate": {
+          "nodes": ["option:spiritual-aid"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -363,7 +366,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:spiritual-aid"]
+        "predicate": {
+          "nodes": ["option:spiritual-aid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

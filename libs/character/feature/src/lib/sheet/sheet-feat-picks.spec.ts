@@ -42,7 +42,7 @@ const gatedFeats = new ContentPackBuilder()
     traits: FIGHTER,
     data: {
       prerequisites: prerequisites('4th level'),
-      prerequisitePredicate: [{ gte: ['self:level', 4] }],
+      prerequisitePredicate: { nodes: [{ gte: ['self:level', 4] }], roots: [0] },
     },
   })
   .build();

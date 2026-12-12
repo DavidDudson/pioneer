@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ActionData, ContentId, Proficiency, RollOption, Selector } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { PredicateTableJson } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import { array, assert, boolean, constantFrom, integer, property, record, subarray } from 'fast-check';
 
 import { ActionOriginKind, ActionStatus, availableActions } from './available-actions';
@@ -24,7 +25,7 @@ const WORDING = [{ type: 'paragraph', content: [{ type: 'text', text: 'Wording.'
 interface ActionFields {
   cost: string;
   skills: ReadonlyArray<Selector>;
-  requirements?: ReadonlyArray<RollOption>;
+  requirements?: PredicateTableJson;
   requirementsText?: ReadonlyArray<object>;
   minimumProficiency?: Proficiency;
   frequency?: { max: number; per: string };
@@ -63,7 +64,7 @@ function candidateOf({ requirement, wording, minimum, frequency }: Spec, index: 
   const data: ActionFields = { cost: 'one', skills: SKILLS };
 
   if (requirement !== undefined) {
-    data.requirements = [requirement];
+    data.requirements = predicateTable([requirement]);
   }
 
   if (wording) {

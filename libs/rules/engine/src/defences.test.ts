@@ -5,7 +5,7 @@ import type { RollResult } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { FormulaMessage } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { RollOption } from '@pioneer/rules/sdk';
+import { Predicate, RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
@@ -30,9 +30,9 @@ const content = { definitions: [], proficiencyBonus: PLAYER_CORE_PROFICIENCY_BON
 /** Raging, so `self:effect:rage` holds and `self:effect:fly` does not; `terrain:*` is unknown on the sheet. */
 const facts = new PredicateFacts([RollOption.parse('self:effect:rage')], CORE_NAMESPACES);
 
-const RAGE = ['self:effect:rage'];
-const FLYING = ['self:effect:fly'];
-const IN_FOREST = ['terrain:forest'];
+const RAGE = { nodes: ['self:effect:rage'], roots: [0] };
+const FLYING = { nodes: ['self:effect:fly'], roots: [0] };
+const IN_FOREST = { nodes: ['terrain:forest'], roots: [0] };
 const DEFENCE_MAX = 32_767;
 
 function defences(rules: ReadonlyArray<RuleInPlay>): Defences {
@@ -136,7 +136,7 @@ describe('deriveDefences', () => {
     expect(immune).toStrictEqual([{ type: 'fear', kind: DefenceStatusKind.Applied }]);
     const resistant: unknown = resistances;
     expect(resistant).toMatchObject([
-      { type: 'cold', value: 5, status: { kind: DefenceStatusKind.Conditional, when: IN_FOREST } },
+      { type: 'cold', value: 5, status: { kind: DefenceStatusKind.Conditional, when: Predicate.parse(IN_FOREST) } },
     ]);
     expect(resistances[0]?.status).toHaveProperty('summary');
   });
@@ -165,7 +165,9 @@ describe('deriveDefences', () => {
       inPlay(resistance(['cold'], '@stat.ac', { predicate: IN_FOREST }), 'forest-ac'),
     ]);
 
-    expect(resistances).toMatchObject([{ status: { kind: DefenceStatusKind.Failed, when: IN_FOREST } }]);
+    expect(resistances).toMatchObject([
+      { status: { kind: DefenceStatusKind.Failed, when: Predicate.parse(IN_FOREST) } },
+    ]);
   });
 
   test('a type named twice in one element gives one line', () => {

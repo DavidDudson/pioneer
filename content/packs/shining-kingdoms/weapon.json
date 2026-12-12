@@ -541,7 +541,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "spirit",
-        "predicate": ["option:screaming-pinion-transcendent-shot"]
+        "predicate": {
+          "nodes": ["option:screaming-pinion-transcendent-shot"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

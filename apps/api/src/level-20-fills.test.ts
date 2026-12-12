@@ -30,7 +30,9 @@ installRulesFakes();
 
 /** An ancestry that asks for one of the weapons its character owns. */
 const elf = {
-  ...entry('elf', [{ key: 'ChoiceSet', flag: 'edge', choices: { ownedKinds: ['weapon'], filter: [] } }]),
+  ...entry('elf', [
+    { key: 'ChoiceSet', flag: 'edge', choices: { ownedKinds: ['weapon'], filter: { nodes: [], roots: [] } } },
+  ]),
   name: ContentText.parse('Elf'),
   kind: ContentKind.Ancestry,
 };

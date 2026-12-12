@@ -239,7 +239,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -263,33 +266,42 @@
               "selectors": ["speed"],
               "type": "circumstance",
               "value": 10,
-              "predicate": [
-                {
-                  "lt": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
               "exceptions": ["adamantine"],
-              "predicate": [
-                {
-                  "gte": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "gte": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 10,
               "exceptions": ["adamantine"],
-              "predicate": [
-                {
-                  "lt": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -478,12 +490,16 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": [
-                "item:type:melee",
-                {
-                  "not": "item:slug:rock"
-                }
-              ],
+              "items": {
+                "nodes": [
+                  "item:type:melee",
+                  "item:slug:rock",
+                  {
+                    "not": 1
+                  }
+                ],
+                "roots": [0, 2]
+              },
               "property": "traits",
               "mode": "add",
               "value": "adamantine"
@@ -1237,7 +1253,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1261,33 +1280,42 @@
               "selectors": ["speed"],
               "type": "circumstance",
               "value": 10,
-              "predicate": [
-                {
-                  "lt": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
               "exceptions": ["adamantine"],
-              "predicate": [
-                {
-                  "gte": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "gte": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 10,
               "exceptions": ["adamantine"],
-              "predicate": [
-                {
-                  "lt": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1476,12 +1504,16 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": [
-                "item:type:melee",
-                {
-                  "not": "item:slug:rock"
-                }
-              ],
+              "items": {
+                "nodes": [
+                  "item:type:melee",
+                  "item:slug:rock",
+                  {
+                    "not": 1
+                  }
+                ],
+                "roots": [0, 2]
+              },
               "property": "traits",
               "mode": "add",
               "value": "adamantine"
@@ -2642,7 +2674,10 @@
               "type": ["all"],
               "value": 30,
               "exceptions": ["spirit"],
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -2650,7 +2685,10 @@
               "diceNumber": 3,
               "dieSize": "d8",
               "damageType": "force",
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
@@ -2658,7 +2696,10 @@
               "type": "untyped",
               "value": 3,
               "damageType": "force",
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3210,7 +3251,10 @@
               "type": ["all"],
               "value": 30,
               "exceptions": ["spirit"],
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -3218,7 +3262,10 @@
               "diceNumber": 3,
               "dieSize": "d8",
               "damageType": "force",
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
@@ -3226,7 +3273,10 @@
               "type": "untyped",
               "value": 3,
               "damageType": "force",
-              "predicate": ["option:unstoppable-onslaught"]
+              "predicate": {
+                "nodes": ["option:unstoppable-onslaught"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6659,7 +6709,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6916,7 +6969,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7698,7 +7754,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7955,7 +8014,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8822,7 +8884,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9004,7 +9069,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9665,7 +9733,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9847,7 +9918,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10579,7 +10653,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10836,7 +10913,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11503,7 +11583,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11760,7 +11843,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12520,7 +12606,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12702,7 +12791,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13329,7 +13421,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13511,7 +13606,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tail-lash"]
+              "predicate": {
+                "nodes": ["option:tail-lash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14191,7 +14289,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14205,7 +14306,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14219,7 +14323,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14256,7 +14363,10 @@
               "key": "Aura",
               "radius": 20,
               "traits": ["primal", "water"],
-              "predicate": ["option:decompression-sickness"]
+              "predicate": {
+                "nodes": ["option:decompression-sickness"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14783,7 +14893,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14797,7 +14910,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14811,7 +14927,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14848,7 +14967,10 @@
               "key": "Aura",
               "radius": 20,
               "traits": ["primal", "water"],
-              "predicate": ["option:decompression-sickness"]
+              "predicate": {
+                "nodes": ["option:decompression-sickness"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15466,7 +15588,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15480,7 +15605,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15494,7 +15622,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16018,7 +16149,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16032,7 +16166,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16046,7 +16183,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16633,7 +16773,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16647,7 +16790,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16661,7 +16807,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17186,7 +17335,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17200,7 +17352,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17214,7 +17369,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17820,7 +17978,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17834,7 +17995,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17848,7 +18012,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18279,7 +18446,10 @@
               "key": "Sense",
               "sense": "dcc259e0-6067-5c06-87f7-e21937f70801",
               "range": 120,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18293,7 +18463,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18307,7 +18480,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18786,7 +18962,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19655,7 +19834,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20610,7 +20792,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21216,7 +21401,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21919,7 +22107,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -22431,7 +22622,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -23008,7 +23202,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -23588,7 +23785,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25172,7 +25372,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25186,7 +25389,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25250,7 +25456,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:retract-body"]
+              "predicate": {
+                "nodes": ["option:retract-body"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25316,23 +25525,34 @@
             {
               "key": "CreatureSize",
               "value": "small",
-              "predicate": ["change-shape:humanoid-small"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid-small"],
+                "roots": [0]
+              }
             },
             {
               "key": "CreatureSize",
               "value": "medium",
-              "predicate": ["change-shape:humanoid-medium"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid-medium"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["deception-dc"],
               "type": "status",
               "value": 4,
-              "predicate": [
-                {
-                  "or": ["change-shape:humanoid-medium", "change-shape:humanoid-small"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:humanoid-medium",
+                  "change-shape:humanoid-small",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -25591,7 +25811,10 @@
               "diceNumber": 4,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -25870,7 +26093,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25884,7 +26110,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25948,7 +26177,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:retract-body"]
+              "predicate": {
+                "nodes": ["option:retract-body"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26014,23 +26246,34 @@
             {
               "key": "CreatureSize",
               "value": "small",
-              "predicate": ["change-shape:humanoid-small"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid-small"],
+                "roots": [0]
+              }
             },
             {
               "key": "CreatureSize",
               "value": "medium",
-              "predicate": ["change-shape:humanoid-medium"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid-medium"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["deception-dc"],
               "type": "status",
               "value": 4,
-              "predicate": [
-                {
-                  "or": ["change-shape:humanoid-medium", "change-shape:humanoid-small"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:humanoid-medium",
+                  "change-shape:humanoid-small",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -26256,7 +26499,10 @@
               "diceNumber": 4,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -26617,7 +26863,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27219,7 +27468,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27931,7 +28183,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -28535,7 +28790,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -29195,7 +29453,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -29620,7 +29881,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -30128,7 +30392,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -30644,7 +30911,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -31220,7 +31490,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -31586,7 +31859,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -32081,7 +32357,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -32333,18 +32612,27 @@
             {
               "key": "CreatureSize",
               "value": "huge",
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -32785,7 +33073,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -33037,18 +33328,27 @@
             {
               "key": "CreatureSize",
               "value": "huge",
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -33566,7 +33866,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -34144,7 +34447,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -34815,7 +35121,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -35047,18 +35356,27 @@
             {
               "key": "CreatureSize",
               "value": "huge",
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -35489,7 +35807,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -35721,18 +36042,27 @@
             {
               "key": "CreatureSize",
               "value": "huge",
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["physical"],
               "value": 20,
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:cloud-of-giggles"]
+              "predicate": {
+                "nodes": ["option:cloud-of-giggles"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -36238,7 +36568,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -36771,7 +37104,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -37289,7 +37625,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -37991,7 +38330,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -38854,7 +39196,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -39689,7 +40034,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -40997,11 +41345,15 @@
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": [
-                {
-                  "not": "self:effect:ectoplasmic-form-physical"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:ectoplasmic-form-physical",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -41508,7 +41860,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -41570,7 +41925,10 @@
               "key": "Resistance",
               "type": ["all"],
               "value": 20,
-              "predicate": ["option:divine-deflection"]
+              "predicate": {
+                "nodes": ["option:divine-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -41608,11 +41966,15 @@
                   "includesSelf": false
                 }
               ],
-              "predicate": [
-                {
-                  "not": "option:direct-halo"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:direct-halo",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -42180,7 +42542,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -42242,7 +42607,10 @@
               "key": "Resistance",
               "type": ["all"],
               "value": 20,
-              "predicate": ["option:divine-deflection"]
+              "predicate": {
+                "nodes": ["option:divine-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -42280,11 +42648,15 @@
                   "includesSelf": false
                 }
               ],
-              "predicate": [
-                {
-                  "not": "option:direct-halo"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:direct-halo",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -42893,12 +43265,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -42912,7 +43290,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -43517,12 +43898,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -43536,7 +43923,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -44218,12 +44608,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -44237,7 +44633,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -44752,12 +45151,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -44771,7 +45176,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -45343,12 +45751,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -45362,7 +45776,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -45882,12 +46299,18 @@
             {
               "key": "ActorTraits",
               "add": ["holy"],
-              "predicate": ["divine-sanctification:holy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["unholy"],
-              "predicate": ["divine-sanctification:unholy"]
+              "predicate": {
+                "nodes": ["divine-sanctification:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -45901,7 +46324,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -46465,7 +46891,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -46828,7 +47257,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -47254,7 +47686,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -48082,7 +48517,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -49020,7 +49458,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -49762,7 +50203,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -50572,7 +51016,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -51343,7 +51790,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -52213,7 +52663,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -52858,7 +53311,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -53540,7 +53996,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -54280,7 +54739,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -55150,7 +55612,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -55380,7 +55845,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:twisting-tail"]
+              "predicate": {
+                "nodes": ["option:twisting-tail"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -55820,7 +56288,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -56050,7 +56521,10 @@
               "selectors": ["tail-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:twisting-tail"]
+              "predicate": {
+                "nodes": ["option:twisting-tail"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -56561,7 +57035,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -56733,7 +57210,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -57274,7 +57754,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -57446,7 +57929,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -58065,7 +58551,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -58237,7 +58726,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -58645,7 +59137,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -58817,7 +59312,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -59281,7 +59779,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -59453,7 +59954,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -59913,7 +60417,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -60085,7 +60592,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -60612,7 +61122,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -60784,7 +61297,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -61271,7 +61787,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:wing-deflection"]
+              "predicate": {
+                "nodes": ["option:wing-deflection"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -61285,7 +61804,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -61674,7 +62196,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -61934,11 +62459,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-25",
-              "predicate": ["option:lunging-bite"]
+              "predicate": {
+                "nodes": ["option:lunging-bite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -61963,7 +62494,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -62241,7 +62775,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -62468,11 +63005,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-25",
-              "predicate": ["option:lunging-bite"]
+              "predicate": {
+                "nodes": ["option:lunging-bite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -62497,7 +63040,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -62888,7 +63434,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -63575,7 +64124,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -64368,7 +64920,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -64977,7 +65532,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -65654,7 +66212,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -66272,7 +66833,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -66982,7 +67546,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -67575,7 +68142,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -68241,7 +68811,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -68932,7 +69505,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -69701,7 +70277,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -70297,7 +70876,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -70941,7 +71523,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -71541,7 +72126,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -72205,7 +72793,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -72735,7 +73326,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -73299,7 +73893,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -73793,7 +74390,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -74403,7 +75003,10 @@
               "key": "Resistance",
               "type": ["bludgeoning"],
               "value": 3,
-              "predicate": ["option:bounce-away"]
+              "predicate": {
+                "nodes": ["option:bounce-away"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -74934,7 +75537,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -75441,7 +76047,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -76111,7 +76720,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -76232,7 +76844,10 @@
               "key": "Resistance",
               "type": ["all"],
               "value": 25,
-              "predicate": ["option:withhold-death"]
+              "predicate": {
+                "nodes": ["option:withhold-death"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -76729,7 +77344,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -76850,7 +77468,10 @@
               "key": "Resistance",
               "type": ["all"],
               "value": 25,
-              "predicate": ["option:withhold-death"]
+              "predicate": {
+                "nodes": ["option:withhold-death"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -77760,7 +78381,10 @@
               "key": "FastHealing",
               "value": 20,
               "type": "fast-healing",
-              "predicate": ["option:soul-siphoning-breath"]
+              "predicate": {
+                "nodes": ["option:soul-siphoning-breath"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -78327,7 +78951,10 @@
               "key": "FastHealing",
               "value": 20,
               "type": "fast-healing",
-              "predicate": ["option:soul-siphoning-breath"]
+              "predicate": {
+                "nodes": ["option:soul-siphoning-breath"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -78732,7 +79359,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -79309,7 +79939,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -79971,7 +80604,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -80544,7 +81180,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -81170,7 +81809,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -81744,7 +82386,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -82393,7 +83038,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -82851,7 +83499,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -83348,7 +83999,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -83962,7 +84616,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -84629,7 +85286,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -85399,7 +86059,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -86270,7 +86933,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -86922,7 +87588,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -87651,7 +88320,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -88378,7 +89050,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -89200,7 +89875,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -89720,7 +90398,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:type:spell"]
+              "predicate": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -90348,7 +91029,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -91195,7 +91879,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -93486,7 +94173,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -94274,7 +94964,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -96359,7 +97052,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -96590,7 +97286,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -96672,55 +97371,80 @@
           "rules": [
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "adamantine"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "cold-iron"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "dawnsilver"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "orichalcum"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "silver"
@@ -96749,7 +97473,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -97169,7 +97896,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -97383,7 +98113,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -97449,55 +98182,80 @@
           "rules": [
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "adamantine"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "cold-iron"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "dawnsilver"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "orichalcum"
             },
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "or": ["item:slug:claw", "item:slug:jaws"]
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:slug:claw",
+                  "item:slug:jaws",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              },
               "property": "materials",
               "mode": "add",
               "value": "silver"
@@ -97526,7 +98284,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -98085,7 +98846,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -98316,7 +99080,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -98403,7 +99170,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -98709,7 +99479,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -98923,7 +99696,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -98994,7 +99770,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -99401,7 +100180,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -99632,7 +100414,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -99719,7 +100504,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -100133,7 +100921,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -100347,7 +101138,10 @@
               "property": "damage-type",
               "mode": "override",
               "value": "spirit",
-              "predicate": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"]
+              "predicate": {
+                "nodes": ["option:divine-lightning", "damage:type:electricity", "target:trait:unholy"],
+                "roots": [0, 1, 2]
+              }
             }
           ]
         },
@@ -100418,7 +101212,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -101195,7 +101992,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -101702,7 +102502,10 @@
                 "criticalFailure": "to-success",
                 "failure": "to-success"
               },
-              "predicate": ["action:maneuver-in-flight"]
+              "predicate": {
+                "nodes": ["action:maneuver-in-flight"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -102092,7 +102895,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -102849,7 +103655,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -103716,7 +104525,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -104416,7 +105228,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -105184,7 +105999,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -105934,7 +106752,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -106787,7 +107608,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -107420,7 +108244,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -108108,7 +108935,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -108963,7 +109793,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -109771,7 +110604,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -110463,7 +111299,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -111130,7 +111969,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -111753,7 +112595,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -112454,7 +113299,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -112966,7 +113814,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -118421,7 +119272,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -118559,7 +119413,10 @@
               "diceNumber": 8,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -119034,7 +119891,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -119172,7 +120032,10 @@
               "diceNumber": 8,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -119741,7 +120604,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -119863,7 +120729,10 @@
               "diceNumber": 5,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -120301,7 +121170,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -120423,7 +121295,10 @@
               "diceNumber": 5,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -120925,7 +121800,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -121047,7 +121925,10 @@
               "diceNumber": 7,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -121520,7 +122401,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -121642,7 +122526,10 @@
               "diceNumber": 7,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -122182,7 +123069,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -122304,7 +123194,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -122609,7 +123502,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:shadow"]
+              "predicate": {
+                "nodes": ["item:trait:shadow"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -122731,7 +123627,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["target:mode:undead"]
+              "predicate": {
+                "nodes": ["target:mode:undead"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -123130,7 +124029,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -123909,7 +124811,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -124781,7 +125686,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -125406,7 +126314,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -126084,7 +126995,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -126759,7 +127673,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -128667,7 +129584,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -129447,7 +130367,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -130341,7 +131264,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -130990,7 +131916,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -131707,7 +132636,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -132455,7 +133387,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -133306,7 +134241,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -133874,7 +134812,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -134487,7 +135428,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -135050,7 +135994,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -135715,7 +136662,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -136152,7 +137102,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -136645,7 +137598,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -137107,7 +138063,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -137652,7 +138611,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -138026,7 +138988,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -138487,11 +139452,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -139147,11 +140117,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -139860,11 +140835,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -140420,11 +141400,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -141028,11 +142013,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -141628,11 +142618,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -142303,11 +143298,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -142844,11 +143844,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:sonic"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:sonic",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -143376,7 +144381,10 @@
               "selectors": ["perception-check"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -143439,7 +144447,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -144037,7 +145048,10 @@
               "selectors": ["perception-check"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -144100,7 +145114,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -144798,7 +145815,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -145495,7 +146515,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -146297,7 +147320,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -146860,7 +147886,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -147488,7 +148517,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -148111,7 +149143,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -148821,7 +149856,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -149379,7 +150417,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -150284,11 +151325,15 @@
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": [
-                {
-                  "not": "self:effect:ectoplasmic-form-physical"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:ectoplasmic-form-physical",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },

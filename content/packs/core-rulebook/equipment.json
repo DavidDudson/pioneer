@@ -1422,14 +1422,20 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["option:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:alchemical", "option:bomb"]
+        "predicate": {
+          "nodes": ["option:alchemical", "option:bomb"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1506,14 +1512,20 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["option:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:alchemical", "option:bomb"]
+        "predicate": {
+          "nodes": ["option:alchemical", "option:bomb"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1590,14 +1602,20 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["option:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:alchemical", "option:bomb"]
+        "predicate": {
+          "nodes": ["option:alchemical", "option:bomb"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1701,7 +1719,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:alchemical", "action:craft"],
+        "predicate": {
+          "nodes": ["option:alchemical", "action:craft"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Alchemist's Lab, Expanded (craft alchemical items)"
         }
@@ -2124,7 +2145,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:craft"],
+        "predicate": {
+          "nodes": ["action:craft"],
+          "roots": [0]
+        },
         "display": {
           "label": "Artisan's Tools, Sterling (craft items)"
         }
@@ -2966,11 +2990,17 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:lift-heavy-object", "action:escape", "action:force-open"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:lift-heavy-object",
+            "action:escape",
+            "action:force-open",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Belt of Giant Strength (lift heavy objects, Escape, Force Open)"
         }
@@ -3262,7 +3292,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:trait:dwarf"],
+        "predicate": {
+          "nodes": ["target:trait:dwarf"],
+          "roots": [0]
+        },
         "display": {
           "label": "Belt of 5 Kings (dwarves)"
         }
@@ -3272,11 +3305,16 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["target:trait:giant", "target:trait:orc"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:giant",
+            "target:trait:orc",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Belt of 5 Kings (giants, orcs)"
         }
@@ -3582,11 +3620,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3693,11 +3736,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -6165,7 +6213,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:climb"],
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        },
         "display": {
           "label": "Climbing Kit, Extreme (Climb)"
         }
@@ -6612,7 +6663,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:maneuver-in-flight"]
+        "predicate": {
+          "nodes": ["action:maneuver-in-flight"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -6768,7 +6822,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:maneuver-in-flight"]
+        "predicate": {
+          "nodes": ["action:maneuver-in-flight"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -6867,7 +6924,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:make-an-impression"],
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        },
         "display": {
           "label": "High-Fashion Clothes (Make an Impression on nobility)"
         }
@@ -7940,11 +8000,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:navigate"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:navigate",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Lensatic Compass (Sense Direction or navigate)"
         }
@@ -8378,7 +8443,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:force-open"],
+        "predicate": {
+          "nodes": ["action:force-open"],
+          "roots": [0]
+        },
         "display": {
           "label": "Levered Crowbar (Force Open)"
         }
@@ -9659,7 +9727,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:dance"]
+        "predicate": {
+          "nodes": ["option:dance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9764,7 +9835,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:dance"]
+        "predicate": {
+          "nodes": ["option:dance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9838,7 +9912,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:tumble-through"],
+        "predicate": {
+          "nodes": ["action:tumble-through"],
+          "roots": [0]
+        },
         "display": {
           "label": "Daredevil Boots (Tumble Through)"
         }
@@ -9977,7 +10054,10 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:tumble-through"],
+        "predicate": {
+          "nodes": ["action:tumble-through"],
+          "roots": [0]
+        },
         "display": {
           "label": "Daredevil Boots (Greater) (Tumble Through)"
         }
@@ -11087,7 +11167,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11326,7 +11409,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:impersonate"],
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Elite Disguise Kit (Impersonate)"
         }
@@ -12189,7 +12275,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:sight"],
+        "predicate": {
+          "nodes": ["option:sight"],
+          "roots": [0]
+        },
         "display": {
           "label": "Eyes of the Eagle (sight)"
         }
@@ -12636,7 +12725,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:sight"],
+        "predicate": {
+          "nodes": ["option:sight"],
+          "roots": [0]
+        },
         "display": {
           "label": "Goggles of Night (sight)"
         }
@@ -12753,7 +12845,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:sight"],
+        "predicate": {
+          "nodes": ["option:sight"],
+          "roots": [0]
+        },
         "display": {
           "label": "Goggles of Night (sight)"
         }
@@ -12871,7 +12966,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:sight"],
+        "predicate": {
+          "nodes": ["option:sight"],
+          "roots": [0]
+        },
         "display": {
           "label": "Goggles of Night (sight)"
         }
@@ -14229,11 +14327,18 @@
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:administer-first-aid", "action:treat-disease", "action:treat-poison", "action:treat-wounds"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:administer-first-aid",
+            "action:treat-disease",
+            "action:treat-poison",
+            "action:treat-wounds",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Expanded Healer's Tools (1st aid, treat disease, poison or wounds"
         }
@@ -15028,11 +15133,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Horseshoes of Speed (long & high jumps)"
         }
@@ -15102,11 +15212,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Horseshoes of Speed (long & high jumps)"
         }
@@ -15365,11 +15480,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:craft", "action:earn-income", "action:repair"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "action:earn-income",
+            "action:repair",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Inexplicable Apparatus (craft, earn income, repair"
         }
@@ -16326,7 +16447,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:playing"],
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Maestro's Instrument (playing it)"
         }
@@ -16477,7 +16601,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"],
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Maestro's Instrument (playing it)"
         }
@@ -16629,7 +16756,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"],
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Maestro's Instrument (playing it)"
         }
@@ -16694,7 +16824,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:minute-details"],
+        "predicate": {
+          "nodes": ["option:minute-details"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magnifying Glass (minute details)"
         }
@@ -18368,7 +18501,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"],
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Virtuoso Instrument (playing it)"
         }
@@ -18423,7 +18559,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"],
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Virtuoso Instrument (playing it)"
         }
@@ -20110,11 +20249,18 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:acting", "option:orating", "option:performing-comedy", "option:singing"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:acting",
+            "option:orating",
+            "option:performing-comedy",
+            "option:singing",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Persona Mask (acting, orating, comedy, singing)"
         }
@@ -20245,11 +20391,18 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:acting", "option:orating", "option:performing-comedy", "option:singing"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:acting",
+            "option:orating",
+            "option:performing-comedy",
+            "option:singing",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Persona Mask (acting, orating, comedy, singing)"
         }
@@ -20750,7 +20903,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Possibility Tome (Recall Knowledge)"
         }
@@ -21432,7 +21588,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:repair"],
+        "predicate": {
+          "nodes": ["action:repair"],
+          "roots": [0]
+        },
         "display": {
           "label": "Repair Kit, Superb (Repair)"
         }
@@ -22139,11 +22298,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Disable Devices and Pick a Lock)"
         }
@@ -22153,12 +22317,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "action:craft",
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "option:snare",
+            "option:trap",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Craft snares and traps)"
         }
@@ -22168,12 +22337,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "action:repair",
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:repair",
+            "option:snare",
+            "option:trap",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Repair snares and traps)"
         }
@@ -22378,11 +22552,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Disable Devices and Pick a Lock)"
         }
@@ -22392,12 +22571,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          "action:craft",
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "option:snare",
+            "option:trap",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Craft snares and traps)"
         }
@@ -22407,12 +22591,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          "action:repair",
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:repair",
+            "option:snare",
+            "option:trap",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Ring of Maniacal Devices (Repair snares and traps)"
         }
@@ -24923,7 +25112,10 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:pick-a-lock"],
+        "predicate": {
+          "nodes": ["action:pick-a-lock"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skeleton Key (Pick a Lock)"
         }
@@ -25081,7 +25273,10 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:pick-a-lock"],
+        "predicate": {
+          "nodes": ["action:pick-a-lock"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skeleton Key, Greater (Pick a Lock)"
         }
@@ -25313,7 +25508,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:snare"],
+        "predicate": {
+          "nodes": ["option:snare"],
+          "roots": [0]
+        },
         "display": {
           "label": "Snare Kit (Craft snares)"
         }
@@ -25499,7 +25697,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:distance"],
+        "predicate": {
+          "nodes": ["option:distance"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fine Spyglass (Notice details at distance)"
         }
@@ -25571,7 +25772,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area"],
+        "predicate": {
+          "nodes": ["option:mapped-area"],
+          "roots": [0]
+        },
         "display": {
           "label": "Survey Map (mapped area)"
         }
@@ -25581,7 +25785,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area", "action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["option:mapped-area", "action:recall-knowledge"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Survey Map (Recall knowledge on mapped area)"
         }
@@ -25663,7 +25870,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area"],
+        "predicate": {
+          "nodes": ["option:mapped-area"],
+          "roots": [0]
+        },
         "display": {
           "label": "Survey Map (mapped area)"
         }
@@ -25673,7 +25883,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area", "action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["option:mapped-area", "action:recall-knowledge"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Survey Map (Recall knowledge on mapped area)"
         }
@@ -26030,11 +26243,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -26879,11 +27097,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Tracker's Goggles (Sense Direction & Track)"
         }
@@ -26956,11 +27179,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Tracker's Goggles (Sense Direction & Track)"
         }

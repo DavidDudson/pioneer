@@ -33,9 +33,12 @@ const KNOWN_TRIGGERS: ReadonlyMap<string, TriggerEvent> = new Map<string, Trigge
   ['you cast a spell', { event: TriggerEventType.CastSpell }],
   [
     'you cast a focus spell',
-    TriggerEvent.parse({ event: TriggerEventType.CastSpell, predicate: ['item:trait:focus'] }),
+    TriggerEvent.parse({ event: TriggerEventType.CastSpell, predicate: { nodes: ['item:trait:focus'], roots: [0] } }),
   ],
-  ['you cast a cantrip', TriggerEvent.parse({ event: TriggerEventType.CastSpell, predicate: ['item:trait:cantrip'] })],
+  [
+    'you cast a cantrip',
+    TriggerEvent.parse({ event: TriggerEventType.CastSpell, predicate: { nodes: ['item:trait:cantrip'], roots: [0] } }),
+  ],
   ['you strike', { event: TriggerEventType.Strike }],
   ['you make a strike', { event: TriggerEventType.Strike }],
   ['you attempt a strike', { event: TriggerEventType.Strike }],

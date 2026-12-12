@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentId, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { PreparedSlot } from './prepared-spells';
 import { preparedSlots } from './prepared-spells';
@@ -30,7 +30,7 @@ const spell = (name: string): ContentId => ContentId.parse(pack.idOf(ContentKind
 const slotRule = (rank: number, value: number, level: number): JsonObject => {
   const rule = { key: 'SpellSlots', entry: 'oracle', rank, value };
 
-  return level > 1 ? { ...rule, predicate: [{ gte: ['self:level', level] }] } : rule;
+  return level > 1 ? { ...rule, predicate: predicateTable([{ gte: ['self:level', level] }]) } : rule;
 };
 
 const ACCESS = pack.idOf(ContentKind.ClassFeature, 'divine-access');
@@ -61,7 +61,10 @@ pack
       {
         key: 'ChoiceSet',
         flag: 'divine-access-deity',
-        choices: { kind: 'deity', filter: [{ or: ['item:domain:fire', 'item:alternate-domain:fire'] }] },
+        choices: {
+          kind: 'deity',
+          filter: { nodes: ['item:domain:fire', 'item:alternate-domain:fire', { or: [0, 1] }], roots: [2] },
+        },
       },
       { key: 'RepertoireDeitySpells', entry: 'oracle', choice: 'divine-access-deity', value: 2 },
     ],

@@ -44,7 +44,10 @@
         "selectors": ["attack", "damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -105,7 +108,10 @@
         "selectors": ["attack", "damage"],
         "type": "status",
         "value": 1,
-        "predicate": ["target:mode:undead"]
+        "predicate": {
+          "nodes": ["target:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -175,13 +181,19 @@
         "flag": "effect-ghost-oil",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:melee"]
+          "filter": {
+            "nodes": ["item:melee"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:picked:effect-ghost-oil"],
+        "strikes": {
+          "nodes": ["item:picked:effect-ghost-oil"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -246,7 +258,10 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:fist"],
+        "strikes": {
+          "nodes": ["item:base:fist"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -311,7 +326,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "inspiring-resilience",
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -319,7 +337,10 @@
         "slug": "inspiring-resilience",
         "mode": "override",
         "value": 2,
-        "predicate": ["origin:mode:undead"]
+        "predicate": {
+          "nodes": ["origin:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -380,7 +401,10 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -510,7 +534,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["origin:mode:undead"]
+        "predicate": {
+          "nodes": ["origin:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

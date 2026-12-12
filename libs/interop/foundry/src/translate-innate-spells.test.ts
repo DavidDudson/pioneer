@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElement, RuleElementKey, tabledRule } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { idOf } from './testing/import-fixtures';
@@ -32,7 +32,7 @@ describe('innateSpellRules', () => {
     expect(keyed(slug, SpellcastingEntry)[0]).toMatchObject({ preparation: 'innate' });
 
     for (const rule of innateSpellRules(slug)) {
-      expect(z.safeParse(RuleElement, rule).success).toBe(true);
+      expect(z.safeParse(RuleElement, tabledRule(rule)).success).toBe(true);
     }
   });
 

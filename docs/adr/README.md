@@ -98,6 +98,7 @@ Accepted. To change a decision, add a new ADR that supersedes the old one; do no
 | [0091](0091-route-changes-use-view-transitions-on-the-page-body.md)              | Route changes use view transitions on the page body                                           |
 | [0092](0092-apparitions-are-class-features-picked-into-choice-slots.md)          | Apparitions are class features an Animist picks into choice slots                             |
 | [0093](0093-table-pickers-open-in-a-modal.md)                                    | A picker of a table opens in a modal, a single column stays inline                            |
+| [0094](0094-predicates-are-stored-as-node-tables.md)                             | Predicates are stored as node tables and read as trees                                        |
 
 Template:
 

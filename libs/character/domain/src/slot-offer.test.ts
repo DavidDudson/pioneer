@@ -19,7 +19,7 @@ import {
 } from './testing';
 
 /** Only up to 5th level. */
-const LOW_LEVEL = [{ lte: ['self:level', 5] }];
+const LOW_LEVEL = { nodes: [{ lte: ['self:level', 5] }], roots: [0] };
 
 /**
  * An elf whose rule 0 asks for a pick only up to 5th level, and whose rule 1 asks at every level but offers Stealth

@@ -198,12 +198,18 @@
       {
         "key": "GrantItem",
         "item": "a4f72e5d-c45b-582a-9c9f-e2fa8af6c80a",
-        "predicate": ["brastlewark-student-skill:arcana"]
+        "predicate": {
+          "nodes": ["brastlewark-student-skill:arcana"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "14dfa44b-741c-58ed-8b61-651062a946ff",
-        "predicate": ["brastlewark-student-skill:crafting"]
+        "predicate": {
+          "nodes": ["brastlewark-student-skill:crafting"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",

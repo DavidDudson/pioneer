@@ -206,7 +206,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:divine", "option:celestial-privilege"]
+        "predicate": {
+          "nodes": ["item:trait:divine", "option:celestial-privilege"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",

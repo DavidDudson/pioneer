@@ -96,14 +96,17 @@ interface ClassFeatChoice {
   readonly key: string;
   readonly flag: string;
   readonly choices: object;
-  readonly predicate: ReadonlyArray<object>;
+  readonly predicate: object;
 }
 
 const classFeats = (level: number): ClassFeatChoice => ({
   key: 'ChoiceSet',
   flag: `class-feat-${level}`,
-  choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
-  predicate: [{ gte: ['self:level', level] }],
+  choices: {
+    kind: 'feat',
+    filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+  },
+  predicate: { nodes: [{ gte: ['self:level', level] }], roots: [0] },
 });
 
 const fighter = {
@@ -115,7 +118,11 @@ const fighter = {
     { key: 'GrantItem', item: idOf('class-feature:reactive-strike') },
     classFeats(1),
     classFeats(2),
-    { key: 'GrantItem', item: idOf('class-feature:bravery'), predicate: [{ gte: ['self:level', 3] }] },
+    {
+      key: 'GrantItem',
+      item: idOf('class-feature:bravery'),
+      predicate: { nodes: [{ gte: ['self:level', 3] }], roots: [0] },
+    },
   ],
   data: { keyAttribute: ['str', 'dex'], hitPoints: 10, additionalSkills: 3 },
 };

@@ -2489,7 +2489,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2894,7 +2897,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3299,7 +3305,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3704,7 +3713,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4706,7 +4718,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5928,7 +5943,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6246,7 +6264,10 @@
               "key": "ActorTraits",
               "add": ["mythic"],
               "remove": [],
-              "predicate": ["option:mythic-ascension"]
+              "predicate": {
+                "nodes": ["option:mythic-ascension"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6883,7 +6904,10 @@
               "selectors": ["ac"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:moonlights-kiss"]
+              "predicate": {
+                "nodes": ["option:moonlights-kiss"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9495,7 +9519,10 @@
               "selectors": ["skill-check"],
               "type": "circumstance",
               "value": 3,
-              "predicate": ["action:escape"]
+              "predicate": {
+                "nodes": ["action:escape"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10579,7 +10606,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10895,7 +10925,10 @@
               "selectors": ["attack"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:fey-avenger"]
+              "predicate": {
+                "nodes": ["option:fey-avenger"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12158,7 +12191,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12172,7 +12208,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 4,
-              "predicate": ["item:trait:mental"]
+              "predicate": {
+                "nodes": ["item:trait:mental"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12246,7 +12285,10 @@
               "selectors": ["skill:athletics"],
               "type": "status",
               "value": 2,
-              "predicate": ["action:disarm"]
+              "predicate": {
+                "nodes": ["action:disarm"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12763,7 +12805,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:primal"]
+              "predicate": {
+                "nodes": ["item:trait:primal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13809,7 +13854,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:occult"]
+              "predicate": {
+                "nodes": ["item:trait:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14283,7 +14331,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14297,7 +14348,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 4,
-              "predicate": ["item:trait:mental"]
+              "predicate": {
+                "nodes": ["item:trait:mental"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14446,7 +14500,10 @@
               "selectors": ["save:reflex"],
               "type": "circumstance",
               "value": -2,
-              "predicate": ["self:effect:spiteful-eye"]
+              "predicate": {
+                "nodes": ["self:effect:spiteful-eye"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -14454,7 +14511,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "mental",
-              "predicate": ["self:effect:spiteful-eye"]
+              "predicate": {
+                "nodes": ["self:effect:spiteful-eye"],
+                "roots": [0]
+              }
             },
             {
               "key": "Aura",
@@ -15548,14 +15608,20 @@
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["option:shadowy-wings"]
+              "predicate": {
+                "nodes": ["option:shadowy-wings"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["skill:acrobatics", "skill:stealth"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:shadowy-wings"]
+              "predicate": {
+                "nodes": ["option:shadowy-wings"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15580,7 +15646,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -15819,7 +15888,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16950,7 +17022,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17422,7 +17497,10 @@
               "selectors": ["initiative"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:dimension-of-time-lore"]
+              "predicate": {
+                "nodes": ["option:dimension-of-time-lore"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18075,7 +18153,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18435,7 +18516,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18519,7 +18603,10 @@
               "key": "ActorTraits",
               "add": ["beast"],
               "remove": ["incorporeal", "spirit"],
-              "predicate": ["option:rebirth"]
+              "predicate": {
+                "nodes": ["option:rebirth"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
@@ -18540,11 +18627,15 @@
                 "vitality",
                 "void"
               ],
-              "predicate": [
-                {
-                  "not": "option:rebirth"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:rebirth",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             },
             {
               "key": "DamageDice",
@@ -18552,7 +18643,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "mental",
-              "predicate": ["option:rebirth"]
+              "predicate": {
+                "nodes": ["option:rebirth"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18621,7 +18715,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19344,7 +19441,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19358,7 +19458,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 4,
-              "predicate": ["item:trait:mental"]
+              "predicate": {
+                "nodes": ["item:trait:mental"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19675,7 +19778,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -20366,7 +20472,10 @@
               "selectors": ["attack"],
               "type": "circumstance",
               "value": -2,
-              "predicate": ["option:thrash"]
+              "predicate": {
+                "nodes": ["option:thrash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21000,16 +21109,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -31118,7 +31229,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:pack-attack"]
+              "predicate": {
+                "nodes": ["option:pack-attack"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -31337,7 +31451,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:auditory"]
+              "predicate": {
+                "nodes": ["item:trait:auditory"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -31440,11 +31557,16 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": [
-                {
-                  "or": ["target:condition:off-guard", "target:condition:persistent-damage:bleed"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "target:condition:off-guard",
+                  "target:condition:persistent-damage:bleed",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -33046,7 +33168,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["option:bespell-strikes"]
+              "predicate": {
+                "nodes": ["option:bespell-strikes"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -33278,7 +33403,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },

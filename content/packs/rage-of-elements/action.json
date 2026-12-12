@@ -580,7 +580,10 @@
             "label": "Two Actions"
           }
         ],
-        "predicate": ["self:effect:kinetic-aura"],
+        "predicate": {
+          "nodes": ["self:effect:kinetic-aura"],
+          "roots": [0]
+        },
         "priority": 49
       },
       {
@@ -589,7 +592,10 @@
         "type": "status",
         "value": "@attr.con",
         "slug": "two-action-elemental-blast",
-        "predicate": ["self:action:slug:elemental-blast", "self:action:cost:2"],
+        "predicate": {
+          "nodes": ["self:action:slug:elemental-blast", "self:action:cost:2"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Two-Action Blast"
         }
@@ -601,7 +607,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": "max(1 + floor((@level - 1) / 4), 1)",
-        "predicate": ["class:kineticist"]
+        "predicate": {
+          "nodes": ["class:kineticist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

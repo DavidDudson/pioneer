@@ -5,12 +5,19 @@ import {
   ContentKind,
   ContentText,
   InlineKind,
-  Predicate,
   PredicateNumber,
+  predicateOf,
   Proficiency,
   RollOption,
 } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentKey, PredicateStatement, PrerequisiteClause, RichText } from '@pioneer/rules/sdk';
+import type {
+  ContentEntry,
+  ContentKey,
+  Predicate,
+  PredicateStatement,
+  PrerequisiteClause,
+  RichText,
+} from '@pioneer/rules/sdk';
 
 import { companionClause } from './prerequisite-companions';
 import { NAMED_KINDS, normalise, prerequisiteNames } from './prerequisite-names';
@@ -250,12 +257,12 @@ export function readPrerequisites(prerequisites: RichText, names: PrerequisiteNa
   // No clause at all says nothing, and an empty predicate would always hold.
   const predicate =
     unparsed.length === 0 && read.length > 0
-      ? Predicate.parse(read.flatMap(({ statements }) => statements ?? []))
+      ? predicateOf(read.flatMap(({ statements }) => statements ?? []))
       : undefined;
 
   const clauseReads = read.map(({ printed, statements }): PrerequisiteClause => ({
     text: ContentText.parse(printed),
-    predicate: statements === undefined ? undefined : Predicate.parse(statements),
+    predicate: statements === undefined ? undefined : predicateOf(statements),
   }));
 
   return { predicate, unparsed, clauses: clauseReads };

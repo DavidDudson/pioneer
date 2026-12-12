@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentId, Selector, SpellRank } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { EffectChange, EffectMode, EffectStatusKind } from './effect-line';
 import { summariseEffects } from './effect-summary';
@@ -53,13 +54,13 @@ describe('summariseEffects', () => {
   });
 
   test('a bonus whose predicate depends on the situation is conditional', () => {
-    const element = { ...flatModifier('circumstance', 1, ['perception']), predicate: [IN_FOREST] };
+    const element = { ...flatModifier('circumstance', 1, ['perception']), predicate: predicateTable([IN_FOREST]) };
     const lines = summary(['stance', [element]], [['stance', [element]]], EffectMode.Applying);
     expect(lines).toMatchObject([{ change: EffectChange.Bonus, status: { kind: EffectStatusKind.Conditional } }]);
   });
 
   test('a bonus whose predicate fails is inactive', () => {
-    const element = { ...flatModifier('circumstance', 1, ['perception']), predicate: [RAISED] };
+    const element = { ...flatModifier('circumstance', 1, ['perception']), predicate: predicateTable([RAISED]) };
     const lines = summary(['stance', [element]], [['stance', [element]]], EffectMode.Applying);
     expect(lines).toMatchObject([{ change: EffectChange.Bonus, status: { kind: EffectStatusKind.Inactive } }]);
   });
@@ -189,8 +190,8 @@ describe('summariseEffects', () => {
   });
 
   test('fast healing whose predicate depends on the situation is conditional, and one that fails has no line', () => {
-    const unknown = { key: 'FastHealing', value: 5, predicate: [IN_FOREST] };
-    const fails = { key: 'FastHealing', value: 5, predicate: [RAISED] };
+    const unknown = { key: 'FastHealing', value: 5, predicate: predicateTable([IN_FOREST]) };
+    const fails = { key: 'FastHealing', value: 5, predicate: predicateTable([RAISED]) };
     const lines = summary(['troll', [unknown, fails]], [['troll', [unknown, fails]]], EffectMode.Applying);
     expect(lines).toMatchObject([{ change: EffectChange.Recovery, status: { kind: EffectStatusKind.Conditional } }]);
     expect(lines).toHaveLength(1);

@@ -12705,7 +12705,10 @@
             "label": "Sonic"
           }
         ],
-        "predicate": ["self:effect:heavens-thunder"],
+        "predicate": {
+          "nodes": ["self:effect:heavens-thunder"],
+          "roots": [0]
+        },
         "display": {
           "label": "Heaven's Thunder — Qi Blast"
         }

@@ -36,7 +36,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:amulets-abeyance"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:amulets-abeyance"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -106,7 +109,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:ring-bell"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:ring-bell"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -199,33 +205,42 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "origin:enemy",
-                  "check:outcome:critical-success",
-                  {
-                    "or": ["item:damage:type:piercing", "item:damage:type:slashing"]
-                  }
-                ]
-              },
-              "item:damage:type:bleed"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:enemy",
+            "check:outcome:critical-success",
+            "item:damage:type:piercing",
+            "item:damage:type:slashing",
+            {
+              "or": [2, 3]
+            },
+            {
+              "and": [0, 1, 4]
+            },
+            "item:damage:type:bleed",
+            {
+              "or": [5, 6]
+            }
+          ],
+          "roots": [7]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:drink-from-the-chalice"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "chalice-adept-benefit"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:drink-from-the-chalice"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -652,29 +667,41 @@
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "wand-initiate-damage-type:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "wand-initiate-damage-type:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "wand-initiate-damage-type:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a damage type.",
@@ -809,7 +836,10 @@
       {
         "key": "GrantItem",
         "item": "03c6a3be-7c3c-5158-a3dd-60da865d5789",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -908,7 +938,10 @@
       {
         "key": "GrantItem",
         "item": "0cb99dbe-2f70-5650-be33-0d217b04260b",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -1254,7 +1287,10 @@
         "flag": "conscious-mind",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:psychic-conscious-mind"]
+          "filter": {
+            "nodes": ["item:tag:psychic-conscious-mind"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a conscious mind."
       },
@@ -1318,7 +1354,10 @@
         "key": "RollOption",
         "option": "option:time-curse-defend-against",
         "toggleable": true,
-        "predicate": ["class:oracle"],
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        },
         "display": {
           "label": "Curse of Turbulent Moments — Defense penalty"
         }
@@ -2125,7 +2164,10 @@
         "flag": "implement",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:thaumaturge-implement"]
+          "filter": {
+            "nodes": ["item:tag:thaumaturge-implement"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a first implement."
       },
@@ -2192,7 +2234,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -2663,7 +2708,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "regalia",
-        "predicate": ["implement:regalia:equipped"]
+        "predicate": {
+          "nodes": ["implement:regalia:equipped"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2713,7 +2761,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "tome-recall-knowledge",
-        "predicate": ["action:recall-knowledge", "implement:tome:equipped"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "implement:tome:equipped"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Tome"
         }
@@ -2980,7 +3031,10 @@
       {
         "key": "GrantItem",
         "item": "664603a7-016a-5e63-8375-e6a27fb9e806",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -3203,7 +3257,10 @@
       {
         "key": "GrantItem",
         "item": "76cc10e4-7e81-532e-8bc5-0cdac735e83c",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -3313,7 +3370,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:ring-bell"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:ring-bell"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3439,7 +3499,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:mirrors-reflection"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:mirrors-reflection"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3585,11 +3648,17 @@
         "adjustment": {
           "criticalFailure": "to-failure"
         },
-        "predicate": [
-          {
-            "or": ["action:coerce", "action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:coerce",
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -3638,7 +3707,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 3,
-        "predicate": ["option:paragon-tome-initiative", "check:statistic:base:esoteric-lore"],
+        "predicate": {
+          "nodes": ["option:paragon-tome-initiative", "check:statistic:base:esoteric-lore"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Tome (Paragon)"
         }
@@ -3702,7 +3774,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:fling-magic"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:fling-magic"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3825,7 +3900,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -4062,7 +4140,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:cantrip", "item:trait:psychic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:cantrip", "item:trait:psychic"],
+          "roots": [0, 1, 2]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
@@ -4070,11 +4151,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "items": {
+          "nodes": ["item:type:spell", "item:tag:psi-cantrip"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "amped",
-        "predicate": ["option:amp-spell"]
+        "predicate": {
+          "nodes": ["option:amp-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4225,11 +4312,14 @@
         "type": "untyped",
         "value": 2,
         "slug": "weapon-specialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0]
+        },
         "display": {
           "label": "Weapon Specialization"
         }
@@ -4240,7 +4330,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["item:proficiency:rank:3"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:3"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -4249,7 +4342,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["item:proficiency:rank:4"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:4"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -4346,7 +4442,10 @@
       {
         "key": "GrantItem",
         "item": "7649dc86-b6d3-5fa6-b424-b99845f03b16",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -4612,7 +4711,10 @@
         "flag": "subconscious-mind",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:psychic-subconscious-mind"]
+          "filter": {
+            "nodes": ["item:tag:psychic-subconscious-mind"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a subconscious mind."
       },
@@ -5195,16 +5297,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:telekinetic-hand", "item:slug:telekinetic-projectile"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:telekinetic-hand",
+            "item:slug:telekinetic-projectile",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -5629,16 +5739,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:detect-magic", "item:slug:guidance"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:detect-magic",
+            "item:slug:guidance",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -6152,13 +6270,17 @@
         "property": "dice-number",
         "mode": "override",
         "value": "ceil(@level / 2)",
-        "predicate": [
-          "item:slug:ignition",
-          "item:tag:amped",
-          {
-            "not": "option:alternate-amp"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:ignition",
+            "item:tag:amped",
+            "option:alternate-amp",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
       },
       {
         "key": "RollOption",
@@ -6174,7 +6296,10 @@
             "label": "Remove Energy"
           }
         ],
-        "predicate": ["class:psychic"],
+        "predicate": {
+          "nodes": ["class:psychic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Conservation of Energy"
         }
@@ -6183,36 +6308,54 @@
         "key": "RollOption",
         "option": "mindshift:add-remove-energy",
         "toggleable": true,
-        "predicate": ["class:psychic"],
+        "predicate": {
+          "nodes": ["class:psychic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Mindshift: Add/Remove Energy"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:frostbite", "item:slug:ignition"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:frostbite",
+            "item:slug:ignition",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:redistribute-potential", "item:tag:amped"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:redistribute-potential", "item:tag:amped"],
+          "roots": [0, 1, 2]
+        },
         "property": "area-size",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          {
-            "not": "option:alternate-amp"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:alternate-amp",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -6650,16 +6793,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:daze", "item:slug:message"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:daze",
+            "item:slug:message",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -7048,16 +7199,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:figment", "item:slug:shield"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:figment",
+            "item:slug:shield",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -7477,16 +7636,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:phase-bolt", "item:slug:warp-step"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:phase-bolt",
+            "item:slug:warp-step",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -7530,7 +7697,10 @@
         "flag": "implement",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:thaumaturge-implement"]
+          "filter": {
+            "nodes": ["item:tag:thaumaturge-implement"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a third implement."
       },
@@ -7809,7 +7979,10 @@
       {
         "key": "GrantItem",
         "item": "64bb40bc-2414-5fc0-a895-8f7db8a2b7a9",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -7907,7 +8080,10 @@
       {
         "key": "GrantItem",
         "item": "395abdc4-82b6-5ddb-9f06-d1f921d1b056",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -8317,7 +8493,10 @@
       {
         "key": "GrantItem",
         "item": "855f0092-7227-5228-849c-b09a1316e9ad",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -8499,17 +8678,26 @@
       {
         "key": "RollOption",
         "option": "option:implement-held",
-        "predicate": ["weapon-implement:equipped"]
+        "predicate": {
+          "nodes": ["weapon-implement:equipped"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "implement:weapon:equipped",
-        "predicate": ["weapon-implement:equipped"]
+        "predicate": {
+          "nodes": ["weapon-implement:equipped"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "fb4adc60-28e8-5fae-b2e6-7ecd73dff3aa",
-        "predicate": ["class:thaumaturge"]
+        "predicate": {
+          "nodes": ["class:thaumaturge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

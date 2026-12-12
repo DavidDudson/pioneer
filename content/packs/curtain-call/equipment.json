@@ -106,7 +106,10 @@
       {
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-        "predicate": ["self:trait:unholy"]
+        "predicate": {
+          "nodes": ["self:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -946,11 +949,16 @@
         "selectors": ["skill:performance", "skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:demoralize", "check:statistic:performance"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:demoralize",
+            "check:statistic:performance",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1288,11 +1296,16 @@
         "selectors": ["skill:performance", "skill:intimidation"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:demoralize", "check:statistic:performance"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:demoralize",
+            "check:statistic:performance",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2274,7 +2287,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:alchemical"]
+        "predicate": {
+          "nodes": ["item:trait:alchemical"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2669,7 +2685,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "silvanshee-collar-gather-information",
-        "predicate": ["action:gather-information"]
+        "predicate": {
+          "nodes": ["action:gather-information"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3003,7 +3022,10 @@
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
         "value": 2,
-        "predicate": ["self:trait:holy"]
+        "predicate": {
+          "nodes": ["self:trait:holy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3119,7 +3141,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:details-at-a-distance"]
+        "predicate": {
+          "nodes": ["option:details-at-a-distance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

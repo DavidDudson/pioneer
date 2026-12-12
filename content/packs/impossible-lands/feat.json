@@ -335,29 +335,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:blood-vendetta",
+            "item:slug:death-knell",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:blood-vendetta", "item:slug:death-knell"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:blood-vendetta",
+            "item:slug:death-knell",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:nephilim",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -423,19 +439,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:kashrishi",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -511,19 +539,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:chain-lightning"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:chain-lightning"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:chain-lightning"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:chain-lightning"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:nagaji",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -816,7 +856,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -860,7 +903,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -935,7 +981,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:community-knowledge"]
+        "predicate": {
+          "nodes": ["option:community-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1091,11 +1140,14 @@
           {
             "value": "orichalcum",
             "label": "Orichalcum",
-            "predicate": [
-              {
-                "gte": ["self:level", 18]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["self:level", 18]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -1104,7 +1156,10 @@
         "selectors": ["firearm-weapon-group-damage"],
         "diceNumber": "ternary(gte(@level, 18), 3, 2)",
         "dieSize": "d6",
-        "predicate": ["target:trait:construct", "option:counterclockwork-focus"]
+        "predicate": {
+          "nodes": ["target:trait:construct", "option:counterclockwork-focus"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1200,7 +1255,10 @@
         "selectors": ["attack"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:final-horizon"]
+        "predicate": {
+          "nodes": ["option:final-horizon"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -2063,11 +2121,16 @@
           "criticalFailure": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          {
-            "or": ["option:emotion", "option:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:emotion",
+            "option:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2336,7 +2399,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2354,7 +2420,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2411,29 +2480,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:calm", "item:slug:sanctuary"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:calm",
+            "item:slug:sanctuary",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:calm", "item:slug:sanctuary"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:calm",
+            "item:slug:sanctuary",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:kashrishi",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2538,7 +2623,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "poison",
-        "predicate": ["option:envenom-strike"]
+        "predicate": {
+          "nodes": ["option:envenom-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2641,7 +2729,10 @@
         "key": "Resistance",
         "type": ["critical-hits"],
         "value": "floor(@level / 2)",
-        "predicate": ["option:equitable-defense"]
+        "predicate": {
+          "nodes": ["option:equitable-defense"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3010,7 +3101,10 @@
           "damageType": "slashing"
         },
         "range": 20,
-        "predicate": ["fey-influence:dryad"],
+        "predicate": {
+          "nodes": ["fey-influence:dryad"],
+          "roots": [0]
+        },
         "display": {
           "label": "Leaves"
         }
@@ -3020,7 +3114,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["fey-influence:unicorn", "option:poison"]
+        "predicate": {
+          "nodes": ["fey-influence:unicorn", "option:poison"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3028,16 +3125,18 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "innate",
-        "predicate": [
-          {
-            "or": [
-              "fey-influence:anteater",
-              "fey-influence:cursed-bluebird",
-              "fey-influence:faun",
-              "fey-influence:gremlin"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "fey-influence:anteater",
+            "fey-influence:cursed-bluebird",
+            "fey-influence:faun",
+            "fey-influence:gremlin",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3048,7 +3147,10 @@
             "spell": "cfa1a3f3-2450-52eb-95d6-875232fd5219"
           }
         ],
-        "predicate": ["fey-influence:anteater"]
+        "predicate": {
+          "nodes": ["fey-influence:anteater"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3059,7 +3161,10 @@
             "spell": "2e1a723b-ad9f-53b0-bee3-21b8401988f0"
           }
         ],
-        "predicate": ["fey-influence:cursed-bluebird"]
+        "predicate": {
+          "nodes": ["fey-influence:cursed-bluebird"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3078,7 +3183,10 @@
             "spell": "fe6baaa0-276d-5d8b-864b-0ae0bb8fcee0"
           }
         ],
-        "predicate": ["fey-influence:faun"]
+        "predicate": {
+          "nodes": ["fey-influence:faun"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3089,46 +3197,59 @@
             "spell": "acb0c992-4961-5fbc-83d6-4f655b5ceea9"
           }
         ],
-        "predicate": ["fey-influence:gremlin"]
+        "predicate": {
+          "nodes": ["fey-influence:gremlin"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  {
-                    "or": [
-                      {
-                        "and": ["item:slug:slow", "fey-influence:anteater"]
-                      },
-                      {
-                        "and": [
-                          {
-                            "or": ["item:slug:charm", "item:slug:sleep"]
-                          },
-                          "fey-influence:faun"
-                        ]
-                      },
-                      {
-                        "and": ["item:slug:mad-monkeys", "fey-influence:gremlin"]
-                      }
-                    ]
-                  },
-                  "spellcasting:innate"
-                ]
-              },
-              {
-                "and": ["item:slug:triple-time", "fey-influence:faun"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:slow",
+            "fey-influence:anteater",
+            {
+              "and": [0, 1]
+            },
+            "item:slug:charm",
+            "item:slug:sleep",
+            {
+              "or": [3, 4]
+            },
+            "fey-influence:faun",
+            {
+              "and": [5, 6]
+            },
+            "item:slug:mad-monkeys",
+            "fey-influence:gremlin",
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [2, 7, 10]
+            },
+            "spellcasting:innate",
+            {
+              "and": [11, 12]
+            },
+            "item:slug:triple-time",
+            "fey-influence:faun",
+            {
+              "and": [14, 15]
+            },
+            {
+              "or": [13, 16]
+            }
+          ],
+          "roots": [17]
+        }
       }
     ],
     "externalIds": {
@@ -3455,7 +3576,10 @@
             "spell": "c9d16d82-fcfd-5431-9d05-06caca157602"
           }
         ],
-        "predicate": ["fey-influence:anteater"]
+        "predicate": {
+          "nodes": ["fey-influence:anteater"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3466,7 +3590,10 @@
             "spell": "2e1a723b-ad9f-53b0-bee3-21b8401988f0"
           }
         ],
-        "predicate": ["fey-influence:cat-sith"]
+        "predicate": {
+          "nodes": ["fey-influence:cat-sith"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3477,7 +3604,10 @@
             "spell": "4f616729-3f27-5aee-a02e-426f121c6fa3"
           }
         ],
-        "predicate": ["fey-influence:cursed-bluebird"]
+        "predicate": {
+          "nodes": ["fey-influence:cursed-bluebird"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3488,7 +3618,10 @@
             "spell": "04e10500-24ff-5259-ad16-55b9555f98f2"
           }
         ],
-        "predicate": ["fey-influence:dryad"]
+        "predicate": {
+          "nodes": ["fey-influence:dryad"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3499,7 +3632,10 @@
             "spell": "f94a3b5e-8e3c-5781-81a5-5eca9bd19421"
           }
         ],
-        "predicate": ["fey-influence:faun"]
+        "predicate": {
+          "nodes": ["fey-influence:faun"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3510,7 +3646,10 @@
             "spell": "42ecad5f-026b-577a-9b47-b97ae76568c9"
           }
         ],
-        "predicate": ["fey-influence:gremlin"]
+        "predicate": {
+          "nodes": ["fey-influence:gremlin"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3521,7 +3660,10 @@
             "spell": "193cd153-9b8b-5415-8d18-949ff386cd16"
           }
         ],
-        "predicate": ["fey-influence:monarch"]
+        "predicate": {
+          "nodes": ["fey-influence:monarch"],
+          "roots": [0]
+        }
       },
       {
         "key": "InnateSpells",
@@ -3532,7 +3674,10 @@
             "spell": "949e0a89-f44b-598d-8adb-3d9d31db900e"
           }
         ],
-        "predicate": ["fey-influence:unicorn"]
+        "predicate": {
+          "nodes": ["fey-influence:unicorn"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3608,18 +3753,22 @@
         "selectors": ["skill:survival", "perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:fey",
-          {
-            "or": [
-              "action:track",
-              {
-                "and": ["action:seek", "target:condition:hidden"]
-              },
-              "action:create-a-diversion"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:fey",
+            "action:track",
+            "action:seek",
+            "target:condition:hidden",
+            {
+              "and": [2, 3]
+            },
+            "action:create-a-diversion",
+            {
+              "or": [1, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       }
     ],
     "externalIds": {
@@ -3708,11 +3857,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:emotion", "item:trait:illusion"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:emotion",
+            "item:trait:illusion",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Weakness",
@@ -3788,38 +3942,54 @@
           {
             "value": "disarm",
             "label": "Disarm",
-            "predicate": [
-              {
-                "not": "fighting-horn:disarm"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:disarm",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "grapple",
             "label": "Grapple",
-            "predicate": [
-              {
-                "not": "fighting-horn:grapple"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:grapple",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "shove",
             "label": "Shove",
-            "predicate": [
-              {
-                "not": "fighting-horn:shove"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:shove",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "trip",
             "label": "Trip",
-            "predicate": [
-              {
-                "not": "fighting-horn:trip"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:trip",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Make a selection.",
@@ -3832,38 +4002,54 @@
           {
             "value": "disarm",
             "label": "Disarm",
-            "predicate": [
-              {
-                "not": "fighting-horn:disarm"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:disarm",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "grapple",
             "label": "Grapple",
-            "predicate": [
-              {
-                "not": "fighting-horn:grapple"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:grapple",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "shove",
             "label": "Shove",
-            "predicate": [
-              {
-                "not": "fighting-horn:shove"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:shove",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "trip",
             "label": "Trip",
-            "predicate": [
-              {
-                "not": "fighting-horn:trip"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "fighting-horn:trip",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Make a selection.",
@@ -3989,29 +4175,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:oaken-resilience",
+            "item:slug:one-with-plants",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:oaken-resilience", "item:slug:one-with-plants"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:oaken-resilience",
+            "item:slug:one-with-plants",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:ghoran",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4200,13 +4402,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-ghoran-weapons",
-        "definition": [
-          "item:trait:ghoran",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:ghoran",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Ghoran Weapons"
@@ -4215,7 +4421,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-ghoran-weapons",
-        "definition": ["item:trait:ghoran", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:ghoran", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Ghoran Weapons"
@@ -4260,18 +4469,20 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:ghoran",
-              "item:base:glaive",
-              "item:base:greatclub",
-              "item:base:hatchet",
-              "item:base:scythe",
-              "item:base:sickle"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:ghoran",
+            "item:base:glaive",
+            "item:base:greatclub",
+            "item:base:hatchet",
+            "item:base:scythe",
+            "item:base:sickle",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -4331,19 +4542,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:natures-reprisal"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:natures-reprisal"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:natures-reprisal"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:natures-reprisal"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:ghoran",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4409,14 +4632,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fey-glamour"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fey-glamour"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "sorcerer"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fey-glamour"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fey-glamour"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell"
@@ -4914,7 +5143,10 @@
         "adjustment": {
           "criticalFailure": "to-failure"
         },
-        "predicate": ["item:type:spell", "origin:trait:fey"]
+        "predicate": {
+          "nodes": ["item:type:spell", "origin:trait:fey"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -4932,11 +5164,17 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:fey"]
+        "predicate": {
+          "nodes": ["target:trait:fey"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["target:trait:fey"],
+        "predicate": {
+          "nodes": ["target:trait:fey"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
@@ -5353,7 +5591,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:demoralize", "option:idol-threat"]
+        "predicate": {
+          "nodes": ["action:demoralize", "option:idol-threat"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5455,27 +5696,40 @@
         "flag": "feat",
         "choices": {
           "kind": "feat",
-          "filter": ["item:trait:monk", "item:level:1"]
+          "filter": {
+            "nodes": ["item:trait:monk", "item:level:1"],
+            "roots": [0, 1]
+          }
         },
         "prompt": "Select a feat.",
-        "predicate": ["feat:qi-spells"]
+        "predicate": {
+          "nodes": ["feat:qi-spells"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "feat"
         },
-        "predicate": ["feat:qi-spells"]
+        "predicate": {
+          "nodes": ["feat:qi-spells"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "471f59ad-b984-54f3-bbbd-20a54ab14045",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feat:qi-spells"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:qi-spells",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -5544,29 +5798,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:dispel-magic",
+            "item:slug:reapers-lantern",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:dispel-magic", "item:slug:reapers-lantern"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:dispel-magic",
+            "item:slug:reapers-lantern",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:nephilim",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5777,29 +6047,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:enlarge", "item:slug:shrink"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:enlarge",
+            "item:slug:shrink",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:enlarge", "item:slug:shrink"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:enlarge",
+            "item:slug:shrink",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:vanara",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6450,21 +6736,32 @@
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "molten-wit",
-        "predicate": [
-          {
-            "or": ["skill:diplomacy:rank:0", "skill:deception:rank:0"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "skill:diplomacy:rank:0",
+            "skill:deception:rank:0",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
@@ -6473,11 +6770,16 @@
           "prefix": "skill"
         },
         "rank": "trained",
-        "predicate": [
-          {
-            "or": ["molten-wit:deception", "molten-wit:diplomacy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "molten-wit:deception",
+            "molten-wit:diplomacy",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -6486,12 +6788,18 @@
           {
             "value": "d1ff4227-7dc1-57d9-a3d8-1f16ad627b61",
             "label": "Charming Liar",
-            "predicate": ["molten-wit:deception"]
+            "predicate": {
+              "nodes": ["molten-wit:deception"],
+              "roots": [0]
+            }
           },
           {
             "value": "8e689441-f2b0-591d-93f7-18070fbb7d67",
             "label": "Group Impression",
-            "predicate": ["molten-wit:diplomacy"]
+            "predicate": {
+              "nodes": ["molten-wit:diplomacy"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill feat."
@@ -6554,19 +6862,31 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mad-monkeys"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mad-monkeys"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:mad-monkeys"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:mad-monkeys"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:vanara",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6615,11 +6935,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:thorns"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:thorns"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d6",
-        "predicate": ["feat:hidden-thorn"]
+        "predicate": {
+          "nodes": ["feat:hidden-thorn"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6995,7 +7321,10 @@
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:mental"]
+        "predicate": {
+          "nodes": ["option:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7674,14 +8003,20 @@
         "domain": "ac",
         "option": "option:pirouette",
         "toggleable": true,
-        "predicate": ["self:effect:masquerade-of-seasons-stance"]
+        "predicate": {
+          "nodes": ["self:effect:masquerade-of-seasons-stance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:pirouette"]
+        "predicate": {
+          "nodes": ["option:pirouette"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7910,7 +8245,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": 25,
-        "predicate": ["option:planar-sidestep"]
+        "predicate": {
+          "nodes": ["option:planar-sidestep"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7977,19 +8315,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:prismatic-armor"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:prismatic-armor"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:prismatic-armor"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:prismatic-armor"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:nagaji",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8287,7 +8637,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:occult", "option:spell"]
+        "predicate": {
+          "nodes": ["item:trait:occult", "option:spell"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -8347,19 +8700,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:dreaming-potential"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:dreaming-potential"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:dreaming-potential"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:dreaming-potential"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:kashrishi",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8936,13 +9301,19 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["option:climbing-cavern-wall-or-tree"]
+        "predicate": {
+          "nodes": ["option:climbing-cavern-wall-or-tree"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:climbing-cavern-wall-or-tree",
         "toggleable": true,
-        "predicate": ["feat:scuttle-up"],
+        "predicate": {
+          "nodes": ["feat:scuttle-up"],
+          "roots": [0]
+        },
         "display": {
           "label": "Climbing Cavern Wall or Tree"
         }
@@ -9270,7 +9641,10 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:social-camouflage", "action:impersonate"]
+        "predicate": {
+          "nodes": ["option:social-camouflage", "action:impersonate"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -9768,11 +10142,17 @@
       "prerequisiteClauses": [
         {
           "text": "Debilitating Venom",
-          "predicate": ["feat:debilitating-venom"]
+          "predicate": {
+            "nodes": ["feat:debilitating-venom"],
+            "roots": [0]
+          }
         },
         {
           "text": "Moderate Enhance Venom",
-          "predicate": ["feat:moderate-enhance-venom"]
+          "predicate": {
+            "nodes": ["feat:moderate-enhance-venom"],
+            "roots": [0]
+          }
         }
       ],
       "maxTakable": 4
@@ -10073,7 +10453,10 @@
         "selectors": ["skill:acrobatics", "skill:athletics", "attack"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:escape", "option:telekinetic-slip"]
+        "predicate": {
+          "nodes": ["action:escape", "option:telekinetic-slip"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10276,12 +10659,17 @@
         "selectors": ["skill:medicine"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "option:using-physiology",
-          {
-            "or": ["action:administer-first-aid", "action:treat-wounds"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:using-physiology",
+            "action:administer-first-aid",
+            "action:treat-wounds",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -10330,19 +10718,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:protector-tree"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:protector-tree"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:protector-tree"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:ghoran",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10521,7 +10921,10 @@
         "selectors": ["ranged-strike-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:triggerbrand-salvo", "item:trait:combination"]
+        "predicate": {
+          "nodes": ["option:triggerbrand-salvo", "item:trait:combination"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10640,19 +11043,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:unfettered-pack"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:unfettered-pack"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:unfettered-pack"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:unfettered-pack"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:vanara",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10954,7 +11369,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-vanara-weapons",
-        "definition": ["item:trait:vanara", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:vanara", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Vanara Weapons"
@@ -10963,13 +11381,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-vanara-weapons",
-        "definition": [
-          "item:trait:vanara",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:vanara",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Vanara Weapons"
@@ -11014,18 +11436,20 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:vanara",
-              "item:base:bo-staff",
-              "item:base:chakram",
-              "item:base:katar",
-              "item:base:panabas",
-              "item:base:urumi"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:vanara",
+            "item:base:bo-staff",
+            "item:base:chakram",
+            "item:base:katar",
+            "item:base:panabas",
+            "item:base:urumi",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -11269,19 +11693,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:murderous-vine"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:murderous-vine"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:murderous-vine"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:murderous-vine"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:ghoran",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11429,18 +11865,20 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:vishkanya",
-              "item:base:blowgun",
-              "item:base:fighting-fan",
-              "item:base:kris",
-              "item:base:kukri",
-              "item:base:shuriken"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:vishkanya",
+            "item:base:blowgun",
+            "item:base:fighting-fan",
+            "item:base:kris",
+            "item:base:kukri",
+            "item:base:shuriken",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -11540,7 +11978,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-vishkanya-weapons",
-        "definition": ["item:trait:vishkanya", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:vishkanya", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Vishkanya Weapons"
@@ -11549,13 +11990,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-vishkanya-weapons",
-        "definition": [
-          "item:trait:vishkanya",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:vishkanya",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Vishkanya Weapons"

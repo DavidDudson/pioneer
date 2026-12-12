@@ -81,7 +81,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
@@ -156,7 +159,10 @@
         "selectors": ["skill-check"],
         "type": "untyped",
         "value": -1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -174,7 +180,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -191,7 +200,10 @@
             ]
           }
         ],
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -295,7 +307,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:type:spell"]
+        "predicate": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -388,11 +403,16 @@
         "type": "circumstance",
         "value": 1,
         "slug": "engaging-duel",
-        "predicate": [
-          {
-            "or": ["target:mark:engaging-duel", "origin:mark:engaging-duel"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:engaging-duel",
+            "origin:mark:engaging-duel",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -400,11 +420,16 @@
         "type": "circumstance",
         "value": -1,
         "slug": "engaging-duel-other",
-        "predicate": [
-          {
-            "nor": ["target:mark:engaging-duel", "origin:mark:engaging-duel"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:engaging-duel",
+            "origin:mark:engaging-duel",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -518,7 +543,10 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:griefs-fury"]
+        "predicate": {
+          "nodes": ["option:griefs-fury"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -892,7 +920,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1008,13 +1039,19 @@
         "key": "Resistance",
         "type": ["void"],
         "value": "ternary(gte(@item.level, 8), 20, ternary(gte(@item.level, 6), 15, 10))",
-        "predicate": ["ash-strewn-ending:success"]
+        "predicate": {
+          "nodes": ["ash-strewn-ending:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["void"],
         "value": "ternary(gte(@item.level, 8), 20, ternary(gte(@item.level, 6), 15, 10))",
-        "predicate": ["ash-strewn-ending:critical-failure"]
+        "predicate": {
+          "nodes": ["ash-strewn-ending:critical-failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1022,7 +1059,10 @@
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 4, ternary(gte(@item.level, 6), 3, 2))",
         "slug": "ash-strewn-ending",
-        "predicate": ["item:trait:death"]
+        "predicate": {
+          "nodes": ["item:trait:death"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1030,7 +1070,10 @@
         "slug": "ash-strewn-ending",
         "mode": "multiply",
         "value": -1,
-        "predicate": ["ash-strewn-ending:critical-failure"]
+        "predicate": {
+          "nodes": ["ash-strewn-ending:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1469,11 +1512,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:emotion", "item:trait:mental"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:emotion",
+            "item:trait:mental",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

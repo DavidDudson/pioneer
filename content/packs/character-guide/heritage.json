@@ -238,7 +238,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "oathkeeper-dwarf-to-sense-motive",
-        "predicate": ["action:sense-motive"],
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        },
         "display": {
           "label": "to Sense Motive"
         }
@@ -249,7 +252,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "oathkeeper-dwarf-tell-the-truth",
-        "predicate": ["option:tell-truth"],
+        "predicate": {
+          "nodes": ["option:tell-truth"],
+          "roots": [0]
+        },
         "display": {
           "label": "To Tell the Truth"
         }
@@ -260,7 +266,10 @@
         "type": "circumstance",
         "value": -4,
         "slug": "oathkeeper-dwarf-lie",
-        "predicate": ["action:lie"],
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        },
         "display": {
           "label": "To Lie"
         }
@@ -270,14 +279,20 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": -4,
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -386,7 +401,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:climb"],
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tailed Goblin (Climb)"
         }
@@ -468,7 +486,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:subsist"],
+        "predicate": {
+          "nodes": ["action:subsist"],
+          "roots": [0]
+        },
         "display": {
           "label": "Treedweller Goblin (Subsist)"
         }
@@ -478,11 +499,16 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Treedweller Goblin (Hide or Sneak)"
         }

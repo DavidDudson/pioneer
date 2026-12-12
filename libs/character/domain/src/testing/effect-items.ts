@@ -37,10 +37,34 @@ export const BULWARK_CHARM: MagicItemFields & { readonly kind: ContentKind } = {
   data: { bulk: 'light', usage: { type: 'worn', slot: 'necklace' } },
   traits: ['invested', 'magical'],
   rules: [
-    { key: 'ItemAlteration', items: ['item:type:shield'], property: 'hardness', mode: 'add', value: 3 },
-    { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'materials', mode: 'add', value: 'cold-iron' },
-    { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'traits', mode: 'add', value: 'agile' },
-    { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'property-runes', mode: 'add', value: 'flaming' },
+    {
+      key: 'ItemAlteration',
+      items: { nodes: ['item:type:shield'], roots: [0] },
+      property: 'hardness',
+      mode: 'add',
+      value: 3,
+    },
+    {
+      key: 'ItemAlteration',
+      items: { nodes: ['item:type:weapon'], roots: [0] },
+      property: 'materials',
+      mode: 'add',
+      value: 'cold-iron',
+    },
+    {
+      key: 'ItemAlteration',
+      items: { nodes: ['item:type:weapon'], roots: [0] },
+      property: 'traits',
+      mode: 'add',
+      value: 'agile',
+    },
+    {
+      key: 'ItemAlteration',
+      items: { nodes: ['item:type:weapon'], roots: [0] },
+      property: 'property-runes',
+      mode: 'add',
+      value: 'flaming',
+    },
   ],
 };
 

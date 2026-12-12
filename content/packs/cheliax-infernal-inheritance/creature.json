@@ -1715,7 +1715,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1795,7 +1798,10 @@
               "damageType": "fire",
               "category": "persistent",
               "critical": true,
-              "predicate": ["option:retributive-glare"]
+              "predicate": {
+                "nodes": ["option:retributive-glare"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2120,7 +2126,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:mental"]
+              "predicate": {
+                "nodes": ["item:trait:mental"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2551,7 +2560,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:mental"]
+              "predicate": {
+                "nodes": ["item:trait:mental"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2565,7 +2577,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:visual"]
+              "predicate": {
+                "nodes": ["item:trait:visual"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2590,7 +2605,10 @@
               "adjustment": {
                 "success": "one-degree-better"
               },
-              "predicate": ["item:trait:fear"]
+              "predicate": {
+                "nodes": ["item:trait:fear"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3035,7 +3053,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3226,7 +3247,10 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:spell"],
+              "items": {
+                "nodes": ["item:type:spell"],
+                "roots": [0]
+              },
               "property": "traits",
               "mode": "add",
               "value": "subtle"
@@ -3852,7 +3876,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3957,11 +3984,15 @@
           "rules": [
             {
               "key": "AdjustStrike",
-              "strikes": [
-                {
-                  "not": "item:category:unarmed"
-                }
-              ],
+              "strikes": {
+                "nodes": [
+                  "item:category:unarmed",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              },
               "property": "property-runes",
               "mode": "add",
               "value": "flaming"
@@ -4022,7 +4053,10 @@
               "selectors": ["melee-attack-roll"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["option:sudden-dive"]
+              "predicate": {
+                "nodes": ["option:sudden-dive"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4261,7 +4295,10 @@
               "selectors": ["land-speed"],
               "type": "circumstance",
               "value": 10,
-              "predicate": ["option:gallop"]
+              "predicate": {
+                "nodes": ["option:gallop"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4307,17 +4344,26 @@
               "selectors": ["fly-speed"],
               "type": "untyped",
               "value": 15,
-              "predicate": ["option:shadow-form"]
+              "predicate": {
+                "nodes": ["option:shadow-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "ActorTraits",
               "add": ["incorporeal"],
-              "predicate": ["option:shadow-form"]
+              "predicate": {
+                "nodes": ["option:shadow-form"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["precision"],
-              "predicate": ["option:shadow-form"]
+              "predicate": {
+                "nodes": ["option:shadow-form"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4613,7 +4659,10 @@
               "diceNumber": 1,
               "dieSize": "d8",
               "category": "precision",
-              "predicate": ["option:stalk-prey"]
+              "predicate": {
+                "nodes": ["option:stalk-prey"],
+                "roots": [0]
+              }
             }
           ]
         }

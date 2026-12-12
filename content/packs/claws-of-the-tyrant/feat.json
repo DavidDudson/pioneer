@@ -47,7 +47,10 @@
       "prerequisiteClauses": [
         {
           "text": "Uzunjati Storytelling",
-          "predicate": ["feat:uzunjati-storytelling"]
+          "predicate": {
+            "nodes": ["feat:uzunjati-storytelling"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in a Recall Knowledge skill"
@@ -247,7 +250,10 @@
       "prerequisiteClauses": [
         {
           "text": "Uzunjati Storytelling",
-          "predicate": ["feat:uzunjati-storytelling"]
+          "predicate": {
+            "nodes": ["feat:uzunjati-storytelling"],
+            "roots": [0]
+          }
         },
         {
           "text": "ability to cast shield"
@@ -509,15 +515,21 @@
       "prerequisiteClauses": [
         {
           "text": "Mask Familiar",
-          "predicate": ["feat:mask-familiar"]
+          "predicate": {
+            "nodes": ["feat:mask-familiar"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -584,7 +596,10 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Reclaimant Dedication",
-          "predicate": ["feat:knight-reclaimant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-reclaimant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master proficiency in a weapon"
@@ -859,7 +874,10 @@
       "prerequisiteClauses": [
         {
           "text": "Uzunjati Recollection",
-          "predicate": ["feat:uzunjati-recollection"]
+          "predicate": {
+            "nodes": ["feat:uzunjati-recollection"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in a Recall Knowledge Skill"
@@ -1024,15 +1042,21 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "ff1830b2-e84d-59ec-94f2-922d83076133"
@@ -1086,7 +1110,10 @@
       "prerequisiteClauses": [
         {
           "text": "Knight Vigilant Dedication",
-          "predicate": ["feat:knight-vigilant-dedication"]
+          "predicate": {
+            "nodes": ["feat:knight-vigilant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Lead the Way"
@@ -1143,11 +1170,17 @@
       "prerequisiteClauses": [
         {
           "text": "Halcyon Speaker Dedication",
-          "predicate": ["feat:halcyon-speaker-dedication"]
+          "predicate": {
+            "nodes": ["feat:halcyon-speaker-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Cascade Bearer's Spellcasting",
-          "predicate": ["feat:cascade-bearers-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:cascade-bearers-spellcasting"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "2f7660f4-16f7-5852-8a59-eaaa4f7adc69"
@@ -1236,7 +1269,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:vitality"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:vitality"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1259,22 +1295,24 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  "terrain:gravelands",
-                  {
-                    "not": "option:attunement-shift"
-                  }
-                ]
-              },
-              "terrain-attunement:gravelands",
-              "option:attunement-shift:gravelands"
-            ]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "terrain:gravelands",
+            "option:attunement-shift",
+            {
+              "not": 1
+            },
+            {
+              "and": [0, 2]
+            },
+            "terrain-attunement:gravelands",
+            "option:attunement-shift:gravelands",
+            {
+              "or": [3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        },
         "display": {
           "label": "Geomancer Dedication"
         }
@@ -1290,7 +1328,10 @@
             "label": "Gravelands"
           }
         ],
-        "predicate": ["feat:attunement-shift"],
+        "predicate": {
+          "nodes": ["feat:attunement-shift"],
+          "roots": [0]
+        },
         "priority": 49,
         "display": {
           "label": "Attunement Shift"
@@ -1316,15 +1357,21 @@
       "prerequisiteClauses": [
         {
           "text": "Halcyon Speaker Dedication",
-          "predicate": ["feat:halcyon-speaker-dedication"]
+          "predicate": {
+            "nodes": ["feat:halcyon-speaker-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "can cast at least one spell with the vitality trait"
@@ -1469,19 +1516,28 @@
       "prerequisiteClauses": [
         {
           "text": "Dualistic Synergy",
-          "predicate": ["feat:dualistic-synergy"]
+          "predicate": {
+            "nodes": ["feat:dualistic-synergy"],
+            "roots": [0]
+          }
         },
         {
           "text": "Shattered Sacrament",
-          "predicate": ["feat:shattered-sacrament"]
+          "predicate": {
+            "nodes": ["feat:shattered-sacrament"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }

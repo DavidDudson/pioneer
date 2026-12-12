@@ -87,7 +87,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:alchemical", "action:craft"],
+        "predicate": {
+          "nodes": ["option:alchemical", "action:craft"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Alchemist's Lab, Expanded (craft alchemical items)"
         }
@@ -243,7 +246,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:craft"],
+        "predicate": {
+          "nodes": ["action:craft"],
+          "roots": [0]
+        },
         "display": {
           "label": "Artisan's Tools, Sterling (craft items)"
         }
@@ -817,7 +823,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -949,7 +958,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:make-an-impression"],
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        },
         "display": {
           "label": "High-Fashion Clothes (Make an Impression on nobility)"
         }
@@ -1118,11 +1130,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:navigate"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:navigate",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Lensatic Compass (Sense Direction or navigate)"
         }
@@ -1188,7 +1205,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:conceal-an-object", "target:contents"],
+        "predicate": {
+          "nodes": ["action:conceal-an-object", "target:contents"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Concealed Sheath (hide or conceal contents)"
         }
@@ -1385,7 +1405,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:force-open"],
+        "predicate": {
+          "nodes": ["action:force-open"],
+          "roots": [0]
+        },
         "display": {
           "label": "Levered Crowbar (Force Open)"
         }
@@ -1493,7 +1516,10 @@
         "selectors": ["perception", "skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:investigate"]
+        "predicate": {
+          "nodes": ["action:investigate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1592,7 +1618,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:impersonate"],
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Elite Disguise Kit (Impersonate)"
         }
@@ -2183,11 +2212,18 @@
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:administer-first-aid", "action:treat-disease", "action:treat-poison", "action:treat-wounds"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:administer-first-aid",
+            "action:treat-disease",
+            "action:treat-poison",
+            "action:treat-wounds",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -2766,7 +2802,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:minute-details"],
+        "predicate": {
+          "nodes": ["option:minute-details"],
+          "roots": [0]
+        },
         "display": {
           "label": "Magnifying Glass (minute details)"
         }
@@ -3391,7 +3430,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3462,7 +3504,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -4026,7 +4071,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:repair"],
+        "predicate": {
+          "nodes": ["action:repair"],
+          "roots": [0]
+        },
         "display": {
           "label": "Repair Kit, Superb (Repair)"
         }
@@ -4499,7 +4547,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:distance"],
+        "predicate": {
+          "nodes": ["option:distance"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fine Spyglass (Notice details at distance)"
         }
@@ -4556,7 +4607,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area"],
+        "predicate": {
+          "nodes": ["option:mapped-area"],
+          "roots": [0]
+        },
         "display": {
           "label": "Survey Map (mapped area)"
         }
@@ -4566,7 +4620,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area", "action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["option:mapped-area", "action:recall-knowledge"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Survey Map (Recall knowledge on mapped area)"
         }
@@ -4649,7 +4706,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area"],
+        "predicate": {
+          "nodes": ["option:mapped-area"],
+          "roots": [0]
+        },
         "display": {
           "label": "Survey Map (mapped area)"
         }
@@ -4659,7 +4719,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:mapped-area", "action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["option:mapped-area", "action:recall-knowledge"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Survey Map (Recall knowledge on mapped area)"
         }
@@ -5029,11 +5092,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

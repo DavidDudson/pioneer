@@ -590,13 +590,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["e0cb695b-b3d2-5438-b1ef-ab4137970f7f"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["b34334a6-b66b-5967-9b3b-ce9851fa1387"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -625,26 +631,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:death",
-                "item:alternate-domain:death",
-                "item:domain:duty",
-                "item:alternate-domain:duty",
-                "item:domain:family",
-                "item:alternate-domain:family",
-                "item:domain:soul",
-                "item:alternate-domain:soul"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:death",
+              "item:alternate-domain:death",
+              "item:domain:duty",
+              "item:alternate-domain:duty",
+              "item:domain:family",
+              "item:alternate-domain:family",
+              "item:domain:soul",
+              "item:alternate-domain:soul",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -792,11 +803,16 @@
         "key": "GrantItem",
         "item": "8a161f93-b449-5575-8dd1-dbcd449eaf80",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -1068,25 +1084,37 @@
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "trained",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:heavy",
         "rank": "trained",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": ["class:oracle", "feature:light-armor-expertise"]
+        "predicate": {
+          "nodes": ["class:oracle", "feature:light-armor-expertise"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:heavy",
         "rank": "expert",
-        "predicate": ["class:oracle", "feature:light-armor-expertise"]
+        "predicate": {
+          "nodes": ["class:oracle", "feature:light-armor-expertise"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -1099,7 +1127,10 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["e95d4549-41ac-5a4e-926a-bb6208a48418"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -1128,26 +1159,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:destruction",
-                "item:alternate-domain:destruction",
-                "item:domain:might",
-                "item:alternate-domain:might",
-                "item:domain:protection",
-                "item:alternate-domain:protection",
-                "item:domain:zeal",
-                "item:alternate-domain:zeal"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:destruction",
+              "item:alternate-domain:destruction",
+              "item:domain:might",
+              "item:alternate-domain:might",
+              "item:domain:protection",
+              "item:alternate-domain:protection",
+              "item:domain:zeal",
+              "item:alternate-domain:zeal",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1222,7 +1258,10 @@
       {
         "key": "GrantItem",
         "item": "d8c8a1ba-3ed9-5a9c-b372-87c442637d12",
-        "predicate": ["class:swashbuckler"]
+        "predicate": {
+          "nodes": ["class:swashbuckler"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -1240,7 +1279,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:finisher", "feature:exemplary-finisher"]
+        "predicate": {
+          "nodes": ["option:finisher", "feature:exemplary-finisher"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2604,13 +2646,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["90b2af99-a403-5d3a-9c62-a93a4805ef47"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["ffa007b2-dcf6-50a7-bbe9-dc3f5ee31429"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -2639,26 +2687,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:death",
-                "item:alternate-domain:death",
-                "item:domain:decay",
-                "item:alternate-domain:decay",
-                "item:domain:undeath",
-                "item:alternate-domain:undeath",
-                "item:domain:vigil",
-                "item:alternate-domain:vigil"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:death",
+              "item:alternate-domain:death",
+              "item:domain:decay",
+              "item:alternate-domain:decay",
+              "item:domain:undeath",
+              "item:alternate-domain:undeath",
+              "item:domain:vigil",
+              "item:alternate-domain:vigil",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2738,7 +2791,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:finisher", "feature:exemplary-finisher"]
+        "predicate": {
+          "nodes": ["option:finisher", "feature:exemplary-finisher"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3213,7 +3269,10 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": "2 + floor(@level / 2)",
-        "predicate": ["class:oracle"]
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3231,13 +3290,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["ecbc46df-1e29-5e5f-a26c-a5ed0dc9b13d"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["77a5bf21-c146-560a-aef6-fe6142f6b3a2"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -3266,26 +3331,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:darkness",
-                "item:alternate-domain:darkness",
-                "item:domain:moon",
-                "item:alternate-domain:moon",
-                "item:domain:void",
-                "item:alternate-domain:void",
-                "item:domain:star",
-                "item:alternate-domain:star"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:darkness",
+              "item:alternate-domain:darkness",
+              "item:domain:moon",
+              "item:alternate-domain:moon",
+              "item:domain:void",
+              "item:alternate-domain:void",
+              "item:domain:star",
+              "item:alternate-domain:star",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3548,11 +3618,16 @@
         "key": "GrantItem",
         "item": "4bebacb0-6b63-5bf6-8727-a26ba05c36ab",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -3877,11 +3952,16 @@
       {
         "key": "RollOption",
         "option": "option:eternal-confidence",
-        "predicate": [
-          {
-            "or": ["option:finisher", "option:opportune-riposte"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:finisher",
+            "option:opportune-riposte",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
@@ -4139,12 +4219,16 @@
       {
         "key": "GrantItem",
         "item": "cd164d22-2d8e-5fd2-b8b2-03e1360df1e7",
-        "predicate": [
-          "oracular-curse:stage:4",
-          {
-            "not": "self:condition:doomed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "oracular-curse:stage:4",
+            "self:condition:doomed",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -4404,7 +4488,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:finisher", "feature:exemplary-finisher"]
+        "predicate": {
+          "nodes": ["option:finisher", "feature:exemplary-finisher"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4875,12 +4962,15 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": [
-          "class:oracle",
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:oracle",
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -4889,12 +4979,15 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": [
-          "class:oracle",
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:oracle",
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -4912,13 +5005,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["cb8dd8a0-56be-5800-9aa4-2e90d7044f5a"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["6daacee7-f1fb-5a7e-86df-e8e7d426860c"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4947,26 +5046,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:dust",
-                "item:alternate-domain:dust",
-                "item:domain:fire",
-                "item:alternate-domain:fire",
-                "item:domain:star",
-                "item:alternate-domain:star",
-                "item:domain:sun",
-                "item:alternate-domain:sun"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:dust",
+              "item:alternate-domain:dust",
+              "item:domain:fire",
+              "item:alternate-domain:fire",
+              "item:domain:star",
+              "item:alternate-domain:star",
+              "item:domain:sun",
+              "item:alternate-domain:sun",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5471,7 +5575,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["check:roll:total:natural:19", "item:proficiency:rank:3"]
+        "predicate": {
+          "nodes": ["check:roll:total:natural:19", "item:proficiency:rank:3"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5520,7 +5627,10 @@
         "selectors": ["skill-check"],
         "type": "proficiency",
         "value": "@level",
-        "predicate": ["action:recall-knowledge", "proficiency:untrained"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "proficiency:untrained"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6365,13 +6475,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["a51e4c2f-01cb-50ed-adf0-4d9c5c0aa6da"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["8679bdd6-175b-5f8e-97e2-dd1b63cbcfcd"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -6400,26 +6516,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:death",
-                "item:alternate-domain:death",
-                "item:domain:healing",
-                "item:alternate-domain:healing",
-                "item:domain:pain",
-                "item:alternate-domain:pain",
-                "item:domain:soul",
-                "item:alternate-domain:soul"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:death",
+              "item:alternate-domain:death",
+              "item:domain:healing",
+              "item:alternate-domain:healing",
+              "item:domain:pain",
+              "item:alternate-domain:pain",
+              "item:domain:soul",
+              "item:alternate-domain:soul",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6744,13 +6865,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["9ee0b0b2-2453-519b-b873-fb963da48039"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["5832be2e-73b1-5feb-8850-99efdba8b5c5"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -6779,26 +6906,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:knowledge",
-                "item:alternate-domain:knowledge",
-                "item:domain:magic",
-                "item:alternate-domain:magic",
-                "item:domain:secrecy",
-                "item:alternate-domain:secrecy",
-                "item:domain:truth",
-                "item:alternate-domain:truth"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:knowledge",
+              "item:alternate-domain:knowledge",
+              "item:domain:magic",
+              "item:alternate-domain:magic",
+              "item:domain:secrecy",
+              "item:alternate-domain:secrecy",
+              "item:domain:truth",
+              "item:alternate-domain:truth",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7765,12 +7897,16 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          "option:grants-panache",
-          {
-            "not": "self:effect:panache"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:grants-panache",
+            "self:effect:panache",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -8588,13 +8724,18 @@
         "type": "status",
         "value": 2,
         "slug": "superstition-saves",
-        "predicate": [
-          "option:magical",
-          "self:effect:rage",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "self:effect:rage",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8602,13 +8743,18 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 4,
-        "predicate": [
-          "self:effect:rage",
-          "target:caster",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "target:caster",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8616,14 +8762,17 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 8,
-        "predicate": [
-          "self:effect:rage",
-          "target:caster",
-          "class:barbarian",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "target:caster",
+            "class:barbarian",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8631,14 +8780,17 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 8,
-        "predicate": [
-          "self:effect:rage",
-          "target:caster",
-          "class:barbarian",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "target:caster",
+            "class:barbarian",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8646,7 +8798,10 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 12,
-        "predicate": ["self:effect:rage", "target:caster", "class:barbarian", "feature:greater-weapon-specialization"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "target:caster", "class:barbarian", "feature:greater-weapon-specialization"],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8654,14 +8809,18 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 8,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "target:caster"
-          },
-          "class:barbarian",
-          "feature:greater-weapon-specialization"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "target:caster",
+            {
+              "not": 1
+            },
+            "class:barbarian",
+            "feature:greater-weapon-specialization"
+          ],
+          "roots": [0, 2, 3, 4]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8669,14 +8828,18 @@
         "slug": "agile-rage",
         "mode": "upgrade",
         "value": 4,
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "target:caster"
-          },
-          "class:barbarian",
-          "feature:greater-weapon-specialization"
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "target:caster",
+            {
+              "not": 1
+            },
+            "class:barbarian",
+            "feature:greater-weapon-specialization"
+          ],
+          "roots": [0, 2, 3, 4]
+        }
       }
     ],
     "externalIds": {
@@ -9086,13 +9249,19 @@
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["4683ae40-bc9e-5830-8983-8743108011a9"],
-        "predicate": ["feat:advanced-revelation"]
+        "predicate": {
+          "nodes": ["feat:advanced-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "oracle-focus",
         "spells": ["6bb85d2e-6b43-59a9-99cb-705f8b393341"],
-        "predicate": ["feat:greater-revelation"]
+        "predicate": {
+          "nodes": ["feat:greater-revelation"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -9121,26 +9290,31 @@
         "flag": "divine-access-deity",
         "choices": {
           "kind": "deity",
-          "filter": [
-            {
-              "or": [
-                "item:domain:air",
-                "item:alternate-domain:air",
-                "item:domain:cold",
-                "item:alternate-domain:cold",
-                "item:domain:lightning",
-                "item:alternate-domain:lightning",
-                "item:domain:water",
-                "item:alternate-domain:water"
-              ]
-            }
-          ]
-        },
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
+          "filter": {
+            "nodes": [
+              "item:domain:air",
+              "item:alternate-domain:air",
+              "item:domain:cold",
+              "item:alternate-domain:cold",
+              "item:domain:lightning",
+              "item:alternate-domain:lightning",
+              "item:domain:water",
+              "item:alternate-domain:water",
+              {
+                "or": [0, 1, 2, 3, 4, 5, 6, 7]
+              }
+            ],
+            "roots": [8]
           }
-        ]
+        },
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9595,11 +9769,16 @@
         "key": "GrantItem",
         "item": "43d00f4a-60ca-5ca3-a7ca-5d7f939e1bde",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -9737,11 +9916,14 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -10025,7 +10207,10 @@
       {
         "key": "GrantItem",
         "item": "51658dbd-0707-5758-ac1b-c17943d9590f",
-        "predicate": ["class:swashbuckler"]
+        "predicate": {
+          "nodes": ["class:swashbuckler"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -10043,7 +10228,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["option:finisher", "feature:exemplary-finisher"]
+        "predicate": {
+          "nodes": ["option:finisher", "feature:exemplary-finisher"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10648,198 +10836,252 @@
         "entry": "witch",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 2,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 3,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 4,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 5,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 6,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 7,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 8,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 9,
         "value": 2,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "witch",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

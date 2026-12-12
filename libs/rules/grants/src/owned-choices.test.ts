@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentText, RollOptionTail, Slug } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { OwnedItem } from './owned-items';
 import type { GrantResolution } from './resolve-grants';
@@ -29,7 +30,12 @@ function resolve(
   picks: ReadonlyArray<readonly [SlotKey, string]> = [],
 ): GrantResolution {
   const fighter = entry('fighter', [
-    { key: 'ChoiceSet', flag: 'edge', rollOption: 'edge', choices: { ownedKinds: ['weapon'], filter } },
+    {
+      key: 'ChoiceSet',
+      flag: 'edge',
+      rollOption: 'edge',
+      choices: { ownedKinds: ['weapon'], filter: predicateTable(filter) },
+    },
   ]);
 
   return resolveGrants({
@@ -67,7 +73,7 @@ describe('a ChoiceSet over owned items', () => {
 
   test('offers nothing to a caller that gives no items', () => {
     const fighter = entry('fighter', [
-      { key: 'ChoiceSet', flag: 'edge', choices: { ownedKinds: ['weapon'], filter: [] } },
+      { key: 'ChoiceSet', flag: 'edge', choices: { ownedKinds: ['weapon'], filter: { nodes: [], roots: [] } } },
     ]);
 
     const result = resolveGrants(inputsOf({ entries: [fighter], roots: [picked('fighter')] }));

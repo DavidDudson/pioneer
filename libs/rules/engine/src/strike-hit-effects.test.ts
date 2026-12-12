@@ -45,7 +45,7 @@ describe('Strike hit effects from rule elements', () => {
 
   test('a HitEffect for other rolls, or whose predicate fails, is not on the Strike', () => {
     const elsewhere = { ...frighten, selectors: ['perception'] };
-    const calm = { ...frighten, predicate: ['self:effect:calm'] };
+    const calm = { ...frighten, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
 
     expect(
       strikeOf([

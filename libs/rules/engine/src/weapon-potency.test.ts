@@ -164,7 +164,10 @@ describe('weapon potency', () => {
 
 describe('a Strike read against its weapon', () => {
   const PENALTY = inPlay(
-    { ...flatModifier('circumstance', -2, ['attack-roll']), predicate: [{ not: 'item:rune:property:underwater' }] },
+    {
+      ...flatModifier('circumstance', -2, ['attack-roll']),
+      predicate: { nodes: ['item:rune:property:underwater', { not: 0 }], roots: [1] },
+    },
     'underwater',
   );
 

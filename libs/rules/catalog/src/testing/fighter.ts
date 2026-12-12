@@ -4,6 +4,7 @@ import { flatModifier, inPlay, wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
 import { ContentRegistry, RollOption } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { coreRules } from './core-rules';
 
@@ -60,8 +61,8 @@ export const STEEL_SHIELD_AC = 2;
 
 /** Set while the worn armor's Strength requirement is met; its penalties hold only without it. */
 const STRENGTH_MET = 'self:armor:strength-met';
-const unlessStrengthMet = { predicate: [{ not: STRENGTH_MET }] };
-const whenStrengthMet = { predicate: [STRENGTH_MET] };
+const unlessStrengthMet = { predicate: predicateTable([{ not: STRENGTH_MET }]) };
+const whenStrengthMet = { predicate: predicateTable([STRENGTH_MET]) };
 
 /** The skills an armor check penalty applies to: those keyed to Strength or Dexterity. */
 const PHYSICAL_SKILLS = ['skill:acrobatics', 'skill:athletics', 'skill:stealth', 'skill:thievery'];
@@ -93,7 +94,15 @@ function armorRules(slug: string, armor: Armor): ReadonlyArray<RuleInPlay> {
 
 /** A shield's circumstance bonus to AC on entry `slug`, while it is raised. */
 function shieldRules(slug: string, bonus: number): ReadonlyArray<RuleInPlay> {
-  return [inPlay({ ...flatModifier('circumstance', bonus, ['ac']), predicate: ['self:effect:raise-a-shield'] }, slug)];
+  return [
+    inPlay(
+      {
+        ...flatModifier('circumstance', bonus, ['ac']),
+        predicate: { nodes: ['self:effect:raise-a-shield'], roots: [0] },
+      },
+      slug,
+    ),
+  ];
 }
 
 /** The fighter's items' rules, by item: scale mail's bonus and penalties, and the steel shield's bonus while raised. */
@@ -199,19 +208,28 @@ export const level20FighterRules: ReadonlyArray<RuleInPlay> = [
   inPlay(
     {
       ...flatModifier('status', HEROISM_BONUS, ['attack-roll', 'perception', 'saving-throw', 'skill-check']),
-      predicate: ['self:effect:heroism'],
+      predicate: { nodes: ['self:effect:heroism'], roots: [0] },
     },
     'heroism',
   ),
   inPlay(
-    { ...flatModifier('status', 1, ['attack-roll']), predicate: ['self:effect:courageous-anthem'] },
+    {
+      ...flatModifier('status', 1, ['attack-roll']),
+      predicate: { nodes: ['self:effect:courageous-anthem'], roots: [0] },
+    },
     'courageous-anthem',
   ),
   inPlay(
-    { ...flatModifier('circumstance', 2, ['skill:athletics']), predicate: ['self:action:shove'] },
+    {
+      ...flatModifier('circumstance', 2, ['skill:athletics']),
+      predicate: { nodes: ['self:action:shove'], roots: [0] },
+    },
     'powerful-shove',
   ),
-  inPlay({ ...flatModifier('status', -1, ['all']), predicate: ['self:condition:frightened'] }, 'frightened'),
+  inPlay(
+    { ...flatModifier('status', -1, ['all']), predicate: { nodes: ['self:condition:frightened'], roots: [0] } },
+    'frightened',
+  ),
 ];
 
 /** The situation the level 20 fighter is benchmarked in: Strength met, heroism and an anthem both on. */

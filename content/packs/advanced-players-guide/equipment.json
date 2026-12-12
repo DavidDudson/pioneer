@@ -85,7 +85,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:conceal-an-object", "target:contents"],
+        "predicate": {
+          "nodes": ["action:conceal-an-object", "target:contents"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Concealed Sheath (hide or conceal contents)"
         }
@@ -139,7 +142,10 @@
         "selectors": ["perception", "skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:investigate"]
+        "predicate": {
+          "nodes": ["action:investigate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

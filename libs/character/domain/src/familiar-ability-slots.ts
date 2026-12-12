@@ -6,7 +6,7 @@ import {
   FamiliarFeature,
   FamiliarPrerequisiteType,
   Level,
-  Predicate,
+  predicateOf,
   Proficiency,
   SlotKey,
   SpellRank,
@@ -60,13 +60,13 @@ function truthOf(
     }
 
     case FamiliarPrerequisiteType.Class: {
-      return evaluatePredicate(Predicate.parse([prerequisite.class]), facts);
+      return evaluatePredicate(predicateOf([prerequisite.class]), facts);
     }
 
     case FamiliarPrerequisiteType.Feature: {
       const option = FEATURE_OPTIONS[prerequisite.feature];
 
-      return option === undefined ? Truth.Unknown : evaluatePredicate(Predicate.parse([option]), facts);
+      return option === undefined ? Truth.Unknown : evaluatePredicate(predicateOf([option]), facts);
     }
 
     case FamiliarPrerequisiteType.SpellSlotRank: {
@@ -76,7 +76,7 @@ function truthOf(
     case FamiliarPrerequisiteType.SkillRank: {
       const rank = Object.values(Proficiency).indexOf(prerequisite.rank);
 
-      return evaluatePredicate(Predicate.parse([{ gte: [`${prerequisite.skill}:rank`, rank] }]), facts);
+      return evaluatePredicate(predicateOf([{ gte: [`${prerequisite.skill}:rank`, rank] }]), facts);
     }
 
     case FamiliarPrerequisiteType.Ability: {

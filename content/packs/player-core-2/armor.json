@@ -361,7 +361,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:curse"]
+        "predicate": {
+          "nodes": ["item:trait:curse"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -369,7 +372,10 @@
         "slug": "resilient",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:curse"]
+        "predicate": {
+          "nodes": ["item:trait:curse"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -563,24 +569,34 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:trait:fiend"]
+        "predicate": {
+          "nodes": ["origin:trait:fiend"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "not": "target:trait:fiend"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:fiend",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
         "value": 2,
-        "predicate": ["self:trait:unholy"]
+        "predicate": {
+          "nodes": ["self:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -660,11 +676,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:swim", "action:climb"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:swim",
+            "action:climb",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -754,7 +775,10 @@
         "domain": "damage",
         "option": "action:sudden-charge",
         "toggleable": true,
-        "predicate": ["option:sudden-charge"],
+        "predicate": {
+          "nodes": ["option:sudden-charge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sudden Charge"
         }
@@ -764,7 +788,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": 1,
         "dieSize": "d8",
-        "predicate": ["action:sudden-charge"]
+        "predicate": {
+          "nodes": ["action:sudden-charge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -990,7 +1017,10 @@
         "key": "GrantItem",
         "item": "fa3d4a94-c2f9-519b-b0a3-82d2612e188b",
         "value": 2,
-        "predicate": ["self:trait:holy"]
+        "predicate": {
+          "nodes": ["self:trait:holy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1175,11 +1205,17 @@
         "selectors": ["skill:deception", "skill:stealth"],
         "type": "item",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak", "action:impersonate"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            "action:impersonate",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -1363,11 +1399,17 @@
         "selectors": ["skill:deception", "skill:stealth"],
         "type": "item",
         "value": -3,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak", "action:impersonate"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            "action:impersonate",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

@@ -1101,7 +1101,10 @@
         "key": "Resistance",
         "type": ["vitality"],
         "value": 40,
-        "predicate": ["self:mode:undead"]
+        "predicate": {
+          "nodes": ["self:mode:undead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

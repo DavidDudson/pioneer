@@ -757,7 +757,10 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:disarm"]
+        "predicate": {
+          "nodes": ["action:disarm"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
@@ -1571,7 +1574,10 @@
         "selectors": ["etched-damage"],
         "diceNumber": 1,
         "dieSize": "d6",
-        "predicate": ["target:trait:animal"]
+        "predicate": {
+          "nodes": ["target:trait:animal"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1581,7 +1587,10 @@
         "damageType": "bleed",
         "category": "persistent",
         "critical": true,
-        "predicate": ["target:trait:animal"]
+        "predicate": {
+          "nodes": ["target:trait:animal"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -1616,7 +1625,10 @@
             ]
           }
         ],
-        "predicate": ["option:insulted-weapon"]
+        "predicate": {
+          "nodes": ["option:insulted-weapon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4426,7 +4438,10 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:disarm"]
+        "predicate": {
+          "nodes": ["action:disarm"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -4434,7 +4449,10 @@
         "diceNumber": 2,
         "dieSize": "d8",
         "category": "precision",
-        "predicate": ["option:alkenstar-criminal"]
+        "predicate": {
+          "nodes": ["option:alkenstar-criminal"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6352,7 +6370,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["option:solar-flame"]
+        "predicate": {
+          "nodes": ["option:solar-flame"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -6360,7 +6381,10 @@
         "override": {
           "damageType": "fire"
         },
-        "predicate": ["option:solar-flame"]
+        "predicate": {
+          "nodes": ["option:solar-flame"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -6369,7 +6393,10 @@
         "dieSize": "d6",
         "damageType": "fire",
         "category": "persistent",
-        "predicate": ["option:solar-flame"]
+        "predicate": {
+          "nodes": ["option:solar-flame"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

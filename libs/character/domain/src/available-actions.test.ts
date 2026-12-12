@@ -32,7 +32,11 @@ builder.withItem(ContentKind.Action, 'pick-a-lock', {
   minimumProficiency: 'trained',
 });
 
-builder.withItem(ContentKind.Action, 'stand', { cost: 'one', universal: true, requirements: ['self:condition:prone'] });
+builder.withItem(ContentKind.Action, 'stand', {
+  cost: 'one',
+  universal: true,
+  requirements: { nodes: ['self:condition:prone'], roots: [0] },
+});
 
 builder.withItem(ContentKind.Action, 'sneak-attack', { cost: 'free' });
 

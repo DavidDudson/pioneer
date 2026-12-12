@@ -2,8 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ActionData, ActionMode, ContentId, Origin, Proficiency, RollOption, Selector } from '@pioneer/rules/sdk';
-import type { Predicate } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { ActionOriginKind, ActionStatus, availableActions } from './available-actions';
@@ -88,14 +87,14 @@ describe('availableActions status', () => {
   });
 
   test('requirements that hold leave it available', () => {
-    const needsShield: Predicate = [SHIELD_RAISED];
+    const needsShield = predicateTable([SHIELD_RAISED]);
     const action = candidate({ cost: 'reaction', trigger: WORDING, requirements: needsShield });
 
     expect(weigh(action, { facts: factsOf(SHIELD_RAISED) }).status).toBe(ActionStatus.Available);
   });
 
   test('requirements that fail make it unavailable, with a reason', () => {
-    const action = candidate({ cost: 'reaction', trigger: WORDING, requirements: [SHIELD_RAISED] });
+    const action = candidate({ cost: 'reaction', trigger: WORDING, requirements: predicateTable([SHIELD_RAISED]) });
 
     const result = weigh(action);
 
@@ -104,7 +103,7 @@ describe('availableActions status', () => {
   });
 
   test('requirements that depend on the situation make it conditional', () => {
-    const result = weigh(candidate({ cost: 'one', requirements: ['target:trait:undead'] }));
+    const result = weigh(candidate({ cost: 'one', requirements: { nodes: ['target:trait:undead'], roots: [0] } }));
 
     expect(result.status).toBe(ActionStatus.Conditional);
     expect(reasonKeys(result)).toStrictEqual([EngineMessage.ActionRequirementsUnknown]);
@@ -118,7 +117,7 @@ describe('availableActions status', () => {
   });
 
   test('a predicate decides, so wording beside it adds no doubt', () => {
-    const action = candidate({ cost: 'one', requirements: [SHIELD_RAISED], requirementsText: WORDING });
+    const action = candidate({ cost: 'one', requirements: predicateTable([SHIELD_RAISED]), requirementsText: WORDING });
 
     expect(weigh(action, { facts: factsOf(SHIELD_RAISED) }).status).toBe(ActionStatus.Available);
   });
@@ -188,7 +187,7 @@ describe('availableActions frequency', () => {
       cost: 'one',
       skills: [THIEVERY],
       minimumProficiency: Proficiency.Trained,
-      requirements: [SHIELD_RAISED],
+      requirements: predicateTable([SHIELD_RAISED]),
       frequency: { max: 1, per: 'day' },
     });
 

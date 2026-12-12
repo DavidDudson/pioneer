@@ -1718,7 +1718,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["item:ranged"]
+              "predicate": {
+                "nodes": ["item:ranged"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2932,11 +2935,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:whirling-onslaught"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:whirling-onslaught"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "nonlethal",
-              "predicate": ["option:pacify"]
+              "predicate": {
+                "nodes": ["option:pacify"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3286,11 +3295,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:darkness", "item:trait:shadow"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:darkness",
+                  "item:trait:shadow",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -3319,7 +3333,10 @@
               "selectors": ["ac", "save:reflex"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["option:elusive-target"]
+              "predicate": {
+                "nodes": ["option:elusive-target"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4673,7 +4690,10 @@
               "selectors": ["land-speed"],
               "type": "untyped",
               "value": 10,
-              "predicate": ["subservience:hustle"]
+              "predicate": {
+                "nodes": ["subservience:hustle"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -4681,7 +4701,10 @@
               "diceNumber": "1",
               "dieSize": "d6",
               "damageType": "slashing",
-              "predicate": ["subservience:kill"]
+              "predicate": {
+                "nodes": ["subservience:kill"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4784,7 +4807,10 @@
               "adjustment": {
                 "all": "one-degree-better"
               },
-              "predicate": ["item:trait:divine"]
+              "predicate": {
+                "nodes": ["item:trait:divine"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6680,7 +6706,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:now"]
+              "predicate": {
+                "nodes": ["option:now"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6768,7 +6797,10 @@
               "selectors": ["deception-dc"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:undercover"]
+              "predicate": {
+                "nodes": ["option:undercover"],
+                "roots": [0]
+              }
             }
           ]
         },

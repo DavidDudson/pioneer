@@ -47,10 +47,12 @@ const pack = effects
   .withSpell('shift', {
     rank: 1,
     traditions: [],
-    effects: [APE, { effect: PLANT, predicate: ['feat:plant-shape'] }],
+    effects: [APE, { effect: PLANT, predicate: { nodes: ['feat:plant-shape'], roots: [0] } }],
     shiftsForm: true,
   })
-  .withAction('change-shape', { effects: [{ effect: APE, predicate: ['feat:werecreature-dedication'] }] })
+  .withAction('change-shape', {
+    effects: [{ effect: APE, predicate: { nodes: ['feat:werecreature-dedication'], roots: [0] } }],
+  })
   .withSpell('morph', { rank: 1, traditions: [], effects: [APE] })
   .withSpell('mirror', { rank: 2, traditions: [], duration: { type: 'sustained' }, dismiss: true })
   .withItem(ContentKind.Weapon, 'longsword', {

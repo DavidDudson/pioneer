@@ -33,7 +33,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["check:statistic:base:perception"]
+        "predicate": {
+          "nodes": ["check:statistic:base:perception"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -316,29 +319,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:augury", "item:slug:calm"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:augury",
+            "item:slug:calm",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:augury", "item:slug:calm"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:augury",
+            "item:slug:calm",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:conrasu",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -395,29 +414,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:resist-energy", "item:slug:share-life"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:resist-energy",
+            "item:slug:share-life",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:resist-energy", "item:slug:share-life"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:resist-energy",
+            "item:slug:share-life",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:conrasu",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -527,14 +562,20 @@
       {
         "key": "GrantItem",
         "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-        "predicate": ["option:ceremony-of-growth"]
+        "predicate": {
+          "nodes": ["option:ceremony-of-growth"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["melee-strike-damage"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:ceremony-of-growth"]
+        "predicate": {
+          "nodes": ["option:ceremony-of-growth"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -543,7 +584,10 @@
         "reach": {
           "override": 10
         },
-        "predicate": ["option:ceremony-of-growth"]
+        "predicate": {
+          "nodes": ["option:ceremony-of-growth"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -679,21 +723,30 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:branch"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:branch"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "shove"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:branch"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:branch"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "trip"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d8"
@@ -760,7 +813,10 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": "@level",
-        "predicate": ["item:slug:sunlight-healing"]
+        "predicate": {
+          "nodes": ["item:slug:sunlight-healing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -813,7 +869,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": 0,
-        "predicate": ["item:slug:sunlight-healing"],
+        "predicate": {
+          "nodes": ["item:slug:sunlight-healing"],
+          "roots": [0]
+        },
         "priority": 150
       },
       {
@@ -821,12 +880,16 @@
         "selectors": ["inline-healing"],
         "type": "untyped",
         "value": "ceil(@level / 2) * 8",
-        "predicate": [
-          "item:slug:sunlight-healing",
-          {
-            "not": "feat:ceremony-of-sunlight"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:sunlight-healing",
+            "feat:ceremony-of-sunlight",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -834,7 +897,10 @@
         "type": "untyped",
         "value": "@level * 8",
         "slug": "ceremony-of-suns-gift-ceremony-of-sunlight",
-        "predicate": ["item:slug:sunlight-healing", "feat:ceremony-of-sunlight"]
+        "predicate": {
+          "nodes": ["item:slug:sunlight-healing", "feat:ceremony-of-sunlight"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -914,7 +980,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["evened-hand:claw"],
+        "predicate": {
+          "nodes": ["evened-hand:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -930,7 +999,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["evened-hand:branch"],
+        "predicate": {
+          "nodes": ["evened-hand:branch"],
+          "roots": [0]
+        },
         "display": {
           "label": "Branch"
         }
@@ -1160,7 +1232,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-conrasu-weapons",
-        "definition": ["item:trait:conrasu", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:conrasu", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Conrasu Weapons"
@@ -1169,13 +1244,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-conrasu-weapons",
-        "definition": [
-          "item:trait:conrasu",
-          "item:category:martial",
-          {
-            "not": "item:category:advanced"
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:conrasu",
+            "item:category:martial",
+            "item:category:advanced",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Conrasu Weapons"
@@ -1268,18 +1347,20 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "or": [
-              "item:trait:conrasu",
-              "item:base:glaive",
-              "item:base:longspear",
-              "item:base:longsword",
-              "item:base:shortbow",
-              "item:base:spear"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:conrasu",
+            "item:base:glaive",
+            "item:base:longspear",
+            "item:base:longsword",
+            "item:base:shortbow",
+            "item:base:spear",
+            {
+              "or": [0, 1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       }
     ],
     "externalIds": {
@@ -1322,11 +1403,14 @@
         "key": "RollOption",
         "domain": "ac",
         "option": "self:condition:off-guard:ignore:flanking",
-        "predicate": [
-          {
-            "lte": ["origin:level", "self:level"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["origin:level", "self:level"]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1510,7 +1594,10 @@
             ]
           }
         ],
-        "predicate": ["target:trait:demon"]
+        "predicate": {
+          "nodes": ["target:trait:demon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1677,19 +1764,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:hypercognition"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:hypercognition"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:hypercognition"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:shisk",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1953,7 +2052,10 @@
         "selectors": ["skill:deception"],
         "type": "status",
         "value": 4,
-        "predicate": ["option:friendform"],
+        "predicate": {
+          "nodes": ["option:friendform"],
+          "roots": [0]
+        },
         "display": {
           "label": "To Impersonate Friendform participant"
         }
@@ -2001,7 +2103,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2009,7 +2114,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "goloma-courage-fear",
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2017,7 +2125,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "goloma-courage-demoralize",
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2110,7 +2221,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:tag:anadi-fangs"]
+        "predicate": {
+          "nodes": ["item:tag:anadi-fangs"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2254,19 +2368,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:veil-of-privacy"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:veil-of-privacy"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:veil-of-privacy"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:veil-of-privacy"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:shisk",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2395,7 +2521,10 @@
         "dieSize": "d4",
         "damageType": "bleed",
         "critical": true,
-        "predicate": ["option:shisk-quills"]
+        "predicate": {
+          "nodes": ["option:shisk-quills"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2447,7 +2576,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:vicious-goloma-claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:vicious-goloma-claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
@@ -2776,19 +2908,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:scouting-eye"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:scouting-eye"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:scouting-eye"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:scouting-eye"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:shisk",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3006,7 +3150,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -3024,7 +3171,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3032,7 +3182,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3040,7 +3193,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:climb"]
+        "predicate": {
+          "nodes": ["action:climb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3133,11 +3289,16 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 25,
-        "predicate": [
-          {
-            "or": ["change-shape:spider", "change-shape:hybrid"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:spider",
+            "change-shape:hybrid",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3186,29 +3347,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:humanoid-form",
+            "item:slug:mirror-image",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:humanoid-form", "item:slug:mirror-image"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:humanoid-form",
+            "item:slug:mirror-image",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:anadi",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3429,7 +3606,10 @@
         "sense": "367b9fa7-8944-5208-9949-9457984b7c59",
         "acuity": "imprecise",
         "range": 60,
-        "predicate": ["option:web-hunter-same-object"]
+        "predicate": {
+          "nodes": ["option:web-hunter-same-object"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -3511,7 +3691,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "web-walker",
-        "predicate": ["option:web-walker"]
+        "predicate": {
+          "nodes": ["option:web-walker"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -3519,7 +3702,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["web-walker:webbing"]
+        "predicate": {
+          "nodes": ["web-walker:webbing"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3527,7 +3713,10 @@
         "slug": "web-walker",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["web-walker:webbing"]
+        "predicate": {
+          "nodes": ["web-walker:webbing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

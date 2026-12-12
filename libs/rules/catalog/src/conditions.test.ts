@@ -4,6 +4,7 @@ import { deriveStatistics, factsUnderForm } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { flatModifier, inPlay } from '@pioneer/rules/engine/testing';
 import { ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { encodedRule } from '@pioneer/rules/sdk/testing';
 
 import { core, fighter, noFacts, totals } from './testing/core-rules';
 import { packEntries } from './testing/pack-entries';
@@ -36,7 +37,7 @@ function conditionRules(slug: string, value: number): ReadonlyArray<RuleInPlay> 
     throw new Error(`no Player Core condition ${slug}`);
   }
 
-  return entry.rules.map((element, rule) => inPlay(element, slug, { rule, conditionValue: value }));
+  return entry.rules.map((element, rule) => inPlay(encodedRule(element), slug, { rule, conditionValue: value }));
 }
 
 /** The fighter's totals with `rules` in play. */

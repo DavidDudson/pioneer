@@ -40,7 +40,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:conceal-an-object"]
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -305,7 +308,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["inflicts:dazzled"],
+        "predicate": {
+          "nodes": ["inflicts:dazzled"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sun Goggles (Against Effects That Inflict Dazzled)"
         }

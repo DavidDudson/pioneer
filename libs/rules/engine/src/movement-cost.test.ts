@@ -14,8 +14,9 @@ import { FORM_FACTS, totalOf, valued } from './testing/battle-form-fixtures';
 const LAND = 'speed:land';
 const FLY = 'speed:fly';
 const OWN_SPEED = 25;
-const IMMUNE = Predicate.parse(['self:immunity:difficult-terrain']);
-const NOT_IMMUNE = Predicate.parse([{ not: 'self:immunity:difficult-terrain' }]);
+const IMMUNE = Predicate.parse({ nodes: ['self:immunity:difficult-terrain'], roots: [0] });
+const NOT_IMMUNE_TABLE = { nodes: ['self:immunity:difficult-terrain', { not: 0 }], roots: [1] };
+const NOT_IMMUNE = Predicate.parse(NOT_IMMUNE_TABLE);
 
 /** Terrain that costs `extra` feet more per square, from the entry `terrain`, beyond what `body` sets. */
 function cost(extra: number, body: JsonObject = {}): RuleInPlay {
@@ -76,7 +77,7 @@ describe('movement cost', () => {
   });
 
   test('terrain whose predicate fails does not lower the Speed', () => {
-    expect(totalOf([cost(5, { predicate: ['form:other'] })], LAND)).toBe(OWN_SPEED);
+    expect(totalOf([cost(5, { predicate: { nodes: ['form:other'], roots: [0] } })], LAND)).toBe(OWN_SPEED);
   });
 
   test('a Speed of one square covers nothing where a square costs two', () => {
@@ -101,11 +102,13 @@ describe('immunity facts', () => {
   });
 
   test('an immunity whose predicate fails is not a fact', () => {
-    expect(immuneAfter({ key: 'Immunity', type: ['difficult-terrain'], predicate: ['form:other'] })).toBe(false);
+    expect(
+      immuneAfter({ key: 'Immunity', type: ['difficult-terrain'], predicate: { nodes: ['form:other'], roots: [0] } }),
+    ).toBe(false);
   });
 
   test('terrain predicated on the missing immunity lowers the Speed, and on the immunity it does not', () => {
-    const terrain = cost(5, { predicate: NOT_IMMUNE });
+    const terrain = cost(5, { predicate: NOT_IMMUNE_TABLE });
 
     const facts = factsUnderForm({
       rules: [inPlay({ key: 'Immunity', type: ['difficult-terrain'] }, 'avatar')],

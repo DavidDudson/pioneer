@@ -36,7 +36,10 @@ function inputs(): WalkInputs {
     {
       key: 'ChoiceSet',
       flag: 'class-feat',
-      choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+      choices: {
+        kind: 'feat',
+        filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+      },
     },
   ]);
 

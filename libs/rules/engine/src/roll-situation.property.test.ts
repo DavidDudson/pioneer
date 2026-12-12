@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ModifierType, Selector, Trait } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import { array, assert, boolean, constantFrom, integer, property, record, subarray } from 'fast-check';
 
 import { LineStatusKind } from './breakdown';
@@ -59,7 +59,7 @@ function rulesOf(specs: ReadonlyArray<Spec>): Array<RuleInPlay> {
     inPlay(
       predicate === undefined
         ? flatModifier(type, value, ['perception'])
-        : { ...flatModifier(type, value, ['perception']), predicate },
+        : { ...flatModifier(type, value, ['perception']), predicate: predicateTable(predicate) },
       `modifier-${index}`,
     ),
   );
@@ -164,7 +164,11 @@ describe('a roll made against a source', () => {
   test('a line reading option:<trait> applies exactly when the source has the trait', () => {
     assert(
       property(subarray(TRAITS), constantFrom(...TRAITS), (present, read) => {
-        const rule = inPlay({ ...flatModifier('status', 1, ['perception']), predicate: [`option:${read}`] }, 'reads');
+        const rule = inPlay(
+          { ...flatModifier('status', 1, ['perception']), predicate: predicateTable([`option:${read}`]) },
+          'reads',
+        );
+
         const value = deriveAgainst([rule], { traits: present.map((trait) => Trait.parse(trait)) });
         const status = value.lines[0]?.status.kind;
 

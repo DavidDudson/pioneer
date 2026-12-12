@@ -459,7 +459,10 @@
         "key": "Resistance",
         "type": ["all"],
         "value": "2 + ceil(@level / 2)",
-        "predicate": ["option:mystic-aegis"]
+        "predicate": {
+          "nodes": ["option:mystic-aegis"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

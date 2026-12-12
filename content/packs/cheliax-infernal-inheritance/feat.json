@@ -154,19 +154,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:aerial-form"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:aerial-form"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:aerial-form"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:aerial-form"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:strix",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -619,14 +631,17 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Stealth and Survival",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 1]
-            },
-            {
-              "gte": ["skill:survival:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 1]
+              },
+              {
+                "gte": ["skill:survival:rank", 1]
+              }
+            ],
+            "roots": [0, 1]
+          }
         },
         {
           "text": "member of the Bellflower Network"
@@ -827,15 +842,21 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "5542e673-68bf-595f-a16c-da7d741bf0d2"
@@ -950,42 +971,49 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-bugbear-weapons",
-        "definition": [
-          {
-            "or": [
-              "item:base:bastard-sword",
-              "item:base:falchion",
-              "item:base:scourge",
-              "item:base:scythe",
-              "item:base:whip"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:bastard-sword",
+            "item:base:falchion",
+            "item:base:scourge",
+            "item:base:scythe",
+            "item:base:whip",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        },
         "sameAs": "simple"
       },
       {
         "key": "MartialProficiency",
         "slug": "advanced-bugbear-weapons",
-        "definition": ["item:base:capturing-spetum"],
+        "definition": {
+          "nodes": ["item:base:capturing-spetum"],
+          "roots": [0]
+        },
         "sameAs": "martial"
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": [
-              "item:base:bastard-sword",
-              "item:base:capturing-spetum",
-              "item:base:falchion",
-              "item:base:scourge",
-              "item:base:scythe",
-              "item:base:whip"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:base:bastard-sword",
+            "item:base:capturing-spetum",
+            "item:base:falchion",
+            "item:base:scourge",
+            "item:base:scythe",
+            "item:base:whip",
+            {
+              "or": [1, 2, 3, 4, 5, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -2185,15 +2213,21 @@
       "prerequisiteClauses": [
         {
           "text": "Hellbound Aspirant Dedication",
-          "predicate": ["feat:hellbound-aspirant-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellbound-aspirant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -2479,22 +2513,27 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Pactbreaker Spellcasting",
-          "predicate": ["feat:basic-pactbreaker-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:basic-pactbreaker-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Legal Lore or Religion",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:lore:legal:rank", 3]
-                },
-                {
-                  "gte": ["skill:religion:rank", 3]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:legal:rank", 3]
+              },
+              {
+                "gte": ["skill:religion:rank", 3]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -2717,14 +2756,20 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["disguise:non-strix"]
+        "predicate": {
+          "nodes": ["disguise:non-strix"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:conceal-an-object"]
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2921,11 +2966,17 @@
         "type": "untyped",
         "value": 1,
         "damageType": "mental",
-        "predicate": ["target:condition:frightened"]
+        "predicate": {
+          "nodes": ["target:condition:frightened"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["target:condition:frightened"],
+        "predicate": {
+          "nodes": ["target:condition:frightened"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "unholy"
@@ -3201,18 +3252,26 @@
         "key": "RollOption",
         "option": "option:fledgling-flight",
         "toggleable": true,
-        "predicate": [
-          {
-            "nor": ["self:effect:juvenile-flight", "feat:fully-flighted"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:juvenile-flight",
+            "feat:fully-flighted",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["option:fledgling-flight"]
+        "predicate": {
+          "nodes": ["option:fledgling-flight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3444,7 +3503,10 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:demoralize", "self:effect:figment"]
+        "predicate": {
+          "nodes": ["action:demoralize", "self:effect:figment"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3511,7 +3573,10 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 35,
-        "predicate": ["fully-flighted:2"]
+        "predicate": {
+          "nodes": ["fully-flighted:2"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3790,22 +3855,27 @@
       "prerequisiteClauses": [
         {
           "text": "Bellflower Tiller Dedication",
-          "predicate": ["feat:bellflower-tiller-dedication"]
+          "predicate": {
+            "nodes": ["feat:bellflower-tiller-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth or Survival",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:stealth:rank", 2]
-                },
-                {
-                  "gte": ["skill:survival:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              },
+              {
+                "gte": ["skill:survival:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "archetype": "78264309-7dbc-5f83-9657-d7a8a16d8aa9"
@@ -3892,18 +3962,26 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:illusion", "item:trait:shadow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:illusion",
+            "item:trait:shadow",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3991,7 +4069,10 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": "ternary(gte(@level, 17), 10, ternary(gte(@level, 13), 8, 6))",
-        "predicate": ["option:hardening-necrosis"]
+        "predicate": {
+          "nodes": ["option:hardening-necrosis"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4120,7 +4201,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:conceal-an-object", "option:hefting-shadow-items"]
+        "predicate": {
+          "nodes": ["action:conceal-an-object", "option:hefting-shadow-items"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4678,16 +4762,23 @@
         "selectors": ["fly-speed"],
         "type": "untyped",
         "value": 10,
-        "predicate": [
-          "option:fledgling-flight",
-          {
-            "not": "feat:fully-flighted"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fledgling-flight",
+            "feat:fully-flighted",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:fledgling-flight"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:fledgling-flight"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5002,7 +5093,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:squeeze"]
+        "predicate": {
+          "nodes": ["action:squeeze"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5010,7 +5104,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -5018,7 +5115,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -5036,7 +5136,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:escape"]
+        "predicate": {
+          "nodes": ["action:escape"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5317,22 +5420,27 @@
       "prerequisiteClauses": [
         {
           "text": "Expert Pactbreaker Spellcasting",
-          "predicate": ["feat:expert-pactbreaker-spellcasting"]
+          "predicate": {
+            "nodes": ["feat:expert-pactbreaker-spellcasting"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Legal Lore or Religion",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:lore:legal:rank", 4]
-                },
-                {
-                  "gte": ["skill:religion:rank", 4]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:legal:rank", 4]
+              },
+              {
+                "gte": ["skill:religion:rank", 4]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ]
     }
@@ -5667,19 +5775,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:fetchling",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5844,7 +5964,10 @@
           "success": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:aid"]
+        "predicate": {
+          "nodes": ["action:aid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6073,15 +6196,21 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Acrobatics",
-          "predicate": [
-            {
-              "gte": ["skill:acrobatics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -6252,29 +6381,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:status", "item:slug:speak-with-animals"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:status",
+            "item:slug:speak-with-animals",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:status", "item:slug:speak-with-animals"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:status",
+            "item:slug:speak-with-animals",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:strix",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6673,19 +6818,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:shadow-blast"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:shadow-blast"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:shadow-blast"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:shadow-blast"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:fetchling",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6734,27 +6891,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:illusory-disguise"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "shadow",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:illusory-disguise"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:illusory-disguise"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:illusory-disguise"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:fetchling",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6902,15 +7077,21 @@
       "prerequisiteClauses": [
         {
           "text": "Bellflower Tiller Dedication",
-          "predicate": ["feat:bellflower-tiller-dedication"]
+          "predicate": {
+            "nodes": ["feat:bellflower-tiller-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -6958,19 +7139,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:umbral-journey"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:umbral-journey"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:umbral-journey"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:umbral-journey"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:fetchling",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7067,7 +7260,10 @@
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:trait:strix"]
+        "predicate": {
+          "nodes": ["target:trait:strix"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7241,26 +7437,37 @@
         "selectors": ["skill:intimidation", "perception", "skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:trait:human"]
+        "predicate": {
+          "nodes": ["target:trait:human"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["target:trait:human"]
+        "predicate": {
+          "nodes": ["target:trait:human"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["damage"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "target:trait:human",
-          {
-            "or": ["item:melee", "item:ranged"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:human",
+            "item:melee",
+            "item:ranged",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -7700,13 +7907,19 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["self:effect:vapor-form"]
+        "predicate": {
+          "nodes": ["self:effect:vapor-form"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": "@level",
-        "predicate": ["self:effect:vapor-form"]
+        "predicate": {
+          "nodes": ["self:effect:vapor-form"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7847,15 +8060,21 @@
       "prerequisiteClauses": [
         {
           "text": "Midnight Illusionist Dedication",
-          "predicate": ["feat:midnight-illusionist-dedication"]
+          "predicate": {
+            "nodes": ["feat:midnight-illusionist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -8040,19 +8259,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:ventriloquism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:ventriloquism"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:ventriloquism"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:strix",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8218,15 +8449,21 @@
       "prerequisiteClauses": [
         {
           "text": "Bellflower Tiller Dedication",
-          "predicate": ["feat:bellflower-tiller-dedication"]
+          "predicate": {
+            "nodes": ["feat:bellflower-tiller-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "78264309-7dbc-5f83-9657-d7a8a16d8aa9"

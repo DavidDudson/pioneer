@@ -402,11 +402,16 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["target:self", "target:ally"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:self",
+            "target:ally",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -458,11 +463,16 @@
         "selectors": ["save:reflex"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:self", "target:ally"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:self",
+            "target:ally",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1907,7 +1917,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:learn-a-spell"]
+        "predicate": {
+          "nodes": ["action:learn-a-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1966,7 +1979,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:learn-a-spell"]
+        "predicate": {
+          "nodes": ["action:learn-a-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2025,7 +2041,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:learn-a-spell"]
+        "predicate": {
+          "nodes": ["action:learn-a-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2085,7 +2104,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:learn-a-spell"]
+        "predicate": {
+          "nodes": ["action:learn-a-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4437,7 +4459,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:earn-income"]
+        "predicate": {
+          "nodes": ["action:earn-income"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4746,11 +4771,16 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Keymaking Tools (Pick Lock & Disable Devices)"
         }
@@ -5519,7 +5549,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["reaction:movement"],
+        "predicate": {
+          "nodes": ["reaction:movement"],
+          "roots": [0]
+        },
         "display": {
           "label": "Attack from Enemy Reaction due to Movement"
         }
@@ -7127,7 +7160,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7260,7 +7296,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7393,7 +7432,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7526,7 +7568,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7659,7 +7704,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7792,7 +7840,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:illusion", "action:identify-magic"]
+        "predicate": {
+          "nodes": ["option:illusion", "action:identify-magic"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7925,7 +7976,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8058,7 +8112,10 @@
         "selectors": ["skill:arcana", "skill:nature", "skill:occultism", "skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:identify-magic"]
+        "predicate": {
+          "nodes": ["action:identify-magic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8329,11 +8386,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -8480,11 +8542,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -8632,11 +8699,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -9308,7 +9380,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:grapple"],
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        },
         "display": {
           "label": "Titan's Grasp (Grapple)"
         }
@@ -10424,13 +10499,19 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:warding-tattoo"]
+        "predicate": {
+          "nodes": ["option:warding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 2,
-        "predicate": ["option:warding-tattoo"]
+        "predicate": {
+          "nodes": ["option:warding-tattoo"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10566,19 +10647,28 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:fiendwarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:fiendwarding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 2,
-        "predicate": ["option:fiendwarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:fiendwarding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 5,
-        "predicate": ["option:fiendwarding-tattoo", "origin:trait:fiend"]
+        "predicate": {
+          "nodes": ["option:fiendwarding-tattoo", "origin:trait:fiend"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10723,24 +10813,35 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:trailwarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:trailwarding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 2,
-        "predicate": ["option:trailwarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:trailwarding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 5,
-        "predicate": [
-          "option:trailwarding-tattoo",
-          {
-            "or": ["origin:trait:environmental", "origin:trait:terrain"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:trailwarding-tattoo",
+            "origin:trait:environmental",
+            "origin:trait:terrain",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -10885,13 +10986,19 @@
         "selectors": ["ac", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:wavewarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:wavewarding-tattoo"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": 2,
-        "predicate": ["option:wavewarding-tattoo"]
+        "predicate": {
+          "nodes": ["option:wavewarding-tattoo"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

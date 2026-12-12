@@ -2887,7 +2887,10 @@
         "flag": "eidolon",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:summoner-eidolon"]
+          "filter": {
+            "nodes": ["item:tag:summoner-eidolon"],
+            "roots": [0]
+          }
         }
       },
       {
@@ -2905,13 +2908,19 @@
         "key": "GrantItem",
         "item": "e8e140bc-86cd-5261-9ba8-2bbb8a8ba0b2",
         "allowDuplicate": false,
-        "predicate": ["class:summoner"]
+        "predicate": {
+          "nodes": ["class:summoner"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "2a47a9ff-e537-5b65-9752-c02c620b95fe",
         "allowDuplicate": false,
-        "predicate": ["class:summoner"]
+        "predicate": {
+          "nodes": ["class:summoner"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3183,13 +3192,16 @@
         "flag": "evolution-feat",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", 1]
-            },
-            "item:category:class",
-            "item:trait:evolution"
-          ]
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", 1]
+              },
+              "item:category:class",
+              "item:trait:evolution"
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a first evolution feat."
       },
@@ -3341,7 +3353,10 @@
         "flag": "fatal-method",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:necromancer-fatal-method"]
+          "filter": {
+            "nodes": ["item:tag:necromancer-fatal-method"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a fatal method."
       },
@@ -4024,7 +4039,10 @@
         "flag": "grim-fascination",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:necromancer-grim-fascination"]
+          "filter": {
+            "nodes": ["item:tag:necromancer-grim-fascination"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a grim fascination."
       },
@@ -4212,7 +4230,10 @@
         "flag": "hybrid-study",
         "choices": {
           "kind": "class-feature",
-          "filter": ["item:tag:magus-hybrid-study"]
+          "filter": {
+            "nodes": ["item:tag:magus-hybrid-study"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a hybrid study."
       },
@@ -4363,42 +4384,44 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:enlarge",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:earthbind",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:planar-tether",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:enlarge",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:earthbind",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:planar-tether",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -4445,7 +4468,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:manifest-eidolon"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:manifest-eidolon"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -4568,7 +4594,10 @@
         "type": "status",
         "value": 5,
         "slug": "laughing-shadow-armored-movement",
-        "predicate": ["self:armored", "self:effect:arcane-cascade"]
+        "predicate": {
+          "nodes": ["self:armored", "self:effect:arcane-cascade"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -4576,12 +4605,16 @@
         "type": "status",
         "value": 10,
         "slug": "laughing-shadow-unarmored-movement",
-        "predicate": [
-          "self:effect:arcane-cascade",
-          {
-            "not": "self:armored"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:arcane-cascade",
+            "self:armored",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -4589,12 +4622,15 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 3,
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -4602,13 +4638,16 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 5,
-        "predicate": [
-          "feature:weapon-specialization",
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:weapon-specialization",
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -4616,52 +4655,57 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 7,
-        "predicate": [
-          "feature:greater-weapon-specialization",
-          "target:condition:off-guard",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:greater-weapon-specialization",
+            "target:condition:off-guard",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:blur",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:ghostly-weapon",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:translocate",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:blur",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:ghostly-weapon",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:translocate",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -5132,7 +5176,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "vitality",
-        "predicate": ["item:damage:type:void", "option:mastery-of-life-and-death"]
+        "predicate": {
+          "nodes": ["item:damage:type:void", "option:mastery-of-life-and-death"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -5141,11 +5188,17 @@
         "property": "damage-type",
         "mode": "override",
         "value": "void",
-        "predicate": ["item:damage:type:vitality", "option:mastery-of-life-and-death"]
+        "predicate": {
+          "nodes": ["item:damage:type:vitality", "option:mastery-of-life-and-death"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -5159,7 +5212,10 @@
             ]
           }
         ],
-        "predicate": ["option:mastery-of-life-and-death"]
+        "predicate": {
+          "nodes": ["option:mastery-of-life-and-death"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5200,14 +5256,21 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          {
-            "or": ["item:trait:mental", "item:trait:possession"]
-          },
-          {
-            "or": ["origin:trait:haunt", "origin:trait:undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:mental",
+            "item:trait:possession",
+            {
+              "or": [0, 1]
+            },
+            "origin:trait:haunt",
+            "origin:trait:undead",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       },
       {
         "key": "Proficiency",
@@ -6056,7 +6119,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:create-thrall"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -6141,21 +6207,27 @@
         "key": "Proficiency",
         "selector": "attack:martial",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -6169,7 +6241,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:create-thrall"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:create-thrall"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -8857,53 +8932,79 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:magical", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          {
-            "not": "feature:weapon-specialization"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:magical",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:weapon-specialization",
+            {
+              "not": 5
+            }
+          ],
+          "roots": [2, 3, 4, 6]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:magical", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          "feature:weapon-specialization",
-          {
-            "not": "feature:greater-weapon-specialization"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:magical",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:weapon-specialization",
+            "feature:greater-weapon-specialization",
+            {
+              "not": 6
+            }
+          ],
+          "roots": [2, 3, 4, 5, 7]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["item:magical", "option:defend-against-magic"]
-          },
-          "self:effect:arcane-cascade",
-          "self:effect:raise-a-shield",
-          "feature:greater-weapon-specialization"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:magical",
+            "option:defend-against-magic",
+            {
+              "or": [0, 1]
+            },
+            "self:effect:arcane-cascade",
+            "self:effect:raise-a-shield",
+            "feature:greater-weapon-specialization"
+          ],
+          "roots": [2, 3, 4, 5]
+        }
       },
       {
         "key": "GrantItem",
@@ -8912,42 +9013,44 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:resist-energy",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:warding-aggression",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:mountain-resilience",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:resist-energy",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:warding-aggression",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:mountain-resilience",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -9383,46 +9486,51 @@
             ]
           }
         ],
-        "predicate": ["self:effect:arcane-cascade", "target:cover-level:lesser"]
+        "predicate": {
+          "nodes": ["self:effect:arcane-cascade", "target:cover-level:lesser"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:telekinetic-maneuver",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:wall-of-wind",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:unfettered-movement",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:telekinetic-maneuver",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:wall-of-wind",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:unfettered-movement",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -9502,39 +9610,45 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              "item:slug:gecko-grip",
-              {
-                "and": [
-                  "item:slug:haste",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:fly",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:gecko-grip",
+            "item:slug:haste",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [3, 4]
+            },
+            "item:slug:fly",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [6, 7]
+            },
+            {
+              "or": [2, 5, 8]
+            }
+          ],
+          "roots": [0, 1, 9]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:tag:studious-spell"],
+        "items": {
+          "nodes": ["item:type:spell", "item:tag:studious-spell"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -9814,70 +9928,84 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:staff", "item:hands-held:1"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:staff", "item:hands-held:1"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "agile"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "reach"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:staff", "item:hands-held:2"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "trip"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:oaken-resilience",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:slow",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:flicker",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:oaken-resilience",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:slow",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:flicker",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -9985,42 +10113,44 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:blur",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:gravity-well",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:unfettered-movement",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:blur",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:gravity-well",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:unfettered-movement",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -10494,7 +10624,10 @@
           }
         ],
         "outcome": ["criticalFailure", "failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -10693,42 +10826,44 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:entangling-flora",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:earthbind",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:seal-fate",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:entangling-flora",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:earthbind",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:seal-fate",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {

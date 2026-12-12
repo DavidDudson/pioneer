@@ -307,11 +307,15 @@
         "key": "GrantItem",
         "item": "2bd3f370-5798-5ef1-aeb6-802a1b60bb91",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:leech-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:leech-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -591,11 +595,15 @@
         "key": "GrantItem",
         "item": "2bd3f370-5798-5ef1-aeb6-802a1b60bb91",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:leech-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:leech-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -718,7 +726,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:empathic-emissary"]
+        "predicate": {
+          "nodes": ["option:empathic-emissary"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -906,11 +917,15 @@
         "key": "GrantItem",
         "item": "2bd3f370-5798-5ef1-aeb6-802a1b60bb91",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:leech-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:leech-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1120,13 +1135,17 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": [
-          "action:sense-motive",
-          "target:trait:humanoid",
-          {
-            "not": "target:trait:elf"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:sense-motive",
+            "target:trait:humanoid",
+            "target:trait:elf",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [0, 1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1314,11 +1333,15 @@
         "key": "GrantItem",
         "item": "2bd3f370-5798-5ef1-aeb6-802a1b60bb91",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:leech-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:leech-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1390,11 +1413,15 @@
         "key": "GrantItem",
         "item": "986c2379-d0b4-5876-9b40-6e416d9d3fcc",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:flicker-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:flicker-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1686,11 +1713,17 @@
       "prerequisiteClauses": [
         {
           "text": "Oatia Skysage Dedication",
-          "predicate": ["feat:oatia-skysage-dedication"]
+          "predicate": {
+            "nodes": ["feat:oatia-skysage-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Night's Glow",
-          "predicate": ["feat:nights-glow"]
+          "predicate": {
+            "nodes": ["feat:nights-glow"],
+            "roots": [0]
+          }
         }
       ],
       "maxTakable": 2,
@@ -1876,11 +1909,15 @@
         "key": "GrantItem",
         "item": "986c2379-d0b4-5876-9b40-6e416d9d3fcc",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:flicker-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:flicker-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -2063,7 +2100,10 @@
       "prerequisiteClauses": [
         {
           "text": "Familiar Master Dedication",
-          "predicate": ["feat:familiar-master-dedication"]
+          "predicate": {
+            "nodes": ["feat:familiar-master-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have befriended a spirit guide and it bonded with you using its Bond with Mortal ability."
@@ -2171,11 +2211,15 @@
         "key": "GrantItem",
         "item": "986c2379-d0b4-5876-9b40-6e416d9d3fcc",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:flicker-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:flicker-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -2496,7 +2540,10 @@
         "property": "dice-number",
         "mode": "add",
         "value": 2,
-        "predicate": ["damage:slug:spiritual-strike"]
+        "predicate": {
+          "nodes": ["damage:slug:spiritual-strike"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2513,7 +2560,10 @@
             ]
           }
         ],
-        "predicate": ["option:spiritual-strike"]
+        "predicate": {
+          "nodes": ["option:spiritual-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2535,11 +2585,17 @@
       "prerequisiteClauses": [
         {
           "text": "Scion of Domora Dedication",
-          "predicate": ["feat:scion-of-domora-dedication"]
+          "predicate": {
+            "nodes": ["feat:scion-of-domora-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Spiritual Strike",
-          "predicate": ["feat:spiritual-strike"]
+          "predicate": {
+            "nodes": ["feat:spiritual-strike"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "98a38d02-f650-5c56-be2a-dffa4d4a928d"
@@ -2598,7 +2654,10 @@
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["option:spiritual-strike"],
+        "predicate": {
+          "nodes": ["option:spiritual-strike"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -2961,11 +3020,14 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Society",
-          "predicate": [
-            {
-              "gte": ["skill:society:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:society:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "you are an Ilverani elf"
@@ -3041,11 +3103,15 @@
         "key": "GrantItem",
         "item": "986c2379-d0b4-5876-9b40-6e416d9d3fcc",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:flicker-deviant-classification"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:flicker-deviant-classification",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {

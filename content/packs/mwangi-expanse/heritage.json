@@ -180,7 +180,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "insightful-goloma-sense-motive",
-        "predicate": ["action:sense-motive"]
+        "predicate": {
+          "nodes": ["action:sense-motive"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -188,7 +191,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "insightful-goloma-lie",
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -495,7 +501,10 @@
           "success": "one-degree-better"
         },
         "checkType": "skill",
-        "predicate": ["action:balance", "terrain:forest"]
+        "predicate": {
+          "nodes": ["action:balance", "terrain:forest"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -512,7 +521,10 @@
             ]
           }
         ],
-        "predicate": ["action:balance"]
+        "predicate": {
+          "nodes": ["action:balance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -601,14 +613,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:anadi-fangs"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:anadi-fangs"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "grapple"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:tag:anadi-fangs"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:tag:anadi-fangs"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "trip"
@@ -905,11 +923,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:detect-magic"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -930,11 +954,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:detect-magic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:detect-magic"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:goloma",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

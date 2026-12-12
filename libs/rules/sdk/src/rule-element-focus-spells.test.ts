@@ -19,7 +19,12 @@ const COURAGEOUS_ANTHEM = '2f6a1d0c-7b3e-5c94-8e21-4a9d6f0b3c7e';
 /** A bard's first composition spells, and a domain spell gated on the domain picked. */
 const examples: Array<object> = [
   { key: 'FocusSpells', entry: 'bard-focus', spells: [COURAGEOUS_ANTHEM, FIRE_RAY] },
-  { key: 'FocusSpells', entry: 'cleric-focus', spells: [FIRE_RAY], predicate: ['domain-initiate:fire'] },
+  {
+    key: 'FocusSpells',
+    entry: 'cleric-focus',
+    spells: [FIRE_RAY],
+    predicate: { nodes: ['domain-initiate:fire'], roots: [0] },
+  },
 ];
 
 describe('FocusSpells element', () => {

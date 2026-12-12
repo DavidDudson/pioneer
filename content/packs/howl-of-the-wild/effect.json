@@ -213,7 +213,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["action:hide"]
+        "predicate": {
+          "nodes": ["action:hide"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -271,7 +274,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -348,7 +354,10 @@
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["item:category:unarmed"]
+        "predicate": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -491,63 +500,85 @@
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["werecreature:werebat"]
+        "predicate": {
+          "nodes": ["werecreature:werebat"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["werecreature:werebat"]
+        "predicate": {
+          "nodes": ["werecreature:werebat"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 25,
-        "predicate": [
-          {
-            "or": [
-              "werecreature:werebear",
-              "werecreature:werecrocodile",
-              "werecreature:weremoose",
-              "werecreature:wererat",
-              "werecreature:weretiger"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "werecreature:werebear",
+            "werecreature:werecrocodile",
+            "werecreature:weremoose",
+            "werecreature:wererat",
+            "werecreature:weretiger",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 30,
-        "predicate": [
-          {
-            "or": ["werecreature:wereboar", "werecreature:werewolf"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "werecreature:wereboar",
+            "werecreature:werewolf",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["werecreature:werecrocodile"]
+        "predicate": {
+          "nodes": ["werecreature:werecrocodile"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["werecreature:wereshark", "change-shape:hybrid"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:hybrid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 25,
-        "predicate": ["werecreature:wereshark", "change-shape:hybrid"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:hybrid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Strike",
@@ -560,7 +591,10 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": ["werecreature:werebat"],
+        "predicate": {
+          "nodes": ["werecreature:werebat"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fangs"
         }
@@ -576,11 +610,16 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werebear", "werecreature:weretiger"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werebear",
+            "werecreature:weretiger",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -596,11 +635,16 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werebear", "werecreature:weretiger"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werebear",
+            "werecreature:weretiger",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Claw"
         }
@@ -616,7 +660,10 @@
           "die": "d8",
           "damageType": "slashing"
         },
-        "predicate": ["werecreature:wereboar"],
+        "predicate": {
+          "nodes": ["werecreature:wereboar"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tusk"
         }
@@ -632,11 +679,16 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "or": ["werecreature:werecrocodile", "werecreature:wereshark"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "werecreature:werecrocodile",
+            "werecreature:wereshark",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -652,7 +704,10 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": ["werecreature:weremoose"],
+        "predicate": {
+          "nodes": ["werecreature:weremoose"],
+          "roots": [0]
+        },
         "display": {
           "label": "Antler"
         }
@@ -668,7 +723,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["werecreature:wererat"],
+        "predicate": {
+          "nodes": ["werecreature:wererat"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -684,7 +742,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["werecreature:wererat"],
+        "predicate": {
+          "nodes": ["werecreature:wererat"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -700,7 +761,10 @@
           "die": "d8",
           "damageType": "piercing"
         },
-        "predicate": ["werecreature:werewolf"],
+        "predicate": {
+          "nodes": ["werecreature:werewolf"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -708,24 +772,36 @@
       {
         "key": "CreatureSize",
         "value": "small",
-        "predicate": ["werecreature:wererat", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wererat", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["amphibious"],
-        "predicate": ["werecreature:wereshark", "change-shape:hybrid"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:hybrid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["aquatic"],
-        "predicate": ["werecreature:wereshark", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 35,
-        "predicate": ["werecreature:wereshark", "change-shape:animal"]
+        "predicate": {
+          "nodes": ["werecreature:wereshark", "change-shape:animal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -843,21 +919,30 @@
         "selectors": ["ac", "save:fortitude"],
         "type": "status",
         "value": 1,
-        "predicate": ["conduct:blue"]
+        "predicate": {
+          "nodes": ["conduct:blue"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["speed"],
         "type": "status",
         "value": 10,
-        "predicate": ["conduct:red"]
+        "predicate": {
+          "nodes": ["conduct:red"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack"],
         "type": "status",
         "value": 1,
-        "predicate": ["conduct:yellow"]
+        "predicate": {
+          "nodes": ["conduct:yellow"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -865,7 +950,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "damageType": "sonic",
-        "predicate": ["conduct:yellow"]
+        "predicate": {
+          "nodes": ["conduct:yellow"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1116,21 +1204,30 @@
         "selectors": ["attack"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:foxs-wager"]
+        "predicate": {
+          "nodes": ["option:foxs-wager"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["damage"],
         "type": "status",
         "value": 5,
-        "predicate": ["option:foxs-wager"]
+        "predicate": {
+          "nodes": ["option:foxs-wager"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:foxs-wager"]
+        "predicate": {
+          "nodes": ["option:foxs-wager"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1300,7 +1397,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["self:effect:grab-debris:1"]
+        "predicate": {
+          "nodes": ["self:effect:grab-debris:1"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageAlteration",
@@ -1308,7 +1408,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "fire",
-        "predicate": ["item:slug:tossed-scraps", "self:effect:grab-debris:3"]
+        "predicate": {
+          "nodes": ["item:slug:tossed-scraps", "self:effect:grab-debris:3"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1422,7 +1525,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1550,12 +1656,15 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "lte": ["target:distance", 30]
-          },
-          "target:audible"
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["target:distance", 30]
+            },
+            "target:audible"
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1623,7 +1732,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "electricity",
-        "predicate": ["item:melee"]
+        "predicate": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1992,7 +2104,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -2003,7 +2118,10 @@
         "selectors": ["saving-throw"],
         "type": "untyped",
         "value": -2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2137,11 +2255,16 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:using-echolocation", "option:using-tremorsense"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:using-echolocation",
+            "option:using-tremorsense",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantItem",
@@ -2206,7 +2329,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:hide"]
+        "predicate": {
+          "nodes": ["action:hide"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2263,67 +2389,100 @@
         "key": "Weakness",
         "type": ["acid"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:1"]
+        "predicate": {
+          "nodes": ["parent:badge:value:1"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["bludgeoning"],
         "value": "@item.origin.level",
-        "predicate": [
-          {
-            "or": ["parent:badge:value:2", "parent:badge:value:3"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:badge:value:2",
+            "parent:badge:value:3",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Weakness",
         "type": ["cold"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:4"]
+        "predicate": {
+          "nodes": ["parent:badge:value:4"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["electricity"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:5"]
+        "predicate": {
+          "nodes": ["parent:badge:value:5"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["fire"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:6"]
+        "predicate": {
+          "nodes": ["parent:badge:value:6"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["mental"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:7"]
+        "predicate": {
+          "nodes": ["parent:badge:value:7"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["piercing"],
         "value": "@item.origin.level",
-        "predicate": [
-          {
-            "or": ["parent:badge:value:8", "parent:badge:value:9"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:badge:value:8",
+            "parent:badge:value:9",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Weakness",
         "type": ["poison"],
         "value": "@item.origin.level",
-        "predicate": ["parent:badge:value:10"]
+        "predicate": {
+          "nodes": ["parent:badge:value:10"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
         "type": ["slashing"],
         "value": "@item.origin.level",
-        "predicate": [
-          {
-            "or": ["parent:badge:value:11", "parent:badge:value:12"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:badge:value:11",
+            "parent:badge:value:12",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2762,34 +2921,40 @@
           {
             "value": "success",
             "label": "Hit",
-            "predicate": [
-              {
-                "or": [
-                  "parent:context:check:outcome:2",
-                  {
-                    "not": {
-                      "gte": ["parent:context:check:outcome", 0]
-                    }
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:context:check:outcome:2",
+                {
+                  "gte": ["parent:context:check:outcome", 0]
+                },
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "critical-success",
             "label": "Critical Hit",
-            "predicate": [
-              {
-                "or": [
-                  "parent:context:check:outcome:3",
-                  {
-                    "not": {
-                      "gte": ["parent:context:check:outcome", 0]
-                    }
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:context:check:outcome:3",
+                {
+                  "gte": ["parent:context:check:outcome", 0]
+                },
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select the degree of success.",
@@ -2800,12 +2965,18 @@
         "selectors": ["all-speeds"],
         "type": "circumstance",
         "value": -10,
-        "predicate": ["effect-starshot-arrow:success"]
+        "predicate": {
+          "nodes": ["effect-starshot-arrow:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
-        "predicate": ["effect-starshot-arrow:critical-success"]
+        "predicate": {
+          "nodes": ["effect-starshot-arrow:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2851,7 +3022,10 @@
       {
         "key": "TempHP",
         "value": 5,
-        "predicate": ["self:trait:plant"]
+        "predicate": {
+          "nodes": ["self:trait:plant"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2966,31 +3140,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-turn-aside-ambient-magic-damage:acid"]
+        "predicate": {
+          "nodes": ["effect-turn-aside-ambient-magic-damage:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-turn-aside-ambient-magic-damage:cold"]
+        "predicate": {
+          "nodes": ["effect-turn-aside-ambient-magic-damage:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-turn-aside-ambient-magic-damage:electricity"]
+        "predicate": {
+          "nodes": ["effect-turn-aside-ambient-magic-damage:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-turn-aside-ambient-magic-damage:fire"]
+        "predicate": {
+          "nodes": ["effect-turn-aside-ambient-magic-damage:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "floor(@level / 2)",
-        "predicate": ["effect-turn-aside-ambient-magic-damage:sonic"]
+        "predicate": {
+          "nodes": ["effect-turn-aside-ambient-magic-damage:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3279,7 +3468,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["terrain:water"]
+        "predicate": {
+          "nodes": ["terrain:water"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3393,7 +3585,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:entangling-flora"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:entangling-flora"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3516,11 +3711,14 @@
         "type": "circumstance",
         "value": 5,
         "slug": "wild-stride-bonus",
-        "predicate": [
-          {
-            "gte": ["option:hands-free", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["option:hands-free", 1]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3528,11 +3726,14 @@
         "slug": "wild-stride-bonus",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          {
-            "gte": ["option:hands-free", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["option:hands-free", 2]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3648,12 +3849,15 @@
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "target:enemy",
-          {
-            "lte": ["target:distance", 30]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:enemy",
+            {
+              "lte": ["target:distance", 30]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5587,7 +5791,10 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -5708,7 +5915,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["distracting-decoy:critical-failure"]
+        "predicate": {
+          "nodes": ["distracting-decoy:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5895,7 +6105,10 @@
         "selectors": ["skill:deception"],
         "type": "status",
         "value": 4,
-        "predicate": ["action:impersonate", "target:trait:animal"]
+        "predicate": {
+          "nodes": ["action:impersonate", "target:trait:animal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6210,58 +6423,77 @@
         "selectors": ["skill:athletics", "save:fortitude"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 5), 2, 1))",
-        "predicate": ["spirit-of-the-beast:might"]
+        "predicate": {
+          "nodes": ["spirit-of-the-beast:might"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 5), 2, 1))",
-        "predicate": ["spirit-of-the-beast:might", "action:demoralize"]
+        "predicate": {
+          "nodes": ["spirit-of-the-beast:might", "action:demoralize"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:acrobatics", "save:reflex"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 5), 2, 1))",
-        "predicate": ["spirit-of-the-beast:swiftness"]
+        "predicate": {
+          "nodes": ["spirit-of-the-beast:swiftness"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 5), 2, 1))",
-        "predicate": [
-          "spirit-of-the-beast:swiftness",
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spirit-of-the-beast:swiftness",
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["save:will", "perception", "skill:survival"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 3, ternary(gte(@item.level, 5), 2, 1))",
-        "predicate": [
-          "spirit-of-the-beast:insight",
-          {
-            "or": [
-              {
-                "and": ["check:statistic:perception", "action:seek"]
-              },
-              {
-                "and": [
-                  "check:statistic:survival",
-                  {
-                    "or": ["action:sense-direction", "action:track"]
-                  }
-                ]
-              },
-              "check:statistic:will"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spirit-of-the-beast:insight",
+            "check:statistic:perception",
+            "action:seek",
+            {
+              "and": [1, 2]
+            },
+            "check:statistic:survival",
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [5, 6]
+            },
+            {
+              "and": [4, 7]
+            },
+            "check:statistic:will",
+            {
+              "or": [3, 8, 9]
+            }
+          ],
+          "roots": [0, 10]
+        }
       }
     ],
     "externalIds": {
@@ -6322,7 +6554,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6430,7 +6665,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:equipped", "item:melee", "item:usage:hands:2"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:equipped", "item:melee", "item:usage:hands:2"],
+          "roots": [0, 1, 2, 3]
+        },
         "property": "traits",
         "mode": "add",
         "value": "reach"

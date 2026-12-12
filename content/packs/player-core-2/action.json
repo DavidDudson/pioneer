@@ -345,41 +345,45 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": [
-          {
-            "or": ["finisher:confident", "option:eternal-confidence"]
-          },
-          {
-            "or": [
-              "item:melee",
-              {
-                "and": [
-                  "feat:flying-blade",
-                  "item:thrown",
-                  {
-                    "or": [
-                      "target:range-increment:1",
-                      {
-                        "and": [
-                          "finisher:twirling-throw",
-                          {
-                            "lte": ["target:range-increment", 3]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "or": ["item:trait:agile", "item:trait:finesse"]
-          },
-          {
-            "not": "feat:precise-finisher"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "finisher:confident",
+            "option:eternal-confidence",
+            {
+              "or": [0, 1]
+            },
+            "item:melee",
+            "feat:flying-blade",
+            "item:thrown",
+            "target:range-increment:1",
+            "finisher:twirling-throw",
+            {
+              "lte": ["target:range-increment", 3]
+            },
+            {
+              "and": [7, 8]
+            },
+            {
+              "or": [6, 9]
+            },
+            {
+              "and": [4, 5, 10]
+            },
+            {
+              "or": [3, 11]
+            },
+            "item:trait:agile",
+            "item:trait:finesse",
+            {
+              "or": [13, 14]
+            },
+            "feat:precise-finisher",
+            {
+              "not": 16
+            }
+          ],
+          "roots": [2, 12, 15, 17]
+        }
       }
     ],
     "externalIds": {
@@ -1711,12 +1715,17 @@
         "type": "circumstance",
         "value": 2,
         "slug": "mark-for-death-skill",
-        "predicate": [
-          "option:marked-for-death",
-          {
-            "or": ["action:feint", "action:seek"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:marked-for-death",
+            "action:feint",
+            "action:seek",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Target is Marked for Death"
         }
@@ -1728,27 +1737,30 @@
         "diceNumber": "1",
         "dieSize": "d4",
         "category": "precision",
-        "predicate": [
-          {
-            "not": "feature:sneak-attack"
-          },
-          "option:marked-for-death",
-          "target:condition:off-guard",
-          {
-            "or": [
-              "item:trait:agile",
-              "item:trait:finesse",
-              {
-                "and": [
-                  "item:ranged",
-                  {
-                    "not": "item:thrown-melee"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:sneak-attack",
+            {
+              "not": 0
+            },
+            "option:marked-for-death",
+            "target:condition:off-guard",
+            "item:trait:agile",
+            "item:trait:finesse",
+            "item:ranged",
+            "item:thrown-melee",
+            {
+              "not": 7
+            },
+            {
+              "and": [6, 8]
+            },
+            {
+              "or": [4, 5, 9]
+            }
+          ],
+          "roots": [1, 2, 3, 10]
+        }
       }
     ],
     "externalIds": {
@@ -1927,13 +1939,22 @@
       {
         "key": "RollOption",
         "option": "item:trait:bravado",
-        "predicate": ["option:opportune-riposte", "action:disarm"],
+        "predicate": {
+          "nodes": ["option:opportune-riposte", "action:disarm"],
+          "roots": [0, 1]
+        },
         "priority": 51
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:melee"],
-        "predicate": ["option:opportune-riposte"],
+        "strikes": {
+          "nodes": ["item:melee"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:opportune-riposte"],
+          "roots": [0]
+        },
         "property": "traits",
         "mode": "add",
         "value": "bravado"
@@ -2358,7 +2379,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "pursue-a-lead",
-        "predicate": ["option:pursue-a-lead"]
+        "predicate": {
+          "nodes": ["option:pursue-a-lead"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2790,19 +2814,24 @@
         "type": "untyped",
         "value": 2,
         "slug": "rage",
-        "predicate": [
-          "self:effect:rage",
-          {
-            "or": [
-              {
-                "not": "item:ranged"
-              },
-              {
-                "and": ["feat:raging-thrower", "item:thrown"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "item:ranged",
+            {
+              "not": 1
+            },
+            "feat:raging-thrower",
+            "item:thrown",
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2810,7 +2839,10 @@
         "slug": "rage",
         "mode": "multiply",
         "value": 0.5,
-        "predicate": ["item:trait:agile"],
+        "predicate": {
+          "nodes": ["item:trait:agile"],
+          "roots": [0]
+        },
         "priority": 95
       }
     ],
@@ -2886,12 +2918,19 @@
         "type": "circumstance",
         "value": 1,
         "slug": "resist-elf-magic",
-        "predicate": [
-          "option:resist-elf-magic",
-          {
-            "or": ["option:magical", "option:divine", "option:primal", "option:occult"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:resist-elf-magic",
+            "option:magical",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2899,7 +2938,10 @@
         "slug": "resist-elf-magic",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:arcane"]
+        "predicate": {
+          "nodes": ["item:trait:arcane"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -2990,17 +3032,19 @@
         "key": "RollOption",
         "option": "option:retributive-strike",
         "toggleable": true,
-        "predicate": [
-          {
-            "or": [
-              "feature:relentless-reaction",
-              "feat:shining-oath",
-              "feat:fiendsbane-oath",
-              "feat:dragonslayer-oath",
-              "feat:esoteric-oath"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:relentless-reaction",
+            "feat:shining-oath",
+            "feat:fiendsbane-oath",
+            "feat:dragonslayer-oath",
+            "feat:esoteric-oath",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       }
     ],
     "externalIds": {

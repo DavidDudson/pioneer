@@ -38,7 +38,10 @@
         "selectors": ["perception"],
         "type": "untyped",
         "value": 2,
-        "predicate": ["option:locate-food-or-drink"]
+        "predicate": {
+          "nodes": ["option:locate-food-or-drink"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -159,18 +162,26 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "change-shape:humanoid",
-          {
-            "or": ["target:trait:animal", "target:trait:beast"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "change-shape:humanoid",
+            "target:trait:animal",
+            "target:trait:beast",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:on-all-fours",
         "toggleable": true,
-        "predicate": ["change-shape:yaoguai"],
+        "predicate": {
+          "nodes": ["change-shape:yaoguai"],
+          "roots": [0]
+        },
         "priority": 70,
         "display": {
           "label": "Running on all fours"
@@ -181,7 +192,10 @@
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["option:on-all-fours"]
+        "predicate": {
+          "nodes": ["option:on-all-fours"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -262,7 +276,10 @@
         "selectors": ["skill:religion"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["change-shape:humanoid"]
+        "predicate": {
+          "nodes": ["change-shape:humanoid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -415,7 +432,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:sense-direction", "change-shape:humanoid"]
+        "predicate": {
+          "nodes": ["action:sense-direction", "change-shape:humanoid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -502,7 +522,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["item:trait:mental", "change-shape:yaoguai"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "change-shape:yaoguai"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -615,14 +638,20 @@
         "selectors": ["skill:medicine"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:administer-first-aid", "change-shape:humanoid"]
+        "predicate": {
+          "nodes": ["action:administer-first-aid", "change-shape:humanoid"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["healing-received"],
         "type": "untyped",
         "value": "@level",
-        "predicate": ["action:treat-wounds", "change-shape:yaoguai", "check:statistic:medicine"]
+        "predicate": {
+          "nodes": ["action:treat-wounds", "change-shape:yaoguai", "check:statistic:medicine"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -710,7 +739,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -773,7 +805,10 @@
         "selectors": ["speed"],
         "type": "circumstance",
         "value": 10,
-        "predicate": ["self:condition:fleeing"]
+        "predicate": {
+          "nodes": ["self:condition:fleeing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -849,11 +884,16 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:force-open", "action:escape"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:force-open",
+            "action:escape",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -918,7 +958,10 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "target:trait:fey"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "target:trait:fey"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -999,14 +1042,21 @@
         "selectors": ["perception"],
         "type": "untyped",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["target:trait:asura", "target:trait:rakshasa"]
-          },
-          {
-            "or": ["action:seek", "action:sense-motive"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:asura",
+            "target:trait:rakshasa",
+            {
+              "or": [0, 1]
+            },
+            "action:seek",
+            "action:sense-motive",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -1059,7 +1109,10 @@
         "adjustment": {
           "failure": "one-degree-better"
         },
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1110,23 +1163,38 @@
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:figment"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:figment"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:figment"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:figment"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:goblin",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1169,7 +1237,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -1178,7 +1249,10 @@
           "failure": "to-critical-failure",
           "success": "to-critical-success"
         },
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1288,19 +1362,31 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-instrument"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:summon-instrument"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:summon-instrument"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:sprite",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1453,11 +1539,16 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1557,21 +1648,24 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": [
-                  {
-                    "or": ["action:lie", "action:sense-motive"]
-                  },
-                  "option:to-avoid-danger"
-                ]
-              },
-              "option:initiative"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lie",
+            "action:sense-motive",
+            {
+              "or": [0, 1]
+            },
+            "option:to-avoid-danger",
+            {
+              "and": [2, 3]
+            },
+            "option:initiative",
+            {
+              "or": [4, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "Proficiency",
@@ -1669,7 +1763,10 @@
       {
         "key": "GrantItem",
         "item": "8d47d4b9-3de6-5aca-9993-35356f13d1f6",
-        "predicate": ["kijimuna-gnome:climb"]
+        "predicate": {
+          "nodes": ["kijimuna-gnome:climb"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -1677,14 +1774,20 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["action:climb", "kijimuna-gnome:climb"]
+        "predicate": {
+          "nodes": ["action:climb", "kijimuna-gnome:climb"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["kijimuna-gnome:swim"]
+        "predicate": {
+          "nodes": ["kijimuna-gnome:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1921,7 +2024,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2187,7 +2293,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:environmental-hazard"]
+        "predicate": {
+          "nodes": ["option:environmental-hazard"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2349,7 +2458,10 @@
           }
         ],
         "outcome": ["criticalFailure"],
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -2751,12 +2863,19 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:consumable",
-          {
-            "or": ["item:tag:alchemical-food", "item:trait:elixir", "item:trait:ingested", "item:trait:potion"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:consumable",
+            "item:tag:alchemical-food",
+            "item:trait:elixir",
+            "item:trait:ingested",
+            "item:trait:potion",
+            {
+              "or": [1, 2, 3, 4]
+            }
+          ],
+          "roots": [0, 5]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2770,7 +2889,10 @@
             ]
           }
         ],
-        "predicate": ["self:condition:sickened"],
+        "predicate": {
+          "nodes": ["self:condition:sickened"],
+          "roots": [0]
+        },
         "priority": 121
       }
     ],
@@ -2902,11 +3024,16 @@
         "selectors": ["skill:athletics"],
         "type": "untyped",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

@@ -37,7 +37,10 @@
         "selectors": ["land-speed"],
         "type": "untyped",
         "value": 5,
-        "predicate": ["option:on-all-fours"],
+        "predicate": {
+          "nodes": ["option:on-all-fours"],
+          "roots": [0]
+        },
         "display": {
           "label": "Running on all fours"
         }

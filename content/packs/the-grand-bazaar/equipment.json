@@ -2151,7 +2151,10 @@
         "selectors": ["lore-skill-check"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2267,7 +2270,10 @@
         "selectors": ["lore-skill-check"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2383,7 +2389,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2542,11 +2551,15 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": -4,
-        "predicate": [
-          {
-            "not": "lighting:darkness"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "lighting:darkness",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -3720,7 +3733,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:swim"],
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Swim in Diving Suit"
         }
@@ -5732,7 +5748,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6992,7 +7011,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7116,7 +7138,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7740,7 +7765,10 @@
         "selectors": ["games", "games-lore"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:gambling"]
+        "predicate": {
+          "nodes": ["action:gambling"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7992,7 +8020,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "force",
-        "predicate": ["option:horned-hand-rest"]
+        "predicate": {
+          "nodes": ["option:horned-hand-rest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8253,7 +8284,10 @@
         "diceNumber": 3,
         "dieSize": "d6",
         "damageType": "force",
-        "predicate": ["option:horned-hand-rest"]
+        "predicate": {
+          "nodes": ["option:horned-hand-rest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9339,7 +9373,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:using-the-chair"]
+        "predicate": {
+          "nodes": ["option:using-the-chair"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11620,7 +11657,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:conceal-an-object"],
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        },
         "display": {
           "label": "Conceal an item (L bulk or less) in a Pickpocket's Pocket"
         }
@@ -11944,7 +11984,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:force-open"]
+        "predicate": {
+          "nodes": ["action:force-open"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12003,7 +12046,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:force-open"]
+        "predicate": {
+          "nodes": ["action:force-open"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12079,7 +12125,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12219,7 +12268,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:make-an-impression"]
+        "predicate": {
+          "nodes": ["action:make-an-impression"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13452,7 +13504,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:impersonate"],
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Quick Wig Impersonation"
         }
@@ -14754,11 +14809,16 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["option:dim-light", "option:darkness"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:dim-light",
+            "option:darkness",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Silhouette Cloak while in Dim Light or Darkness"
         }
@@ -18182,7 +18242,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:visual"],
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        },
         "display": {
           "label": "Greater Wardrobe Stone (Visual Perception Only)"
         }

@@ -23,7 +23,7 @@ const examples: Array<object> = [
     key: 'InnateSpells',
     entry: 'fey-influence',
     spells: [{ rank: 1, spell: ILL_OMEN }],
-    predicate: ['fey-influence:cursed-bluebird'],
+    predicate: { nodes: ['fey-influence:cursed-bluebird'], roots: [0] },
   },
 ];
 

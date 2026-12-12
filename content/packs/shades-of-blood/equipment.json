@@ -563,7 +563,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:craft"]
+        "predicate": {
+          "nodes": ["action:craft"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -698,7 +701,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:craft"]
+        "predicate": {
+          "nodes": ["action:craft"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

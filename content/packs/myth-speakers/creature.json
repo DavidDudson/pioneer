@@ -602,7 +602,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -662,7 +665,10 @@
               "value": 6,
               "slug": "rage",
               "damageType": "electricity",
-              "predicate": ["self:effect:rage"]
+              "predicate": {
+                "nodes": ["self:effect:rage"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1246,7 +1252,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1613,16 +1622,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -2717,12 +2728,16 @@
               "key": "Weakness",
               "type": ["physical"],
               "value": 2,
-              "predicate": [
-                "self:condition:off-guard",
-                {
-                  "not": "self:effect:cover"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:condition:off-guard",
+                  "self:effect:cover",
+                  {
+                    "not": 1
+                  }
+                ],
+                "roots": [0, 2]
+              }
             }
           ]
         },
@@ -2890,22 +2905,28 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                {
-                  "lte": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lte": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["all-speeds"],
               "type": "circumstance",
               "value": 5,
-              "predicate": [
-                {
-                  "lte": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lte": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4211,7 +4232,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:heretics-smite", "target:trait:holy"]
+              "predicate": {
+                "nodes": ["option:heretics-smite", "target:trait:holy"],
+                "roots": [0, 1]
+              }
             }
           ]
         }
@@ -4533,7 +4557,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "force",
-              "predicate": ["dragon-head:arcane"]
+              "predicate": {
+                "nodes": ["dragon-head:arcane"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -4541,7 +4568,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["dragon-head:divine"]
+              "predicate": {
+                "nodes": ["dragon-head:divine"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -4549,7 +4579,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "mental",
-              "predicate": ["dragon-head:occult"]
+              "predicate": {
+                "nodes": ["dragon-head:occult"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4862,51 +4895,87 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "arcane",
-              "predicate": ["dragon-head:arcane"]
+              "predicate": {
+                "nodes": ["dragon-head:arcane"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "divine",
-              "predicate": ["dragon-head:divine"]
+              "predicate": {
+                "nodes": ["dragon-head:divine"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "occult",
-              "predicate": ["dragon-head:occult"]
+              "predicate": {
+                "nodes": ["dragon-head:occult"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "primal",
-              "predicate": ["dragon-head:primal"]
+              "predicate": {
+                "nodes": ["dragon-head:primal"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "holy",
-              "predicate": ["divine-head:holy"]
+              "predicate": {
+                "nodes": ["divine-head:holy"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:action", "item:slug:dragon-breath"],
+              "items": {
+                "nodes": ["item:type:action", "item:slug:dragon-breath"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "unholy",
-              "predicate": ["divine-head:unholy"]
+              "predicate": {
+                "nodes": ["divine-head:unholy"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4937,21 +5006,30 @@
               "selectors": ["dragon-jaws-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:three-headed-strike"]
+              "predicate": {
+                "nodes": ["option:three-headed-strike"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["lion-jaws-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:three-headed-strike"]
+              "predicate": {
+                "nodes": ["option:three-headed-strike"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["goat-horns-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:three-headed-strike"]
+              "predicate": {
+                "nodes": ["option:three-headed-strike"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -5363,7 +5441,10 @@
               "adjustment": {
                 "all": "one-degree-better"
               },
-              "predicate": ["action:track"]
+              "predicate": {
+                "nodes": ["action:track"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6087,7 +6168,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6112,7 +6196,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:mark:engaging-duel"]
+              "predicate": {
+                "nodes": ["target:mark:engaging-duel"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6493,7 +6580,10 @@
               "slug": "petrifying-gaze",
               "radius": 30,
               "traits": ["arcane", "visual"],
-              "predicate": ["option:petrifying"]
+              "predicate": {
+                "nodes": ["option:petrifying"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -6530,7 +6620,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:deadly-striker"]
+              "predicate": {
+                "nodes": ["option:deadly-striker"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6635,7 +6728,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7380,11 +7476,16 @@
               "adjustment": {
                 "all": "to-critical-success"
               },
-              "predicate": [
-                {
-                  "or": ["action:track", "action:sense-direction"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "action:track",
+                  "action:sense-direction",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -9455,7 +9556,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:targeted-sting"]
+              "predicate": {
+                "nodes": ["option:targeted-sting"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9998,7 +10102,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -10342,7 +10449,10 @@
               "selectors": ["ac", "saving-throw"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:evade-ensnarement"]
+              "predicate": {
+                "nodes": ["option:evade-ensnarement"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11498,11 +11608,16 @@
             {
               "key": "FastHealing",
               "value": 5,
-              "predicate": [
-                {
-                  "or": ["terrain:lava", "option:fiery-healing"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "terrain:lava",
+                  "option:fiery-healing",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -11886,7 +12001,10 @@
               "selectors": ["reflex-dc"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:cling", "action:trip"]
+              "predicate": {
+                "nodes": ["option:cling", "action:trip"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -12166,16 +12284,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -13838,7 +13958,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14194,7 +14317,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:deadly-striker"]
+              "predicate": {
+                "nodes": ["option:deadly-striker"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15915,16 +16041,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -16157,16 +16285,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -16563,16 +16693,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -16604,7 +16736,10 @@
               "dieSize": "d6",
               "damageType": "bludgeoning",
               "category": "splash",
-              "predicate": ["option:paint-bomb"]
+              "predicate": {
+                "nodes": ["option:paint-bomb"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -16843,16 +16978,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -17227,16 +17364,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -17537,16 +17676,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -18480,11 +18621,18 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": [
-                {
-                  "or": ["item:trait:auditory", "item:trait:divine", "item:trait:earth", "item:trait:visual"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:auditory",
+                  "item:trait:divine",
+                  "item:trait:earth",
+                  "item:trait:visual",
+                  {
+                    "or": [0, 1, 2, 3]
+                  }
+                ],
+                "roots": [4]
+              }
             }
           ]
         },
@@ -19761,7 +19909,10 @@
             },
             {
               "key": "AdjustStrike",
-              "predicate": ["option:arcane-cascade"],
+              "predicate": {
+                "nodes": ["option:arcane-cascade"],
+                "roots": [0]
+              },
               "property": "traits",
               "mode": "add",
               "value": "arcane"
@@ -21742,11 +21893,16 @@
               "adjustment": {
                 "success": "one-degree-better"
               },
-              "predicate": [
-                {
-                  "or": ["item:trait:fire", "item:trait:light"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:fire",
+                  "item:trait:light",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -23293,11 +23449,16 @@
               "adjustment": {
                 "all": "to-critical-success"
               },
-              "predicate": [
-                {
-                  "or": ["action:track", "action:sense-direction"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "action:track",
+                  "action:sense-direction",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -23372,7 +23533,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24362,7 +24526,10 @@
               "adjustment": {
                 "success": "one-degree-better"
               },
-              "predicate": ["action:sense-direction"]
+              "predicate": {
+                "nodes": ["action:sense-direction"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24392,7 +24559,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24424,7 +24594,10 @@
               "diceNumber": 2,
               "dieSize": "d8",
               "damageType": "fire",
-              "predicate": ["option:blazing-shot"]
+              "predicate": {
+                "nodes": ["option:blazing-shot"],
+                "roots": [0]
+              }
             }
           ]
         },

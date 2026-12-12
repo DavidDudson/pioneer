@@ -318,11 +318,17 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:death", "item:trait:disease", "item:trait:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:disease",
+            "item:trait:poison",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -372,17 +378,23 @@
         "domain": "damage",
         "option": "option:clobber",
         "toggleable": true,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "ternary(gte(@level, 15), 2, 1)",
-        "predicate": ["option:clobber"]
+        "predicate": {
+          "nodes": ["option:clobber"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1798,13 +1810,19 @@
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:empty-vessel"]
+        "predicate": {
+          "nodes": ["option:empty-vessel"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["mental"],
         "value": "@level",
-        "predicate": ["option:empty-vessel"]
+        "predicate": {
+          "nodes": ["option:empty-vessel"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2451,33 +2469,47 @@
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "or": ["wand-initiate-damage-type:cold", "wand-adept-damage-type:cold", "feature:paragon-benefit-wand"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:cold",
+                "wand-adept-damage-type:cold",
+                "feature:paragon-benefit-wand",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "or": [
-                  "wand-initiate-damage-type:electricity",
-                  "wand-adept-damage-type:electricity",
-                  "feature:paragon-benefit-wand"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:electricity",
+                "wand-adept-damage-type:electricity",
+                "feature:paragon-benefit-wand",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "or": ["wand-initiate-damage-type:fire", "wand-adept-damage-type:fire", "feature:paragon-benefit-wand"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "wand-initiate-damage-type:fire",
+                "wand-adept-damage-type:fire",
+                "feature:paragon-benefit-wand",
+                {
+                  "or": [0, 1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ]
       }
@@ -2661,7 +2693,10 @@
         "key": "RollOption",
         "option": "option:implements-interruption",
         "toggleable": true,
-        "predicate": ["feature:adept-benefit-weapon"]
+        "predicate": {
+          "nodes": ["feature:adept-benefit-weapon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4430,7 +4465,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:tag-team"]
+        "predicate": {
+          "nodes": ["option:tag-team"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

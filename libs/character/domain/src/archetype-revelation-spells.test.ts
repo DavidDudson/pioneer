@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants } from './class-build';
 import { characterFocus } from './focus-spells';
@@ -42,7 +42,7 @@ const spellId = (name: string): string => pack.idOf(ContentKind.Spell, name);
 const focusSpells = (spell: string, predicate?: ReadonlyArray<JsonValue>): JsonObject => {
   const element = { key: 'FocusSpells', entry: 'oracle-focus', spells: [spellId(spell)] };
 
-  return predicate === undefined ? element : { ...element, predicate };
+  return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 };
 
 pack.withFeat('advanced-revelation');

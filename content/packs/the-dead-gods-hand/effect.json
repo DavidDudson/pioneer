@@ -96,7 +96,10 @@
         "property": "damage-type",
         "mode": "override",
         "value": "piercing",
-        "predicate": ["item:trait:unarmed"]
+        "predicate": {
+          "nodes": ["item:trait:unarmed"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",

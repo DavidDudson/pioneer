@@ -7,10 +7,10 @@ const valid: Array<object> = [
   { key: 'FastHealing', value: '@item.level * 2' },
   { key: 'FastHealing', value: 15, type: 'regeneration', deactivatedBy: ['acid', 'fire'] },
   { key: 'HealingBonus', value: 2 },
-  { key: 'HealingBonus', value: '@item.level * 2', predicate: ['self:effect:rage'] },
+  { key: 'HealingBonus', value: '@item.level * 2', predicate: { nodes: ['self:effect:rage'], roots: [0] } },
   { key: 'TurnStartSave', against: 'hostile-spell' },
   { key: 'TempHP', value: 8 },
-  { key: 'TempHP', value: '@level', predicate: ['self:effect:rage'] },
+  { key: 'TempHP', value: '@level', predicate: { nodes: ['self:effect:rage'], roots: [0] } },
   { key: 'LoseHitPoints', value: 6 },
   { key: 'LoseHitPoints', value: '2 * @item.level', recoverable: false },
 ];

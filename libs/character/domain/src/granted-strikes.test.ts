@@ -7,7 +7,7 @@ import type { GrantResolution } from '@pioneer/rules/grants';
 import { entry, idOf, inputsOf, picked, picksOf, slotOf } from '@pioneer/rules/grants/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { BaseWeapon, Feet, RollOption, RuneGrade, Trait, WeaponDamage } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { grantedStrikes } from './granted-strikes';
 import type { JsonObject } from './testing';
@@ -47,7 +47,10 @@ describe('grantedStrikes', () => {
   });
 
   test('is favoured when the deity favours the fist, and gives none while no element holds', () => {
-    const gated = resolved({ 'deity-cleric': { ...FIST, predicate: ['deity:primary:favored-weapon:fist'] } });
+    const gated = resolved({
+      'deity-cleric': { ...FIST, predicate: { nodes: ['deity:primary:favored-weapon:fist'], roots: [0] } },
+    });
+
     const always = resolved({ 'iron-fists': FIST });
 
     expect(grantedStrikes(gated, FAVOURS_FIST)).toEqual([]);
@@ -72,7 +75,7 @@ describe('grantedStrikes', () => {
   test('an imported claw from a feat gives its attack with its brawling group, and one behind an unset option none', () => {
     const claws = { ...JAWS, slug: 'claw', group: 'brawling', display: { label: 'Claw' } };
     const ranged = { ...JAWS, slug: 'seed-spit', range: 30 };
-    const gated = { ...claws, predicate: ['option:animal-feature:claw'] };
+    const gated = { ...claws, predicate: { nodes: ['option:animal-feature:claw'], roots: [0] } };
 
     const strikes = grantedStrikes(
       resolved({ 'hag-claws': claws, seedpod: ranged, 'animal-feature': gated }),
@@ -84,8 +87,8 @@ describe('grantedStrikes', () => {
   });
 
   test('a pick the level allows gates a Strike, and a pick it does not allow gives none', () => {
-    const claws = { ...JAWS, slug: 'claw', predicate: ['animal-feature:claw'] };
-    const wings = { ...JAWS, slug: 'wings-slam', predicate: ['animal-feature:wings'] };
+    const claws = { ...JAWS, slug: 'claw', predicate: { nodes: ['animal-feature:claw'], roots: [0] } };
+    const wings = { ...JAWS, slug: 'wings-slam', predicate: { nodes: ['animal-feature:wings'], roots: [0] } };
 
     const feature = (level: number): GrantResolution => {
       const choice = {
@@ -94,7 +97,7 @@ describe('grantedStrikes', () => {
         rollOption: 'animal-feature',
         choices: [
           { value: 'claw', label: 'Claw' },
-          { value: 'wings', label: 'Wings', predicate: [{ gte: ['item:level', 4] }] },
+          { value: 'wings', label: 'Wings', predicate: { nodes: [{ gte: ['item:level', 4] }], roots: [0] } },
         ],
       };
 
@@ -127,11 +130,11 @@ function alteration(value: number, fromLevel: number): RuleInPlay {
   return inPlay(
     {
       key: 'ItemAlteration',
-      items: ['item:type:weapon'],
+      items: { nodes: ['item:type:weapon'], roots: [0] },
       property: 'striking',
       mode: 'override',
       value,
-      predicate: [{ gte: ['self:level', fromLevel] }],
+      predicate: predicateTable([{ gte: ['self:level', fromLevel] }]),
     },
     'striking',
   );

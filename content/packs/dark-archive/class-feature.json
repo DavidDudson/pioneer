@@ -1668,7 +1668,10 @@
           }
         ],
         "outcome": ["failure"],
-        "predicate": ["option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:damaging-effect"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -2550,7 +2553,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:cantrip", "item:trait:psychic"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:cantrip", "item:trait:psychic"],
+          "roots": [0, 1, 2]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
@@ -2558,11 +2564,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:tag:psi-cantrip"],
+        "items": {
+          "nodes": ["item:type:spell", "item:tag:psi-cantrip"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "amped",
-        "predicate": ["option:amp-spell"]
+        "predicate": {
+          "nodes": ["option:amp-spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4339,11 +4351,14 @@
         "type": "untyped",
         "value": 2,
         "slug": "weapon-specialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0]
+        },
         "display": {
           "label": "Weapon Specialization"
         }
@@ -4354,7 +4369,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["item:proficiency:rank:3"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:3"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -4363,7 +4381,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["item:proficiency:rank:4"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:4"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -5544,16 +5565,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:telekinetic-hand", "item:slug:telekinetic-projectile"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:telekinetic-hand",
+            "item:slug:telekinetic-projectile",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -5978,16 +6007,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:detect-magic", "item:slug:guidance"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:detect-magic",
+            "item:slug:guidance",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -6540,16 +6577,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:frostbite", "item:slug:ignition"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:frostbite",
+            "item:slug:ignition",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       },
       {
@@ -6566,7 +6611,10 @@
             "label": "Remove Energy"
           }
         ],
-        "predicate": ["class:psychic"],
+        "predicate": {
+          "nodes": ["class:psychic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Conservation of Energy"
         }
@@ -6575,7 +6623,10 @@
         "key": "RollOption",
         "option": "mindshift:add-remove-energy",
         "toggleable": true,
-        "predicate": ["class:psychic"],
+        "predicate": {
+          "nodes": ["class:psychic"],
+          "roots": [0]
+        },
         "display": {
           "label": "Mindshift: Add/Remove Energy"
         }
@@ -7067,16 +7118,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:daze", "item:slug:message"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:daze",
+            "item:slug:message",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -7517,16 +7576,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:figment", "item:slug:shield"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:figment",
+            "item:slug:shield",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -7980,16 +8047,24 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "or": ["item:slug:phase-bolt", "item:slug:warp-step"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:slug:phase-bolt",
+            "item:slug:warp-step",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "psi-cantrip",
-        "predicate": ["class:psychic", "spellcasting:tradition:occult"],
+        "predicate": {
+          "nodes": ["class:psychic", "spellcasting:tradition:occult"],
+          "roots": [0, 1]
+        },
         "priority": 19
       }
     ],
@@ -8349,7 +8424,10 @@
         "domain": "all",
         "option": "option:time-curse-ac",
         "toggleable": true,
-        "predicate": ["class:oracle"],
+        "predicate": {
+          "nodes": ["class:oracle"],
+          "roots": [0]
+        },
         "display": {
           "label": "Defending against reactions or free actions while moving"
         }
@@ -8360,7 +8438,10 @@
         "type": "status",
         "value": 1,
         "slug": "time-curse-ac-bonus",
-        "predicate": ["class:oracle", "option:time-curse-ac"]
+        "predicate": {
+          "nodes": ["class:oracle", "option:time-curse-ac"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

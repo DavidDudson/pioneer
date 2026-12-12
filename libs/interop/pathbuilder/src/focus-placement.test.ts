@@ -4,7 +4,7 @@ import { slotContent } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { ContentId, ContentKind, ContentRegistry, ContentText, SlotRank } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
@@ -39,7 +39,7 @@ const knows = (spell: string, predicate: ReadonlyArray<JsonObject | string>): Js
   key: 'FocusSpells',
   entry: 'champion-focus',
   spells: [spellId(spell)],
-  predicate,
+  predicate: predicateTable(predicate),
 });
 
 pack
@@ -77,13 +77,13 @@ pack
         key: 'FocusSpells',
         entry: 'animist-focus',
         spells: [spellId('vessel-a')],
-        predicate: ['apparition-primary:a'],
+        predicate: { nodes: ['apparition-primary:a'], roots: [0] },
       },
       {
         key: 'FocusSpells',
         entry: 'animist-focus',
         spells: [spellId('vessel-b')],
-        predicate: ['apparition-primary:b'],
+        predicate: { nodes: ['apparition-primary:b'], roots: [0] },
       },
     ],
   })

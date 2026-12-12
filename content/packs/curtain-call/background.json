@@ -81,11 +81,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -194,11 +198,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -307,11 +315,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -420,11 +432,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -533,11 +549,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -646,11 +666,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -751,11 +775,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",
@@ -864,11 +892,15 @@
       {
         "key": "GrantItem",
         "item": "0278da3c-1d99-5b06-9d0d-a3c0db6ff384",
-        "predicate": [
-          {
-            "not": "feature:persona-trait"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:persona-trait",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Proficiency",

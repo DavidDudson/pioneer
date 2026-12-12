@@ -1183,13 +1183,19 @@
         "key": "Resistance",
         "type": ["slashing"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Strike",
@@ -1202,13 +1208,18 @@
           "die": "d10",
           "damageType": "bludgeoning"
         },
-        "predicate": [
-          "animal-instinct:ape",
-          "self:effect:rage",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "animal-instinct:ape",
+            "self:effect:rage",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Fist"
         }
@@ -1224,15 +1235,22 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "or": ["animal-instinct:bear", "animal-instinct:cat"]
-          },
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:bear",
+            "animal-instinct:cat",
+            {
+              "or": [1, 2]
+            },
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [4, 5]
+            }
+          ],
+          "roots": [0, 3, 6]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -1248,13 +1266,18 @@
           "die": "d10",
           "damageType": "bludgeoning"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:frog",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:frog",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -1270,13 +1293,18 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:wolf",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:wolf",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -1292,15 +1320,22 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "or": ["animal-instinct:bear", "animal-instinct:cat"]
-          },
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:bear",
+            "animal-instinct:cat",
+            {
+              "or": [1, 2]
+            },
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [4, 5]
+            }
+          ],
+          "roots": [0, 3, 6]
+        },
         "display": {
           "label": "Claw"
         }
@@ -1316,13 +1351,18 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:bull",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:bull",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Horn"
         }
@@ -1338,13 +1378,18 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:deer",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:deer",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Antler"
         }
@@ -1360,13 +1405,18 @@
           "die": "d4",
           "damageType": "bludgeoning"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:frog",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:frog",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Tongue"
         }
@@ -1382,13 +1432,18 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:shark",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:shark",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -1404,13 +1459,18 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          "animal-instinct:snake",
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "animal-instinct:snake",
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        },
         "display": {
           "label": "Fangs"
         }
@@ -1470,7 +1530,10 @@
       {
         "key": "GrantItem",
         "item": "dba1a65f-7401-501b-9013-35a4e1404d0d",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -1478,14 +1541,19 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:animal-order"
-          },
-          {
-            "not": "feat:druid-dedication:animal-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:animal-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:animal-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1991,7 +2059,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:perception"]
+        "predicate": {
+          "nodes": ["option:perception"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2612,43 +2683,59 @@
         "tradition": "occult",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["9636c726-d159-5ca8-a7f1-5a53c3f4747b"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["bcf361a6-4a8f-55bf-96fc-c7bc48c0ce03"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["7cc2c082-9cdd-5d99-aa3c-c7f72e1931ed"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -2919,43 +3006,59 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["8034fad6-83e2-5dcd-9929-d4112d5208ee"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["3dc422da-62df-5a53-8d51-1d8e40cbd4de"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["0374aee5-a51f-56ef-a496-8fa255d74efd"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3226,22 +3329,30 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["a98dbd71-888a-53a8-995e-6f603bb6e9a0"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3512,43 +3623,59 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["fdf72c15-bebc-5277-a4fc-e4ea8d54a2b6"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["46d90ed1-dedf-5fc0-aa67-fb6781410924"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["d8fa5c92-cf1c-5e6d-8dd6-64f33f8e46ac"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3875,12 +4002,16 @@
         "tradition": "arcane",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:arcane"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "draconic-exemplar:arcane"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3888,12 +4019,16 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:divine"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "draconic-exemplar:divine"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3901,12 +4036,16 @@
         "tradition": "occult",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:occult"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "draconic-exemplar:occult"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3914,34 +4053,46 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "draconic-exemplar:primal"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "draconic-exemplar:primal"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["0bcb87fd-568e-5ba8-85fd-e0ac83aa9af1"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["2ba44397-82e4-5f67-8858-1ddac00b32b6"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -3973,7 +4124,10 @@
         "tradition": "arcane",
         "attribute": "cha",
         "preparation": "spontaneous",
-        "predicate": ["draconic-exemplar:arcane"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:arcane"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3981,7 +4135,10 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "spontaneous",
-        "predicate": ["draconic-exemplar:divine"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:divine"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3989,7 +4146,10 @@
         "tradition": "occult",
         "attribute": "cha",
         "preparation": "spontaneous",
-        "predicate": ["draconic-exemplar:occult"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:occult"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -3997,51 +4157,70 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "spontaneous",
-        "predicate": ["draconic-exemplar:primal"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:primal"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:arcana",
         "rank": "trained",
-        "predicate": [
-          "draconic-exemplar:arcane",
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-exemplar:arcane",
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:religion",
         "rank": "trained",
-        "predicate": [
-          "draconic-exemplar:divine",
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-exemplar:divine",
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:occultism",
         "rank": "trained",
-        "predicate": [
-          "draconic-exemplar:occult",
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-exemplar:occult",
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:nature",
         "rank": "trained",
-        "predicate": [
-          "draconic-exemplar:primal",
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-exemplar:primal",
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4094,7 +4273,10 @@
             "spell": "9cbca3a7-5a5f-55f3-b53c-29e1dabc9ac2"
           }
         ],
-        "predicate": ["draconic-exemplar:arcane"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:arcane"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4113,7 +4295,10 @@
             "spell": "35abf662-f81d-5277-8d0b-c80d65dc8538"
           }
         ],
-        "predicate": ["draconic-exemplar:divine"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:divine"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4132,7 +4317,10 @@
             "spell": "5cd8e86f-9a06-59b4-a2fd-7a1cc14b4c3e"
           }
         ],
-        "predicate": ["draconic-exemplar:occult"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:occult"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4151,7 +4339,10 @@
             "spell": "1001faa9-fabc-5445-b281-5716b5ccab6d"
           }
         ],
-        "predicate": ["draconic-exemplar:primal"]
+        "predicate": {
+          "nodes": ["draconic-exemplar:primal"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4434,43 +4625,59 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["4e9d417f-faf7-5d33-936c-f5ee20928108"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["577e273e-3c9f-566c-a93f-21bca6324556"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["eeee15c1-25bb-51c0-b502-6fcbb6d62f85"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -4562,7 +4769,10 @@
             "spell": "088c1f48-de0f-5b8a-83b3-24ce61a928bc"
           }
         ],
-        "predicate": ["elemental-influence:air"]
+        "predicate": {
+          "nodes": ["elemental-influence:air"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4585,7 +4795,10 @@
             "spell": "86c529b1-5a2f-5bac-9c74-674544b5bd32"
           }
         ],
-        "predicate": ["elemental-influence:earth"]
+        "predicate": {
+          "nodes": ["elemental-influence:earth"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4608,7 +4821,10 @@
             "spell": "ef82adde-90cc-5a59-9424-8690ccf303e7"
           }
         ],
-        "predicate": ["elemental-influence:fire"]
+        "predicate": {
+          "nodes": ["elemental-influence:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4631,7 +4847,10 @@
             "spell": "088c1f48-de0f-5b8a-83b3-24ce61a928bc"
           }
         ],
-        "predicate": ["elemental-influence:metal"]
+        "predicate": {
+          "nodes": ["elemental-influence:metal"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4654,7 +4873,10 @@
             "spell": "5751731f-2552-5eb5-a6ed-b8960bfcbadd"
           }
         ],
-        "predicate": ["elemental-influence:water"]
+        "predicate": {
+          "nodes": ["elemental-influence:water"],
+          "roots": [0]
+        }
       },
       {
         "key": "RepertoireSpells",
@@ -4677,7 +4899,10 @@
             "spell": "3dcf91db-01f1-596c-96b5-d635c0248044"
           }
         ],
-        "predicate": ["elemental-influence:wood"]
+        "predicate": {
+          "nodes": ["elemental-influence:wood"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4886,43 +5111,59 @@
         "tradition": "primal",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["f5c4e03b-4873-5ad2-95ec-d72143f43563"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["179f53f1-9ec3-540e-8b7f-2a6f3eb6c610"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["551feaeb-adac-5eef-9d06-61ceab4e9f24"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -5184,43 +5425,59 @@
         "tradition": "occult",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["92fda7d3-d1c5-5cdb-96f0-8a4e20eeadf1"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["a7d0c800-2e92-5a04-ae6a-b5640ff75db6"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["b3eba8df-b902-5e7c-a0e7-bddc8f774fd9"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -5491,32 +5748,44 @@
         "tradition": "arcane",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["dc2f7a94-e804-5433-80dd-5281725b22cc"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["253102fa-1c4e-5394-8523-5c78e986e38a"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -5955,43 +6224,59 @@
         "tradition": "divine",
         "attribute": "cha",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["5cb348da-213d-5754-92f2-401126ffd624"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["5e6b3c85-ea0d-5409-b860-5ef55e836016"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:advanced-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:advanced-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "FocusSpells",
         "entry": "sorcerer-focus",
         "spells": ["1f17af4d-166c-5dcd-b1d2-27d6607dcd4c"],
-        "predicate": [
-          {
-            "not": "parent:granter:slug:crossblooded-evolution"
-          },
-          "feat:greater-bloodline"
-        ]
+        "predicate": {
+          "nodes": [
+            "parent:granter:slug:crossblooded-evolution",
+            {
+              "not": 0
+            },
+            "feat:greater-bloodline"
+          ],
+          "roots": [1, 2]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -6280,7 +6565,10 @@
             ]
           }
         ],
-        "predicate": ["option:alchemical", "option:bomb", "option:splash"]
+        "predicate": {
+          "nodes": ["option:alchemical", "option:bomb", "option:splash"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -6332,7 +6620,10 @@
             ]
           }
         ],
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -6341,7 +6632,10 @@
           "success": "one-degree-better"
         },
         "checkType": "save",
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6378,7 +6672,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["self:effect:rage", "item:melee"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "item:melee"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",
@@ -6542,7 +6839,10 @@
       {
         "key": "GrantItem",
         "item": "b6c17cee-fe86-58ae-a94b-2e5a746b4e3e",
-        "predicate": ["sanctification:holy"]
+        "predicate": {
+          "nodes": ["sanctification:holy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7191,7 +7491,10 @@
             ]
           }
         ],
-        "predicate": ["target:condition:off-guard"]
+        "predicate": {
+          "nodes": ["target:condition:off-guard"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -7271,7 +7574,10 @@
       {
         "key": "Strike",
         "fist": true,
-        "predicate": ["deity:primary:favored-weapon:fist"]
+        "predicate": {
+          "nodes": ["deity:primary:favored-weapon:fist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7318,7 +7624,10 @@
       {
         "key": "Strike",
         "fist": true,
-        "predicate": ["deity:primary:favored-weapon:fist"],
+        "predicate": {
+          "nodes": ["deity:primary:favored-weapon:fist"],
+          "roots": [0]
+        },
         "priority": 99
       }
     ],
@@ -7601,12 +7910,18 @@
           {
             "value": "lay-on-hands",
             "label": "Lay on Hands",
-            "predicate": ["deity:primary:font:heal"]
+            "predicate": {
+              "nodes": ["deity:primary:font:heal"],
+              "roots": [0]
+            }
           },
           {
             "value": "touch-of-the-void",
             "label": "Touch of the Void",
-            "predicate": ["deity:primary:font:harm"]
+            "predicate": {
+              "nodes": ["deity:primary:font:harm"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a devotion spell.",
@@ -7616,7 +7931,10 @@
         "key": "FocusSpells",
         "entry": "champion-focus",
         "spells": ["ff652482-2177-52e0-973f-1ec91c5e2f69"],
-        "predicate": ["devotion-spell:lay-on-hands"]
+        "predicate": {
+          "nodes": ["devotion-spell:lay-on-hands"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7988,11 +8306,14 @@
         "rank": "highest",
         "value": 1,
         "pool": "divine-font",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
@@ -8000,11 +8321,14 @@
         "rank": "highest",
         "value": 1,
         "pool": "divine-font",
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8675,11 +8999,16 @@
         "option": "option:draconic-rage",
         "toggleable": true,
         "value": true,
-        "predicate": [
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Draconic Rage"
         }
@@ -8690,13 +9019,16 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 8,
-        "predicate": [
-          "option:draconic-rage",
-          "class:barbarian",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:draconic-rage",
+            "class:barbarian",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -8704,13 +9036,19 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 16,
-        "predicate": ["option:draconic-rage", "class:barbarian", "feature:greater-weapon-specialization"]
+        "predicate": {
+          "nodes": ["option:draconic-rage", "class:barbarian", "feature:greater-weapon-specialization"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -9722,12 +10060,18 @@
       {
         "key": "GrantItem",
         "item": "4e957e32-55d4-5690-96be-16990ae50c8f",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "41c54ced-9208-5873-9af3-21eced87cad5",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9895,11 +10239,14 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9967,12 +10314,18 @@
       {
         "key": "GrantItem",
         "item": "7ae52630-9dd5-5a48-b756-11fa6306501b",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f418f530-4bff-5e82-80b3-e5d7fb22ae00",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10239,23 +10592,29 @@
         "key": "Proficiency",
         "selector": "defense:light",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          },
-          "feature:divine-defense"
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            "feature:divine-defense"
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "defense:medium",
         "rank": "expert",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          },
-          "feature:divine-defense"
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            },
+            "feature:divine-defense"
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10309,7 +10668,10 @@
       {
         "key": "GrantItem",
         "item": "8ea77f58-34a0-5c42-b844-bc894bd5e778",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12327,18 +12689,25 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -2,
-        "predicate": ["item:trait:agile", "option:hunted-prey"]
+        "predicate": {
+          "nodes": ["item:trait:agile", "option:hunted-prey"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -3,
-        "predicate": [
-          "option:hunted-prey",
-          {
-            "not": "item:trait:agile"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunted-prey",
+            "item:trait:agile",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -12804,12 +13173,18 @@
       {
         "key": "GrantItem",
         "item": "72f090e9-222d-5aaa-ae38-a32bf23edecb",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "f7a2c4a9-f6be-5981-904a-e83d5550169c",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12846,7 +13221,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:deity-favored"]
+        "predicate": {
+          "nodes": ["item:deity-favored"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -12986,12 +13364,15 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 6,
-        "predicate": [
-          "class:barbarian",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -12999,7 +13380,10 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 12,
-        "predicate": ["class:barbarian", "feature:greater-weapon-specialization"]
+        "predicate": {
+          "nodes": ["class:barbarian", "feature:greater-weapon-specialization"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -13138,7 +13522,10 @@
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -13146,12 +13533,17 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 6,
-        "predicate": [
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          },
-          "item:oversized"
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [0, 1]
+            },
+            "item:oversized"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -13159,13 +13551,16 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 10,
-        "predicate": [
-          "class:barbarian",
-          {
-            "gte": ["self:level", 7]
-          },
-          "item:oversized"
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            {
+              "gte": ["self:level", 7]
+            },
+            "item:oversized"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -13173,7 +13568,10 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 18,
-        "predicate": ["class:barbarian", "feature:greater-weapon-specialization", "item:oversized"]
+        "predicate": {
+          "nodes": ["class:barbarian", "feature:greater-weapon-specialization", "item:oversized"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -13387,7 +13785,10 @@
             ]
           }
         ],
-        "predicate": ["option:alchemical", "option:bomb", "option:splash"]
+        "predicate": {
+          "nodes": ["option:alchemical", "option:bomb", "option:splash"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -14661,7 +15062,10 @@
       {
         "key": "GrantItem",
         "item": "d11dace7-61a5-53b0-9d31-cb047e0100f8",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -14669,14 +15073,19 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:leaf-order"
-          },
-          {
-            "not": "feat:druid-dedication:leaf-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:leaf-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:leaf-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -15007,11 +15416,16 @@
         "key": "GrantItem",
         "item": "ba3a7521-4de2-50d3-8141-fb398774967d",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -15627,28 +16041,40 @@
       {
         "key": "GrantItem",
         "item": "97f129dd-eae8-52c0-a592-d73dca4840cc",
-        "predicate": ["feature:flurry"]
+        "predicate": {
+          "nodes": ["feature:flurry"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "92a94c79-a137-57f3-8a26-19f9fb73110b",
-        "predicate": ["feature:outwit"]
+        "predicate": {
+          "nodes": ["feature:outwit"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "a320e7e6-c389-5261-b06a-f640165b8954",
-        "predicate": ["feature:precision"]
+        "predicate": {
+          "nodes": ["feature:precision"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:3",
-        "predicate": [
-          "option:hunted-prey",
-          {
-            "gte": ["item:proficiency:rank", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunted-prey",
+            {
+              "gte": ["item:proficiency:rank", 3]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -15706,27 +16132,38 @@
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -2,
-        "predicate": [
-          "option:hunted-prey",
-          {
-            "or": ["proficiency:master", "proficiency:legendary"]
-          },
-          {
-            "not": "item:trait:agile"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunted-prey",
+            "proficiency:master",
+            "proficiency:legendary",
+            {
+              "or": [1, 2]
+            },
+            "item:trait:agile",
+            {
+              "not": 4
+            }
+          ],
+          "roots": [0, 3, 5]
+        }
       },
       {
         "key": "MultipleAttackPenalty",
         "selectors": ["attack"],
         "value": -1,
-        "predicate": [
-          "item:trait:agile",
-          "option:hunted-prey",
-          {
-            "or": ["proficiency:master", "proficiency:legendary"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:agile",
+            "option:hunted-prey",
+            "proficiency:master",
+            "proficiency:legendary",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -16063,30 +16500,48 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed"],
+        "strikes": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:category:unarmed"],
+        "strikes": {
+          "nodes": ["item:category:unarmed"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:trait:monk"],
-        "predicate": ["feat:monastic-weaponry"],
+        "strikes": {
+          "nodes": ["item:trait:monk"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["feat:monastic-weaponry"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "cold-iron"
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:trait:monk"],
-        "predicate": ["feat:monastic-weaponry"],
+        "strikes": {
+          "nodes": ["item:trait:monk"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["feat:monastic-weaponry"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -16834,7 +17289,10 @@
         "selectors": ["skill:deception", "skill:intimidation", "skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:hunted-prey"],
+        "predicate": {
+          "nodes": ["option:hunted-prey"],
+          "roots": [0]
+        },
         "display": {
           "label": "Vs. hunted prey"
         }
@@ -16844,7 +17302,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "option:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Recall knowledge on hunted prey"
         }
@@ -16854,7 +17315,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:hunted-prey"],
+        "predicate": {
+          "nodes": ["option:hunted-prey"],
+          "roots": [0]
+        },
         "display": {
           "label": "Vs. attacks from hunted prey"
         }
@@ -16981,22 +17445,32 @@
         "key": "GrantItem",
         "item": "17aa8796-8085-5e51-a96f-5bd6a9308f47",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
         "domain": "all",
         "option": "option:retributive-strike",
         "toggleable": true,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Retributive Strike"
         }
@@ -18328,7 +18802,10 @@
         "diceNumber": "ternary(lt(@level, 11), 1, ternary(lt(@level, 19), 2, 3))",
         "dieSize": "d8",
         "category": "precision",
-        "predicate": ["option:first-attack"]
+        "predicate": {
+          "nodes": ["option:first-attack"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18644,12 +19121,17 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "option:hunted-prey",
-          {
-            "or": ["item:category:simple", "item:category:martial"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunted-prey",
+            "item:category:simple",
+            "item:category:martial",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -18786,11 +19268,16 @@
         "key": "GrantItem",
         "item": "3871772f-71c6-5f33-9fd6-563570c82834",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "or": ["class:champion", "feat:champions-reaction"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "feat:champions-reaction",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "RollOption",
@@ -19072,13 +19559,16 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "target:condition:off-guard",
-          "item:category:simple",
-          {
-            "lte": ["item:damage:die:faces", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            "item:category:simple",
+            {
+              "lte": ["item:damage:die:faces", 8]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -19167,7 +19657,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -19185,7 +19678,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:feint"]
+        "predicate": {
+          "nodes": ["action:feint"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19256,12 +19752,18 @@
       {
         "key": "GrantItem",
         "item": "9c0399cd-33e5-5dfd-af9d-98111f4a8e44",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "68eec678-1b7a-5714-98ce-b366f08eb869",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19664,14 +20166,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 2
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hp-max",
         "mode": "multiply",
         "value": 1.5
@@ -21586,198 +22094,252 @@
         "entry": "sorcerer",
         "rank": 1,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 2]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 2,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 3]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 3]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 2,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 4]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 3,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 3,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 6]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 6]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 4,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 4,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 8]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 8]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 5,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 5,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 10]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 10]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 6,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 6,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 12]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 12]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 7,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 7,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 8,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 15]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 15]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 8,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 16]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 16]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 9,
         "value": 3,
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 9,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellSlots",
         "entry": "sorcerer",
         "rank": 10,
         "value": 1,
-        "predicate": [
-          {
-            "gte": ["self:level", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22113,11 +22675,16 @@
             "label": "Void Damage"
           }
         ],
-        "predicate": [
-          {
-            "or": ["class:barbarian", "feat:instinct-ability"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "feat:instinct-ability",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Spirit Rage"
         }
@@ -22126,7 +22693,10 @@
         "key": "Resistance",
         "type": ["void"],
         "value": "@attr.con + 3",
-        "predicate": ["self:effect:rage", "feature:raging-resistance"]
+        "predicate": {
+          "nodes": ["self:effect:rage", "feature:raging-resistance"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -22134,13 +22704,16 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 7,
-        "predicate": [
-          "class:barbarian",
-          "option:spirit-rage",
-          {
-            "gte": ["self:level", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:barbarian",
+            "option:spirit-rage",
+            {
+              "gte": ["self:level", 7]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -22148,11 +22721,17 @@
         "slug": "rage",
         "mode": "upgrade",
         "value": 13,
-        "predicate": ["class:barbarian", "feature:greater-weapon-specialization", "option:spirit-rage"]
+        "predicate": {
+          "nodes": ["class:barbarian", "feature:greater-weapon-specialization", "option:spirit-rage"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustStrike",
-        "predicate": ["option:spirit-rage"],
+        "predicate": {
+          "nodes": ["option:spirit-rage"],
+          "roots": [0]
+        },
         "property": "property-runes",
         "mode": "add",
         "value": "ghost-touch"
@@ -22249,7 +22828,10 @@
       {
         "key": "GrantItem",
         "item": "e1d98573-0746-54ea-bd72-5ab8f0ef4165",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22314,7 +22896,10 @@
       {
         "key": "GrantItem",
         "item": "e10f834c-3e9f-5b93-941c-56a34dcab3c6",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       },
       {
         "key": "SpellcastingEntry",
@@ -22322,14 +22907,19 @@
         "tradition": "primal",
         "attribute": "wis",
         "preparation": "focus",
-        "predicate": [
-          {
-            "not": "feat:order-explorer:storm-order"
-          },
-          {
-            "not": "feat:druid-dedication:storm-order"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:order-explorer:storm-order",
+            {
+              "not": 0
+            },
+            "feat:druid-dedication:storm-order",
+            {
+              "not": 2
+            }
+          ],
+          "roots": [1, 3]
+        }
       }
     ],
     "externalIds": {
@@ -22370,15 +22960,20 @@
         "key": "RollOption",
         "domain": "attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": [
-          "encounter:round:1",
-          {
-            "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-          },
-          {
-            "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "encounter:round:1",
+            {
+              "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+            },
+            "self:participant:initiative:stat:deception",
+            "self:participant:initiative:stat:stealth",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -22602,12 +23197,18 @@
       {
         "key": "GrantItem",
         "item": "d18214c1-2bbf-5877-9022-c890ca96e446",
-        "predicate": ["feature:cloistered-cleric"]
+        "predicate": {
+          "nodes": ["feature:cloistered-cleric"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "0c0664a2-fa0c-5106-a374-5497f6e4012c",
-        "predicate": ["feature:warpriest"]
+        "predicate": {
+          "nodes": ["feature:warpriest"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -22676,7 +23277,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:deity-favored"]
+        "predicate": {
+          "nodes": ["item:deity-favored"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -23403,7 +24007,10 @@
       {
         "key": "GrantItem",
         "item": "728a3589-96b1-53c3-9922-82968b7d045d",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -23510,11 +24117,17 @@
         "key": "Proficiency",
         "selector": "attack:martial",
         "rank": "expert",
-        "predicate": [
-          {
-            "or": ["class:champion", "class:investigator", "class:magus"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "class:champion",
+            "class:investigator",
+            "class:magus",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -23746,11 +24359,14 @@
         "type": "untyped",
         "value": 2,
         "slug": "weapon-specialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0]
+        },
         "display": {
           "label": "Weapon Specialization"
         }
@@ -23761,7 +24377,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["item:proficiency:rank:3"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:3"],
+          "roots": [0]
+        },
         "priority": 0
       },
       {
@@ -23770,7 +24389,10 @@
         "slug": "weapon-specialization",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["item:proficiency:rank:4"],
+        "predicate": {
+          "nodes": ["item:proficiency:rank:4"],
+          "roots": [0]
+        },
         "priority": 0
       }
     ],
@@ -23850,27 +24472,32 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "or": [
-              {
-                "and": [
-                  {
-                    "or": ["item:trait:agile", "item:trait:finesse"]
-                  },
-                  {
-                    "or": ["item:category:simple", "item:category:unarmed"]
-                  }
-                ]
-              },
-              "item:base:rapier",
-              "item:base:sap",
-              "item:base:shortbow",
-              "item:base:shortsword"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            "item:trait:agile",
+            "item:trait:finesse",
+            {
+              "or": [1, 2]
+            },
+            "item:category:simple",
+            "item:category:unarmed",
+            {
+              "or": [4, 5]
+            },
+            {
+              "and": [3, 6]
+            },
+            "item:base:rapier",
+            "item:base:sap",
+            "item:base:shortbow",
+            "item:base:shortsword",
+            {
+              "or": [7, 8, 9, 10, 11]
+            }
+          ],
+          "roots": [0, 12]
+        }
       }
     ],
     "externalIds": {
@@ -23966,7 +24593,10 @@
       {
         "key": "GrantItem",
         "item": "4ad54092-cb70-5d3c-a39c-eb2b8d2986d5",
-        "predicate": ["class:druid"]
+        "predicate": {
+          "nodes": ["class:druid"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -18,7 +18,7 @@ export const HUNTERS_BLADE: MagicItemFields & { readonly kind: ContentKind } = {
       selectors: ['attack-roll'],
       type: 'circumstance',
       value: 2,
-      predicate: ['target:trait:undead'],
+      predicate: { nodes: ['target:trait:undead'], roots: [0] },
     },
   ],
 };

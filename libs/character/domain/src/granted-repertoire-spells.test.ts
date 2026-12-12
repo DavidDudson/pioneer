@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentId, ContentKind, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { SlotStatus, SlotSubjectKind } from './character-slot';
@@ -40,7 +40,7 @@ const spell = (name: string): ContentId => ContentId.parse(pack.idOf(ContentKind
 const slots = (rank: string | number, value: number, level = 1): JsonObject => {
   const rule = { key: 'SpellSlots', entry: 'sorcerer', rank, value };
 
-  return level > 1 ? { ...rule, predicate: [{ gte: ['self:level', level] }] } : rule;
+  return level > 1 ? { ...rule, predicate: predicateTable([{ gte: ['self:level', level] }]) } : rule;
 };
 
 const SPELLCASTING = pack.idOf(ContentKind.ClassFeature, 'sorcerer-spellcasting');

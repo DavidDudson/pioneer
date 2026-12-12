@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { ranksInPlay } from './ranks-in-play';
@@ -11,14 +11,14 @@ import { inPlay } from './testing';
 const proficiency = (selector: string, rank: string, predicate?: ReadonlyArray<JsonValue>): RuleJson => {
   const element = { key: 'Proficiency', selector, rank };
 
-  return predicate === undefined ? element : { ...element, predicate };
+  return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 };
 
 const martial = (extra: Record<string, JsonValue>): RuleJson => ({
   ...extra,
   key: 'MartialProficiency',
   slug: 'm',
-  definition: [],
+  definition: { nodes: [], roots: [] },
 });
 
 function ranksOf(elements: ReadonlyArray<RuleJson>, options: ReadonlyArray<string> = []): Record<string, string> {
@@ -95,7 +95,7 @@ describe('ranksInPlay', () => {
       tradition: 'arcane',
       attribute: 'int',
       preparation: 'prepared',
-      predicate: ['class:wizard'],
+      predicate: { nodes: ['class:wizard'], roots: [0] },
     };
 
     expect(ranksOf([entry], ['class:cleric'])).toEqual({});

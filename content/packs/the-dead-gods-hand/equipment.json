@@ -345,7 +345,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -964,7 +967,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

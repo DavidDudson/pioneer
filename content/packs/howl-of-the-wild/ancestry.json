@@ -48,11 +48,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat"
@@ -68,120 +71,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Athamaru feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -250,11 +289,15 @@
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 20,
-        "predicate": [
-          {
-            "not": "heritage:swimming-animal"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "heritage:swimming-animal",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
@@ -269,11 +312,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat"
@@ -289,120 +335,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Awakened Animal feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -473,11 +555,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat"
@@ -493,120 +578,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Centaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -692,11 +813,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat"
@@ -712,120 +836,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Merfolk feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -899,11 +1059,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat"
@@ -919,120 +1082,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Minotaur feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1106,11 +1305,14 @@
         "flag": "ancestry-feat-1",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Surki feat"
@@ -1126,120 +1328,156 @@
         "flag": "ancestry-feat-5",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-5"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-9",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-9"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 9]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-13",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-13"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 13]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 13]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
         "flag": "ancestry-feat-17",
         "choices": {
           "kind": "feat",
-          "filter": [
-            {
-              "lte": ["item:level", "self:level"]
-            }
-          ],
+          "filter": {
+            "nodes": [
+              {
+                "lte": ["item:level", "self:level"]
+              }
+            ],
+            "roots": [0]
+          },
           "ownTrait": "ancestry"
         },
         "prompt": "Surki feat",
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": {
           "choice": "ancestry-feat-17"
         },
-        "predicate": [
-          {
-            "gte": ["self:level", 17]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 17]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

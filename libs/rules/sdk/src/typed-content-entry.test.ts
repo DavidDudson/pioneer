@@ -132,7 +132,7 @@ describe('unconditionalGrants', () => {
 
   const rules = RuleReferences.parse([
     { key: 'GrantItem', item },
-    { key: 'GrantItem', item: idOf('feat:guarded'), predicate: ['self:trained'] },
+    { key: 'GrantItem', item: idOf('feat:guarded'), predicate: { nodes: ['self:trained'], roots: [0] } },
     { key: 'FlatModifier' },
   ]);
 

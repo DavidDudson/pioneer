@@ -98,7 +98,10 @@
               "condition": "frightened",
               "value": 1
             },
-            "predicate": ["target:in-companion-reach"]
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:frightening-display"
@@ -199,7 +202,10 @@
             "effect": {
               "kind": "first-square-difficult-terrain"
             },
-            "predicate": ["target:in-companion-reach"]
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:throw-rock"
@@ -314,7 +320,10 @@
             "effect": {
               "kind": "no-step"
             },
-            "predicate": ["target:threatened-by-companion"]
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:badger-rage"
@@ -432,7 +441,10 @@
               "kind": "attack-penalty",
               "penalty": -1
             },
-            "predicate": ["target:in-companion-reach"]
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:wing-thrash"
@@ -543,14 +555,20 @@
             "diceNumber": 1,
             "dieSize": "d8",
             "damageType": "slashing",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
                 }
-              }
-            ]
+              ],
+              "roots": [0, 4]
+            }
           },
           {
             "key": "DamageDice",
@@ -558,12 +576,17 @@
             "diceNumber": 2,
             "dieSize": "d8",
             "damageType": "slashing",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            }
           }
         ],
         "maneuverAction": "action:bear-hug"
@@ -677,14 +700,20 @@
             "diceNumber": 1,
             "dieSize": "d4",
             "damageType": "bleed",
-            "predicate": [
-              "target:threatened-by-companion",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
+            "predicate": {
+              "nodes": [
+                "target:threatened-by-companion",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
                 }
-              }
-            ],
+              ],
+              "roots": [0, 4]
+            },
             "category": "persistent"
           },
           {
@@ -693,12 +722,17 @@
             "diceNumber": 2,
             "dieSize": "d4",
             "damageType": "bleed",
-            "predicate": [
-              "target:threatened-by-companion",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
-            ],
+            "predicate": {
+              "nodes": [
+                "target:threatened-by-companion",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            },
             "category": "persistent"
           },
           {
@@ -708,7 +742,10 @@
               "kind": "condition",
               "condition": "dazzled"
             },
-            "predicate": ["target:threatened-by-companion"]
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:flyby-attack"
@@ -809,14 +846,20 @@
             "diceNumber": 1,
             "dieSize": "d6",
             "damageType": "bleed",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
                 }
-              }
-            ],
+              ],
+              "roots": [0, 4]
+            },
             "category": "persistent"
           },
           {
@@ -825,12 +868,17 @@
             "diceNumber": 2,
             "dieSize": "d6",
             "damageType": "bleed",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
-            ],
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            },
             "category": "persistent"
           }
         ],
@@ -953,7 +1001,10 @@
               "kind": "condition",
               "condition": "off-guard"
             },
-            "predicate": ["target:in-companion-reach"],
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            },
             "duration": {
               "type": "next-turn-end"
             }
@@ -1080,7 +1131,10 @@
             "duration": {
               "type": "next-turn-end"
             },
-            "predicate": ["target:in-companion-reach"]
+            "predicate": {
+              "nodes": ["target:in-companion-reach"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:death-roll"
@@ -1306,7 +1360,10 @@
                 ]
               }
             ],
-            "predicate": ["self:companion:mounted"]
+            "predicate": {
+              "nodes": ["self:companion:mounted"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:gallop"
@@ -1425,7 +1482,10 @@
                 ]
               }
             ],
-            "predicate": ["self:companion:mounted"]
+            "predicate": {
+              "nodes": ["self:companion:mounted"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:gallop"
@@ -1546,15 +1606,21 @@
             "diceNumber": 1,
             "dieSize": "d4",
             "damageType": "fire",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-                }
-              },
-              "self:companion:mounted"
-            ]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 4, 5]
+            }
           },
           {
             "key": "DamageDice",
@@ -1562,13 +1628,18 @@
             "diceNumber": 2,
             "dieSize": "d4",
             "damageType": "fire",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              },
-              "self:companion:mounted"
-            ]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                "self:companion:mounted"
+              ],
+              "roots": [0, 3, 4]
+            }
           }
         ],
         "maneuverAction": "action:fire-breath"
@@ -1691,14 +1762,20 @@
             "diceNumber": 1,
             "dieSize": "d6",
             "damageType": "poison",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
                 }
-              }
-            ],
+              ],
+              "roots": [0, 4]
+            },
             "category": "persistent"
           },
           {
@@ -1707,12 +1784,17 @@
             "diceNumber": 2,
             "dieSize": "d6",
             "damageType": "poison",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              }
-            ],
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [0, 3]
+            },
             "category": "persistent"
           }
         ],
@@ -1829,17 +1911,25 @@
             "diceNumber": 1,
             "dieSize": "d8",
             "damageType": "slashing",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "not": {
-                  "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                {
+                  "not": 3
+                },
+                "item:damage:type:slashing",
+                "item:damage:type:piercing",
+                {
+                  "or": [5, 6]
                 }
-              },
-              {
-                "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-              }
-            ]
+              ],
+              "roots": [0, 4, 7]
+            }
           },
           {
             "key": "DamageDice",
@@ -1847,15 +1937,22 @@
             "diceNumber": 2,
             "dieSize": "d8",
             "damageType": "slashing",
-            "predicate": [
-              "target:in-companion-reach",
-              {
-                "or": ["self:companion:animal-companion:tier:nimble", "self:companion:animal-companion:tier:savage"]
-              },
-              {
-                "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "target:in-companion-reach",
+                "self:companion:animal-companion:tier:nimble",
+                "self:companion:animal-companion:tier:savage",
+                {
+                  "or": [1, 2]
+                },
+                "item:damage:type:slashing",
+                "item:damage:type:piercing",
+                {
+                  "or": [4, 5]
+                }
+              ],
+              "roots": [0, 3, 6]
+            }
           }
         ],
         "maneuverAction": "action:shred"
@@ -1957,7 +2054,10 @@
           {
             "key": "ReactionBlock",
             "unlessLevelHigher": true,
-            "predicate": ["target:threatened-by-companion"]
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            }
           }
         ],
         "maneuverAction": "action:constrict"
@@ -2059,7 +2159,10 @@
               "kind": "speed-penalty",
               "feet": 5
             },
-            "predicate": ["target:threatened-by-companion"],
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            },
             "duration": {
               "type": "time",
               "count": 1,
@@ -2073,7 +2176,10 @@
               "kind": "speed-penalty",
               "feet": 10
             },
-            "predicate": ["target:threatened-by-companion"],
+            "predicate": {
+              "nodes": ["target:threatened-by-companion"],
+              "roots": [0]
+            },
             "trigger": "critical",
             "duration": {
               "type": "time",

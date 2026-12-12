@@ -4,7 +4,7 @@ import type { ModifierInputs, StatisticInputs } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { Modifier, RuneGrade } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES, installRulesFakes } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, installRulesFakes, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { characterStatisticInputs } from './character-statistics';
@@ -48,7 +48,10 @@ function altering(...placed: ReadonlyArray<readonly [RuleJson, string]>): Modifi
 
 /** An `ItemAlteration` that overrides `property` of the `type` items with `value`. */
 function overriding(type: string, property: string, value: number): readonly [RuleJson, string] {
-  return [{ key: 'ItemAlteration', items: [`item:type:${type}`], property, mode: 'override', value }, property];
+  return [
+    { key: 'ItemAlteration', items: predicateTable([`item:type:${type}`]), property, mode: 'override', value },
+    property,
+  ];
 }
 
 /** `inventory` with the runes etched onto its one line, invested so that armour's work. */

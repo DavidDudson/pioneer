@@ -319,7 +319,10 @@
               "selectors": ["strike-attack-roll", "saving-throw", "skill-check"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:double-down"]
+              "predicate": {
+                "nodes": ["option:double-down"],
+                "roots": [0]
+              }
             },
             {
               "key": "AdjustModifier",
@@ -327,7 +330,10 @@
               "slug": "double-down",
               "mode": "multiply",
               "value": -1,
-              "predicate": ["double-down:penalty"]
+              "predicate": {
+                "nodes": ["double-down:penalty"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -586,7 +592,10 @@
               "selectors": ["initiative"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:dimension-of-time-lore"]
+              "predicate": {
+                "nodes": ["option:dimension-of-time-lore"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1126,16 +1135,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -2960,7 +2971,10 @@
             {
               "key": "CreatureSize",
               "value": "tiny",
-              "predicate": ["option:change-shape"]
+              "predicate": {
+                "nodes": ["option:change-shape"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3028,7 +3042,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3098,14 +3115,20 @@
               "key": "RollOption",
               "option": "option:stab-stab-stab-stab",
               "toggleable": true,
-              "predicate": ["self:effect:consumed-by-bloodlust"]
+              "predicate": {
+                "nodes": ["self:effect:consumed-by-bloodlust"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["dagger-attack-roll"],
               "type": "circumstance",
               "value": -2,
-              "predicate": ["option:stab-stab-stab-stab"]
+              "predicate": {
+                "nodes": ["option:stab-stab-stab-stab"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -3377,11 +3400,16 @@
               "selectors": ["spell-dc", "counteract"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["terrain:vyre", "terrain:duskfathom"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "terrain:vyre",
+                  "terrain:duskfathom",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -3431,7 +3459,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -5188,11 +5219,18 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["item:trait:death", "item:trait:poison", "inflicts:fatigued", "inflicts:sickened"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:trait:death",
+                  "item:trait:poison",
+                  "inflicts:fatigued",
+                  "inflicts:sickened",
+                  {
+                    "or": [0, 1, 2, 3]
+                  }
+                ],
+                "roots": [4]
+              }
             }
           ]
         },
@@ -6328,7 +6366,10 @@
               "diceNumber": 4,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": ["option:grievous-cut"]
+              "predicate": {
+                "nodes": ["option:grievous-cut"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6353,7 +6394,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -6585,7 +6629,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -7217,7 +7264,10 @@
               "selectors": ["attack"],
               "type": "circumstance",
               "value": -2,
-              "predicate": ["target:trait:water"]
+              "predicate": {
+                "nodes": ["target:trait:water"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8550,7 +8600,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8729,7 +8782,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9236,7 +9292,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -9478,14 +9537,20 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:power-of-the-haunt"]
+              "predicate": {
+                "nodes": ["option:power-of-the-haunt"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["ac", "saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:power-of-the-haunt"]
+              "predicate": {
+                "nodes": ["option:power-of-the-haunt"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9695,7 +9760,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10417,7 +10485,10 @@
               "selectors": ["ac", "saving-throw"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["option:catch-rock"]
+              "predicate": {
+                "nodes": ["option:catch-rock"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10758,7 +10829,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11417,7 +11491,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:darting-legs"]
+              "predicate": {
+                "nodes": ["option:darting-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11625,7 +11702,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -11689,7 +11769,10 @@
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["option:spider-legs"]
+              "predicate": {
+                "nodes": ["option:spider-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13203,7 +13286,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13394,7 +13480,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13801,7 +13890,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -14366,7 +14458,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -14836,7 +14931,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -15236,7 +15334,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -15852,7 +15953,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -17501,7 +17605,10 @@
               "selectors": ["all"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:undying-vendetta"]
+              "predicate": {
+                "nodes": ["option:undying-vendetta"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17886,11 +17993,15 @@
               "key": "Resistance",
               "type": ["mental"],
               "value": 15,
-              "predicate": [
-                {
-                  "not": "self:effect:emotion-vulnerability"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:emotion-vulnerability",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -17920,7 +18031,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18330,7 +18444,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -18890,7 +19007,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["inflicts:controlled"]
+              "predicate": {
+                "nodes": ["inflicts:controlled"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -19918,7 +20038,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20973,7 +21096,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21284,7 +21410,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -22781,7 +22910,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -23235,7 +23367,10 @@
             {
               "key": "GrantItem",
               "item": "f410da96-b56a-5c7c-857b-7096defec0a1",
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24187,7 +24322,10 @@
               "selectors": ["strike-attack-roll", "saving-throw", "skill-check"],
               "type": "status",
               "value": 2,
-              "predicate": ["option:double-down"]
+              "predicate": {
+                "nodes": ["option:double-down"],
+                "roots": [0]
+              }
             },
             {
               "key": "AdjustModifier",
@@ -24195,7 +24333,10 @@
               "slug": "double-down",
               "mode": "multiply",
               "value": -1,
-              "predicate": ["double-down:penalty"]
+              "predicate": {
+                "nodes": ["double-down:penalty"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24615,7 +24756,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:darting-legs"]
+              "predicate": {
+                "nodes": ["option:darting-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24807,7 +24951,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -24871,7 +25018,10 @@
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 40,
-              "predicate": ["option:spider-legs"]
+              "predicate": {
+                "nodes": ["option:spider-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25358,11 +25508,14 @@
               "diceNumber": 6,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": [
-                {
-                  "lt": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25720,7 +25873,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["inflicts:controlled"]
+              "predicate": {
+                "nodes": ["inflicts:controlled"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25974,7 +26130,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -26350,7 +26509,10 @@
               "radius": 120,
               "traits": ["water"],
               "effects": [],
-              "predicate": ["option:vortex"]
+              "predicate": {
+                "nodes": ["option:vortex"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26719,12 +26881,15 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": [
-                "option:dueling",
-                {
-                  "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:dueling",
+                  {
+                    "lt": ["self:participant:initiative:rank", "target:participant:initiative:rank"]
+                  }
+                ],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -27425,7 +27590,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:darting-legs"]
+              "predicate": {
+                "nodes": ["option:darting-legs"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -27511,7 +27679,10 @@
               "selectors": ["skill-check"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["action:trip", "option:web-restraints"]
+              "predicate": {
+                "nodes": ["action:trip", "option:web-restraints"],
+                "roots": [0, 1]
+              }
             }
           ]
         },

@@ -31,11 +31,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["item:trait:fear", "action:retch"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:fear",
+            "action:retch",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -277,7 +282,10 @@
         "selectors": ["attack", "skill-check", "saving-throw", "perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["self:deity:slug:gorum"]
+        "predicate": {
+          "nodes": ["self:deity:slug:gorum"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -285,7 +293,10 @@
         "type": "status",
         "value": -1,
         "slug": "crownhold-consecration-not-gorum",
-        "predicate": ["self:type:character"]
+        "predicate": {
+          "nodes": ["self:type:character"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -474,7 +485,10 @@
         "type": "item",
         "value": -1,
         "slug": "focus-on-the-doomed-fear",
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -519,11 +533,16 @@
         "selectors": ["saving-throw"],
         "type": "untyped",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["item:trait:mental", "item:trait:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:mental",
+            "item:trait:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -642,7 +661,10 @@
         "property": "dice-number",
         "mode": "override",
         "value": "6 + 4 * floor((@item.level - 3) / 2)",
-        "predicate": ["item:slug:erupting-spurs"]
+        "predicate": {
+          "nodes": ["item:slug:erupting-spurs"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

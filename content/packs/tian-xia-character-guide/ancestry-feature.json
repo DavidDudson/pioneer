@@ -31,7 +31,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["proficiency:untrained"]
+        "predicate": {
+          "nodes": ["proficiency:untrained"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

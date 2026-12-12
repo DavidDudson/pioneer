@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement, tabledRule } from '@pioneer/rules/sdk';
 
 import type { Fields } from './translate-choice-reads';
 import { withSkillRaise } from './translate-skill-raises';
@@ -20,7 +20,7 @@ describe('withSkillRaise', () => {
     const translated = withSkillRaise(upgrade('system.skills.athletics.rank', value));
 
     expect(translated).toEqual({ key: 'Proficiency', selector: 'skill:athletics', rank });
-    expect(RuleElement.safeParse(translated).success).toBe(true);
+    expect(RuleElement.safeParse(tabledRule(translated)).success).toBe(true);
   });
 
   test('its predicate is kept', () => {
@@ -59,7 +59,7 @@ describe('withSkillRaise on a category or spellcasting', () => {
     const translated = withSkillRaise(upgrade(path, 2, { predicate }));
 
     expect(translated).toEqual({ key: 'Proficiency', selector, rank: 'expert', predicate });
-    expect(RuleElement.safeParse(translated).success).toBe(true);
+    expect(RuleElement.safeParse(tabledRule(translated)).success).toBe(true);
   });
 
   test.each([
@@ -85,7 +85,7 @@ describe('withSkillRaise on a ChoiceSet pick', () => {
       rank: 'expert',
       predicate: ['feature:x'],
     });
-    expect(RuleElement.safeParse(translated).success).toBe(true);
+    expect(RuleElement.safeParse(tabledRule(translated)).success).toBe(true);
   });
 
   test('a choice path outside the skills is left as Foundry wrote it', () => {

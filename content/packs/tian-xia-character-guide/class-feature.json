@@ -146,12 +146,15 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 4,
-        "predicate": [
-          "option:aloof-flew-or-jumped",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:aloof-flew-or-jumped",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -159,13 +162,16 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 6,
-        "predicate": [
-          "feature:weapon-specialization",
-          "option:aloof-flew-or-jumped",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:weapon-specialization",
+            "option:aloof-flew-or-jumped",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -173,61 +179,69 @@
         "slug": "arcane-cascade-extra-damage",
         "mode": "upgrade",
         "value": 8,
-        "predicate": [
-          "feature:greater-weapon-specialization",
-          "option:aloof-flew-or-jumped",
-          {
-            "gte": ["hands-free:but-really", 1]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:greater-weapon-specialization",
+            "option:aloof-flew-or-jumped",
+            {
+              "gte": ["hands-free:but-really", 1]
+            }
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:aloof-flew-or-jumped",
         "toggleable": true,
-        "predicate": ["self:effect:arcane-cascade"],
+        "predicate": {
+          "nodes": ["self:effect:arcane-cascade"],
+          "roots": [0]
+        },
         "display": {
           "label": "Increase Arcane Cascade damage"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:water-walk",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:wall-of-wind",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:variable-gravity",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:water-walk",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:wall-of-wind",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:variable-gravity",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {
@@ -423,50 +437,58 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:bladed-scarf"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:bladed-scarf"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "grapple",
-        "predicate": ["self:effect:arcane-cascade", "option:qi-infused-fabric"]
+        "predicate": {
+          "nodes": ["self:effect:arcane-cascade", "option:qi-infused-fabric"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "studious-spell",
-        "predicate": [
-          "spellcasting:category:prepared",
-          "spellcasting:tradition:arcane",
-          {
-            "or": [
-              {
-                "and": [
-                  "item:slug:web",
-                  {
-                    "gte": ["self:level", 7]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:whirling-scarves",
-                  {
-                    "gte": ["self:level", 11]
-                  }
-                ]
-              },
-              {
-                "and": [
-                  "item:slug:planar-tether",
-                  {
-                    "gte": ["self:level", 13]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "spellcasting:category:prepared",
+            "spellcasting:tradition:arcane",
+            "item:slug:web",
+            {
+              "gte": ["self:level", 7]
+            },
+            {
+              "and": [2, 3]
+            },
+            "item:slug:whirling-scarves",
+            {
+              "gte": ["self:level", 11]
+            },
+            {
+              "and": [5, 6]
+            },
+            "item:slug:planar-tether",
+            {
+              "gte": ["self:level", 13]
+            },
+            {
+              "and": [8, 9]
+            },
+            {
+              "or": [4, 7, 10]
+            }
+          ],
+          "roots": [0, 1, 11]
+        }
       }
     ],
     "externalIds": {

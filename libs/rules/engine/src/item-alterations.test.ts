@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { FormulaValue } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { DamageType, NumericItemProperty, RichText, RollOption, RollOptionTail, Slug, Trait } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { alterItem } from './item-alterations';
@@ -45,7 +45,7 @@ function numberOf({ numbers }: AlteredItem, property: NumericItemProperty): numb
   return numbers.get(property);
 }
 
-const reachWeapons = ['item:type:weapon'];
+const reachWeapons = { nodes: ['item:type:weapon'], roots: [0] };
 
 /** An alteration of a weapon: the property, how it changes and to what. */
 function alteration(property: string, mode: string, value: string): [RuleJson, string] {
@@ -56,11 +56,11 @@ function alteration(property: string, mode: string, value: string): [RuleJson, s
 function hardnessWhen(predicate: string): RuleJson {
   return {
     key: 'ItemAlteration',
-    items: ['item:trait:shield'],
+    items: { nodes: ['item:trait:shield'], roots: [0] },
     property: 'hardness',
     mode: 'add',
     value: 2,
-    predicate: [predicate],
+    predicate: predicateTable([predicate]),
   };
 }
 
@@ -71,7 +71,7 @@ function altered(item: AlterableItem, placed: ReadonlyArray<readonly [RuleJson, 
   return alterItem({ rules, facts }, item);
 }
 
-const reachShields = ['item:trait:shield'];
+const reachShields = { nodes: ['item:trait:shield'], roots: [0] };
 
 describe('alterItem: numbers', () => {
   test('add changes the number and names its origin', () => {
@@ -122,7 +122,13 @@ describe('alterItem: numbers', () => {
   test('a range increment is altered like any number', () => {
     const result = altered(LONGBOW, [
       [
-        { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'range-increment', mode: 'add', value: 20 },
+        {
+          key: 'ItemAlteration',
+          items: { nodes: ['item:type:weapon'], roots: [0] },
+          property: 'range-increment',
+          mode: 'add',
+          value: 20,
+        },
         'x',
       ],
     ]);
@@ -165,7 +171,7 @@ describe('alterItem: which items and when', () => {
           property: 'hardness',
           mode: 'add',
           value: 2,
-          predicate: ['target:undead'],
+          predicate: { nodes: ['target:undead'], roots: [0] },
         },
         'x',
       ],
@@ -233,7 +239,7 @@ describe('alterItem: an action’s damage dice and description', () => {
     propertyRunes: [],
   };
 
-  const reachBreath = ['item:slug:dragon-breath-dragon-form'];
+  const reachBreath = { nodes: ['item:slug:dragon-breath-dragon-form'], roots: [0] };
 
   const extraDice = {
     key: 'ItemAlteration',
@@ -310,7 +316,7 @@ describe('alterItem: an action’s damage dice and description', () => {
   });
 
   test('an alteration that reaches another action changes nothing', () => {
-    const element = { ...extraDice, items: ['item:slug:stand'], value: 4 };
+    const element = { ...extraDice, items: { nodes: ['item:slug:stand'], roots: [0] }, value: 4 };
 
     const result = alterItem({ rules: [inPlay(element, 'dragon-form')], facts }, BREATH);
 

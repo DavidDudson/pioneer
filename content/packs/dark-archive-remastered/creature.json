@@ -485,11 +485,14 @@
               "key": "Aura",
               "slug": "destabilized-form",
               "radius": 15,
-              "predicate": [
-                {
-                  "lt": ["option:hp-remaining", 140]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lt": ["option:hp-remaining", 140]
+                  }
+                ],
+                "roots": [0]
+              }
             }
           ]
         },

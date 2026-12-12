@@ -66,9 +66,9 @@ describe('CriticalHitCheck', () => {
   });
 
   test('a predicate that holds applies the check, one that fails drops it, an unknown one makes it conditional', () => {
-    const holds = inPlay(check({ predicate: ['self:effect:rage'] }), 'holds');
-    const fails = inPlay(check({ predicate: ['self:effect:fly'] }), 'fails');
-    const unknown = inPlay(check({ predicate: ['terrain:forest'] }), 'unknown');
+    const holds = inPlay(check({ predicate: { nodes: ['self:effect:rage'], roots: [0] } }), 'holds');
+    const fails = inPlay(check({ predicate: { nodes: ['self:effect:fly'], roots: [0] } }), 'fails');
+    const unknown = inPlay(check({ predicate: { nodes: ['terrain:forest'], roots: [0] } }), 'unknown');
 
     const kinds = new Map(checks([holds, fails, unknown]).map(({ id, status }) => [id, status.kind]));
 

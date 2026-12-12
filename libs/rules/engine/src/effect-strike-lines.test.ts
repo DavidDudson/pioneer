@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentLevel, RollOption } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { EffectChange, EffectMode, EffectStatusKind } from './effect-line';
 import { summariseEffects } from './effect-summary';
@@ -54,7 +55,7 @@ describe('summariseEffects', () => {
     });
 
     test('a Strike that depends on the situation is conditional', () => {
-      const element = { key: 'Strike', fist: true, predicate: [IN_FOREST] };
+      const element = { key: 'Strike', fist: true, predicate: predicateTable([IN_FOREST]) };
       const lines = summary(['irori', [element]], [], EffectMode.WouldApply);
 
       expect(lines).toMatchObject([{ change: EffectChange.Strike, status: { kind: EffectStatusKind.Conditional } }]);
@@ -92,7 +93,7 @@ describe('summariseEffects', () => {
         property: 'traits',
         mode: 'add',
         value: 'holy',
-        strikes: ['item:ranged'],
+        strikes: { nodes: ['item:ranged'], roots: [0] },
       };
 
       const etched = { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'holy', etched: true };
@@ -109,7 +110,14 @@ describe('summariseEffects', () => {
     });
 
     test('an adjustment that depends on the situation is conditional', () => {
-      const element = { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'holy', predicate: [IN_FOREST] };
+      const element = {
+        key: 'AdjustStrike',
+        property: 'traits',
+        mode: 'add',
+        value: 'holy',
+        predicate: predicateTable([IN_FOREST]),
+      };
+
       const lines = summary(['rune', [element]], [], EffectMode.WouldApply);
 
       expect(lines).toMatchObject([{ status: { kind: EffectStatusKind.Conditional } }]);

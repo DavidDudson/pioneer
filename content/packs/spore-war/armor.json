@@ -197,7 +197,10 @@
         "slug": "resilient",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -620,7 +623,10 @@
         "slug": "resilient",
         "mode": "add",
         "value": 1,
-        "predicate": ["item:trait:poison"]
+        "predicate": {
+          "nodes": ["item:trait:poison"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -647,21 +653,30 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 4,
-        "predicate": ["slithermaw-s-bane-heroic-skill:intimidation"]
+        "predicate": {
+          "nodes": ["slithermaw-s-bane-heroic-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:society"],
         "type": "item",
         "value": 4,
-        "predicate": ["slithermaw-s-bane-heroic-skill:society"]
+        "predicate": {
+          "nodes": ["slithermaw-s-bane-heroic-skill:society"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["warfare-lore"],
         "type": "item",
         "value": 4,
-        "predicate": ["slithermaw-s-bane-heroic-skill:warfare-lore"]
+        "predicate": {
+          "nodes": ["slithermaw-s-bane-heroic-skill:warfare-lore"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

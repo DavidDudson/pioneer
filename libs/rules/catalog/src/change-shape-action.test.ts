@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, Predicate, RollOption, spellEffectId } from '@pioneer/rules/sdk';
-import type { SpellEffectEntry } from '@pioneer/rules/sdk';
+import { ContentId, ContentKind, RollOption, spellEffectId } from '@pioneer/rules/sdk';
+import type { Predicate, SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { coreNamespaces } from './testing/fighter';
 import { packEntries } from './testing/pack-entries';
 
 /** An effect an action offers under a predicate. */
-const Conditional = z.strictObject({ effect: ContentId, predicate: Predicate });
+const Conditional = z.strictObject({ effect: ContentId, predicate: z.custom<Predicate>(Array.isArray) });
 
 const WEREFORM = 'effect:effect-change-shape-werecreature';
 

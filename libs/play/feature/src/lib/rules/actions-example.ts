@@ -12,7 +12,7 @@ export const EXAMPLE_ACTIONS = JSON.stringify(
       {
         id: '00000000-0000-4000-8000-000000000003',
         name: 'Shield Block',
-        action: { cost: 'reaction', trigger: [], requirements: ['self:effect:raised-shield'] },
+        action: { cost: 'reaction', trigger: [], requirements: { nodes: ['self:effect:raised-shield'], roots: [0] } },
       },
       {
         id: '00000000-0000-4000-8000-000000000004',

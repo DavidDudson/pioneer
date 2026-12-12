@@ -1,6 +1,6 @@
 import { ContentId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { JsonObject } from './json-fixture';
 
@@ -38,14 +38,17 @@ const SLOT_LEVELS: ReadonlyArray<number> = Array.from({ length: SLOT_COUNT }, (_
 /** An archetype feat slot at `level`, as the importer writes one (`kind-fields.ts`). */
 function archetypeSlot(level: number): Array<JsonObject> {
   const flag = `archetype-feat-${level}`;
-  const predicate = level === 1 ? {} : { predicate: [{ gte: ['self:level', level] }] };
+  const predicate = level === 1 ? {} : { predicate: predicateTable([{ gte: ['self:level', level] }]) };
 
   return [
     {
       key: 'ChoiceSet',
       flag,
       prompt: 'Archetype feat',
-      choices: { kind: 'feat', filter: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }] },
+      choices: {
+        kind: 'feat',
+        filter: { nodes: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+      },
       ...predicate,
     },
     { key: 'GrantItem', item: { choice: flag }, ...predicate },
@@ -59,7 +62,11 @@ export function dedicationSlot(level: number, klass: ContentId = DEDICATION_CLAS
 
 /** A grant of the fixture feat `name` from `level` on, after the class's slots so their rule indices hold. */
 function grantFrom(name: string, level: number): JsonObject {
-  return { key: 'GrantItem', item: builder.idOf(ContentKind.Feat, name), predicate: [{ gte: ['self:level', level] }] };
+  return {
+    key: 'GrantItem',
+    item: builder.idOf(ContentKind.Feat, name),
+    predicate: predicateTable([{ gte: ['self:level', level] }]),
+  };
 }
 
 const ARCHETYPE = ['archetype'];
@@ -90,7 +97,7 @@ export const DEDICATION_FIXTURES: ContentPack = builder
   .withFeat('scout-basic', { traits: ARCHETYPE, data: featData('scout') })
   .withFeat('warden-dedication', {
     traits: [...ARCHETYPE, 'dedication'],
-    data: { ...featData('warden'), prerequisitePredicate: ['feat:power-attack'] },
+    data: { ...featData('warden'), prerequisitePredicate: { nodes: ['feat:power-attack'], roots: [0] } },
   })
   // Belongs to an archetype no entry describes, so it never sets a wait.
   .withFeat('orphan-basic', { traits: ARCHETYPE, data: featData('ghost') })

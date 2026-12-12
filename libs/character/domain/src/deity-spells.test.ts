@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentPack, ContentRegistry } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, encodedEntries } from '@pioneer/rules/sdk/testing';
 
 import { DEITY_SLOT } from './character-slots';
 import { preparedSlots } from './prepared-spells';
@@ -42,7 +42,7 @@ function playerCoreWithDeity(): ContentPack {
     creatures: [],
     statistics: [],
     rollOptionNamespaces: {},
-    otherEntries: [...classes.otherEntries, ...spells.otherEntries],
+    otherEntries: [...encodedEntries(classes.otherEntries), ...encodedEntries(spells.otherEntries)],
   });
 }
 

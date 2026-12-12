@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { PredicateTableJson } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants } from './class-build';
 import { characterFocus } from './focus-spells';
@@ -11,7 +12,7 @@ import type { SlotContent } from './slot-offer';
 import { spellContent } from './spell-content';
 import { characterSpellcasting } from './spellcasting-build';
 import { CharacterBuilder } from './testing';
-import type { JsonObject, JsonValue } from './testing/json-fixture';
+import type { JsonObject } from './testing/json-fixture';
 
 /**
  * A fighter with the druid, wizard and bard archetypes as the importer gives them (ADR-0050), shrunk to two orders and
@@ -45,7 +46,9 @@ const entry = (slug: string, tradition: string, attribute: string): JsonObject =
 });
 
 const DRUID_FOCUS = entry('druid-focus', 'primal', 'wis');
-const unlessDedication = (order: string): ReadonlyArray<JsonValue> => [{ not: `feat:druid-dedication:${order}` }];
+
+const unlessDedication = (order: string): PredicateTableJson =>
+  predicateTable([{ not: `feat:druid-dedication:${order}` }]);
 
 for (const [order, spell] of ORDERS) {
   pack.withClassFeature(order, {
@@ -75,7 +78,7 @@ pack
         key: 'FocusSpells',
         entry: 'druid-focus',
         spells: [spellId(spell)],
-        predicate: [`feat:druid-dedication:${order}`],
+        predicate: predicateTable([`feat:druid-dedication:${order}`]),
       })),
     ],
   })
@@ -96,7 +99,7 @@ pack
         key: 'FocusSpells',
         entry: 'wizard-focus',
         spells: [spellId(spell)],
-        predicate: [`feat:wizard-dedication:${school}`],
+        predicate: predicateTable([`feat:wizard-dedication:${school}`]),
       })),
     ],
   })

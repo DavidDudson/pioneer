@@ -56,7 +56,10 @@
         "selectors": ["skill:athletics"],
         "slug": "armor-check-penalty",
         "suppress": true,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

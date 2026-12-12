@@ -5,7 +5,13 @@ import { RuleElement } from './rule-element';
 const valid: Array<object> = [
   { key: 'SpecialStatistic', slug: 'impulse', extends: 'class-dc' },
   { key: 'SpecialStatistic', slug: 'impulse', type: 'attack-roll', extends: 'class-dc', display: { label: 'Impulse' } },
-  { key: 'SpecialStatistic', slug: 'grip', type: 'check', extends: 'class-dc', predicate: ['feat:grip'] },
+  {
+    key: 'SpecialStatistic',
+    slug: 'grip',
+    type: 'check',
+    extends: 'class-dc',
+    predicate: { nodes: ['feat:grip'], roots: [0] },
+  },
 ];
 
 const invalid: Array<object> = [

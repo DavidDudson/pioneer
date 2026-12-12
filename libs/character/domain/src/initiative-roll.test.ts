@@ -55,7 +55,7 @@ registry.register(
             type: 'status',
             value: 1,
             selectors: ['perception'],
-            predicate: ['check:statistic:initiative'],
+            predicate: { nodes: ['check:statistic:initiative'], roots: [0] },
           },
         ],
       },

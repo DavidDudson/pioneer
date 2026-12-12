@@ -168,7 +168,7 @@ const { Potency, Resilient, Striking, AcBonus } = NumericItemProperty;
 /** The upgrade to +4 a mythic potency rune gives (ADR-0078). */
 const MYTHIC_POTENCY = {
   key: 'ItemAlteration',
-  items: ['item:type:weapon'],
+  items: { nodes: ['item:type:weapon'], roots: [0] },
   property: 'potency',
   mode: 'upgrade',
   value: 4,

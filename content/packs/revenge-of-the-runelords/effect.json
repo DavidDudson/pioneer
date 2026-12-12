@@ -76,17 +76,26 @@
       {
         "key": "TempHP",
         "value": 10,
-        "predicate": ["sihedron-medallion:sihedron-medallion"]
+        "predicate": {
+          "nodes": ["sihedron-medallion:sihedron-medallion"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": 16,
-        "predicate": ["sihedron-medallion:sihedron-medallion-greater"]
+        "predicate": {
+          "nodes": ["sihedron-medallion:sihedron-medallion-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": 25,
-        "predicate": ["sihedron-medallion:sihedron-medallion-major"]
+        "predicate": {
+          "nodes": ["sihedron-medallion:sihedron-medallion-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -94,11 +103,16 @@
         "type": "item",
         "value": 1,
         "slug": "sihedron-medallion-bonus",
-        "predicate": [
-          {
-            "or": ["sihedron-medallion:sihedron-medallion-greater", "sihedron-medallion:sihedron-medallion-major"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "sihedron-medallion:sihedron-medallion-greater",
+            "sihedron-medallion:sihedron-medallion-major",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -106,7 +120,10 @@
         "slug": "sihedron-medallion-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["sihedron-medallion:sihedron-medallion-major"]
+        "predicate": {
+          "nodes": ["sihedron-medallion:sihedron-medallion-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -115,44 +132,53 @@
           {
             "value": "bd472793-066c-5e08-b12f-3293d024f680",
             "label": "Sihedron Medallion",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sihedron-medallion",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sihedron-medallion",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "979b020d-c600-51a5-b3e1-9289fdc85bfb",
             "label": "Sihedron Medallion (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sihedron-medallion-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sihedron-medallion-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "fa330987-27e5-5a6a-9032-316ffe66065a",
             "label": "Sihedron Medallion (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:sihedron-medallion-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:sihedron-medallion-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -500,12 +526,17 @@
         "selectors": ["perception", "skill:intimidation"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:hunt-runelord",
-          {
-            "or": ["action:seek", "action:demoralize"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:hunt-runelord",
+            "action:seek",
+            "action:demoralize",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "DamageDice",
@@ -513,7 +544,10 @@
         "diceNumber": 1,
         "dieSize": "d4",
         "category": "precision",
-        "predicate": ["option:hunt-runelord", "target:condition:frightened"]
+        "predicate": {
+          "nodes": ["option:hunt-runelord", "target:condition:frightened"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -662,17 +696,21 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:action",
-          {
-            "or": [
-              "item:trait:auditory",
-              {
-                "and": ["item:trait:attack", "item:trait:sonic"]
-              }
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:action",
+            "item:trait:auditory",
+            "item:trait:attack",
+            "item:trait:sonic",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [1, 4]
+            }
+          ],
+          "roots": [0, 5]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -689,17 +727,21 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:feat",
-          {
-            "or": [
-              "item:trait:auditory",
-              {
-                "and": ["item:trait:attack", "item:trait:sonic"]
-              }
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:feat",
+            "item:trait:auditory",
+            "item:trait:attack",
+            "item:trait:sonic",
+            {
+              "and": [2, 3]
+            },
+            {
+              "or": [1, 4]
+            }
+          ],
+          "roots": [0, 5]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -716,12 +758,16 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "not": "item:trait:subtle"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:subtle",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -826,11 +872,17 @@
         "selectors": ["spell-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:mental"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:mental"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "incapacitation"
@@ -1049,12 +1101,15 @@
         "slug": "runelord-scholar",
         "mode": "upgrade",
         "value": 2,
-        "predicate": [
-          "thassilonian-school:envy",
-          {
-            "gte": ["origin:level", "self:level"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "thassilonian-school:envy",
+            {
+              "gte": ["origin:level", "self:level"]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1067,22 +1122,34 @@
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": ["thassilonian-school:wrath"]
+            "predicate": {
+              "nodes": ["thassilonian-school:wrath"],
+              "roots": [0]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": ["thassilonian-school:wrath"]
+            "predicate": {
+              "nodes": ["thassilonian-school:wrath"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["thassilonian-school:wrath"]
+            "predicate": {
+              "nodes": ["thassilonian-school:wrath"],
+              "roots": [0]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": ["thassilonian-school:wrath"]
+            "predicate": {
+              "nodes": ["thassilonian-school:wrath"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a damage type.",
@@ -1184,7 +1251,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 3,
-        "predicate": ["item:trait:inhaled"]
+        "predicate": {
+          "nodes": ["item:trait:inhaled"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

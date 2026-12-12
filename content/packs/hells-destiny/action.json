@@ -1155,7 +1155,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "turtle-shell-ac-bonus",
-        "predicate": ["item:ranged", "change-formation:turtle-shell"]
+        "predicate": {
+          "nodes": ["item:ranged", "change-formation:turtle-shell"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1163,28 +1166,41 @@
         "type": "circumstance",
         "value": 2,
         "slug": "turtle-shell-reflex-bonus",
-        "predicate": ["change-formation:turtle-shell"]
+        "predicate": {
+          "nodes": ["change-formation:turtle-shell"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["all-speeds"],
         "type": "untyped",
         "value": -10,
-        "predicate": ["change-formation:turtle-shell"]
+        "predicate": {
+          "nodes": ["change-formation:turtle-shell"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-        "predicate": ["change-formation:wedge"]
+        "predicate": {
+          "nodes": ["change-formation:wedge"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:action",
-          {
-            "not": "item:slug:change-formation"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:action",
+            "item:slug:change-formation",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1198,7 +1214,10 @@
             ]
           }
         ],
-        "predicate": ["change-formation:loose"]
+        "predicate": {
+          "nodes": ["change-formation:loose"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

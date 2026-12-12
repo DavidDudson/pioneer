@@ -57,7 +57,10 @@ describe('DexterityCap elements', () => {
   });
 
   test('one whose predicate fails, or depends on the situation, gives nothing', () => {
-    const gated = inPlay({ key: 'DexterityCap', value: 0, predicate: ['self:effect:rage'] }, 'rage');
+    const gated = inPlay(
+      { key: 'DexterityCap', value: 0, predicate: { nodes: ['self:effect:rage'], roots: [0] } },
+      'rage',
+    );
 
     expect(capped([gated])).toBe(2);
     expect(capped([gated], 2, ['self:effect:rage'])).toBe(0);

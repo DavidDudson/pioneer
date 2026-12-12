@@ -766,12 +766,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -996,12 +1001,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -1283,12 +1293,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -6835,7 +6850,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -7044,7 +7062,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -7318,7 +7339,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -7551,7 +7575,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:oathbow"],
+        "predicate": {
+          "nodes": ["target:oathbow"],
+          "roots": [0]
+        },
         "display": {
           "label": "Oathbow (tracking Oathbow's sworn target)"
         }
@@ -9016,7 +9043,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:abjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:abjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Abjuration (identify abjuration magic)"
         }
@@ -9277,7 +9307,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:abjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:abjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Abjuration (identify abjuration magic)"
         }
@@ -9595,7 +9628,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:abjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:abjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Abjuration (identify abjuration magic)"
         }
@@ -9800,7 +9836,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:conjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:conjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Conjuration (identify conjuration magic)"
         }
@@ -10085,7 +10124,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:conjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:conjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Conjuration (identify conjuration magic)"
         }
@@ -10443,7 +10485,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:conjuration"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:conjuration"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Conjuration (identify conjuration magic)"
         }
@@ -10632,7 +10677,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:divination"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:divination"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Divination (identify divination magic)"
         }
@@ -10885,7 +10933,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:divination"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:divination"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Divination (identify divination magic)"
         }
@@ -11195,7 +11246,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:divination"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:divination"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Divination (identify divination magic)"
         }
@@ -11384,7 +11438,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:enchantment"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:enchantment"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Enchantment (identify enchantment magic)"
         }
@@ -11629,7 +11686,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:enchantment"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:enchantment"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Enchantment (identify enchantment magic)"
         }
@@ -11931,7 +11991,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:enchantment"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:enchantment"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Enchantment (identify enchantment magic)"
         }
@@ -12120,7 +12183,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:evocation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:evocation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Evocation (identify evocation magic)"
         }
@@ -12365,7 +12431,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:evocation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:evocation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Evocation (identify evocation magic)"
         }
@@ -12667,7 +12736,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:evocation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:evocation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Evocation (identify evocation magic)"
         }
@@ -14702,7 +14774,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:illusion"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:illusion"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Illusion (identify illusion magic)"
         }
@@ -14955,7 +15030,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:illusion"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:illusion"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Illusion (identify illusion magic)"
         }
@@ -15265,7 +15343,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:illusion"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:illusion"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Illusion (identify illusion magic)"
         }
@@ -15454,7 +15535,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:necromancy"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:necromancy"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Necromancy (identify necromancy magic)"
         }
@@ -15699,7 +15783,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:necromancy"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:necromancy"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Necromancy (identify necromancy magic)"
         }
@@ -16001,7 +16088,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:necromancy"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:necromancy"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Necromancy (identify necromancy magic)"
         }
@@ -16934,7 +17024,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:type:spell"]
+        "predicate": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17125,7 +17218,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:transmutation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:transmutation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Transmutation (identify transmutation magic)"
         }
@@ -17370,7 +17466,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:transmutation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:transmutation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Transmutation (identify transmutation magic)"
         }
@@ -17672,7 +17771,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:transmutation"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:transmutation"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Staff of Transmutation (identify transmutation magic)"
         }
@@ -19391,14 +19493,21 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:fungus"]
-          },
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:fungus",
+            {
+              "or": [0, 1]
+            },
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -19673,14 +19782,21 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:fungus"]
-          },
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:fungus",
+            {
+              "or": [0, 1]
+            },
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {

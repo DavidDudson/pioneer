@@ -5,7 +5,13 @@ import { RuleElement } from './rule-element';
 const valid: Array<object> = [
   { key: 'CreatureSize', value: 'tiny', resizeEquipment: true },
   { key: 'CreatureSize', value: 'tiny', reach: { override: 0 }, resizeEquipment: true },
-  { key: 'CreatureSize', value: 1, maximumSize: 'large', reach: { add: 5 }, predicate: ['terrain:full-moon'] },
+  {
+    key: 'CreatureSize',
+    value: 1,
+    maximumSize: 'large',
+    reach: { add: 5 },
+    predicate: { nodes: ['terrain:full-moon'], roots: [0] },
+  },
   { key: 'CreatureSize', value: -1 },
 ];
 

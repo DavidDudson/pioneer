@@ -584,11 +584,19 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:reposition", "action:shove", "action:trip", "inflicts:prone", "option:forced-movement"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:reposition",
+            "action:shove",
+            "action:trip",
+            "inflicts:prone",
+            "option:forced-movement",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -596,7 +604,10 @@
         "slug": "anchor",
         "mode": "add",
         "value": 2,
-        "predicate": ["heritage:root-leshy"]
+        "predicate": {
+          "nodes": ["heritage:root-leshy"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1300,7 +1311,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:call-on-ancient-blood", "item:magical"]
+        "predicate": {
+          "nodes": ["option:call-on-ancient-blood", "item:magical"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -6060,22 +6074,34 @@
           {
             "value": "climb",
             "label": "Climb",
-            "predicate": ["speed:climb"]
+            "predicate": {
+              "nodes": ["speed:climb"],
+              "roots": [0]
+            }
           },
           {
             "value": "fly",
             "label": "Fly",
-            "predicate": ["speed:fly"]
+            "predicate": {
+              "nodes": ["speed:fly"],
+              "roots": [0]
+            }
           },
           {
             "value": "land",
             "label": "Land",
-            "predicate": ["speed:land"]
+            "predicate": {
+              "nodes": ["speed:land"],
+              "roots": [0]
+            }
           },
           {
             "value": "swim",
             "label": "Swim",
-            "predicate": ["speed:swim"]
+            "predicate": {
+              "nodes": ["speed:swim"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a movement type."
@@ -6087,22 +6113,34 @@
           {
             "value": "climb",
             "label": "Climb",
-            "predicate": ["speed:climb"]
+            "predicate": {
+              "nodes": ["speed:climb"],
+              "roots": [0]
+            }
           },
           {
             "value": "fly",
             "label": "Fly",
-            "predicate": ["speed:fly"]
+            "predicate": {
+              "nodes": ["speed:fly"],
+              "roots": [0]
+            }
           },
           {
             "value": "land",
             "label": "Land",
-            "predicate": ["speed:land"]
+            "predicate": {
+              "nodes": ["speed:land"],
+              "roots": [0]
+            }
           },
           {
             "value": "swim",
             "label": "Swim",
-            "predicate": ["speed:swim"]
+            "predicate": {
+              "nodes": ["speed:swim"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a movement type.",
@@ -7644,14 +7682,20 @@
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:2",
-        "predicate": ["target:mark:hunted-prey"]
+        "predicate": {
+          "nodes": ["target:mark:hunted-prey"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:seek", "target:mark:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:seek", "target:mark:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Seek Hunted Prey"
         }
@@ -7661,7 +7705,10 @@
         "selectors": ["skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:track", "target:mark:hunted-prey"],
+        "predicate": {
+          "nodes": ["action:track", "target:mark:hunted-prey"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "To Track Hunted Prey"
         }
@@ -12368,56 +12415,80 @@
           {
             "value": "acid",
             "label": "Acid",
-            "predicate": [
-              {
-                "not": "resistance:acid"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:acid",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "cold",
             "label": "Cold",
-            "predicate": [
-              {
-                "not": "resistance:cold"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:cold",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "electricity",
             "label": "Electricity",
-            "predicate": [
-              {
-                "not": "resistance:electricity"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:electricity",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": [
-              {
-                "not": "resistance:fire"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:fire",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "poison",
             "label": "Poison",
-            "predicate": [
-              {
-                "not": "resistance:poison"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:poison",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           },
           {
             "value": "sonic",
             "label": "Sonic",
-            "predicate": [
-              {
-                "not": "resistance:sonic"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "resistance:sonic",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "prompt": "Select a resistance.",

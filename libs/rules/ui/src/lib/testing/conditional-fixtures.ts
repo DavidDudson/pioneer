@@ -16,7 +16,12 @@ const WHILE_CLIMBING: PredicateSummary = { kind: SummaryKind.Authored, text: Con
 
 /** Conditional on when you Climb, worded by `summary` if any; beaten by `beatenBy` if that is given. */
 export function climbing(summary: PredicateSummary | undefined, beatenBy: RuleId | undefined): LineStatus {
-  return { kind: LineStatusKind.Conditional, when: Predicate.parse(['action:climb']), summary, beatenBy };
+  return {
+    kind: LineStatusKind.Conditional,
+    when: Predicate.parse({ nodes: ['action:climb'], roots: [0] }),
+    summary,
+    beatenBy,
+  };
 }
 
 const GRIP = line(STEADY_GRIP, { type: ModifierType.Circumstance, value: GRIP_BONUS });

@@ -816,7 +816,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -887,7 +890,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1001,7 +1007,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1256,11 +1265,18 @@
         "selectors": ["skill:athletics", "skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:disable-device", "action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:disable-device",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -1390,11 +1406,18 @@
         "selectors": ["skill:athletics", "skill:thievery"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:climb", "action:disable-device", "action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:disable-device",
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -2031,7 +2054,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2277,11 +2303,17 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:force-open", "action:reposition", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:force-open",
+            "action:reposition",
+            "action:shove",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2411,11 +2443,17 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:force-open", "action:reposition", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:force-open",
+            "action:reposition",
+            "action:shove",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2827,7 +2865,10 @@
         "selectors": ["save:will", "will-dc"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3018,11 +3059,17 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["check:type:initiative", "action:seek", "action:sense-motive"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:type:initiative",
+            "action:seek",
+            "action:sense-motive",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {

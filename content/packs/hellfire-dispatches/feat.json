@@ -243,11 +243,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["inflicts:controlled", "inflicts:frightened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:controlled",
+            "inflicts:frightened",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -317,7 +322,10 @@
       "prerequisiteClauses": [
         {
           "text": "Golden Legionnaire Dedication",
-          "predicate": ["feat:golden-legionnaire-dedication"]
+          "predicate": {
+            "nodes": ["feat:golden-legionnaire-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in martial firearms"
@@ -419,20 +427,30 @@
           {
             "value": "hellknight-breastplate",
             "label": "Hellknight Breastplate",
-            "predicate": [
-              {
-                "or": ["defense:light:rank:0", "defense:medium:rank:0"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "defense:light:rank:0",
+                "defense:medium:rank:0",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "hellknight-plates",
             "label": "Hellknight Half-Plate & Hellknight Plate",
-            "predicate": [
-              {
-                "nor": ["defense:light:rank:0", "defense:medium:rank:0"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "defense:light:rank:0",
+                "defense:medium:rank:0",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "rollOption": "armigers-protection"
@@ -441,9 +459,15 @@
         "key": "MartialProficiency",
         "kind": "defense",
         "slug": "hellknight-breastplate-proficiency",
-        "definition": ["item:slug:hellknight-breastplate"],
+        "definition": {
+          "nodes": ["item:slug:hellknight-breastplate"],
+          "roots": [0]
+        },
         "value": "max(@rank.defense.light, ternary(gte(@level, 13), min(@rank.defense.unarmored, 2), 1))",
-        "predicate": ["armigers-protection:hellknight-breastplate"],
+        "predicate": {
+          "nodes": ["armigers-protection:hellknight-breastplate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Hellknight Breastplate"
         }
@@ -452,13 +476,21 @@
         "key": "MartialProficiency",
         "kind": "defense",
         "slug": "hellknight-plate-proficiency",
-        "definition": [
-          {
-            "or": ["item:slug:hellknight-half-plate", "item:slug:hellknight-plate"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:slug:hellknight-half-plate",
+            "item:slug:hellknight-plate",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "value": "max(@rank.defense.light, @rank.defense.medium, ternary(gte(@level, 13), min(@rank.defense.unarmored, 2), 1))",
-        "predicate": ["armigers-protection:hellknight-plates"],
+        "predicate": {
+          "nodes": ["armigers-protection:hellknight-plates"],
+          "roots": [0]
+        },
         "display": {
           "label": "Hellknight Half-Plate & Hellknight Plate"
         }
@@ -663,13 +695,19 @@
         "diceNumber": "ternary(gte(@level, 18), 2, 1)",
         "dieSize": "d8",
         "damageType": "spirit",
-        "predicate": ["option:blade-of-law"]
+        "predicate": {
+          "nodes": ["option:blade-of-law"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "1",
-        "predicate": ["option:blade-of-law"]
+        "predicate": {
+          "nodes": ["option:blade-of-law"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1104,12 +1142,17 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:boarding-party",
-          {
-            "or": ["action:balance", "action:climb"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:boarding-party",
+            "action:balance",
+            "action:climb",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -1219,11 +1262,17 @@
       "prerequisiteClauses": [
         {
           "text": "Magical Crafting",
-          "predicate": ["feat:magical-crafting"]
+          "predicate": {
+            "nodes": ["feat:magical-crafting"],
+            "roots": [0]
+          }
         },
         {
           "text": "Snarecrafter Dedication",
-          "predicate": ["feat:snarecrafter-dedication"]
+          "predicate": {
+            "nodes": ["feat:snarecrafter-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "32d933a4-445d-57a0-b355-b929992bd6ff"
@@ -1439,7 +1488,10 @@
         "selectors": ["fortitude-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["inflicts:grabbed"]
+        "predicate": {
+          "nodes": ["inflicts:grabbed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1591,15 +1643,21 @@
       "prerequisiteClauses": [
         {
           "text": "Golden Legionnaire Dedication",
-          "predicate": ["feat:golden-legionnaire-dedication"]
+          "predicate": {
+            "nodes": ["feat:golden-legionnaire-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Warfare Lore",
-          "predicate": [
-            {
-              "gte": ["skill:lore:warfare:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:lore:warfare:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1945,7 +2003,10 @@
       "prerequisiteClauses": [
         {
           "text": "Reactive Strike",
-          "predicate": ["feat:reactive-strike"]
+          "predicate": {
+            "nodes": ["feat:reactive-strike"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in martial firearms"
@@ -2291,12 +2352,15 @@
             ]
           }
         ],
-        "predicate": [
-          "origin:trait:fiend",
-          {
-            "lte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:trait:fiend",
+            {
+              "lte": ["self:level", 14]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2337,12 +2401,15 @@
             ]
           }
         ],
-        "predicate": [
-          "origin:trait:fiend",
-          {
-            "gte": ["self:level", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:trait:fiend",
+            {
+              "gte": ["self:level", 18]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2638,11 +2705,16 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["item:trait:dream", "item:trait:illusion"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:dream",
+            "item:trait:illusion",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -2651,7 +2723,10 @@
           "criticalFailure": "one-degree-better",
           "success": "one-degree-better"
         },
-        "predicate": ["action:disbelieve"]
+        "predicate": {
+          "nodes": ["action:disbelieve"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2728,7 +2803,10 @@
         "key": "DamageDice",
         "selectors": ["melee-strike-damage"],
         "diceNumber": "ternary(gte(@level, 14), 2, 1)",
-        "predicate": ["option:dismounting-strike"]
+        "predicate": {
+          "nodes": ["option:dismounting-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3041,7 +3119,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "do-you-know-who-i-am-bonus",
-        "predicate": ["option:do-you-know-who-i-am"]
+        "predicate": {
+          "nodes": ["option:do-you-know-who-i-am"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3049,7 +3130,10 @@
         "slug": "do-you-know-who-i-am-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["do-you-know-who-i-am:metropolis"]
+        "predicate": {
+          "nodes": ["do-you-know-who-i-am:metropolis"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3071,15 +3155,21 @@
       "prerequisiteClauses": [
         {
           "text": "Dandy Dedication",
-          "predicate": ["feat:dandy-dedication"]
+          "predicate": {
+            "nodes": ["feat:dandy-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -3406,7 +3496,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:concealed-object"]
+        "predicate": {
+          "nodes": ["option:concealed-object"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3549,15 +3642,21 @@
       "prerequisiteClauses": [
         {
           "text": "Twilight Talon Dedication",
-          "predicate": ["feat:twilight-talon-dedication"]
+          "predicate": {
+            "nodes": ["feat:twilight-talon-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
@@ -3707,7 +3806,10 @@
       "prerequisiteClauses": [
         {
           "text": "Undersea Privateer Dedication",
-          "predicate": ["feat:undersea-privateer-dedication"]
+          "predicate": {
+            "nodes": ["feat:undersea-privateer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have a swim Speed"
@@ -4127,12 +4229,17 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "damageType": "bleed",
-        "predicate": [
-          "option:fiendish-brand",
-          {
-            "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fiendish-brand",
+            "item:damage:type:slashing",
+            "item:damage:type:piercing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "Note",
@@ -4148,12 +4255,17 @@
             ]
           }
         ],
-        "predicate": [
-          "option:fiendish-brand",
-          {
-            "or": ["item:damage:type:slashing", "item:damage:type:piercing"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:fiendish-brand",
+            "item:damage:type:slashing",
+            "item:damage:type:piercing",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4878,15 +4990,21 @@
       "prerequisiteClauses": [
         {
           "text": "Starstone Aspirant Dedication",
-          "predicate": ["feat:starstone-aspirant-dedication"]
+          "predicate": {
+            "nodes": ["feat:starstone-aspirant-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "641dd17e-cb81-53ab-aa9e-6a4cd5f28dd1"
@@ -4999,11 +5117,16 @@
         "selectors": ["healing-received"],
         "type": "untyped",
         "value": 5,
-        "predicate": [
-          {
-            "or": ["action:battle-medicine", "action:treat-wounds"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:battle-medicine",
+            "action:treat-wounds",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5025,7 +5148,10 @@
       "prerequisiteClauses": [
         {
           "text": "Battle Medicine",
-          "predicate": ["feat:battle-medicine"]
+          "predicate": {
+            "nodes": ["feat:battle-medicine"],
+            "roots": [0]
+          }
         },
         {
           "text": "can't have a patron deity"
@@ -5268,15 +5394,21 @@
       "prerequisiteClauses": [
         {
           "text": "Steel Falcon Dedication",
-          "predicate": ["feat:steel-falcon-dedication"]
+          "predicate": {
+            "nodes": ["feat:steel-falcon-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "29bb5d2c-235b-5ca4-be09-46317199339d"
@@ -5393,7 +5525,10 @@
       "prerequisiteClauses": [
         {
           "text": "Golden Legionnaire Dedication",
-          "predicate": ["feat:golden-legionnaire-dedication"]
+          "predicate": {
+            "nodes": ["feat:golden-legionnaire-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in martial firearms"
@@ -5609,7 +5744,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hellknight Dedication",
-          "predicate": ["feat:hellknight-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellknight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you've refused to take or have failed the Hellknight Test"
@@ -5661,12 +5799,15 @@
         "slug": "armor-speed-penalty",
         "mode": "add",
         "value": 5,
-        "predicate": [
-          "armor:category:heavy",
-          {
-            "gte": ["attribute:str:mod", "armor:strength"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:category:heavy",
+            {
+              "gte": ["attribute:str:mod", "armor:strength"]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -5674,7 +5815,10 @@
         "type": "untyped",
         "value": 5,
         "slug": "hellknight-mobility",
-        "predicate": ["armor:category:heavy", "feat:unburdened-iron", "self:ancestry:dwarf"]
+        "predicate": {
+          "nodes": ["armor:category:heavy", "feat:unburdened-iron", "self:ancestry:dwarf"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -5696,7 +5840,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hellknight Dedication",
-          "predicate": ["feat:hellknight-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellknight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Hellknight half plate or Hellknight plate"
@@ -5777,15 +5924,17 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": [
-              "armor:slug:hellknight-plate",
-              "armor:slug:hellknight-breastplate",
-              "armor:slug:hellknight-half-plate"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:slug:hellknight-plate",
+            "armor:slug:hellknight-breastplate",
+            "armor:slug:hellknight-half-plate",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -5807,7 +5956,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hellknight Dedication",
-          "predicate": ["feat:hellknight-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellknight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "passed the Hellknight Test"
@@ -5901,38 +6053,50 @@
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": [
-              {
-                "lt": ["skill:arcana:rank", 2]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["skill:arcana:rank", 2]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": [
-              {
-                "lt": ["skill:nature:rank", 2]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["skill:nature:rank", 2]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": [
-              {
-                "lt": ["skill:religion:rank", 2]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["skill:religion:rank", 2]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": [
-              {
-                "lt": ["skill:occultism:rank", 2]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "lt": ["skill:occultism:rank", 2]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill."
@@ -5969,7 +6133,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hellknight Dedication",
-          "predicate": ["feat:hellknight-dedication"]
+          "predicate": {
+            "nodes": ["feat:hellknight-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "passed the Hellknight Test"
@@ -6164,7 +6331,10 @@
       "prerequisiteClauses": [
         {
           "text": "Hellknight Preferment",
-          "predicate": ["feat:hellknight-preferment"]
+          "predicate": {
+            "nodes": ["feat:hellknight-preferment"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in at least one of your order's favored weapons"
@@ -6254,15 +6424,21 @@
       "prerequisiteClauses": [
         {
           "text": "Twilight Talon Dedication",
-          "predicate": ["feat:twilight-talon-dedication"]
+          "predicate": {
+            "nodes": ["feat:twilight-talon-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
@@ -6475,11 +6651,17 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "or": ["inflicts:confused", "inflicts:controlled", "inflicts:fascinated"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "inflicts:confused",
+            "inflicts:controlled",
+            "inflicts:fascinated",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "Sense",
@@ -6714,11 +6896,17 @@
       "prerequisiteClauses": [
         {
           "text": "Fabricated Credentials",
-          "predicate": ["feat:fabricated-credentials"]
+          "predicate": {
+            "nodes": ["feat:fabricated-credentials"],
+            "roots": [0]
+          }
         },
         {
           "text": "Talon's Mark",
-          "predicate": ["feat:talons-mark"]
+          "predicate": {
+            "nodes": ["feat:talons-mark"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "3fe8d330-22a6-5d14-8ad3-a4e37a8a4812"
@@ -6953,7 +7141,10 @@
             ]
           }
         ],
-        "predicate": ["option:ivy-playhouse-strike", "item:melee"]
+        "predicate": {
+          "nodes": ["option:ivy-playhouse-strike", "item:melee"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7026,7 +7217,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:commitment-to-protection"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:commitment-to-protection"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -7093,12 +7287,17 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-firearms-bombs",
-        "definition": [
-          "item:category:martial",
-          {
-            "or": ["item:group:firearm", "item:group:bomb"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:category:martial",
+            "item:group:firearm",
+            "item:group:bomb",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Firearms and Bombs"
@@ -7108,7 +7307,10 @@
         "key": "RollOption",
         "domain": "ranged-attack-roll",
         "option": "ignore-range-penalty:2",
-        "predicate": ["item:group:bomb"]
+        "predicate": {
+          "nodes": ["item:group:bomb"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7375,15 +7577,21 @@
       "prerequisiteClauses": [
         {
           "text": "Steel Falcon Dedication",
-          "predicate": ["feat:steel-falcon-dedication"]
+          "predicate": {
+            "nodes": ["feat:steel-falcon-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "maxTakable": 3,
@@ -7789,7 +7997,10 @@
         "selectors": ["saving-throw", "skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:disbelieve", "self:effect:avert-gaze"]
+        "predicate": {
+          "nodes": ["action:disbelieve", "self:effect:avert-gaze"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -7936,7 +8147,10 @@
             ]
           }
         ],
-        "predicate": ["action:treat-wounds"]
+        "predicate": {
+          "nodes": ["action:treat-wounds"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7958,7 +8172,10 @@
       "prerequisiteClauses": [
         {
           "text": "Godless Healing",
-          "predicate": ["feat:godless-healing"]
+          "predicate": {
+            "nodes": ["feat:godless-healing"],
+            "roots": [0]
+          }
         },
         {
           "text": "You follow the Laws of Mortality"
@@ -8227,11 +8444,14 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "horse animal companion"
@@ -8471,7 +8691,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:norgorbers-secret"]
+        "predicate": {
+          "nodes": ["option:norgorbers-secret"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8540,7 +8763,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:commitment-to-protection"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:commitment-to-protection"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -8844,15 +9070,21 @@
       "prerequisiteClauses": [
         {
           "text": "Battle Medicine",
-          "predicate": ["feat:battle-medicine"]
+          "predicate": {
+            "nodes": ["feat:battle-medicine"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Medicine",
-          "predicate": [
-            {
-              "gte": ["skill:medicine:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:medicine:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -9677,7 +9909,10 @@
         "selectors": ["skill:religion"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:recognize-spell"]
+        "predicate": {
+          "nodes": ["option:recognize-spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -10010,17 +10245,19 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          {
-            "or": [
-              "option:reveal-beasts",
-              "target:trait:animal",
-              "target:trait:beast",
-              "target:trait:fungus",
-              "target:trait:plant"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:reveal-beasts",
+            "target:trait:animal",
+            "target:trait:beast",
+            "target:trait:fungus",
+            "target:trait:plant",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "Note",
@@ -10038,18 +10275,20 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          "action:recall-knowledge",
-          {
-            "or": [
-              "option:reveal-beasts",
-              "target:trait:animal",
-              "target:trait:beast",
-              "target:trait:fungus",
-              "target:trait:plant"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:recall-knowledge",
+            "option:reveal-beasts",
+            "target:trait:animal",
+            "target:trait:beast",
+            "target:trait:fungus",
+            "target:trait:plant",
+            {
+              "or": [1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        }
       }
     ],
     "externalIds": {
@@ -10116,7 +10355,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:resist-energy"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:resist-energy"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -10130,7 +10372,10 @@
             ]
           }
         ],
-        "predicate": ["spellcasting:category:innate", "spellcasting:tradition:divine"]
+        "predicate": {
+          "nodes": ["spellcasting:category:innate", "spellcasting:tradition:divine"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10506,11 +10751,14 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "you worship Milani"
@@ -10575,7 +10823,10 @@
         "selectors": ["strike-damage"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:sailfish-strike"]
+        "predicate": {
+          "nodes": ["option:sailfish-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10597,11 +10848,17 @@
       "prerequisiteClauses": [
         {
           "text": "Undersea Privateer Dedication",
-          "predicate": ["feat:undersea-privateer-dedication"]
+          "predicate": {
+            "nodes": ["feat:undersea-privateer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Propelled Leap",
-          "predicate": ["feat:propelled-leap"]
+          "predicate": {
+            "nodes": ["feat:propelled-leap"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -10943,7 +11200,10 @@
         "selectors": ["melee-strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 5, ternary(gte(@level, 15), 4, 3))",
         "dieSize": "d6",
-        "predicate": ["option:shadowpiercing-charge"]
+        "predicate": {
+          "nodes": ["option:shadowpiercing-charge"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -11036,7 +11296,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:shake-off-the-gods"]
+        "predicate": {
+          "nodes": ["option:shake-off-the-gods"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11129,15 +11392,21 @@
       "prerequisiteClauses": [
         {
           "text": "Undersea Privateer Dedication",
-          "predicate": ["feat:undersea-privateer-dedication"]
+          "predicate": {
+            "nodes": ["feat:undersea-privateer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
@@ -11440,16 +11709,24 @@
       {
         "key": "ActorTraits",
         "add": ["unholy"],
-        "predicate": ["sanctification:unholy"]
+        "predicate": {
+          "nodes": ["sanctification:unholy"],
+          "roots": [0]
+        }
       },
       {
         "key": "MartialProficiency",
         "slug": "golden-erinys-weapons",
-        "definition": [
-          {
-            "or": ["item:slug:asp-coil", "item:slug:scourge"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:slug:asp-coil",
+            "item:slug:scourge",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Golden Erinys Weapon Proficiency"
@@ -11457,11 +11734,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:asp-coil"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:asp-coil"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "monk",
-        "predicate": ["feat:monastic-weaponry"]
+        "predicate": {
+          "nodes": ["feat:monastic-weaponry"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11506,11 +11789,17 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:escape", "action:squeeze", "action:tumble-through"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:squeeze",
+            "action:tumble-through",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -11532,15 +11821,21 @@
       "prerequisiteClauses": [
         {
           "text": "Undersea Privateer Dedication",
-          "predicate": ["feat:undersea-privateer-dedication"]
+          "predicate": {
+            "nodes": ["feat:undersea-privateer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Acrobatics",
-          "predicate": [
-            {
-              "gte": ["skill:acrobatics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
@@ -11720,15 +12015,21 @@
       "prerequisiteClauses": [
         {
           "text": "Undersea Privateer Dedication",
-          "predicate": ["feat:undersea-privateer-dedication"]
+          "predicate": {
+            "nodes": ["feat:undersea-privateer-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "7985b4e8-a9f1-55b5-9798-9fd315999f85"
@@ -11879,7 +12180,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:grapple"]
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12444,12 +12748,17 @@
         "selectors": ["perception", "skill:survival"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "option:traces-of-the-divine",
-          {
-            "or": ["action:seek", "action:track"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:traces-of-the-divine",
+            "action:seek",
+            "action:track",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -13013,7 +13322,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["option:undersea-privateer", "proficiency:expert"]
+        "predicate": {
+          "nodes": ["option:undersea-privateer", "proficiency:expert"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

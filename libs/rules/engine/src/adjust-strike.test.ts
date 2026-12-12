@@ -66,7 +66,13 @@ describe('adjustStrike', () => {
   });
 
   test('strikes limits the adjustment to weapons whose roll options satisfy it', () => {
-    const element = { key: 'AdjustStrike', property: 'traits', mode: 'add', value: 'holy', strikes: ['item:ranged'] };
+    const element = {
+      key: 'AdjustStrike',
+      property: 'traits',
+      mode: 'add',
+      value: 'holy',
+      strikes: { nodes: ['item:ranged'], roots: [0] },
+    };
 
     expect([adjusted(LONGSWORD, [element]).traits, adjusted(SHORTBOW, [element]).traits]).toEqual([
       traits('versatile-p'),
@@ -80,7 +86,7 @@ describe('adjustStrike', () => {
       property: 'materials',
       mode: 'add',
       value: 'silver',
-      strikes: ['item:slug:longsword'],
+      strikes: { nodes: ['item:slug:longsword'], roots: [0] },
     };
 
     expect([adjusted(LONGSWORD, [element]).materials.length, adjusted(SHORTBOW, [element]).materials.length]).toEqual([
@@ -96,7 +102,7 @@ describe('adjustStrike', () => {
       property: 'traits',
       mode: 'add',
       value: 'holy',
-      strikes: ['item:picked:weapon'],
+      strikes: { nodes: ['item:picked:weapon'], roots: [0] },
     };
 
     expect([adjusted(picked, [element]).traits.length, adjusted(LONGSWORD, [element]).traits.length]).toEqual([2, 1]);
@@ -108,7 +114,7 @@ describe('adjustStrike', () => {
       property: 'traits',
       mode: 'add',
       value: 'holy',
-      predicate: ['self:effect:rage'],
+      predicate: { nodes: ['self:effect:rage'], roots: [0] },
     };
 
     expect(adjusted(LONGSWORD, [element])).toBe(LONGSWORD);
@@ -144,7 +150,13 @@ describe('adjustStrike', () => {
     const extended = adjusted(LONGSWORD, [{ key: 'AdjustStrike', property: 'reach', mode: 'override', value: 60 }]);
 
     const failing = adjusted(LONGSWORD, [
-      { key: 'AdjustStrike', property: 'reach', mode: 'override', value: 60, predicate: ['option:extend-weapon'] },
+      {
+        key: 'AdjustStrike',
+        property: 'reach',
+        mode: 'override',
+        value: 60,
+        predicate: { nodes: ['option:extend-weapon'], roots: [0] },
+      },
     ]);
 
     expect([extended.numbers.get(NumericItemProperty.Reach), failing.numbers.has(NumericItemProperty.Reach)]).toEqual([

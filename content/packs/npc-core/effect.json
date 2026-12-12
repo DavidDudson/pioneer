@@ -251,7 +251,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": -2,
-        "predicate": ["action:request"]
+        "predicate": {
+          "nodes": ["action:request"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -435,11 +438,14 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "acid",
-        "predicate": [
-          {
-            "lte": ["self:effect:breach-the-outer-rifts", 7]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:effect:breach-the-outer-rifts", 7]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -447,14 +453,17 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": [
-          {
-            "gte": ["self:effect:breach-the-outer-rifts", 8]
-          },
-          {
-            "lte": ["self:effect:breach-the-outer-rifts", 9]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:effect:breach-the-outer-rifts", 8]
+            },
+            {
+              "lte": ["self:effect:breach-the-outer-rifts", 9]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -462,14 +471,17 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "electricity",
-        "predicate": [
-          {
-            "gte": ["self:effect:breach-the-outer-rifts", 10]
-          },
-          {
-            "lte": ["self:effect:breach-the-outer-rifts", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:effect:breach-the-outer-rifts", 10]
+            },
+            {
+              "lte": ["self:effect:breach-the-outer-rifts", 11]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -477,14 +489,17 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": [
-          {
-            "gte": ["self:effect:breach-the-outer-rifts", 12]
-          },
-          {
-            "lte": ["self:effect:breach-the-outer-rifts", 18]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:effect:breach-the-outer-rifts", 12]
+            },
+            {
+              "lte": ["self:effect:breach-the-outer-rifts", 18]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -492,11 +507,14 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "void",
-        "predicate": [
-          {
-            "gte": ["self:effect:breach-the-outer-rifts", 19]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:effect:breach-the-outer-rifts", 19]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -695,7 +713,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -916,7 +937,10 @@
         "selectors": ["damage"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:condition:off-guard", "target:mark:competitive-taunt"]
+        "predicate": {
+          "nodes": ["target:condition:off-guard", "target:mark:competitive-taunt"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -965,7 +989,10 @@
         "diceNumber": 2,
         "dieSize": "d8",
         "category": "precision",
-        "predicate": ["target:mark:conduct-the-experiment"]
+        "predicate": {
+          "nodes": ["target:mark:conduct-the-experiment"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1076,14 +1103,20 @@
       {
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
-        "predicate": ["debilitating-sneak-attack:enfeebled"]
+        "predicate": {
+          "nodes": ["debilitating-sneak-attack:enfeebled"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10,
-        "predicate": ["debilitating-sneak-attack:speed-penalty"]
+        "predicate": {
+          "nodes": ["debilitating-sneak-attack:speed-penalty"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1147,19 +1180,28 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["action:balance"]
+        "predicate": {
+          "nodes": ["action:balance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "4271da2e-7225-5aa7-9807-c499d8af6a5a",
-        "predicate": ["depth-charge:critical-failure"]
+        "predicate": {
+          "nodes": ["depth-charge:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1423,14 +1465,20 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": ["don-mask:akkarok"]
+        "predicate": {
+          "nodes": ["don-mask:akkarok"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["don-mask:hazi"]
+        "predicate": {
+          "nodes": ["don-mask:hazi"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1438,14 +1486,20 @@
         "diceNumber": 2,
         "dieSize": "d4",
         "damageType": "bleed",
-        "predicate": ["don-mask:nessek"]
+        "predicate": {
+          "nodes": ["don-mask:nessek"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["land-speed", "swim-speed"],
         "type": "status",
         "value": 10,
-        "predicate": ["don-mask:zalok"]
+        "predicate": {
+          "nodes": ["don-mask:zalok"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1795,12 +1849,18 @@
         "key": "Weakness",
         "type": ["physical"],
         "value": 5,
-        "predicate": ["parent:badge:value:1"]
+        "predicate": {
+          "nodes": ["parent:badge:value:1"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "943dfd55-ad09-5abf-9138-95a6149d3302",
-        "predicate": ["parent:badge:value:3"]
+        "predicate": {
+          "nodes": ["parent:badge:value:3"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -1816,17 +1876,26 @@
             "label": "Off-Guard"
           }
         ],
-        "predicate": ["parent:badge:value:4"]
+        "predicate": {
+          "nodes": ["parent:badge:value:4"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6f53a234-670f-5b02-a986-7cce57585fc8",
-        "predicate": ["parent:badge:value:4", "flesh-mutation:confused"]
+        "predicate": {
+          "nodes": ["parent:badge:value:4", "flesh-mutation:confused"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
-        "predicate": ["parent:badge:value:4", "flesh-mutation:off-guard"]
+        "predicate": {
+          "nodes": ["parent:badge:value:4", "flesh-mutation:off-guard"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1926,7 +1995,10 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 2,
-        "predicate": ["action:gather-information", "option:sheriffs-settlement"]
+        "predicate": {
+          "nodes": ["action:gather-information", "option:sheriffs-settlement"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2076,7 +2148,10 @@
         "slug": "guides-warning",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["parent:origin:effect:scout"]
+        "predicate": {
+          "nodes": ["parent:origin:effect:scout"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2123,7 +2198,10 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:mark:guiding-words"]
+        "predicate": {
+          "nodes": ["target:mark:guiding-words"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2239,7 +2317,10 @@
         "type": "status",
         "value": 8,
         "slug": "hunters-onslaught",
-        "predicate": ["target:mark:hunters-onslaught"]
+        "predicate": {
+          "nodes": ["target:mark:hunters-onslaught"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2303,17 +2384,26 @@
         "selectors": ["all-speeds"],
         "type": "circumstance",
         "value": -10,
-        "predicate": ["hurl-net:success"]
+        "predicate": {
+          "nodes": ["hurl-net:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "071324e5-bb4c-5ed2-9e2f-28185b65ded7",
-        "predicate": ["hurl-net:success"]
+        "predicate": {
+          "nodes": ["hurl-net:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "b374c4c9-d230-5167-8878-38e08932a071",
-        "predicate": ["hurl-net:critical-success"]
+        "predicate": {
+          "nodes": ["hurl-net:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2444,7 +2534,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:recall-knowledge", "option:inspirational-presence"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:inspirational-presence"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2490,11 +2583,16 @@
         "selectors": ["initiative", "saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["check:statistic:initiative", "item:trait:fear"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:statistic:initiative",
+            "item:trait:fear",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2588,17 +2686,24 @@
         "type": "status",
         "value": 3,
         "slug": "keep-up-with-me-attack",
-        "predicate": [
-          {
-            "not": "self:trait:troop"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:trait:troop",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "RollOption",
         "option": "option:keep-up-with-me-dc",
         "toggleable": true,
-        "predicate": ["self:trait:troop"],
+        "predicate": {
+          "nodes": ["self:trait:troop"],
+          "roots": [0]
+        },
         "display": {
           "label": "Keep Up With Me! — Increase DC of an ability"
         }
@@ -2608,7 +2713,10 @@
         "selectors": ["inline-dc"],
         "type": "status",
         "value": 3,
-        "predicate": ["self:trait:troop", "option:keep-up-with-me-dc"]
+        "predicate": {
+          "nodes": ["self:trait:troop", "option:keep-up-with-me-dc"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2656,7 +2764,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2807,7 +2918,10 @@
         "selectors": ["attack", "damage"],
         "type": "status",
         "value": 1,
-        "predicate": ["target:mark:magnificent"]
+        "predicate": {
+          "nodes": ["target:mark:magnificent"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2855,7 +2969,10 @@
         "selectors": ["cha-skill-check"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:urgathoa-follower"]
+        "predicate": {
+          "nodes": ["option:urgathoa-follower"],
+          "roots": [0]
+        }
       },
       {
         "key": "Weakness",
@@ -2922,7 +3039,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["target:mark:medical-malpractice", "effect-medical-malpractice-medical-malpractice:2"]
+        "predicate": {
+          "nodes": ["target:mark:medical-malpractice", "effect-medical-malpractice-medical-malpractice:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "DamageDice",
@@ -2930,7 +3050,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["target:mark:medical-malpractice", "effect-medical-malpractice-medical-malpractice:1"]
+        "predicate": {
+          "nodes": ["target:mark:medical-malpractice", "effect-medical-malpractice-medical-malpractice:1"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3034,7 +3157,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:in-natural-terrain"]
+        "predicate": {
+          "nodes": ["option:in-natural-terrain"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3264,14 +3390,20 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["effect-one-for-all-bonus:1"]
+        "predicate": {
+          "nodes": ["effect-one-for-all-bonus:1"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["effect-one-for-all-bonus:2"]
+        "predicate": {
+          "nodes": ["effect-one-for-all-bonus:2"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3583,26 +3715,36 @@
         "selectors": ["attack"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:mark:sages-analysis"]
+        "predicate": {
+          "nodes": ["target:mark:sages-analysis"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["origin:mark:sages-analysis"]
+        "predicate": {
+          "nodes": ["origin:mark:sages-analysis"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
-        "predicate": [
-          "target:mark:sages-analysis",
-          {
-            "not": "item:category:unarmed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:mark:sages-analysis",
+            "item:category:unarmed",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -3849,7 +3991,10 @@
         "selectors": ["ranged-strike-attack-roll"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:mark:sight-prey"]
+        "predicate": {
+          "nodes": ["target:mark:sight-prey"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -3857,7 +4002,10 @@
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["target:mark:sight-prey"]
+        "predicate": {
+          "nodes": ["target:mark:sight-prey"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3956,11 +4104,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:mental", "inflicts:fatigued"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:mental",
+            "inflicts:fatigued",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -4052,7 +4205,10 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:mark:spill-secrets"]
+        "predicate": {
+          "nodes": ["origin:mark:spill-secrets"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4099,7 +4255,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 1,
-        "predicate": ["target:mark:stab-it-stab-it-stab-it"]
+        "predicate": {
+          "nodes": ["target:mark:stab-it-stab-it-stab-it"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4340,7 +4499,10 @@
         "property": "dice-number",
         "mode": "upgrade",
         "value": 16,
-        "predicate": ["item:slug:qi-blast", "item:cast:actions:2", "option:super-qi-blast"]
+        "predicate": {
+          "nodes": ["item:slug:qi-blast", "item:cast:actions:2", "option:super-qi-blast"],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "CreatureSize",
@@ -4355,11 +4517,17 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:qi-blast", "item:cast:actions:2"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:qi-blast", "item:cast:actions:2"],
+          "roots": [0, 1, 2]
+        },
         "property": "area-size",
         "mode": "upgrade",
         "value": 120,
-        "predicate": ["option:super-qi-blast"]
+        "predicate": {
+          "nodes": ["option:super-qi-blast"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4413,7 +4581,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -4466,11 +4637,14 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 3,
-        "predicate": [
-          {
-            "lte": ["self:level", 14]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["self:level", 14]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4562,18 +4736,26 @@
         "flag": "temper-armament",
         "choices": {
           "ownedKinds": ["armor", "shield", "weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select an item."
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:picked:temper-armament",
-          {
-            "or": ["item:type:armor", "item:type:shield"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:picked:temper-armament",
+            "item:type:armor",
+            "item:type:shield",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 1
@@ -4583,17 +4765,20 @@
         "selectors": ["picked:temper-armament-damage"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "item:type:weapon",
-          {
-            "or": [
-              "item:trait:attached-to-shield",
-              {
-                "not": "item:group:shield"
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:type:weapon",
+            "item:trait:attached-to-shield",
+            "item:group:shield",
+            {
+              "not": 2
+            },
+            {
+              "or": [1, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       }
     ],
     "externalIds": {
@@ -4724,7 +4909,10 @@
         "key": "RollOption",
         "domain": "attack-roll",
         "option": "target:condition:off-guard",
-        "predicate": ["target:condition:stupefied", "target:mark:unbelievable-connection"]
+        "predicate": {
+          "nodes": ["target:condition:stupefied", "target:mark:unbelievable-connection"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -4860,7 +5048,10 @@
         "selectors": ["healing-received"],
         "type": "untyped",
         "value": -15,
-        "predicate": ["item:trait:vitality"]
+        "predicate": {
+          "nodes": ["item:trait:vitality"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4958,7 +5149,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5005,11 +5199,16 @@
         "key": "AdjustModifier",
         "selectors": ["all"],
         "suppress": true,
-        "predicate": [
-          {
-            "or": ["penalty:type:circumstance", "penalty:type:status"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "penalty:type:circumstance",
+            "penalty:type:status",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -5057,7 +5256,10 @@
         "selectors": ["damage"],
         "type": "status",
         "value": 5,
-        "predicate": ["target:mark:youll-pay-for-that"]
+        "predicate": {
+          "nodes": ["target:mark:youll-pay-for-that"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5106,7 +5308,10 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:ranged"],
+        "strikes": {
+          "nodes": ["item:ranged"],
+          "roots": [0]
+        },
         "property": "range-increment",
         "mode": "add",
         "value": 20
@@ -5118,11 +5323,15 @@
         "dieSize": "d6",
         "damageType": "bleed",
         "critical": true,
-        "predicate": [
-          {
-            "not": "item:category:unarmed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:category:unarmed",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {

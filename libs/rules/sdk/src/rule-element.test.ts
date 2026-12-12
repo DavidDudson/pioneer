@@ -9,6 +9,8 @@ import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
 import { RuleElement } from './rule-element';
 import { SOURCE_SLUG_MAX } from './statistic';
+import { predicateTable } from './testing/predicate-from-tree';
+import { ruleElementExamples } from './testing/rule-element-examples';
 
 function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   const result = RuleElement.safeParse(value);
@@ -16,113 +18,8 @@ function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
   return result.success ? [] : fieldIssues(result.error.issues);
 }
 
-const SHIELD_BLOCK = '5c2d9a7e-3b1f-5e8c-a4d6-7f0b1c2e3d4f';
-
-/** Remastered content written as rule elements, one or more per key. */
-const examples: Array<object> = [
-  { key: 'GrantItem', item: SHIELD_BLOCK },
-  { key: 'GrantItem', item: { choice: 'weapon-group' }, flag: 'weapon-mastery', allowDuplicate: false },
-  {
-    key: 'ChoiceSet',
-    flag: 'favored-terrain',
-    prompt: 'Favored terrain',
-    rollOption: 'favored-terrain',
-    choices: [
-      { value: 'forest', label: 'Forest' },
-      { value: 'aquatic', label: 'Aquatic', predicate: ['self:level:5'] },
-    ],
-  },
-  { key: 'ChoiceSet', flag: 'class-feat', choices: { kind: 'ancestry', filter: ['item:trait:fighter'] } },
-  { key: 'RollOption', option: 'self:effect:raise-a-shield' },
-  {
-    key: 'RollOption',
-    domain: 'all',
-    option: 'self:stance:gorilla-pound',
-    toggleable: true,
-    value: false,
-    suboptions: [{ value: 'fists', label: 'Fists' }],
-  },
-  { key: 'ItemAlteration', items: ['item:trait:shield'], property: 'hardness', mode: 'add', value: 2 },
-  { key: 'ItemAlteration', items: ['item:group:sword'], property: 'traits', mode: 'add', value: 'deadly-d8' },
-  { key: 'ItemAlteration', items: ['item:slug:fist'], property: 'damage-type', mode: 'override', value: 'slashing' },
-  { key: 'ItemAlteration', items: ['item:ranged'], property: 'range-increment', mode: 'multiply', value: 0.5 },
-  { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'materials', mode: 'add', value: 'cold-iron' },
-  { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'property-runes', mode: 'add', value: 'flaming' },
-  {
-    key: 'FlatModifier',
-    selectors: ['ac'],
-    type: 'circumstance',
-    value: 2,
-    predicate: ['self:effect:raise-a-shield'],
-    display: { label: 'Raise a Shield' },
-  },
-  { key: 'FlatModifier', selectors: ['skill-check', 'perception'], type: 'status', value: -1, slug: 'frightened' },
-  { key: 'FlatModifier', selectors: ['strike-damage'], type: 'attribute', attribute: 'str', value: '@attr.str' },
-  { key: 'AdjustModifier', selectors: ['all'], slug: 'frightened', mode: 'subtract', value: 1 },
-  { key: 'AdjustModifier', selectors: ['ac'], slug: 'off-guard', suppress: true, priority: 99 },
-  { key: 'Change', selector: 'speed:land', mode: 'add', value: 5 },
-  { key: 'Change', selector: 'hit-points', mode: 'multiply', value: 0.5 },
-  { key: 'DexterityCap', value: 1 },
-  { key: 'MultipleAttackPenalty', selectors: ['strike-attack-roll'], value: -4, predicate: ['item:trait:agile'] },
-  { key: 'Proficiency', selector: 'save:will', rank: 'expert' },
-  { key: 'Proficiency', selector: 'perception', rank: 'master', predicate: [{ gte: ['self:level', 7] }] },
-  { key: 'Proficiency', selector: 'attack:martial', rank: 'expert' },
-  { key: 'Proficiency', selector: 'defense:heavy', rank: 'trained' },
-  {
-    key: 'MartialProficiency',
-    kind: 'attack',
-    slug: 'advanced-crossbows',
-    definition: ['item:category:advanced', 'item:group:crossbow'],
-    sameAs: 'martial',
-    maxRank: 'expert',
-    display: { label: 'Advanced crossbows' },
-  },
-  {
-    key: 'MartialProficiency',
-    kind: 'defense',
-    slug: 'bulwark-armor',
-    definition: ['item:trait:bulwark'],
-    value: 'trained',
-  },
-  { key: 'MartialProficiency', slug: 'firearms', definition: ['item:group:firearm'], visible: false },
-  { key: 'Immunity', type: ['fire', 'sleep'] },
-  { key: 'Immunity', type: ['critical-hits'], predicate: ['self:effect:fortification'] },
-  { key: 'Weakness', type: ['fire', 'energy'], value: 5 },
-  { key: 'Weakness', type: ['vitality'], value: 'floor(@item.level / 2) + 2' },
-  { key: 'Weakness', type: ['area-damage', 'splash-damage'], value: 5 },
-  { key: 'Resistance', type: ['physical'], value: 5, exceptions: ['adamantine'] },
-  {
-    key: 'Resistance',
-    type: ['fire'],
-    value: '@level',
-    predicate: ['self:effect:rage'],
-    display: { label: 'Draconic rage' },
-  },
-  { key: 'SpellcastingEntry', slug: 'cleric', tradition: 'divine', attribute: 'wis', preparation: 'prepared' },
-  {
-    key: 'SpellcastingEntry',
-    slug: 'witch',
-    tradition: 'occult',
-    attribute: 'int',
-    preparation: 'prepared',
-    predicate: ['class:witch'],
-  },
-  { key: 'SpellcastingEntry', slug: 'first-world-magic', tradition: 'primal', attribute: 'cha', preparation: 'innate' },
-  { key: 'Sense', sense: '67979b6a-4b24-5be5-b7ea-94783c497bcb' },
-  {
-    key: 'Sense',
-    sense: '279973df-e7b9-5fa1-9bb6-1cfdc54b82b6',
-    acuity: 'imprecise',
-    range: 30,
-    predicate: ['familiar-of-keen-senses:scent'],
-  },
-  { key: 'SpellSlots', entry: 'wizard', rank: 'cantrip', value: 5 },
-  { key: 'SpellSlots', entry: 'wizard', rank: 3, value: 2, predicate: [{ gte: ['self:level', 5] }] },
-  { key: 'SpellSlots', entry: 'cleric', rank: 'highest', value: 4, pool: 'divine-font' },
-];
-
 describe('RuleElement', () => {
-  test.each(examples)('reads %o and encodes it back unchanged', (example) => {
+  test.each(ruleElementExamples)('reads %o and encodes it back unchanged', (example) => {
     const encoded: unknown = z.encode(RuleElement, RuleElement.parse(example));
     expect(encoded).toStrictEqual(example);
   });
@@ -146,9 +43,9 @@ describe('RuleElement', () => {
   });
 
   test('a problem inside the predicate points into it', () => {
-    expect(issues({ key: 'DexterityCap', value: 1, predicate: ['self:armor', 'Heavy'] })).toStrictEqual([
-      { path: ['predicate', 1], message: message(RulesMessage.RollOptionFormat) },
-    ]);
+    expect(issues({ key: 'DexterityCap', value: 1, predicate: predicateTable(['self:armor', 'Heavy']) })).toStrictEqual(
+      [{ path: ['predicate', 'nodes', 1], message: message(RulesMessage.RollOptionFormat) }],
+    );
   });
 
   test('a modifier needs a target', () => {
@@ -203,7 +100,14 @@ describe('RuleElement', () => {
   });
 
   test('an item alteration mode must suit its property', () => {
-    const element = { key: 'ItemAlteration', items: [], property: 'traits', mode: 'multiply', value: 'agile' };
+    const element = {
+      key: 'ItemAlteration',
+      items: predicateTable([]),
+      property: 'traits',
+      mode: 'multiply',
+      value: 'agile',
+    };
+
     expect(issues(element)).toStrictEqual([{ path: ['mode'], message: message(ValidationMessage.InvalidValue) }]);
   });
 
@@ -220,14 +124,14 @@ describe('RuleElement', () => {
   });
 
   test('a martial proficiency links only to a weapon or armour category', () => {
-    expect(issues({ key: 'MartialProficiency', slug: 'bombs', definition: [], sameAs: 'bomb' })).toStrictEqual([
-      { path: ['sameAs'], message: message(ValidationMessage.InvalidValue) },
-    ]);
+    expect(
+      issues({ key: 'MartialProficiency', slug: 'bombs', definition: predicateTable([]), sameAs: 'bomb' }),
+    ).toStrictEqual([{ path: ['sameAs'], message: message(ValidationMessage.InvalidValue) }]);
   });
 
   test('a martial proficiency defines what it covers', () => {
     expect(issues({ key: 'MartialProficiency', slug: 'firearms' })).toStrictEqual([
-      { path: ['definition'], message: message(ValidationMessage.InvalidType, { expected: 'array' }) },
+      { path: ['definition'], message: message(ValidationMessage.InvalidType, { expected: 'object' }) },
     ]);
   });
 
@@ -244,7 +148,12 @@ describe('RuleElement', () => {
   });
 
   test('a martial proficiency rank may be a formula, checked like any other', () => {
-    const element = { key: 'MartialProficiency', slug: 'firearms', definition: ['item:group:firearm'] };
+    const element = {
+      key: 'MartialProficiency',
+      slug: 'firearms',
+      definition: predicateTable(['item:group:firearm']),
+    };
+
     expect(issues({ ...element, value: 'ternary(gte(@level, 5), 2, 1)' })).toStrictEqual([]);
     expect(issues({ ...element, value: '@rank.attack.martial' })).toStrictEqual([]);
     expect(issues({ ...element, value: '@actor.rank' })).toStrictEqual([

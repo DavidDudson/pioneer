@@ -431,11 +431,16 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "or": ["item:type:spell", "origin:action:trait:attack"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:type:spell",
+            "origin:action:trait:attack",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -632,18 +637,24 @@
         "type": "status",
         "value": -2,
         "slug": "deafened",
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": ["check:type:skill", "item:trait:auditory"]
-              },
-              {
-                "and": ["check:statistic:base:perception", "check:statistic:initiative"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "check:type:skill",
+            "item:trait:auditory",
+            {
+              "and": [0, 1]
+            },
+            "check:statistic:base:perception",
+            "check:statistic:initiative",
+            {
+              "and": [3, 4]
+            },
+            {
+              "or": [2, 5]
+            }
+          ],
+          "roots": [6]
+        }
       },
       {
         "key": "Immunity",
@@ -655,11 +666,17 @@
         "adjustment": {
           "all": "to-critical-failure"
         },
-        "predicate": ["item:trait:auditory"]
+        "predicate": {
+          "nodes": ["item:trait:auditory"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:trait:auditory"],
+        "items": {
+          "nodes": ["item:type:action", "item:trait:auditory"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -685,7 +702,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:trait:auditory"],
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:auditory"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -711,12 +731,16 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "not": "item:trait:subtle"
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            "item:trait:subtle",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1863,7 +1887,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:action", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1889,7 +1916,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1915,7 +1945,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3259,15 +3292,23 @@
             ]
           }
         ],
-        "predicate": [
-          {
-            "nor": ["action:escape", "action:force-open"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:escape",
+            "action:force-open",
+            {
+              "nor": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:action", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3284,7 +3325,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:feat", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3301,7 +3345,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:trait:manipulate"],
+        "items": {
+          "nodes": ["item:type:spell", "item:trait:manipulate"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3410,18 +3457,20 @@
       },
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:consumable",
-          {
-            "or": [
-              "item:tag:alchemical-food",
-              "item:trait:elixir",
-              "item:trait:ingested",
-              "item:trait:potion",
-              "item:trait:serum"
-            ]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:consumable",
+            "item:tag:alchemical-food",
+            "item:trait:elixir",
+            "item:trait:ingested",
+            "item:trait:potion",
+            "item:trait:serum",
+            {
+              "or": [1, 2, 3, 4, 5]
+            }
+          ],
+          "roots": [0, 6]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -3819,7 +3868,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell"],
+        "items": {
+          "nodes": ["item:type:spell"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [

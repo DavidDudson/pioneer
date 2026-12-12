@@ -8,7 +8,8 @@
       "namespaceConflict": "Le pack {pack} rend déjà {namespace} {kind, select, known {connu : une option absente vaut faux} other {situationnel : une option absente est inconnue}}. Donnez-lui le même type, ou utilisez un autre espace de noms."
     },
     "predicate": {
-      "tooDeep": "Les prédicats peuvent s’imbriquer sur {maximum} niveaux au plus."
+      "tooDeep": "Les prédicats peuvent s’imbriquer sur {maximum} niveaux au plus.",
+      "table": "Chaque nœud d’un prédicat doit servir une seule fois, par un nœud suivant ou par roots, et ne nommer que des nœuds précédents."
     },
     "source": {
       "aonUrl": "Liez une seule entrée de 2e.aonprd.com, comme https://2e.aonprd.com/Feats.aspx?ID=1.",

@@ -18,7 +18,12 @@ function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
 const examples: Array<object> = [
   { key: 'Language', grant: ['3f1c3a8e-6c0b-5d7e-9a51-1d2a6b0f9c11'] },
   { key: 'Language', slots: 2, access: 'uncommon' },
-  { key: 'Language', slots: 1, access: 'uncommon', predicate: [{ gte: ['skill:society:rank', 3] }] },
+  {
+    key: 'Language',
+    slots: 1,
+    access: 'uncommon',
+    predicate: { nodes: [{ gte: ['skill:society:rank', 3] }], roots: [0] },
+  },
 ];
 
 describe('Language element', () => {

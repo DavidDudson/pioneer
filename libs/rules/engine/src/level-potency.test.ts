@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { Modifier, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { levelPotency } from './level-potency';
 import type { ModifierInputs } from './rule-in-play';
@@ -18,7 +18,7 @@ function inputs(selector: string, level: number, fromLevel: number): ModifierInp
           selectors: [selector],
           type: 'potency',
           value: 2,
-          predicate: [{ gte: ['self:level', fromLevel] }],
+          predicate: predicateTable([{ gte: ['self:level', fromLevel] }]),
         },
         'potency',
       ),

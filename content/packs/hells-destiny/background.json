@@ -104,12 +104,18 @@
       {
         "key": "GrantItem",
         "item": "01050454-6c64-5943-a636-4934e12b479d",
-        "predicate": ["skill-slug:deception"]
+        "predicate": {
+          "nodes": ["skill-slug:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "88af3edf-2b57-5a2f-9a0d-4e7f540fc2ef",
-        "predicate": ["skill-slug:thievery"]
+        "predicate": {
+          "nodes": ["skill-slug:thievery"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

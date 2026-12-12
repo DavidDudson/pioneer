@@ -49,7 +49,10 @@
         "selectors": ["skill:stealth"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:fey-dragonet-wing-color"]
+        "predicate": {
+          "nodes": ["option:fey-dragonet-wing-color"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -158,7 +161,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:jaws"],
+        "strikes": {
+          "nodes": ["item:base:jaws"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -168,7 +174,10 @@
         "selectors": ["jaws-damage"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:trait:fiend"]
+        "predicate": {
+          "nodes": ["target:trait:fiend"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",

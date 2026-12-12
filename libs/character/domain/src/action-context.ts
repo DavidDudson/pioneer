@@ -1,7 +1,7 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { EntrySlug, Predicate, RollOption } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SpellEffectEntry } from '@pioneer/rules/sdk';
+import { EntrySlug, RollOption } from '@pioneer/rules/sdk';
+import type { ContentId, ContentRegistry, Predicate, SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';
@@ -104,7 +104,7 @@ export function characterPredicateFacts(
 }
 
 /** An effect a spell lists with the predicate that offers it; a bare effect id has none. */
-const EffectOffer = z.looseObject({ predicate: Predicate });
+const EffectOffer = z.looseObject({ predicate: z.custom<Predicate>((value) => Array.isArray(value)) });
 
 /** Whether the character, by its roll options `facts`, is offered the effect a spell lists: it has no predicate, or `facts` satisfy it. */
 export function isSpellEffectOffered(entry: SpellEffectEntry, facts: PredicateFacts | undefined): boolean {

@@ -2018,27 +2018,39 @@
         "key": "AdjustModifier",
         "selectors": ["skill-check"],
         "suppress": true,
-        "predicate": [
-          {
-            "or": [
-              {
-                "and": ["self:condition:clumsy:1", "penalty:slug:clumsy"]
-              },
-              {
-                "and": ["self:condition:enfeebled:1", "penalty:slug:enfeebled"]
-              },
-              {
-                "and": ["self:condition:frightened:1", "penalty:slug:frightened"]
-              },
-              {
-                "and": ["self:condition:sickened:1", "penalty:slug:sickened"]
-              },
-              {
-                "and": ["self:condition:stupefied:1", "penalty:slug:stupefied"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:condition:clumsy:1",
+            "penalty:slug:clumsy",
+            {
+              "and": [0, 1]
+            },
+            "self:condition:enfeebled:1",
+            "penalty:slug:enfeebled",
+            {
+              "and": [3, 4]
+            },
+            "self:condition:frightened:1",
+            "penalty:slug:frightened",
+            {
+              "and": [6, 7]
+            },
+            "self:condition:sickened:1",
+            "penalty:slug:sickened",
+            {
+              "and": [9, 10]
+            },
+            "self:condition:stupefied:1",
+            "penalty:slug:stupefied",
+            {
+              "and": [12, 13]
+            },
+            {
+              "or": [2, 5, 8, 11, 14]
+            }
+          ],
+          "roots": [15]
+        }
       }
     ],
     "externalIds": {
@@ -2295,11 +2307,16 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2367,11 +2384,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Horseshoes of Speed (long & high jumps)"
         }
@@ -2583,11 +2605,16 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2675,11 +2702,16 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": [
-          {
-            "or": ["action:climb", "action:swim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:climb",
+            "action:swim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2882,18 +2914,26 @@
         "type": "untyped",
         "value": 14,
         "slug": "bands-of-force",
-        "predicate": ["option:bands-of-force"]
+        "predicate": {
+          "nodes": ["option:bands-of-force"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["skill:athletics"],
         "suppress": true,
-        "predicate": [
-          "option:bands-of-force",
-          {
-            "or": ["bonus:type:proficiency", "modifier:type:ability"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bands-of-force",
+            "bonus:type:proficiency",
+            "modifier:type:ability",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3007,18 +3047,26 @@
         "type": "untyped",
         "value": 21,
         "slug": "bands-of-force-greater",
-        "predicate": ["option:bands-of-force-greater"]
+        "predicate": {
+          "nodes": ["option:bands-of-force-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["skill:athletics"],
         "suppress": true,
-        "predicate": [
-          "option:bands-of-force-greater",
-          {
-            "or": ["bonus:type:proficiency", "modifier:type:ability"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bands-of-force-greater",
+            "bonus:type:proficiency",
+            "modifier:type:ability",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3132,18 +3180,26 @@
         "type": "untyped",
         "value": 33,
         "slug": "bands-of-force-major",
-        "predicate": ["option:bands-of-force-major"]
+        "predicate": {
+          "nodes": ["option:bands-of-force-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["skill:athletics"],
         "suppress": true,
-        "predicate": [
-          "option:bands-of-force-major",
-          {
-            "or": ["bonus:type:proficiency", "modifier:type:ability"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:bands-of-force-major",
+            "bonus:type:proficiency",
+            "modifier:type:ability",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3336,11 +3392,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -3408,11 +3469,16 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -4021,11 +4087,17 @@
         "type": "circumstance",
         "value": 2,
         "slug": "bracers-of-strength-action",
-        "predicate": [
-          {
-            "or": ["action:lift-heavy-object", "action:escape", "action:force-open"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:lift-heavy-object",
+            "action:escape",
+            "action:force-open",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -4418,31 +4490,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": 5,
-        "predicate": ["charm-of-resistance-damage-type:acid"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-damage-type:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": 5,
-        "predicate": ["charm-of-resistance-damage-type:cold"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-damage-type:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 5,
-        "predicate": ["charm-of-resistance-damage-type:electricity"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-damage-type:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": 5,
-        "predicate": ["charm-of-resistance-damage-type:fire"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-damage-type:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 5,
-        "predicate": ["charm-of-resistance-damage-type:sonic"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-damage-type:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4539,31 +4626,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": 10,
-        "predicate": ["charm-of-resistance-greater-damage-type:acid"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-greater-damage-type:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": 10,
-        "predicate": ["charm-of-resistance-greater-damage-type:cold"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-greater-damage-type:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 10,
-        "predicate": ["charm-of-resistance-greater-damage-type:electricity"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-greater-damage-type:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": 10,
-        "predicate": ["charm-of-resistance-greater-damage-type:fire"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-greater-damage-type:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 10,
-        "predicate": ["charm-of-resistance-greater-damage-type:sonic"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-greater-damage-type:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4660,31 +4762,46 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": 15,
-        "predicate": ["charm-of-resistance-major-damage-type:acid"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-major-damage-type:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": 15,
-        "predicate": ["charm-of-resistance-major-damage-type:cold"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-major-damage-type:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": 15,
-        "predicate": ["charm-of-resistance-major-damage-type:electricity"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-major-damage-type:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": 15,
-        "predicate": ["charm-of-resistance-major-damage-type:fire"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-major-damage-type:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": 15,
-        "predicate": ["charm-of-resistance-major-damage-type:sonic"]
+        "predicate": {
+          "nodes": ["charm-of-resistance-major-damage-type:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4970,21 +5087,30 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:clandestine-cloak"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:clandestine-cloak", "action:impersonate"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak", "action:impersonate"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy", "skill:intimidation"],
         "type": "item",
         "value": -1,
-        "predicate": ["option:clandestine-cloak"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -5111,21 +5237,30 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:clandestine-cloak"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:clandestine-cloak", "action:impersonate"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak", "action:impersonate"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy", "skill:intimidation"],
         "type": "item",
         "value": -1,
-        "predicate": ["option:clandestine-cloak"]
+        "predicate": {
+          "nodes": ["option:clandestine-cloak"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -7124,7 +7259,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:subsist"]
+        "predicate": {
+          "nodes": ["action:subsist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7194,7 +7332,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["action:subsist"]
+        "predicate": {
+          "nodes": ["action:subsist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7494,7 +7635,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8897,7 +9041,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:perform:dance"]
+        "predicate": {
+          "nodes": ["action:perform:dance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9003,7 +9150,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:perform:dance"]
+        "predicate": {
+          "nodes": ["action:perform:dance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9073,7 +9223,10 @@
         "type": "circumstance",
         "value": 1,
         "slug": "daredevil-boots-tumble-through",
-        "predicate": ["action:tumble-through"],
+        "predicate": {
+          "nodes": ["action:tumble-through"],
+          "roots": [0]
+        },
         "display": {
           "label": "Daredevil Boots (Tumble Through)"
         }
@@ -9198,7 +9351,10 @@
         "type": "circumstance",
         "value": 2,
         "slug": "daredevil-boots-tumble-through",
-        "predicate": ["action:tumble-through"],
+        "predicate": {
+          "nodes": ["action:tumble-through"],
+          "roots": [0]
+        },
         "display": {
           "label": "Daredevil Boots (Greater) (Tumble Through)"
         }
@@ -13312,7 +13468,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13653,7 +13812,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14772,7 +14934,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:conceal-an-object"],
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        },
         "display": {
           "label": "Humbug Pocket (Conceal an Object in the Pocket)"
         }
@@ -14914,7 +15079,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:conceal-an-object"],
+        "predicate": {
+          "nodes": ["action:conceal-an-object"],
+          "roots": [0]
+        },
         "display": {
           "label": "Humbug Pocket (Conceal an Object in the Pocket)"
         }
@@ -15050,11 +15218,17 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:craft", "action:earn-income", "action:repair"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "action:earn-income",
+            "action:repair",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        },
         "display": {
           "label": "Inexplicable Apparatus (craft, earn income, repair)"
         }
@@ -16117,7 +16291,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -16286,7 +16463,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -16455,7 +16635,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -17851,7 +18034,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -17967,7 +18153,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -17977,7 +18166,10 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": ["option:obsidian-goggles-greater"]
+        "predicate": {
+          "nodes": ["option:obsidian-goggles-greater"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18092,7 +18284,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 3,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -18102,7 +18297,10 @@
       {
         "key": "Sense",
         "sense": "d9c41f9d-318a-5062-b129-db87b8f08f5e",
-        "predicate": ["option:obsidian-goggles-major"]
+        "predicate": {
+          "nodes": ["option:obsidian-goggles-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18756,11 +18954,18 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:acting", "option:orating", "option:performing-comedy", "option:singing"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:acting",
+            "option:orating",
+            "option:performing-comedy",
+            "option:singing",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Persona Mask (acting, orating, comedy, singing)"
         }
@@ -18925,11 +19130,18 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:acting", "option:orating", "option:performing-comedy", "option:singing"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "option:acting",
+            "option:orating",
+            "option:performing-comedy",
+            "option:singing",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        },
         "display": {
           "label": "Persona Mask (acting, orating, comedy, singing)"
         }
@@ -19148,7 +19360,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 4,
-        "predicate": ["action:craft:alchemical"]
+        "predicate": {
+          "nodes": ["action:craft:alchemical"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -19349,7 +19564,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge"],
+        "predicate": {
+          "nodes": ["action:recall-knowledge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Possibility Tome (Recall Knowledge)"
         }
@@ -21018,13 +21236,18 @@
             ]
           }
         ],
-        "predicate": [
-          "option:shadow-signet",
-          "item:trait:attack",
-          {
-            "or": ["item:defense:fortitude-dc", "item:defense:reflex-dc"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:shadow-signet",
+            "item:trait:attack",
+            "item:defense:fortitude-dc",
+            "item:defense:reflex-dc",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -22673,7 +22896,10 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 1,
-        "predicate": ["action:pick-a-lock"],
+        "predicate": {
+          "nodes": ["action:pick-a-lock"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skeleton Key (Pick a Lock)"
         }
@@ -22824,7 +23050,10 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:pick-a-lock"],
+        "predicate": {
+          "nodes": ["action:pick-a-lock"],
+          "roots": [0]
+        },
         "display": {
           "label": "Skeleton Key, Greater (Pick a Lock)"
         }
@@ -23718,11 +23947,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:holy", "item:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:holy",
+            "item:trait:unholy",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -23869,11 +24103,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:holy", "item:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:holy",
+            "item:trait:unholy",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -24020,11 +24259,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["item:trait:holy", "item:trait:unholy"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:holy",
+            "item:trait:unholy",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -24604,11 +24848,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Tracker's Goggles (Sense Direction & Track)"
         }
@@ -24682,11 +24931,16 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:sense-direction", "action:track"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:sense-direction",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Tracker's Goggles (Sense Direction & Track)"
         }

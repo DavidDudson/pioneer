@@ -59,7 +59,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["item:trait:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -147,7 +150,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["item:trait:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -235,7 +241,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": ["item:trait:alchemical", "action:craft"]
+        "predicate": {
+          "nodes": ["item:trait:alchemical", "action:craft"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -365,12 +374,16 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "feature:animal-instinct"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feature:animal-instinct",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -386,26 +399,36 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "feature:animal-instinct"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feature:animal-instinct",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "display": {
           "label": "Claw"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+          "roots": [0, 1, 2]
+        },
         "property": "potency",
         "mode": "upgrade",
         "value": 2
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+          "roots": [0, 1, 2]
+        },
         "property": "striking",
         "mode": "upgrade",
         "value": 2
@@ -530,12 +553,16 @@
           "die": "d10",
           "damageType": "piercing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "feature:animal-instinct"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feature:animal-instinct",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -551,26 +578,36 @@
           "die": "d6",
           "damageType": "slashing"
         },
-        "predicate": [
-          "self:effect:rage",
-          {
-            "not": "feature:animal-instinct"
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "self:effect:rage",
+            "feature:animal-instinct",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        },
         "display": {
           "label": "Claw"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+          "roots": [0, 1, 2]
+        },
         "property": "potency",
         "mode": "upgrade",
         "value": 3
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:category:unarmed", "item:tag:instinct-unarmed-strike"],
+          "roots": [0, 1, 2]
+        },
         "property": "striking",
         "mode": "upgrade",
         "value": 3
@@ -1661,112 +1698,160 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:acrobatics"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:arcana"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:arcana"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:arcana"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:athletics"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:athletics"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:crafting"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:crafting"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:deception"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:intimidation"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:medicine"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:medicine"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:nature"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:nature"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:occultism"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:occultism"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:occultism"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:performance"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:performance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:religion"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:religion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:society"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:society"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:society"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:stealth"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:stealth"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:survival"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:survival"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": ["helm-of-zeal-skill:thievery"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-skill:thievery"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2114,112 +2199,160 @@
         "selectors": ["skill:acrobatics"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:acrobatics"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:arcana"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:arcana"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:arcana"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:athletics"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:athletics"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:crafting"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:crafting"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:deception"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:deception"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:intimidation"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:medicine"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:medicine"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:nature"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:nature"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:nature"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:occultism"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:occultism"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:occultism"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:performance"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:performance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:religion"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:religion"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:society"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:society"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:society"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:stealth"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:stealth"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:survival"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:survival"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 3,
-        "predicate": ["helm-of-zeal-greater-skill:thievery"]
+        "predicate": {
+          "nodes": ["helm-of-zeal-greater-skill:thievery"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3028,25 +3161,37 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:craft", "action:repair"]
-          },
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "action:repair",
+            {
+              "or": [0, 1]
+            },
+            "option:snare",
+            "option:trap",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -3237,25 +3382,37 @@
         "selectors": ["skill:thievery"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:disable-a-device", "action:pick-a-lock"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:disable-a-device",
+            "action:pick-a-lock",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:craft", "action:repair"]
-          },
-          {
-            "or": ["option:snare", "option:trap"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:craft",
+            "action:repair",
+            {
+              "or": [0, 1]
+            },
+            "option:snare",
+            "option:trap",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {

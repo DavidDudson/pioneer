@@ -183,7 +183,10 @@ describe('CharacterService selectSlot on feat slots', () => {
           key: 'ChoiceSet',
           flag,
           prompt: 'Fighter feat',
-          choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+          choices: {
+            kind: 'feat',
+            filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+          },
         },
         { key: 'GrantItem', item: { choice: flag } },
       ],
@@ -192,7 +195,7 @@ describe('CharacterService selectSlot on feat slots', () => {
       traits: ['fighter'],
       data: {
         prerequisites: prerequisites('expert in Athletics'),
-        prerequisitePredicate: [{ gte: ['skill:athletics:rank', 2] }],
+        prerequisitePredicate: { nodes: [{ gte: ['skill:athletics:rank', 2] }], roots: [0] },
       },
     })
     .withFeat('reactive-shield', {

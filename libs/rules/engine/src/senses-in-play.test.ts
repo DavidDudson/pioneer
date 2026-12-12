@@ -92,9 +92,15 @@ describe('sensesInPlay', () => {
   test('a Sense whose predicate fails or depends on the situation gives none', () => {
     const rows = rowsOf(
       [
-        [sense(SCENT, { predicate: ['familiar-of-keen-senses:scent'] }), 'familiar-of-keen-senses'],
-        [sense(DARKVISION, { predicate: ['terrain:underground'] }), 'shifting-form'],
-        [sense(TREMORSENSE, { predicate: ['familiar-of-keen-senses:tremorsense'] }), 'familiar-of-keen-senses'],
+        [
+          sense(SCENT, { predicate: { nodes: ['familiar-of-keen-senses:scent'], roots: [0] } }),
+          'familiar-of-keen-senses',
+        ],
+        [sense(DARKVISION, { predicate: { nodes: ['terrain:underground'], roots: [0] } }), 'shifting-form'],
+        [
+          sense(TREMORSENSE, { predicate: { nodes: ['familiar-of-keen-senses:tremorsense'], roots: [0] } }),
+          'familiar-of-keen-senses',
+        ],
       ],
       { options: ['familiar-of-keen-senses:tremorsense'] },
     );

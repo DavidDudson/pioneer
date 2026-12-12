@@ -49,23 +49,38 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["target:trait:animal", "action:gather-information"]
+        "predicate": {
+          "nodes": ["target:trait:animal", "action:gather-information"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-animals"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-animals"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-animals"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-animals"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -114,19 +129,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:spiritual-guardian"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:spiritual-guardian"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:spiritual-guardian"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:spiritual-guardian"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1082,14 +1109,19 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": [
-          {
-            "gt": ["self:level", "target:level"]
-          },
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gt": ["self:level", "target:level"]
+            },
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -1097,7 +1129,10 @@
         "adjustment": {
           "criticalFailure": "one-degree-better"
         },
-        "predicate": ["action:gather-information"]
+        "predicate": {
+          "nodes": ["action:gather-information"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1600,19 +1635,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:spirit-sense"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:spirit-sense"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:spirit-sense"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:spirit-sense"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1922,19 +1969,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:talking-corpse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:talking-corpse"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:talking-corpse"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:talking-corpse"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1986,27 +2045,43 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "not": "language:speaking:common"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "language:speaking:common",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:truespeech"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:truespeech"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:truespeech"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:truespeech"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2067,7 +2142,10 @@
         "type": "status",
         "value": 1,
         "slug": "spirit-power-love",
-        "predicate": ["spirit-power:love"]
+        "predicate": {
+          "nodes": ["spirit-power:love"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2075,7 +2153,10 @@
         "slug": "spirit-power-love",
         "mode": "add",
         "value": 1,
-        "predicate": ["spirit-power:love:love"]
+        "predicate": {
+          "nodes": ["spirit-power:love:love"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2318,28 +2399,45 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:animal"]
-          },
-          "action:gather-information"
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:animal",
+            {
+              "or": [0, 1]
+            },
+            "action:gather-information"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-plants"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-plants"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-plants"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-plants"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3191,23 +3289,38 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:trait:stone", "action:gather-information"]
+        "predicate": {
+          "nodes": ["target:trait:stone", "action:gather-information"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-stones"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:speak-with-stones"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:speak-with-stones"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:reincarnated",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3445,19 +3558,28 @@
         "key": "Resistance",
         "type": ["bludgeoning"],
         "value": 10,
-        "predicate": ["undying-flesh-resistance:bludgeoning"]
+        "predicate": {
+          "nodes": ["undying-flesh-resistance:bludgeoning"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["slashing"],
         "value": 10,
-        "predicate": ["undying-flesh-resistance:slashing"]
+        "predicate": {
+          "nodes": ["undying-flesh-resistance:slashing"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["piercing"],
         "value": 10,
-        "predicate": ["undying-flesh-resistance:piercing"]
+        "predicate": {
+          "nodes": ["undying-flesh-resistance:piercing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3644,82 +3766,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["skill:acrobatics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:0"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["skill:athletics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:athletics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:0"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["skill:intimidation:rank:0"]
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["skill:medicine:rank:0"]
+            "predicate": {
+              "nodes": ["skill:medicine:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["skill:nature:rank:0"]
+            "predicate": {
+              "nodes": ["skill:nature:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["skill:occultism:rank:0"]
+            "predicate": {
+              "nodes": ["skill:occultism:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["skill:performance:rank:0"]
+            "predicate": {
+              "nodes": ["skill:performance:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["skill:religion:rank:0"]
+            "predicate": {
+              "nodes": ["skill:religion:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["skill:society:rank:0"]
+            "predicate": {
+              "nodes": ["skill:society:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["skill:stealth:rank:0"]
+            "predicate": {
+              "nodes": ["skill:stealth:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["skill:survival:rank:0"]
+            "predicate": {
+              "nodes": ["skill:survival:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
           }
         ],
         "prompt": "Select a skill."
@@ -3808,7 +3978,10 @@
         "selectors": ["attack-roll", "damage", "saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:you-seem-somewhat-familiar"]
+        "predicate": {
+          "nodes": ["option:you-seem-somewhat-familiar"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

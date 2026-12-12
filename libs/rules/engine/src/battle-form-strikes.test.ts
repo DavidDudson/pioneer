@@ -149,7 +149,7 @@ describe('battle form: Strikes', () => {
   });
 
   test('a Strike whose predicate does not hold is left out', () => {
-    const bite = { ...CLAW, slug: 'bite', predicate: ['form:animal'] };
+    const bite = { ...CLAW, slug: 'bite', predicate: { nodes: ['form:animal'], roots: [0] } };
     const strikes = strikesWith([formRule({ strikes: [CLAW, bite] })]);
 
     expect(slugs(strikes)).toEqual(['claw']);

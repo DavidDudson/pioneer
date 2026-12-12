@@ -225,13 +225,21 @@
       {
         "key": "MartialProficiency",
         "slug": "charthagnion-weapons",
-        "definition": [
-          {
-            "or": ["item:trait:disarm", "item:trait:parry"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:disarm",
+            "item:trait:parry",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:charthagnion"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:charthagnion"],
+          "roots": [0]
+        },
         "display": {
           "label": "Charthagnion Weapon Familiarity"
         }
@@ -239,13 +247,21 @@
       {
         "key": "MartialProficiency",
         "slug": "elliendo-weapons",
-        "definition": [
-          {
-            "or": ["item:group:brawling", "item:group:knife"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:brawling",
+            "item:group:knife",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:elliendo"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:elliendo"],
+          "roots": [0]
+        },
         "display": {
           "label": "Elliendo Weapon Familiarity"
         }
@@ -253,13 +269,21 @@
       {
         "key": "MartialProficiency",
         "slug": "henderthane-weapons",
-        "definition": [
-          {
-            "or": ["item:group:hammer", "item:group:pick"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:hammer",
+            "item:group:pick",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:henderthane"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:henderthane"],
+          "roots": [0]
+        },
         "display": {
           "label": "Henderthane Weapon Familiarity"
         }
@@ -267,9 +291,15 @@
       {
         "key": "MartialProficiency",
         "slug": "jeggare-weapons",
-        "definition": ["item:group:sword", "item:usage:hands:1"],
+        "definition": {
+          "nodes": ["item:group:sword", "item:usage:hands:1"],
+          "roots": [0, 1]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:jeggare"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:jeggare"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jeggare Weapon Familiarity"
         }
@@ -277,13 +307,21 @@
       {
         "key": "MartialProficiency",
         "slug": "leroung-weapons",
-        "definition": [
-          {
-            "or": ["item:group:club", "item:type:shield"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:club",
+            "item:type:shield",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:leroung"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:leroung"],
+          "roots": [0]
+        },
         "display": {
           "label": "Leroung Weapon Familiarity"
         }
@@ -291,9 +329,15 @@
       {
         "key": "MartialProficiency",
         "slug": "narikopolus-weapons",
-        "definition": ["item:group:bow"],
+        "definition": {
+          "nodes": ["item:group:bow"],
+          "roots": [0]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:narikopolus"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:narikopolus"],
+          "roots": [0]
+        },
         "display": {
           "label": "Narikopolus Weapon Familiarity"
         }
@@ -301,9 +345,15 @@
       {
         "key": "MartialProficiency",
         "slug": "sarini-weapons",
-        "definition": ["item:group:flail"],
+        "definition": {
+          "nodes": ["item:group:flail"],
+          "roots": [0]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:sarini"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:sarini"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sarini Weapon Familiarity"
         }
@@ -311,13 +361,21 @@
       {
         "key": "MartialProficiency",
         "slug": "thrune-weapons",
-        "definition": [
-          {
-            "or": ["item:group:club", "item:group:crossbow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:group:club",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
-        "predicate": ["chelaxian-noble-house:thrune"],
+        "predicate": {
+          "nodes": ["chelaxian-noble-house:thrune"],
+          "roots": [0]
+        },
         "display": {
           "label": "Thrune Weapon Familiarity"
         }
@@ -328,94 +386,128 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:charthagnion",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:trait:disarm", "item:trait:parry"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:charthagnion",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:trait:disarm",
+            "item:trait:parry",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:elliendo",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:group:brawling", "item:group:knife"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:elliendo",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:brawling",
+            "item:group:knife",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:henderthane",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:group:hammer", "item:group:pick"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:henderthane",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:hammer",
+            "item:group:pick",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:jeggare",
-          "item:group:sword",
-          "item:usage:hands:1",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:jeggare",
+            "item:group:sword",
+            "item:usage:hands:1",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            }
+          ],
+          "roots": [0, 1, 2, 3]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:leroung",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:group:club", "item:type:shield"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:leroung",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:club",
+            "item:type:shield",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:narikopolus",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          "item:group:bow"
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:narikopolus",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:bow"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:sarini",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          "item:group:flail"
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:sarini",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:flail"
+          ],
+          "roots": [0, 1, 2]
+        }
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          "chelaxian-noble-house:thrune",
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:group:club", "item:group:crossbow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "chelaxian-noble-house:thrune",
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:group:club",
+            "item:group:crossbow",
+            {
+              "or": [2, 3]
+            }
+          ],
+          "roots": [0, 1, 4]
+        }
       }
     ],
     "externalIds": {
@@ -848,11 +940,16 @@
         "selectors": ["skill:deception", "skill:intimidation", "will-dc"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:chelaxian-scion", "target:trait:devil"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:chelaxian-scion",
+            "target:trait:devil",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1664,15 +1761,21 @@
       "prerequisiteClauses": [
         {
           "text": "Chelaxian Scion Dedication",
-          "predicate": ["feat:chelaxian-scion-dedication"]
+          "predicate": {
+            "nodes": ["feat:chelaxian-scion-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Will"

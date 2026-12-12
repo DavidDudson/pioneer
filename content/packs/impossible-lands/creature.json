@@ -802,7 +802,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "fire",
-              "predicate": ["option:muzzleburn"]
+              "predicate": {
+                "nodes": ["option:muzzleburn"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -1162,20 +1165,32 @@
             {
               "key": "ActorTraits",
               "add": ["mindless"],
-              "predicate": ["option:berserk"]
+              "predicate": {
+                "nodes": ["option:berserk"],
+                "roots": [0]
+              }
             },
             {
               "key": "Immunity",
               "type": ["mental"],
-              "predicate": ["option:berserk"]
+              "predicate": {
+                "nodes": ["option:berserk"],
+                "roots": [0]
+              }
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:category:unarmed"],
+              "items": {
+                "nodes": ["item:type:melee", "item:category:unarmed"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "deadly-d8",
-              "predicate": ["option:berserk"]
+              "predicate": {
+                "nodes": ["option:berserk"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2752,7 +2767,10 @@
               "key": "Resistance",
               "type": ["physical"],
               "value": 5,
-              "predicate": ["option:earth-block"]
+              "predicate": {
+                "nodes": ["option:earth-block"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3186,7 +3204,10 @@
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "dieSize": "d4",
-              "predicate": ["option:pack-attack"]
+              "predicate": {
+                "nodes": ["option:pack-attack"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4331,7 +4352,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5021,7 +5045,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:defensive-curl"]
+              "predicate": {
+                "nodes": ["option:defensive-curl"],
+                "roots": [0]
+              }
             }
           ]
         },

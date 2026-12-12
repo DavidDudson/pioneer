@@ -263,7 +263,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:swim"],
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Electric Eelskin (Swim)"
         }
@@ -273,7 +276,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["terrain:water"],
+        "predicate": {
+          "nodes": ["terrain:water"],
+          "roots": [0]
+        },
         "display": {
           "label": "Electric Eelskin (Water)"
         }
@@ -1495,7 +1501,10 @@
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": ["terrain:moonlight"]
+        "predicate": {
+          "nodes": ["terrain:moonlight"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1720,7 +1729,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:swim"],
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tideplate (Swim)"
         }

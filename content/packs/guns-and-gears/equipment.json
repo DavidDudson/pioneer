@@ -343,8 +343,14 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:alchemical-bomb"],
-        "predicate": ["option:bomb-launcher"],
+        "strikes": {
+          "nodes": ["item:base:alchemical-bomb"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["option:bomb-launcher"],
+          "roots": [0]
+        },
         "property": "range-increment",
         "mode": "upgrade",
         "value": 60
@@ -681,7 +687,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:concealed-holster"]
+        "predicate": {
+          "nodes": ["option:concealed-holster"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -773,7 +782,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:looking-through-sight"]
+        "predicate": {
+          "nodes": ["option:looking-through-sight"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -874,7 +886,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:looking-through-sight"]
+        "predicate": {
+          "nodes": ["option:looking-through-sight"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -944,14 +959,20 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:visual", "item:trait:light"]
+        "predicate": {
+          "nodes": ["item:trait:visual", "item:trait:light"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "item",
         "value": -2,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1119,14 +1140,20 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:auditory"]
+        "predicate": {
+          "nodes": ["option:auditory"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "circumstance",
         "value": -2,
-        "predicate": ["option:auditory"]
+        "predicate": {
+          "nodes": ["option:auditory"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2584,12 +2611,15 @@
         "type": "circumstance",
         "value": -2,
         "slug": "large-bore-scatter",
-        "predicate": [
-          "item:trait:scatter",
-          {
-            "lt": ["attribute:str:mod", 2]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:scatter",
+            {
+              "lt": ["attribute:str:mod", 2]
+            }
+          ],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2597,12 +2627,15 @@
         "type": "circumstance",
         "value": -2,
         "slug": "large-bore-kickback",
-        "predicate": [
-          "item:trait:kickback",
-          {
-            "lt": ["attribute:str:mod", 4]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:kickback",
+            {
+              "lt": ["attribute:str:mod", 4]
+            }
+          ],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -3253,7 +3286,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3347,7 +3383,10 @@
         "selectors": ["skill:survival"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3448,7 +3487,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:seeking-through-scope"]
+        "predicate": {
+          "nodes": ["option:seeking-through-scope"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3556,7 +3598,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:seeking-through-scope"]
+        "predicate": {
+          "nodes": ["option:seeking-through-scope"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -3664,7 +3709,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 3,
-        "predicate": ["option:seeking-through-scope"]
+        "predicate": {
+          "nodes": ["option:seeking-through-scope"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -4359,7 +4407,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:seeking-through-scope"]
+        "predicate": {
+          "nodes": ["option:seeking-through-scope"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -4658,19 +4709,27 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["environment:spiritual-disturbance", "option:playing"]
+        "predicate": {
+          "nodes": ["environment:spiritual-disturbance", "option:playing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          "option:playing",
-          {
-            "or": ["action:detect-haunt", "action:detect-incorporeal-undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:playing",
+            "action:detect-haunt",
+            "action:detect-incorporeal-undead",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4723,19 +4782,27 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["environment:spiritual-disturbance", "option:playing"]
+        "predicate": {
+          "nodes": ["environment:spiritual-disturbance", "option:playing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          "option:playing",
-          {
-            "or": ["action:detect-haunt", "action:detect-incorporeal-undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:playing",
+            "action:detect-haunt",
+            "action:detect-incorporeal-undead",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4797,19 +4864,27 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["environment:spiritual-disturbance", "option:playing"]
+        "predicate": {
+          "nodes": ["environment:spiritual-disturbance", "option:playing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "option:playing",
-          {
-            "or": ["action:detect-haunt", "action:detect-incorporeal-undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:playing",
+            "action:detect-haunt",
+            "action:detect-incorporeal-undead",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4880,19 +4955,27 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["environment:spiritual-disturbance", "option:playing"]
+        "predicate": {
+          "nodes": ["environment:spiritual-disturbance", "option:playing"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          "option:playing",
-          {
-            "or": ["action:detect-haunt", "action:detect-incorporeal-undead"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:playing",
+            "action:detect-haunt",
+            "action:detect-incorporeal-undead",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -5766,11 +5849,18 @@
         "selectors": ["skill:medicine"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:treat-wounds", "action:administer-first-aid", "action:treat-disease", "action:treat-poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:treat-wounds",
+            "action:administer-first-aid",
+            "action:treat-disease",
+            "action:treat-poison",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {

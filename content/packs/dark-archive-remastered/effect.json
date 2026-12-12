@@ -53,7 +53,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": ["item:trait:possession"]
+        "predicate": {
+          "nodes": ["item:trait:possession"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -183,17 +186,26 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:bone-spike"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:bone-spike"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "reach",
-        "predicate": ["awakening:bone-spikes:reach:active"]
+        "predicate": {
+          "nodes": ["awakening:bone-spikes:reach:active"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "awakening:bone-spikes:reach:active",
         "toggleable": true,
-        "predicate": ["awakening:bone-spikes-reach"],
+        "predicate": {
+          "nodes": ["awakening:bone-spikes-reach"],
+          "roots": [0]
+        },
         "display": {
           "label": "Extend bone spikes"
         }
@@ -322,14 +334,20 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:drink-from-the-chalice"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "chalice-adept-benefit"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:drink-from-the-chalice"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:drink-from-the-chalice"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -552,7 +570,10 @@
         "slug": "daydream-trance",
         "mode": "upgrade",
         "value": "ternary(gte(@rank.skill.occultism, 4), 3, 2)",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -647,20 +668,29 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": "@stat.speed.land",
-        "predicate": ["awakening:distant-wandering-fly"]
+        "predicate": {
+          "nodes": ["awakening:distant-wandering-fly"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["land-speed", "fly-speed"],
         "type": "status",
         "value": 20,
-        "predicate": ["awakening:distant-wandering-fly"]
+        "predicate": {
+          "nodes": ["awakening:distant-wandering-fly"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "6517bbf2-8085-534b-be6a-187d52739fa0",
         "allowDuplicate": false,
-        "predicate": ["awakening:distant-wandering-quick"]
+        "predicate": {
+          "nodes": ["awakening:distant-wandering-quick"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -721,7 +751,10 @@
           {
             "value": "adept",
             "label": "Yes",
-            "predicate": ["parent:origin:item:tag:chalice-adept-benefit"]
+            "predicate": {
+              "nodes": ["parent:origin:item:tag:chalice-adept-benefit"],
+              "roots": [0]
+            }
           },
           {
             "value": "initiate",
@@ -734,12 +767,18 @@
       {
         "key": "TempHP",
         "value": "max(3, @item.origin.level)",
-        "predicate": ["drink-from-the-chalice-temp-hp:initiate"]
+        "predicate": {
+          "nodes": ["drink-from-the-chalice-temp-hp:initiate"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": "2 * @item.origin.level",
-        "predicate": ["drink-from-the-chalice-temp-hp:adept"]
+        "predicate": {
+          "nodes": ["drink-from-the-chalice-temp-hp:adept"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1447,7 +1486,10 @@
         "type": "status",
         "value": 1,
         "slug": "lantern-recall-knowledge",
-        "predicate": ["option:lantern-implement-bonus", "action:recall-knowledge"]
+        "predicate": {
+          "nodes": ["option:lantern-implement-bonus", "action:recall-knowledge"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1455,7 +1497,10 @@
         "type": "status",
         "value": 1,
         "slug": "lantern-perception",
-        "predicate": ["option:lantern-implement-bonus", "item:trait:visual"]
+        "predicate": {
+          "nodes": ["option:lantern-implement-bonus", "item:trait:visual"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1577,7 +1622,10 @@
         "selectors": ["fly-speed"],
         "type": "status",
         "value": 15,
-        "predicate": ["awakening:propulsive-leap-speed"]
+        "predicate": {
+          "nodes": ["awakening:propulsive-leap-speed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2123,14 +2171,20 @@
         "selectors": ["attack-roll", "strike-damage"],
         "type": "status",
         "value": 3,
-        "predicate": ["self:effect:effect-entitys-resurgence"]
+        "predicate": {
+          "nodes": ["self:effect:effect-entitys-resurgence"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:spell"]
+        "predicate": {
+          "nodes": ["item:trait:spell"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
@@ -2205,7 +2259,10 @@
         "type": "status",
         "value": 2,
         "slug": "effect-wine-of-the-blood-emotion",
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2326,7 +2383,10 @@
       {
         "key": "TempHP",
         "value": "2 * (@item.level + 2)",
-        "predicate": ["parent:badge:value:2"]
+        "predicate": {
+          "nodes": ["parent:badge:value:2"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2470,12 +2530,16 @@
         "value": "@item.value",
         "slug": "entropic-wheel-fire",
         "damageType": "fire",
-        "predicate": [
-          "item:damage:type:cold",
-          {
-            "not": "item:damage:type:persistent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:cold",
+            "item:damage:type:persistent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
@@ -2484,12 +2548,16 @@
         "value": "@item.value",
         "slug": "entropic-wheel-cold",
         "damageType": "cold",
-        "predicate": [
-          "item:damage:type:fire",
-          {
-            "not": "item:damage:type:persistent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:damage:type:fire",
+            "item:damage:type:persistent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -2617,7 +2685,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": "ternary(gte(@item.level, 7), 3, ternary(gte(@item.level, 4), 2, 1))",
-        "predicate": ["item:trait:mental"]
+        "predicate": {
+          "nodes": ["item:trait:mental"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2635,7 +2706,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["item:trait:mental", "origin:enemy"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "origin:enemy"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2776,7 +2850,10 @@
         "diceNumber": "ceil(@item.level / 2)",
         "dieSize": "d4",
         "category": "precision",
-        "predicate": ["parent:origin:item:tag:amped"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:amped"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -2784,7 +2861,10 @@
         "slug": "glimpse-weakness",
         "mode": "downgrade",
         "value": "ceil(@item.level / 2)",
-        "predicate": ["parent:origin:item:tag:amped"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:amped"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2843,14 +2923,20 @@
         "selectors": ["ac"],
         "mode": "subtract",
         "value": 2,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "mode": "upgrade",
         "value": 0,
-        "predicate": ["bonus:type:circumstance"]
+        "predicate": {
+          "nodes": ["bonus:type:circumstance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2975,20 +3061,26 @@
           {
             "value": "2",
             "label": "Two",
-            "predicate": [
-              {
-                "gte": ["parent:badge:value", 2]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["parent:badge:value", 2]
+                }
+              ],
+              "roots": [0]
+            }
           },
           {
             "value": "3",
             "label": "Three",
-            "predicate": [
-              {
-                "gte": ["parent:badge:value", 3]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["parent:badge:value", 3]
+                }
+              ],
+              "roots": [0]
+            }
           }
         ],
         "priority": 49,
@@ -2999,11 +3091,16 @@
       {
         "key": "RollOption",
         "option": "self:shield:equipped",
-        "predicate": [
-          {
-            "or": ["self:type:character", "self:type:npc"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:type:character",
+            "self:type:npc",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantShield",
@@ -3034,7 +3131,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["self:effect:spell-effect-shield-amped:badge:3"]
+        "predicate": {
+          "nodes": ["self:effect:spell-effect-shield-amped:badge:3"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3169,7 +3269,10 @@
         "slug": "warp-step",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["parent:origin:item:tag:psi-cantrip"]
+        "predicate": {
+          "nodes": ["parent:origin:item:tag:psi-cantrip"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

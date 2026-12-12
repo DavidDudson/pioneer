@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { Selector } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { deriveStatistics } from './derive-statistics';
@@ -34,7 +34,7 @@ const KNOWN_FALSE = ['self:effect:rage'];
 function rollTwice(keep: string, selectors: ReadonlyArray<string>, predicate?: ReadonlyArray<string>): RuleJson {
   const element = { key: 'RollTwice', selectors, keep };
 
-  return predicate === undefined ? element : { ...element, predicate };
+  return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 }
 
 function adjustDegree(selectors: ReadonlyArray<string>, extra: JsonObject = {}): RuleJson {
@@ -44,7 +44,7 @@ function adjustDegree(selectors: ReadonlyArray<string>, extra: JsonObject = {}):
 function substituteRoll(selectors: ReadonlyArray<string>, predicate?: ReadonlyArray<string>): RuleJson {
   const element = { key: 'SubstituteRoll', selectors, slug: 'assured-knowledge', value: 10 };
 
-  return predicate === undefined ? element : { ...element, predicate };
+  return predicate === undefined ? element : { ...element, predicate: predicateTable(predicate) };
 }
 
 /** The roll effects the statistic carries, or none when it carries none. */

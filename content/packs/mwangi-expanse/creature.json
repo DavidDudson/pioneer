@@ -1277,7 +1277,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "slashing",
-              "predicate": ["option:attack-from-above"]
+              "predicate": {
+                "nodes": ["option:attack-from-above"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2299,7 +2302,10 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:thrown"],
+              "items": {
+                "nodes": ["item:type:melee", "item:thrown"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "deadly-d6"
@@ -2636,12 +2642,16 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "damageType": "bleed",
-              "predicate": [
-                "self:effect:rage",
-                {
-                  "not": "option:range"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "self:effect:rage",
+                  "option:range",
+                  {
+                    "not": 1
+                  }
+                ],
+                "roots": [0, 2]
+              }
             }
           ]
         },
@@ -2739,7 +2749,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -1,
-              "predicate": ["self:effect:rage"],
+              "predicate": {
+                "nodes": ["self:effect:rage"],
+                "roots": [0]
+              },
               "display": {
                 "label": "Rage"
               }
@@ -2750,12 +2763,17 @@
               "type": "untyped",
               "value": 2,
               "slug": "rage",
-              "predicate": [
-                "self:effect:rage",
-                {
-                  "nor": ["option:agile", "item:ranged"]
-                }
-              ],
+              "predicate": {
+                "nodes": [
+                  "self:effect:rage",
+                  "option:agile",
+                  "item:ranged",
+                  {
+                    "nor": [1, 2]
+                  }
+                ],
+                "roots": [0, 3]
+              },
               "display": {
                 "label": "Rage"
               }
@@ -2766,13 +2784,17 @@
               "type": "untyped",
               "value": 1,
               "slug": "agile-rage",
-              "predicate": [
-                "self:effect:rage",
-                "option:agile",
-                {
-                  "not": "option:ranged"
-                }
-              ],
+              "predicate": {
+                "nodes": [
+                  "self:effect:rage",
+                  "option:agile",
+                  "option:ranged",
+                  {
+                    "not": 2
+                  }
+                ],
+                "roots": [0, 1, 3]
+              },
               "display": {
                 "label": "Rage"
               }
@@ -2882,7 +2904,10 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:thrown"],
+              "items": {
+                "nodes": ["item:type:melee", "item:thrown"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "deadly-d6"
@@ -3197,7 +3222,10 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:thrown"],
+              "items": {
+                "nodes": ["item:type:melee", "item:thrown"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "deadly-d6"
@@ -3830,7 +3858,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4941,7 +4972,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 4,
-              "predicate": ["action:lie"]
+              "predicate": {
+                "nodes": ["action:lie"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7617,7 +7651,10 @@
               "slug": "blinding-halo",
               "radius": 30,
               "traits": ["arcane", "light"],
-              "predicate": ["option:halo"]
+              "predicate": {
+                "nodes": ["option:halo"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",

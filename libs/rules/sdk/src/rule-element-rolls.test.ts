@@ -9,11 +9,11 @@ const valid: Array<object> = [
     selectors: ['saving-throw'],
     adjustment: { failure: 'one-degree-worse', success: 'one-degree-better' },
     checkType: 'save',
-    predicate: ['item:trait:fear'],
+    predicate: { nodes: ['item:trait:fear'], roots: [0] },
   },
   { key: 'AdjustDegreeOfSuccess', selectors: ['perception'], adjustment: { all: 'to-critical-failure' } },
   { key: 'RollTwice', selectors: ['attack-roll', 'skill-check'], keep: 'higher' },
-  { key: 'RollTwice', selectors: ['save:will'], keep: 'lower', predicate: ['action:seek'] },
+  { key: 'RollTwice', selectors: ['save:will'], keep: 'lower', predicate: { nodes: ['action:seek'], roots: [0] } },
   { key: 'SubstituteRoll', selectors: ['skill-check'], slug: 'assured-knowledge', value: 10 },
 ];
 

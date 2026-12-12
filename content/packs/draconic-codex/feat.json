@@ -35,16 +35,23 @@
           {
             "value": "existing-swim-speed",
             "label": "Yes",
-            "predicate": ["speed:swim"]
+            "predicate": {
+              "nodes": ["speed:swim"],
+              "roots": [0]
+            }
           },
           {
             "value": "no-swim-speed",
             "label": "No",
-            "predicate": [
-              {
-                "not": "speed:swim"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "speed:swim",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "aqueous-dragonblood"
@@ -54,14 +61,20 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["aqueous-dragonblood:no-swim-speed"]
+        "predicate": {
+          "nodes": ["aqueous-dragonblood:no-swim-speed"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["swim-speed"],
         "type": "untyped",
         "value": 5,
-        "predicate": ["aqueous-dragonblood:existing-swim-speed"]
+        "predicate": {
+          "nodes": ["aqueous-dragonblood:existing-swim-speed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -110,19 +123,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:dragonblood",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -238,11 +263,15 @@
         "key": "GrantItem",
         "item": "7b7c29da-fff1-5fcb-ad76-e7c2f2883bc3",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:draconic-benefactor"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:draconic-benefactor",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -270,90 +299,102 @@
           }
         ],
         "rollOption": "benefactor-s-resistance-non-physical-resistance",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          },
-          "benefactor-s-resistance-non-physical-resistance:acid"
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            },
+            "benefactor-s-resistance-non-physical-resistance:acid"
+          ],
+          "roots": [3, 4]
+        }
       },
       {
         "key": "Resistance",
         "type": ["cold"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          },
-          "benefactor-s-resistance-non-physical-resistance:cold"
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            },
+            "benefactor-s-resistance-non-physical-resistance:cold"
+          ],
+          "roots": [3, 4]
+        }
       },
       {
         "key": "Resistance",
         "type": ["fire"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          },
-          "benefactor-s-resistance-non-physical-resistance:fire"
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            },
+            "benefactor-s-resistance-non-physical-resistance:fire"
+          ],
+          "roots": [3, 4]
+        }
       },
       {
         "key": "Resistance",
         "type": ["electricity"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          },
-          "benefactor-s-resistance-non-physical-resistance:electricity"
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            },
+            "benefactor-s-resistance-non-physical-resistance:electricity"
+          ],
+          "roots": [3, 4]
+        }
       },
       {
         "key": "Resistance",
         "type": ["sonic"],
         "value": "floor(@level / 2)",
-        "predicate": [
-          {
-            "or": [
-              "draconic-benefactor:breath-damage:bludgeoning",
-              "draconic-benefactor:breath-damage:piercing",
-              "draconic-benefactor:breath-damage:slashing"
-            ]
-          },
-          "benefactor-s-resistance-non-physical-resistance:sonic"
-        ]
+        "predicate": {
+          "nodes": [
+            "draconic-benefactor:breath-damage:bludgeoning",
+            "draconic-benefactor:breath-damage:piercing",
+            "draconic-benefactor:breath-damage:slashing",
+            {
+              "or": [0, 1, 2]
+            },
+            "benefactor-s-resistance-non-physical-resistance:sonic"
+          ],
+          "roots": [3, 4]
+        }
       }
     ],
     "externalIds": {
@@ -416,11 +457,15 @@
         "key": "GrantItem",
         "item": "7b7c29da-fff1-5fcb-ad76-e7c2f2883bc3",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:draconic-benefactor"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:draconic-benefactor",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -506,14 +551,20 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["option:benefactors-wings"]
+        "predicate": {
+          "nodes": ["option:benefactors-wings"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["option:benefactors-wings", "option:spectral-dragon-space"]
+        "predicate": {
+          "nodes": ["option:benefactors-wings", "option:spectral-dragon-space"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -763,7 +814,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:kobold-breath"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -777,7 +831,10 @@
             ]
           }
         ],
-        "predicate": ["option:breath-unleashed"]
+        "predicate": {
+          "nodes": ["option:breath-unleashed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -925,18 +982,24 @@
         "key": "GrantItem",
         "item": "7eddbcaf-01b8-5cd2-9b13-faa5823b80bd",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "gte": ["self:level", 11]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 11]
+            }
+          ],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["perception-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:steal"]
+        "predicate": {
+          "nodes": ["action:steal"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1106,11 +1169,17 @@
       "prerequisiteClauses": [
         {
           "text": "Flair Rider Stance",
-          "predicate": ["feat:flair-rider-stance"]
+          "predicate": {
+            "nodes": ["feat:flair-rider-stance"],
+            "roots": [0]
+          }
         },
         {
           "text": "Wing Rider",
-          "predicate": ["feat:wing-rider"]
+          "predicate": {
+            "nodes": ["feat:wing-rider"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -1197,7 +1266,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:breath-of-the-dragon-dragonblood"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:breath-of-the-dragon-dragonblood"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1275,7 +1347,10 @@
         "slug": "channel-draconic-essence-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["option:spectral-dragon-space"]
+        "predicate": {
+          "nodes": ["option:spectral-dragon-space"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1451,11 +1526,15 @@
         "key": "GrantItem",
         "item": "7b7c29da-fff1-5fcb-ad76-e7c2f2883bc3",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:draconic-benefactor"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:draconic-benefactor",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
@@ -1766,20 +1845,32 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": ["item:base:claw", "item:base:jaws", "item:base:tail"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:base:claw",
+            "item:base:jaws",
+            "item:base:tail",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d6",
-        "predicate": ["feat:benefactors-strike"]
+        "predicate": {
+          "nodes": ["feat:benefactors-strike"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:kobold-breath"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:kobold-breath"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -1954,14 +2045,20 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:trait:dragon"]
+        "predicate": {
+          "nodes": ["target:trait:dragon"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["origin:trait:dragon"]
+        "predicate": {
+          "nodes": ["origin:trait:dragon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2364,11 +2461,16 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:sleep", "inflicts:paralyzed"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:sleep",
+            "inflicts:paralyzed",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2580,11 +2682,17 @@
         "selectors": ["reflex-dc", "fortitude-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:reposition", "action:shove", "option:forced-movement"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:reposition",
+            "action:shove",
+            "option:forced-movement",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2743,7 +2851,10 @@
       "prerequisiteClauses": [
         {
           "text": "Breath of the Dragon",
-          "predicate": ["feat:breath-of-the-dragon-dragonblood"]
+          "predicate": {
+            "nodes": ["feat:breath-of-the-dragon-dragonblood"],
+            "roots": [0]
+          }
         },
         {
           "text": "jaws unarmed attack"
@@ -3055,15 +3166,21 @@
       "prerequisiteClauses": [
         {
           "text": "Drake Rider Dedication",
-          "predicate": ["feat:drake-rider-dedication"]
+          "predicate": {
+            "nodes": ["feat:drake-rider-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Acrobatics",
-          "predicate": [
-            {
-              "gte": ["skill:acrobatics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -3486,7 +3603,10 @@
         "sense": "367b9fa7-8944-5208-9949-9457984b7c59",
         "acuity": "precise",
         "range": 15,
-        "predicate": ["option:heart-of-earth-tremorsense"]
+        "predicate": {
+          "nodes": ["option:heart-of-earth-tremorsense"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3798,7 +3918,10 @@
         "key": "DamageDice",
         "selectors": ["dragonet-breath-inline-damage"],
         "diceNumber": 1,
-        "predicate": ["option:inhale-exhale"]
+        "predicate": {
+          "nodes": ["option:inhale-exhale"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4068,11 +4191,15 @@
         "key": "GrantItem",
         "item": "7b7c29da-fff1-5fcb-ad76-e7c2f2883bc3",
         "allowDuplicate": false,
-        "predicate": [
-          {
-            "not": "feature:draconic-benefactor"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feature:draconic-benefactor",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -4450,22 +4577,33 @@
       },
       {
         "key": "AdjustStrike",
-        "strikes": ["item:base:claw"],
-        "predicate": ["heritage:house-drake"],
+        "strikes": {
+          "nodes": ["item:base:claw"],
+          "roots": [0]
+        },
+        "predicate": {
+          "nodes": ["heritage:house-drake"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          },
-          {
-            "or": ["item:base:claw", "item:base:jaws"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            },
+            "item:base:claw",
+            "item:base:jaws",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -4562,13 +4700,19 @@
         "key": "RollOption",
         "option": "option:reactive-resilence",
         "toggleable": true,
-        "predicate": ["self:effect:channel-draconic-essence"]
+        "predicate": {
+          "nodes": ["self:effect:channel-draconic-essence"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["all"],
         "value": "@level",
-        "predicate": ["option:reactive-resilence"]
+        "predicate": {
+          "nodes": ["option:reactive-resilence"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4769,11 +4913,15 @@
         "type": "item",
         "value": "ternary(gte(@level, 5), 2, 1)",
         "slug": "scales-of-steel",
-        "predicate": [
-          {
-            "not": "self:armored"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:armored",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -4986,16 +5134,23 @@
           {
             "value": "existing-climb-speed",
             "label": "Yes",
-            "predicate": ["speed:climb"]
+            "predicate": {
+              "nodes": ["speed:climb"],
+              "roots": [0]
+            }
           },
           {
             "value": "no-climb-speed",
             "label": "No",
-            "predicate": [
-              {
-                "not": "speed:climb"
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "speed:climb",
+                {
+                  "not": 0
+                }
+              ],
+              "roots": [1]
+            }
           }
         ],
         "rollOption": "summiting-dragonblood"
@@ -5005,14 +5160,20 @@
         "selector": "speed:climb",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["summiting-dragonblood:no-climb-speed"]
+        "predicate": {
+          "nodes": ["summiting-dragonblood:no-climb-speed"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["climb-speed"],
         "type": "untyped",
         "value": 5,
-        "predicate": ["summiting-dragonblood:existing-climb-speed"]
+        "predicate": {
+          "nodes": ["summiting-dragonblood:existing-climb-speed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5072,18 +5233,25 @@
         "key": "RollOption",
         "option": "option:take-wing",
         "toggleable": true,
-        "predicate": [
-          {
-            "not": "feat:into-the-sky"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "feat:into-the-sky",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 15,
-        "predicate": ["option:take-wing"]
+        "predicate": {
+          "nodes": ["option:take-wing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -5156,7 +5324,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:jaws"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:jaws"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "grapple"
@@ -5181,7 +5352,10 @@
       "prerequisiteClauses": [
         {
           "text": "Draconic Aspect",
-          "predicate": ["feat:draconic-aspect"]
+          "predicate": {
+            "nodes": ["feat:draconic-aspect"],
+            "roots": [0]
+          }
         },
         {
           "text": "jaws unarmed attack"
@@ -5318,7 +5492,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:make-an-impression", "target:trait:elemental"]
+        "predicate": {
+          "nodes": ["action:make-an-impression", "target:trait:elemental"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -5396,7 +5573,10 @@
       "prerequisiteClauses": [
         {
           "text": "Drake Rider Dedication",
-          "predicate": ["feat:drake-rider-dedication"]
+          "predicate": {
+            "nodes": ["feat:drake-rider-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in martial weapons"
@@ -5515,7 +5695,10 @@
       "prerequisiteClauses": [
         {
           "text": "Drake Rider Dedication",
-          "predicate": ["feat:drake-rider-dedication"]
+          "predicate": {
+            "nodes": ["feat:drake-rider-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "dragon companion with the mount special ability"
@@ -5558,7 +5741,10 @@
         "selector": "speed:fly",
         "mode": "upgrade",
         "value": 25,
-        "predicate": ["option:take-wing"]
+        "predicate": {
+          "nodes": ["option:take-wing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

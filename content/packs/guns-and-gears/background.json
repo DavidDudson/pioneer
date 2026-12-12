@@ -3274,11 +3274,19 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:arcane", "option:divine", "option:primal", "option:occult", "item:type:spell"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:arcane",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            "item:type:spell",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "Proficiency",
@@ -3796,7 +3804,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:make-a-wish"]
+        "predicate": {
+          "nodes": ["option:make-a-wish"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",

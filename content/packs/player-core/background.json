@@ -2621,12 +2621,18 @@
       {
         "key": "GrantItem",
         "item": "c3a8f7dc-3aca-50df-8358-827d0e215f7c",
-        "predicate": ["martial-disciple:acrobatics"]
+        "predicate": {
+          "nodes": ["martial-disciple:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "d84fa288-9b68-5be2-874c-113c1210b212",
-        "predicate": ["martial-disciple:athletics"]
+        "predicate": {
+          "nodes": ["martial-disciple:athletics"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",

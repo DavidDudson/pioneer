@@ -117,48 +117,78 @@
         "key": "RollOption",
         "option": "option:digging-wedge-active",
         "toggleable": true,
-        "predicate": ["evolution:digging-wedge"],
+        "predicate": {
+          "nodes": ["evolution:digging-wedge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Activate Digging Wedge"
         }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "magical",
-        "predicate": ["option:digging-wedge-active"]
+        "predicate": {
+          "nodes": ["option:digging-wedge-active"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "razing",
-        "predicate": ["option:digging-wedge-active"]
+        "predicate": {
+          "nodes": ["option:digging-wedge-active"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "versatile-force",
-        "predicate": ["option:digging-wedge-active"]
+        "predicate": {
+          "nodes": ["option:digging-wedge-active"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:claw"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:claw"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "remove",
         "value": "agile",
-        "predicate": ["option:digging-wedge-active"]
+        "predicate": {
+          "nodes": ["option:digging-wedge-active"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "17cec43f-4572-5029-a6b1-23a29f099a60",
         "allowDuplicate": false,
-        "predicate": ["evolution:claw-spikes"]
+        "predicate": {
+          "nodes": ["evolution:claw-spikes"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -435,23 +465,38 @@
         "key": "GrantItem",
         "item": "bb9b6b5d-6218-5519-a140-b2dc44d6197b",
         "allowDuplicate": false,
-        "predicate": ["evolution:resonating-membranes"]
+        "predicate": {
+          "nodes": ["evolution:resonating-membranes"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fly"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fly"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "evolution:glowing-wings"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:fly"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:fly"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:surki",
-        "predicate": ["spellcasting:innate", "evolution:glowing-wings"]
+        "predicate": {
+          "nodes": ["spellcasting:innate", "evolution:glowing-wings"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -591,23 +636,38 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["inflicts:confused"]
+        "predicate": {
+          "nodes": ["inflicts:confused"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:know-the-way"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:know-the-way"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:know-the-way"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:know-the-way"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:minotaur",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -745,7 +805,10 @@
         "key": "GrantItem",
         "item": "c38e56e8-d99b-56de-a98e-ee03b7d26ac2",
         "allowDuplicate": false,
-        "predicate": ["evolution:dampening-field"]
+        "predicate": {
+          "nodes": ["evolution:dampening-field"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -906,11 +969,16 @@
         "selectors": ["skill:performance"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["light:bright", "light:dim"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "light:bright",
+            "light:dim",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1006,13 +1074,19 @@
         "key": "GrantItem",
         "item": "d824cd36-08d2-5b85-ae7c-9f17d5ae02bb",
         "allowDuplicate": false,
-        "predicate": ["evolution:lantern-beam"]
+        "predicate": {
+          "nodes": ["evolution:lantern-beam"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "e662a314-e0b5-5a45-ad60-89269708094b",
         "allowDuplicate": false,
-        "predicate": ["evolution:lantern-strobe"]
+        "predicate": {
+          "nodes": ["evolution:lantern-strobe"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1052,7 +1126,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:horns"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:horns"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "agile"
@@ -1361,12 +1438,16 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": [
-          "item:trait:poison",
-          {
-            "not": "item:trait:virulent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "item:trait:virulent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Note",
@@ -1384,12 +1465,16 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          "item:trait:poison",
-          {
-            "not": "item:trait:virulent"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "item:trait:virulent",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "Note",
@@ -1407,7 +1492,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["item:trait:poison", "item:trait:virulent"]
+        "predicate": {
+          "nodes": ["item:trait:poison", "item:trait:virulent"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1425,7 +1513,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["item:trait:poison", "item:trait:virulent"]
+        "predicate": {
+          "nodes": ["item:trait:poison", "item:trait:virulent"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -1574,11 +1665,16 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1714,14 +1810,20 @@
         "selectors": ["skill:acrobatics"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:balance"]
+        "predicate": {
+          "nodes": ["action:balance"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["reflex-dc"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:trip"]
+        "predicate": {
+          "nodes": ["action:trip"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1827,26 +1929,38 @@
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 30,
-        "predicate": ["swimming-animal:aquatic"]
+        "predicate": {
+          "nodes": ["swimming-animal:aquatic"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:swim",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["swimming-animal:water-dwelling"]
+        "predicate": {
+          "nodes": ["swimming-animal:water-dwelling"],
+          "roots": [0]
+        }
       },
       {
         "key": "Change",
         "selector": "speed:land",
         "mode": "upgrade",
         "value": 20,
-        "predicate": ["swimming-animal:water-dwelling"]
+        "predicate": {
+          "nodes": ["swimming-animal:water-dwelling"],
+          "roots": [0]
+        }
       },
       {
         "key": "ActorTraits",
         "add": ["aquatic"],
-        "predicate": ["swimming-animal:aquatic"]
+        "predicate": {
+          "nodes": ["swimming-animal:aquatic"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

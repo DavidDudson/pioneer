@@ -114,7 +114,7 @@ describe('shieldsInPlay', () => {
   });
 
   test('a shield whose predicate does not hold is not in play', () => {
-    const rules = [inPlay({ ...SHIELD, predicate: ['self:effect:rage'] }, 'shield')];
+    const rules = [inPlay({ ...SHIELD, predicate: { nodes: ['self:effect:rage'], roots: [0] } }, 'shield')];
 
     expect(shieldsInPlay({ rules, facts: FACTS })).toStrictEqual([]);
   });

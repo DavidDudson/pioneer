@@ -79,7 +79,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["option:epithet-critical-specialization"]
+        "predicate": {
+          "nodes": ["option:epithet-critical-specialization"],
+          "roots": [0]
+        }
       },
       {
         "key": "CriticalSpecialization",
@@ -95,7 +98,10 @@
             ]
           }
         ],
-        "predicate": ["option:epithet-critical-specialization"]
+        "predicate": {
+          "nodes": ["option:epithet-critical-specialization"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -945,7 +951,10 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": ["option:epithet-critical-specialization"]
+        "predicate": {
+          "nodes": ["option:epithet-critical-specialization"],
+          "roots": [0]
+        }
       },
       {
         "key": "CriticalSpecialization",
@@ -972,7 +981,10 @@
             ]
           }
         ],
-        "predicate": ["option:epithet-critical-specialization"]
+        "predicate": {
+          "nodes": ["option:epithet-critical-specialization"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

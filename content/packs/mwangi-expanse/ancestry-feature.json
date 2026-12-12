@@ -87,11 +87,16 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": [
-          {
-            "or": ["change-shape:hybrid", "change-shape:spider"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "change-shape:hybrid",
+            "change-shape:spider",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Fangs"
         }

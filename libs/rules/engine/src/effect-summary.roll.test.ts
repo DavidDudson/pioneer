@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
+import { predicateTable } from '@pioneer/rules/sdk/testing';
+
 import { EffectChange, EffectMode, EffectStatusKind } from './effect-line';
 import { IN_FOREST, lineOf, RAISED, summary } from './testing/effect-summary-helpers';
 
@@ -141,19 +143,31 @@ describe('summariseEffects roll elements', () => {
   });
 
   test('a roll element whose predicate depends on the situation is conditional', () => {
-    const element = { key: 'RollTwice', selectors: ['skill-check'], keep: 'lower', predicate: [IN_FOREST] };
+    const element = {
+      key: 'RollTwice',
+      selectors: ['skill-check'],
+      keep: 'lower',
+      predicate: predicateTable([IN_FOREST]),
+    };
+
     expect(lineOf(element)).toMatchObject([
       { change: EffectChange.RollTwice, status: { kind: EffectStatusKind.Conditional } },
     ]);
   });
 
   test('a roll element whose predicate fails gives no line', () => {
-    const element = { key: 'RollTwice', selectors: ['skill-check'], keep: 'lower', predicate: [RAISED] };
+    const element = {
+      key: 'RollTwice',
+      selectors: ['skill-check'],
+      keep: 'lower',
+      predicate: predicateTable([RAISED]),
+    };
+
     expect(lineOf(element)).toStrictEqual([]);
   });
 
   test('a critical specialization whose predicate names the weapon is conditional, not dropped', () => {
-    const element = { key: 'CriticalSpecialization', predicate: ['item:group:sword'] };
+    const element = { key: 'CriticalSpecialization', predicate: { nodes: ['item:group:sword'], roots: [0] } };
     expect(lineOf(element)).toMatchObject([
       { change: EffectChange.CriticalSpecialization, status: { kind: EffectStatusKind.Conditional } },
     ]);

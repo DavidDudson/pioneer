@@ -138,7 +138,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:playing-conductors-instrument"]
+        "predicate": {
+          "nodes": ["option:playing-conductors-instrument"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -80,7 +80,10 @@
       {
         "key": "GrantItem",
         "item": "62d037fb-652a-550e-8abe-0ca7193d27df",
-        "predicate": ["animate-net:critical-success"]
+        "predicate": {
+          "nodes": ["animate-net:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -148,30 +151,36 @@
           {
             "value": "221da160-eba9-56d6-b179-05b0a3ebd7f4",
             "label": "Brewer's Regret",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:brewers-regret",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:brewers-regret",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "ef6d1245-44a3-521c-a90e-b9bb2f062784",
             "label": "Brewer's Regret (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:brewers-regret-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:brewers-regret-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -183,11 +192,16 @@
         "type": "item",
         "value": 2,
         "slug": "brewers-regret-bonus",
-        "predicate": [
-          {
-            "or": ["item:trait:death", "item:trait:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:death",
+            "item:trait:void",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -406,30 +420,36 @@
           {
             "value": "11da7974-cfb2-598b-932e-7670258d4b0a",
             "label": "Dinosaur Boots",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:dinosaur-boots",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dinosaur-boots",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "8b1ffc75-50e6-561a-90c3-8132a1a18231",
             "label": "Dinosaur Boots (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:dinosaur-boots-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dinosaur-boots-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -442,7 +462,10 @@
         "reach": {
           "override": 10
         },
-        "predicate": ["dinosaur-boots:dinosaur-boots"]
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots"],
+          "roots": [0]
+        }
       },
       {
         "key": "CreatureSize",
@@ -451,7 +474,10 @@
         "reach": {
           "override": 15
         },
-        "predicate": ["dinosaur-boots:dinosaur-boots-greater"]
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -466,7 +492,10 @@
         "slug": "dinosaur-boots-bonus",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["dinosaur-boots:dinosaur-boots-greater"]
+        "predicate": {
+          "nodes": ["dinosaur-boots:dinosaur-boots-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -555,7 +584,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:visual"]
+        "predicate": {
+          "nodes": ["option:visual"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -636,30 +668,36 @@
           {
             "value": "5336e46d-8f28-5f99-ab44-d765f4ac8f9c",
             "label": "Dragon's Blood Pudding (Moderate)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:dragons-blood-pudding-moderate",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dragons-blood-pudding-moderate",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "c1b7fa26-9e75-518f-a673-70345a811f4c",
             "label": "Dragon's Blood Pudding (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:dragons-blood-pudding-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:dragons-blood-pudding-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -671,7 +709,10 @@
         "type": "item",
         "value": 2,
         "slug": "dragons-blood-pudding-bonus",
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -679,7 +720,10 @@
         "slug": "dragons-blood-pudding-bonus",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["dragons-blood-pudding:dragons-blood-pudding-greater"]
+        "predicate": {
+          "nodes": ["dragons-blood-pudding:dragons-blood-pudding-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -744,7 +788,10 @@
         "selectors": ["skill:intimidation"],
         "type": "item",
         "value": 4,
-        "predicate": ["action:demoralize"]
+        "predicate": {
+          "nodes": ["action:demoralize"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -809,7 +856,10 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:rune:property:energizing"]
+          "filter": {
+            "nodes": ["item:rune:property:energizing"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -847,7 +897,10 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "acid",
-        "predicate": ["effect-energizing-rune-energy-type:acid"]
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -855,7 +908,10 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "cold",
-        "predicate": ["effect-energizing-rune-energy-type:cold"]
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -863,7 +919,10 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "electricity",
-        "predicate": ["effect-energizing-rune-energy-type:electricity"]
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -871,7 +930,10 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "fire",
-        "predicate": ["effect-energizing-rune-energy-type:fire"]
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -879,7 +941,10 @@
         "diceNumber": 1,
         "dieSize": "d8",
         "damageType": "sonic",
-        "predicate": ["effect-energizing-rune-energy-type:sonic"]
+        "predicate": {
+          "nodes": ["effect-energizing-rune-energy-type:sonic"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1120,7 +1185,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1178,7 +1246,10 @@
         "selectors": ["perception"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:visual"]
+        "predicate": {
+          "nodes": ["item:trait:visual"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1255,30 +1326,36 @@
           {
             "value": "955ce1ef-6cfa-58d8-b889-d0e8f02c9ac8",
             "label": "Fanged (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:fanged-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:fanged-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "240f6237-30e2-5761-9a3a-6e64b74ec522",
             "label": "Fanged (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:fanged-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:fanged-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1297,7 +1374,10 @@
         "slug": "fanged-speed-bonus",
         "mode": "upgrade",
         "value": 10,
-        "predicate": ["fanged:fanged-major"]
+        "predicate": {
+          "nodes": ["fanged:fanged-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
@@ -1308,7 +1388,10 @@
         "sense": "279973df-e7b9-5fa1-9bb6-1cfdc54b82b6",
         "acuity": "imprecise",
         "range": 30,
-        "predicate": ["fanged:fanged-major"]
+        "predicate": {
+          "nodes": ["fanged:fanged-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1723,11 +1806,16 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:impersonate", "action:lie"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1788,11 +1876,16 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:impersonate", "action:lie"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1853,11 +1946,16 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:impersonate", "action:lie"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:impersonate",
+            "action:lie",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1918,7 +2016,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:grapple"],
+        "predicate": {
+          "nodes": ["action:grapple"],
+          "roots": [0]
+        },
         "display": {
           "label": "Kraken's Guard (Grapple)"
         }
@@ -1982,11 +2083,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2047,11 +2154,17 @@
         "selectors": ["save:fortitude", "save:reflex"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -2351,7 +2464,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:servers-stew-language"],
+        "predicate": {
+          "nodes": ["option:servers-stew-language"],
+          "roots": [0]
+        },
         "display": {
           "label": "Using Server's Stew Language"
         }
@@ -2415,7 +2531,10 @@
         "flag": "shining-arms",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": ["item:melee"]
+          "filter": {
+            "nodes": ["item:melee"],
+            "roots": [0]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -2683,7 +2802,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -1,
-        "predicate": ["option:electricity"]
+        "predicate": {
+          "nodes": ["option:electricity"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3011,11 +3133,16 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["option:enchantment", "option:illusion"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:enchantment",
+            "option:illusion",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

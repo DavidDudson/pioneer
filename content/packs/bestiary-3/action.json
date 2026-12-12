@@ -1104,7 +1104,10 @@
         "type": "untyped",
         "value": "max(1, floor(@level / 3))",
         "damageType": "piercing",
-        "predicate": ["option:melee", "option:unarmed"]
+        "predicate": {
+          "nodes": ["option:melee", "option:unarmed"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2508,7 +2511,10 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:trip", "self:condition:prone"]
+        "predicate": {
+          "nodes": ["action:trip", "self:condition:prone"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

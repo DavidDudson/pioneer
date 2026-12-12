@@ -1692,13 +1692,19 @@
         "selectors": ["melee-strike-damage"],
         "type": "circumstance",
         "value": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
-        "predicate": ["option:furious-strike"]
+        "predicate": {
+          "nodes": ["option:furious-strike"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
         "selectors": ["melee-strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
-        "predicate": ["option:furious-strike"]
+        "predicate": {
+          "nodes": ["option:furious-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1991,7 +1997,10 @@
         "key": "RollOption",
         "option": "option:overflowing-blade",
         "toggleable": true,
-        "predicate": ["self:effect:overflowing"]
+        "predicate": {
+          "nodes": ["self:effect:overflowing"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -2000,7 +2009,10 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
         "dieSize": "d4",
         "damageType": "force",
-        "predicate": ["option:overflowing-blade"]
+        "predicate": {
+          "nodes": ["option:overflowing-blade"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2675,14 +2687,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:spell",
-          {
-            "gte": ["item:cast:actions", 1]
-          },
-          "item:trait:focus",
-          "item:trait:magus"
-        ],
+        "items": {
+          "nodes": [
+            "item:type:spell",
+            {
+              "gte": ["item:cast:actions", 1]
+            },
+            "item:trait:focus",
+            "item:trait:magus"
+          ],
+          "roots": [0, 1, 2, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -2809,7 +2824,10 @@
         "selector": "reach",
         "mode": "add",
         "value": 5,
-        "predicate": ["option:tendril-strike"]
+        "predicate": {
+          "nodes": ["option:tendril-strike"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

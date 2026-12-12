@@ -45,7 +45,10 @@
         "diceNumber": "ternary(gte(@level, 12), 2, 1)",
         "dieSize": "d6",
         "damageType": "poison",
-        "predicate": ["item:tag:anadi-fangs"]
+        "predicate": {
+          "nodes": ["item:tag:anadi-fangs"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -462,7 +465,10 @@
         "flag": "effect-oath-of-the-devoted",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },

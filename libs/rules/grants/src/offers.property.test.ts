@@ -4,6 +4,7 @@ import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { Predicate, RollOptionNamespace } from '@pioneer/rules/sdk';
 import type { JsonValue } from '@pioneer/rules/sdk';
+import { predicateFrom, predicateTable } from '@pioneer/rules/sdk/testing';
 import {
   array,
   assert,
@@ -96,7 +97,7 @@ function outcomeOf({ asker, content, level, pick }: Run): Outcome {
 }
 
 const notFalse = (predicate: JsonValue, facts: PredicateFacts): boolean =>
-  evaluatePredicate(Predicate.parse(predicate), facts) !== Truth.False;
+  evaluatePredicate(predicateFrom(predicate), facts) !== Truth.False;
 
 describe('offer properties', () => {
   test('a query slot answers a pick exactly when its full offer has it, and offers the same either way', () => {
@@ -110,7 +111,7 @@ describe('offer properties', () => {
     assert(
       property(drawn, ([content, filter, level, at]) => {
         const asker = entry('asker', [
-          { key: 'ChoiceSet', flag: 'pick', choices: { kind: 'feat', filter } },
+          { key: 'ChoiceSet', flag: 'pick', choices: { kind: 'feat', filter: predicateTable(filter) } },
           { key: 'GrantItem', item: { choice: 'pick' } },
         ]);
 
@@ -144,7 +145,7 @@ describe('offer properties', () => {
 
           return predicate === null || predicate === undefined
             ? { value, label: value }
-            : { value, label: value, predicate: [predicate] };
+            : { value, label: value, predicate: predicateTable([predicate]) };
         });
 
         const asker = entry('asker', [{ key: 'ChoiceSet', flag: 'pick', choices }]);
@@ -152,7 +153,10 @@ describe('offer properties', () => {
 
         const offered = choices
           .values()
-          .filter((choice) => !('predicate' in choice) || notFalse(choice.predicate, facts))
+          .filter(
+            (choice) =>
+              !('predicate' in choice) || evaluatePredicate(Predicate.parse(choice.predicate), facts) !== Truth.False,
+          )
           .map((choice) => choice.value)
           .toArray();
 

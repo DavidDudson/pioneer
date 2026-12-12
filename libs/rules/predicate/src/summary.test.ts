@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentText, Predicate, RollOption } from '@pioneer/rules/sdk';
 import type { JsonValue } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, predicateJson, rollOptionText } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, predicateFrom, predicateJson, rollOptionText } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { array, assert, property } from 'fast-check';
@@ -23,7 +23,7 @@ function facts(...options: ReadonlyArray<string>): PredicateFacts {
 }
 
 function summary(predicate: JsonValue, given = facts()): PredicateSummary | undefined {
-  return summarisePredicate(Predicate.parse(predicate), given);
+  return summarisePredicate(predicateFrom(predicate), given);
 }
 
 /**
@@ -137,7 +137,7 @@ describe('summarisePredicate', () => {
 
   test('an authored summary replaces the generated one, only while unknown', () => {
     const authored = ContentText.parse('while you are in your favored terrain');
-    const predicate = Predicate.parse(['terrain:forest']);
+    const predicate = Predicate.parse({ nodes: ['terrain:forest'], roots: [0] });
     expect(summarisePredicate(predicate, facts(), authored)).toEqual({ kind: SummaryKind.Authored, text: authored });
     expect(summarisePredicate(predicate, facts('terrain:forest'), authored)).toBeUndefined();
   });

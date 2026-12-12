@@ -88,11 +88,16 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -145,11 +150,16 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -202,11 +212,16 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 3,
-        "predicate": [
-          {
-            "or": ["action:make-an-impression", "action:request"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:make-an-impression",
+            "action:request",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -1011,7 +1026,10 @@
         "key": "Resistance",
         "type": ["environmental"],
         "value": 10,
-        "predicate": ["option:self-sealing-sealed"]
+        "predicate": {
+          "nodes": ["option:self-sealing-sealed"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

@@ -1,9 +1,9 @@
 import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { exceededBound, JsonSize } from './json-bounds';
-import type { JsonBounds } from './json-bounds';
+import type { JsonValue } from './json-bounds';
 import { RulesMessage } from './messages';
+import { flattenPredicate } from './predicate-table';
 import { RollOption } from './roll-option';
 
 /** A number a comparison tests a numeric roll option against (`{ "gte": ["self:level", 5] }`). */
@@ -40,68 +40,307 @@ export type PredicateCompound =
 /** Every statement in an array must hold; an empty array always holds. */
 export type Predicate = ReadonlyArray<PredicateStatement>;
 
-/** Deepest JSON nesting a predicate may have (arrays and objects both count), so a parse can't exhaust the stack. */
-export const PREDICATE_DEPTH_MAX = 32;
-
-const Operands = z.tuple([RollOption, z.union([RollOption, PredicateNumber])]);
-
-/**
- * One statement, unguarded. Private: every exported schema runs `depthGuarded` first, because this
- * recursion has no limit of its own.
- */
-const Statement: z.ZodType<PredicateStatement> = z.lazy(() => {
-  const statements = z.array(Statement).min(1);
-
-  return z.union([
-    RollOption,
-    z.strictObject({ eq: Operands }),
-    z.strictObject({ gt: Operands }),
-    z.strictObject({ gte: Operands }),
-    z.strictObject({ lt: Operands }),
-    z.strictObject({ lte: Operands }),
-    z.strictObject({ and: statements }),
-    z.strictObject({ or: statements }),
-    z.strictObject({ xor: statements }),
-    z.strictObject({ nand: statements }),
-    z.strictObject({ nor: statements }),
-    z.strictObject({ iff: statements }),
-    z.strictObject({ not: Statement }),
-    // oxlint-disable-next-line unicorn/no-thenable -- Foundry spells the conditional { if, then } (ADR-0002); then is a statement, never a function
-    z.strictObject({ if: Statement, then: Statement }),
-  ]);
-});
-
-/** Only depth matters for a predicate; the content it sits in bounds its size. */
-const PREDICATE_BOUNDS: JsonBounds = {
-  depth: JsonSize.parse(PREDICATE_DEPTH_MAX),
-  containers: JsonSize.parse(Number.MAX_SAFE_INTEGER),
-};
-
-/**
- * Rejects too-deep input before `schema` walks it, so untrusted JSON cannot exhaust the stack. A
- * check piped into the schema, not a preprocess, so the result still encodes (`z.encode`).
- */
-function depthGuarded<TOutput>(schema: z.ZodType<TOutput>): z.ZodType<TOutput> {
-  const tooDeepMessage = message(RulesMessage.PredicateTooDeep, { maximum: PREDICATE_DEPTH_MAX });
-
-  return z
-    .unknown()
-    .refine((value) => exceededBound(value, PREDICATE_BOUNDS) === undefined, {
-      ...issueParams(tooDeepMessage),
-      abort: true,
-    })
-    .pipe(schema);
-}
-
-/** One statement on its own, as a rule element's nested condition might hold it. */
-export const PredicateStatement: z.ZodType<PredicateStatement> = depthGuarded(Statement);
-
-/** A whole predicate: the statements that must all hold. */
-export const Predicate: z.ZodType<Predicate> = depthGuarded(z.array(Statement));
-
 /** `RollOption` and `PredicateNumber` compiled to fast paths: the guards below run for every statement evaluated. */
 const CompiledRollOption = z.compile(RollOption);
 const CompiledPredicateNumber = z.compile(PredicateNumber);
+
+/** Deepest JSON nesting a predicate may have (arrays and objects both count), so a walk of it can't exhaust the stack. */
+export const PREDICATE_DEPTH_MAX = 32;
+
+/** Where a node sits in a predicate's table. */
+const NodeIndex = z.number().int().nonnegative().brand<'PredicateNodeIndex'>();
+
+type NodeIndex = z.infer<typeof NodeIndex>;
+
+/** JSON levels a node adds under a predicate. */
+const Depth = z.number().int().nonnegative().brand<'PredicateDepth'>();
+
+type Depth = z.infer<typeof Depth>;
+
+const Operands = z.tuple([RollOption, z.union([RollOption, PredicateNumber])]);
+const Children = z.array(NodeIndex).min(1).readonly();
+
+/** One statement with its sub-statements named by position: no node holds another, so the schema has no cycle. */
+const Node = z.union([
+  RollOption,
+  z.strictObject({ eq: Operands }),
+  z.strictObject({ gt: Operands }),
+  z.strictObject({ gte: Operands }),
+  z.strictObject({ lt: Operands }),
+  z.strictObject({ lte: Operands }),
+  z.strictObject({ and: Children }),
+  z.strictObject({ or: Children }),
+  z.strictObject({ xor: Children }),
+  z.strictObject({ nand: Children }),
+  z.strictObject({ nor: Children }),
+  z.strictObject({ iff: Children }),
+  z.strictObject({ not: NodeIndex }),
+  // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+  z.strictObject({ if: NodeIndex, then: NodeIndex }),
+]);
+
+type Node = z.infer<typeof Node>;
+
+/** A node that is not a bare roll option. */
+type Operator = Exclude<Node, RollOption>;
+
+/** An operator that reads a list of positions or compares two operands: neither `not` nor `if`. */
+type PlainOperator = Exclude<Operator, { readonly not: NodeIndex } | { readonly if: NodeIndex }>;
+
+/**
+ * A predicate as stored: `nodes` lists every statement after the statements it is made of, and `roots` are the
+ * positions of the ones that must all hold. Every node is used once, by a later node or by `roots`.
+ */
+const PredicateTable = z.strictObject({ nodes: z.array(Node).readonly(), roots: z.array(NodeIndex).readonly() });
+
+type PredicateTable = z.infer<typeof PredicateTable>;
+
+function isRollOptionNode(node: Node): node is RollOption {
+  return CompiledRollOption.validate(node);
+}
+
+/** The positions a list operator reads, none for a comparison. */
+function listChildren(node: PlainOperator): ReadonlyArray<NodeIndex> {
+  if ('and' in node) {
+    return node.and;
+  }
+
+  if ('or' in node) {
+    return node.or;
+  }
+
+  if ('xor' in node) {
+    return node.xor;
+  }
+
+  if ('nand' in node) {
+    return node.nand;
+  }
+
+  if ('nor' in node) {
+    return node.nor;
+  }
+
+  return 'iff' in node ? node.iff : [];
+}
+
+/** The positions a node reads, in order. */
+function childrenOf(node: Node): ReadonlyArray<NodeIndex> {
+  if (isRollOptionNode(node)) {
+    return [];
+  }
+
+  if ('not' in node) {
+    return [node.not];
+  }
+
+  return 'if' in node ? [node.if, node.then] : listChildren(node);
+}
+
+/** JSON levels a node adds under itself: an object is one, and so is each array it holds. */
+function levelsOf(node: Node, levels: ReadonlyArray<Depth>): Depth {
+  if (isRollOptionNode(node)) {
+    return Depth.parse(0);
+  }
+
+  const deepest = Math.max(0, ...childrenOf(node).map((child) => levels[child] ?? 0));
+
+  return Depth.parse('not' in node || 'if' in node ? 1 + deepest : 2 + deepest);
+}
+
+/** The statement a list operator or comparison is, with `children` the trees at its positions. */
+function plainTree(node: PlainOperator, children: ReadonlyArray<PredicateStatement>): PredicateStatement {
+  if ('and' in node) {
+    return { and: children };
+  }
+
+  if ('or' in node) {
+    return { or: children };
+  }
+
+  if ('xor' in node) {
+    return { xor: children };
+  }
+
+  if ('nand' in node) {
+    return { nand: children };
+  }
+
+  if ('nor' in node) {
+    return { nor: children };
+  }
+
+  return 'iff' in node ? { iff: children } : node;
+}
+
+/** The statement a node is, with `children` the trees at its positions in order; undefined when it lacks them. */
+function treeOf(node: Node, children: ReadonlyArray<PredicateStatement>): PredicateStatement | undefined {
+  const [first, second] = children;
+
+  if (isRollOptionNode(node)) {
+    return node;
+  }
+
+  if ('not' in node) {
+    return first === undefined ? undefined : { not: first };
+  }
+
+  if ('if' in node) {
+    // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+    return first === undefined || second === undefined ? undefined : { if: first, then: second };
+  }
+
+  return plainTree(node, children);
+}
+
+function reportMalformed(payload: z.core.ParsePayload): void {
+  payload.issues.push({ code: 'custom', input: payload.value, ...issueParams(message(RulesMessage.PredicateTable)) });
+}
+
+function reportTooDeep(payload: z.core.ParsePayload): void {
+  payload.issues.push({
+    code: 'custom',
+    input: payload.value,
+    ...issueParams(message(RulesMessage.PredicateTooDeep, { maximum: PREDICATE_DEPTH_MAX })),
+    abort: true,
+  });
+}
+
+/** The trees built so far, the JSON levels each adds, and the positions already read by a later node. */
+interface Built {
+  readonly trees: Array<PredicateStatement>;
+  readonly levels: Array<Depth>;
+  readonly used: Set<NodeIndex>;
+}
+
+/** Whether every child is an earlier node, named once, that no other node has taken. */
+function claimable(children: ReadonlyArray<NodeIndex>, position: NodeIndex, used: ReadonlySet<NodeIndex>): boolean {
+  return !children.some((child, at) => child >= position || used.has(child) || children.indexOf(child) !== at);
+}
+
+/** Adds the next node to `built`; false when it reads a position it may not or lacks its children. */
+function addNode({ trees, levels, used }: Built, node: Node): boolean {
+  const children = childrenOf(node);
+
+  const tree = claimable(children, NodeIndex.parse(trees.length), used)
+    ? treeOf(
+        node,
+        children.flatMap((child) => trees[child] ?? []),
+      )
+    : undefined;
+
+  if (tree === undefined) {
+    return false;
+  }
+
+  for (const child of children) {
+    used.add(child);
+  }
+
+  trees.push(tree);
+  levels.push(levelsOf(node, levels));
+
+  return true;
+}
+
+function buildNodes(nodes: ReadonlyArray<Node>): Built | undefined {
+  const built: Built = { trees: [], levels: [], used: new Set() };
+
+  return nodes.every((node) => addNode(built, node)) ? built : undefined;
+}
+
+/** The trees at `roots`, each node used once; undefined when a root is taken, missing, or a node is left over. */
+function rootTrees(
+  roots: ReadonlyArray<NodeIndex>,
+  { trees, used }: Built,
+): ReadonlyArray<PredicateStatement> | undefined {
+  const picked = roots.flatMap((root) => {
+    const tree = used.has(root) ? undefined : trees[root];
+
+    used.add(root);
+
+    return tree ?? [];
+  });
+
+  return picked.length === roots.length && used.size === trees.length ? picked : undefined;
+}
+
+/** What the predicate's table holds as trees, or undefined once an issue has said why it cannot be read. */
+function readTable(
+  table: PredicateTable,
+  payload: z.core.ParsePayload,
+  rootLevels: Depth,
+): ReadonlyArray<PredicateStatement> | undefined {
+  const built = buildNodes(table.nodes);
+  const roots = built === undefined ? undefined : rootTrees(table.roots, built);
+
+  if (built === undefined || roots === undefined) {
+    reportMalformed(payload);
+
+    return undefined;
+  }
+
+  const deepest = Math.max(0, ...table.roots.map((root) => built.levels[root] ?? 0));
+
+  if (rootLevels + deepest > PREDICATE_DEPTH_MAX) {
+    reportTooDeep(payload);
+
+    return undefined;
+  }
+
+  return roots;
+}
+
+/** The table a tree is stored as; issues say why when it is not a predicate. */
+function writeTable(tree: ReadonlyArray<PredicateStatement>, payload: z.core.ParsePayload): PredicateTable {
+  const table = PredicateTable.safeParse(flattenPredicate(tree));
+
+  if (table.success) {
+    return table.data;
+  }
+
+  reportMalformed(payload);
+
+  return { nodes: [], roots: [] };
+}
+
+/** Levels above a whole predicate's roots: the array that holds them. */
+const PREDICATE_LEVELS = Depth.parse(1);
+
+/** Levels above a single statement's root: none. */
+const STATEMENT_LEVELS = Depth.parse(0);
+
+/** A whole predicate: the statements that must all hold, stored as a table (`{ nodes, roots }`). */
+export const Predicate: z.ZodType<Predicate> = z.codec(PredicateTable, z.custom<Predicate>(), {
+  decode: (table, payload) => readTable(table, payload, PREDICATE_LEVELS) ?? z.NEVER,
+  encode: (predicate, payload) => writeTable(predicate, payload),
+});
+
+/** One statement on its own, as a rule element's nested condition might hold it: a table with a single root. */
+export const PredicateStatement: z.ZodType<PredicateStatement> = z.codec(
+  PredicateTable,
+  z.custom<PredicateStatement>(),
+  {
+    decode: (table, payload) => {
+      const read = readTable(table, payload, STATEMENT_LEVELS);
+
+      if (read === undefined) {
+        return z.NEVER;
+      }
+
+      const [statement, ...others] = read;
+
+      if (statement === undefined || others.length > 0) {
+        reportMalformed(payload);
+
+        return z.NEVER;
+      }
+
+      return statement;
+    },
+    encode: (statement, payload) => writeTable([statement], payload),
+  },
+);
 
 /** Whether a statement is a bare roll option rather than a comparison or compound. */
 export function isRollOptionStatement(statement: PredicateStatement): statement is RollOption {
@@ -119,4 +358,11 @@ export function isPredicateComparison(statement: PredicateStatement): statement 
     !isRollOptionStatement(statement) &&
     ('eq' in statement || 'gt' in statement || 'gte' in statement || 'lt' in statement || 'lte' in statement)
   );
+}
+
+/** A predicate from statements held as trees (code that builds them, rather than content that stores them). */
+export function predicateOf(statements: ReadonlyArray<JsonValue>): Predicate {
+  const table = flattenPredicate(statements);
+
+  return Predicate.parse(table);
 }

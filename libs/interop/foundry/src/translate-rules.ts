@@ -1,4 +1,4 @@
-import { RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElement, RuleElementKey, tabledRule } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type * as z from 'zod';
 
@@ -221,7 +221,7 @@ function prepareRule(
 function declaredFlags(prepared: ReadonlyArray<PreparedRule>): ReadonlySet<string> {
   return new Set(
     prepared.flatMap(({ chosen }) => {
-      const element = RuleElement.safeParse(chosen);
+      const element = RuleElement.safeParse(tabledRule(chosen));
 
       return element.success && element.data.key === RuleElementKey.ChoiceSet ? [String(element.data.flag)] : [];
     }),
@@ -237,7 +237,7 @@ function strandedFlags(prepared: ReadonlyArray<PreparedRule>, kept: ReadonlyArra
   return new Set(
     prepared.flatMap(({ raw, chosen }, index) => {
       const foundry = foundryFlagOf(raw);
-      const element = RuleElement.safeParse(chosen);
+      const element = RuleElement.safeParse(tabledRule(chosen));
 
       const stranded =
         kept[index] === true && foundry !== undefined && failed.some((each) => readsPick(each.raw, foundry));
@@ -332,10 +332,9 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
   const listed = kept.map((raw) => withFlatPicks(withPooledChoices(raw, pools), pools));
   const granted = withChoiceObjects(withFormSpeedBrackets(withGrantedItems(listed, references)));
   const owned = ownedFlagsOf(granted);
-  const suboptioned = suboptionOptionsOf(granted);
 
   const prepared = withChoiceValues(withSkillPathChoices(granted), context.values.item).map((raw) => {
-    const rule = prepareRule(raw, context, { unresolved, owned, entry, suboptioned });
+    const rule = prepareRule(raw, context, { unresolved, owned, entry, suboptioned: suboptionOptionsOf(granted) });
 
     // The backlog keeps a ChoiceSet over a pool as Foundry wrote it, not as the pool listed it.
     return { raw: withPoolPath(rule.raw, kept, pools), plain: rule.plain, chosen: rule.chosen };
@@ -343,9 +342,11 @@ export function translateRules(entry: ContentId, raws: ReadonlyArray<unknown>, c
 
   const declared = declaredFlags(prepared);
 
-  const parsed = prepared.map(({ chosen }) =>
-    RuleElement.safeParse(withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared)),
-  );
+  const parsed = prepared.map(({ chosen }) => {
+    const grant = withChoiceGrant(withPreselectedPicks(chosen, declared), references, declared);
+
+    return RuleElement.safeParse(tabledRule(grant));
+  });
 
   return {
     ...settle(entry, prepared, parsed),

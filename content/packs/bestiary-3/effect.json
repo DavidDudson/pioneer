@@ -125,7 +125,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": ["option:disease"]
+        "predicate": {
+          "nodes": ["option:disease"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -257,7 +260,10 @@
         "selectors": ["skill:athletics"],
         "type": "status",
         "value": -4,
-        "predicate": ["action:swim"]
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -847,11 +853,17 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["option:poison", "option:disease", "option:drug"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:poison",
+            "option:disease",
+            "option:drug",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -897,11 +909,17 @@
         "type": "circumstance",
         "value": 1,
         "slug": "divine-aegis-1",
-        "predicate": [
-          {
-            "or": ["option:arcane", "option:primal", "option:occult"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:arcane",
+            "option:primal",
+            "option:occult",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       },
       {
         "key": "FlatModifier",
@@ -909,7 +927,10 @@
         "type": "circumstance",
         "value": -1,
         "slug": "divine-aegis-2",
-        "predicate": ["option:divine"]
+        "predicate": {
+          "nodes": ["option:divine"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1439,7 +1460,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -1,
-        "predicate": ["option:emotion"]
+        "predicate": {
+          "nodes": ["option:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1485,11 +1509,19 @@
         "type": "status",
         "value": 1,
         "slug": "guardians-aegis",
-        "predicate": [
-          {
-            "or": ["option:magical", "option:arcane", "option:divine", "option:primal", "option:occult"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "option:arcane",
+            "option:divine",
+            "option:primal",
+            "option:occult",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1497,7 +1529,10 @@
         "slug": "guardians-aegis",
         "mode": "override",
         "value": 2,
-        "predicate": ["origin:trait:fiend", "origin:trait:chaotic", "origin:trait:evil"]
+        "predicate": {
+          "nodes": ["origin:trait:fiend", "origin:trait:chaotic", "origin:trait:evil"],
+          "roots": [0, 1, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1632,7 +1667,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1886,7 +1924,10 @@
         "key": "RollTwice",
         "selectors": ["all"],
         "keep": "higher",
-        "predicate": ["option:manipulate-luck"]
+        "predicate": {
+          "nodes": ["option:manipulate-luck"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2800,7 +2841,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["option:fear"]
+        "predicate": {
+          "nodes": ["option:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

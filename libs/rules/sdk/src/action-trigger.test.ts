@@ -59,7 +59,7 @@ function entry(slug: string, name: string): Envelope {
   };
 }
 
-const afterFocusSpell = { event: 'cast-spell', predicate: ['item:trait:focus'] };
+const afterFocusSpell = { event: 'cast-spell', predicate: { nodes: ['item:trait:focus'], roots: [0] } };
 
 /** A free action that fires after a focus spell, with `data` merged over its own. */
 function action(data: JsonObject = {}): KindedEntry {
@@ -109,9 +109,9 @@ describe('trigger events', () => {
     expect(found(action({ triggerEvent: { event: 'turn-middle' } }))).toStrictEqual([
       `data.triggerEvent.event ${ValidationMessage.InvalidValue}`,
     ]);
-    expect(found(effect({ triggerEvent: { event: 'strike', predicate: ['Focus'] } }))).toStrictEqual([
-      `data.triggerEvent.predicate.0 ${RulesMessage.RollOptionFormat}`,
-    ]);
+    expect(
+      found(effect({ triggerEvent: { event: 'strike', predicate: { nodes: ['Focus'], roots: [0] } } })),
+    ).toStrictEqual([`data.triggerEvent.predicate.nodes.0 ${RulesMessage.RollOptionFormat}`]);
     expect(found(effect({ triggerEvent: { event: 'strike', when: 'always' } }))).toStrictEqual([
       `data.triggerEvent.when ${ValidationMessage.UnrecognizedKeys}`,
     ]);

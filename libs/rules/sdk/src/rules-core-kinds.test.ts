@@ -160,7 +160,7 @@ describe('rules core kinds', () => {
 
     const sometimes = {
       ...grabbed,
-      rules: [{ ...offGuardGrant, predicate: ['self:action:grapple'] }, immobilizedGrant],
+      rules: [{ ...offGuardGrant, predicate: { nodes: ['self:action:grapple'], roots: [0] } }, immobilizedGrant],
     };
 
     expect(issues(sometimes)).toStrictEqual([

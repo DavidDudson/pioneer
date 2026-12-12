@@ -5356,7 +5356,10 @@
         "selectors": ["skill-check"],
         "type": "item",
         "value": 3,
-        "predicate": ["action:recall-knowledge", "option:the-kardosian-fragments"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "option:the-kardosian-fragments"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

@@ -14,9 +14,11 @@ function issuesOf(extra: JsonObject): ReadonlyArray<object> {
 
 describe('an action that puts effects on the user', () => {
   test('lists them by content id, or by content id and the predicate that offers them', () => {
-    expect(issuesOf({ effects: [ANT, { effect: BEAR, predicate: ['feat:werecreature-dedication'] }] })).toStrictEqual(
-      [],
-    );
+    expect(
+      issuesOf({
+        effects: [ANT, { effect: BEAR, predicate: { nodes: ['feat:werecreature-dedication'], roots: [0] } }],
+      }),
+    ).toStrictEqual([]);
   });
 
   test('lists none, or one twice, only as a mistake', () => {

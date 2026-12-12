@@ -127,12 +127,17 @@
         "selectors": ["skill:diplomacy", "skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          "target:trait:orc",
-          {
-            "or": ["action:make-an-impression", "action:coerce"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:orc",
+            "action:make-an-impression",
+            "action:coerce",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -269,7 +274,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["option:inked-panoply"]
+        "predicate": {
+          "nodes": ["option:inked-panoply"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -475,11 +483,14 @@
       "prerequisiteClauses": [
         {
           "text": "Constitution +1",
-          "predicate": [
-            {
-              "gte": ["attribute:con:mod", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:con:mod", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Belkzen Lore, Orc Lore, Orc Pantheon Lore, or (at the GM's discretion) a related Lore skill"

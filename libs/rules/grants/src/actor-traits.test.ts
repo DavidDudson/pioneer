@@ -24,7 +24,7 @@ function traitsOf(entries: ReadonlyArray<GrantEntry>, roots: ReadonlyArray<Grant
 function sanctified(option: string): GrantEntry {
   return entry('deity-cleric', [
     { key: 'RollOption', option },
-    { key: 'ActorTraits', add: ['holy'], predicate: ['sanctification:holy'] },
+    { key: 'ActorTraits', add: ['holy'], predicate: { nodes: ['sanctification:holy'], roots: [0] } },
   ]);
 }
 

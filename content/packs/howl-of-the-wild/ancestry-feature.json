@@ -345,7 +345,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:antler"],
+        "predicate": {
+          "nodes": ["animal-attack:antler"],
+          "roots": [0]
+        },
         "display": {
           "label": "Antler"
         }
@@ -361,7 +364,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:beak"],
+        "predicate": {
+          "nodes": ["animal-attack:beak"],
+          "roots": [0]
+        },
         "display": {
           "label": "Beak"
         }
@@ -377,7 +383,10 @@
           "die": "d4",
           "damageType": "slashing"
         },
-        "predicate": ["animal-attack:claw"],
+        "predicate": {
+          "nodes": ["animal-attack:claw"],
+          "roots": [0]
+        },
         "display": {
           "label": "Claw"
         }
@@ -393,7 +402,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:fangs"],
+        "predicate": {
+          "nodes": ["animal-attack:fangs"],
+          "roots": [0]
+        },
         "display": {
           "label": "Fangs"
         }
@@ -401,7 +413,10 @@
       {
         "key": "Strike",
         "fist": true,
-        "predicate": ["animal-attack:fist"]
+        "predicate": {
+          "nodes": ["animal-attack:fist"],
+          "roots": [0]
+        }
       },
       {
         "key": "Strike",
@@ -414,7 +429,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:horn"],
+        "predicate": {
+          "nodes": ["animal-attack:horn"],
+          "roots": [0]
+        },
         "display": {
           "label": "Horn"
         }
@@ -430,7 +448,10 @@
           "die": "d6",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:jaws"],
+        "predicate": {
+          "nodes": ["animal-attack:jaws"],
+          "roots": [0]
+        },
         "display": {
           "label": "Jaws"
         }
@@ -446,7 +467,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["animal-attack:tail"],
+        "predicate": {
+          "nodes": ["animal-attack:tail"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tail"
         }
@@ -462,7 +486,10 @@
           "die": "d4",
           "damageType": "piercing"
         },
-        "predicate": ["animal-attack:talon"],
+        "predicate": {
+          "nodes": ["animal-attack:talon"],
+          "roots": [0]
+        },
         "display": {
           "label": "Talon"
         }
@@ -478,7 +505,10 @@
           "die": "d6",
           "damageType": "bludgeoning"
         },
-        "predicate": ["animal-attack:tongue"],
+        "predicate": {
+          "nodes": ["animal-attack:tongue"],
+          "roots": [0]
+        },
         "display": {
           "label": "Tongue"
         }
@@ -494,7 +524,10 @@
           "die": "d4",
           "damageType": "bludgeoning"
         },
-        "predicate": ["animal-attack:wing"],
+        "predicate": {
+          "nodes": ["animal-attack:wing"],
+          "roots": [0]
+        },
         "display": {
           "label": "Wing"
         }
@@ -538,7 +571,10 @@
         "adjustment": {
           "success": "one-degree-better"
         },
-        "predicate": ["option:water"]
+        "predicate": {
+          "nodes": ["option:water"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

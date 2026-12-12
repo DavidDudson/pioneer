@@ -1,4 +1,4 @@
-import { slugName, SourceKind } from '@pioneer/rules/sdk';
+import { slugName, SourceKind, tabledRule } from '@pioneer/rules/sdk';
 
 import type { ImportedEnvelope } from '../imported-envelope';
 import type { GapFields } from '../kind-data-gaps';
@@ -109,8 +109,9 @@ export function contentEntry(entry: Translated | undefined): unknown {
   return (
     entry?.kindData && {
       ...entry.envelope,
+      rules: entry.envelope.rules.map((rule) => tabledRule(rule)),
       kind: entry.kindData.kind,
-      data: entry.kindData.data,
+      data: tabledRule(entry.kindData.data),
       sources: [{ kind: SourceKind.Book, book: playerCore, page: 1 }],
     }
   );

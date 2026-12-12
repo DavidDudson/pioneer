@@ -231,7 +231,10 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -258,7 +261,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:unholy"]
+        "predicate": {
+          "nodes": ["target:trait:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

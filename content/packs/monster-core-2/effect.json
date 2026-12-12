@@ -79,11 +79,16 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["item:trait:disease", "option:remove-sickened"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:disease",
+            "option:remove-sickened",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -197,17 +202,26 @@
         "selectors": ["skill-check"],
         "type": "status",
         "value": 1,
-        "predicate": ["alter-dweomer:divine"]
+        "predicate": {
+          "nodes": ["alter-dweomer:divine"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "53cf375b-c3fa-5d92-afde-135a3c001674",
-        "predicate": ["alter-dweomer:occult"]
+        "predicate": {
+          "nodes": ["alter-dweomer:occult"],
+          "roots": [0]
+        }
       },
       {
         "key": "TempHP",
         "value": 10,
-        "predicate": ["alter-dweomer:primal"]
+        "predicate": {
+          "nodes": ["alter-dweomer:primal"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -392,7 +406,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -631,11 +648,17 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["item:trait:poison", "item:trait:disease", "item:trait:drug"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "item:trait:disease",
+            "item:trait:drug",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -722,11 +745,19 @@
         "type": "circumstance",
         "value": 1,
         "slug": "divine-aegis-bonus",
-        "predicate": [
-          {
-            "or": ["option:magical", "item:trait:arcane", "item:trait:primal", "item:trait:occult", "item:trait:divine"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:magical",
+            "item:trait:arcane",
+            "item:trait:primal",
+            "item:trait:occult",
+            "item:trait:divine",
+            {
+              "or": [0, 1, 2, 3, 4]
+            }
+          ],
+          "roots": [5]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -734,7 +765,10 @@
         "slug": "divine-aegis-bonus",
         "mode": "override",
         "value": -1,
-        "predicate": ["item:trait:divine"]
+        "predicate": {
+          "nodes": ["item:trait:divine"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1014,42 +1048,60 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:armor", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 3
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:armor", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hp-max",
         "mode": "add",
         "value": 20
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 3
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:shield", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:shield", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hp-max",
         "mode": "add",
         "value": 20
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hardness",
         "mode": "add",
         "value": 3
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:equipped"],
+          "roots": [0, 1]
+        },
         "property": "hp-max",
         "mode": "add",
         "value": 20
@@ -1333,32 +1385,50 @@
           {
             "value": "air",
             "label": "Air",
-            "predicate": ["parent:trait:air"]
+            "predicate": {
+              "nodes": ["parent:trait:air"],
+              "roots": [0]
+            }
           },
           {
             "value": "earth",
             "label": "Earth",
-            "predicate": ["parent:trait:earth"]
+            "predicate": {
+              "nodes": ["parent:trait:earth"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["parent:trait:fire"]
+            "predicate": {
+              "nodes": ["parent:trait:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "metal",
             "label": "Metal",
-            "predicate": ["parent:trait:metal"]
+            "predicate": {
+              "nodes": ["parent:trait:metal"],
+              "roots": [0]
+            }
           },
           {
             "value": "water",
             "label": "Water",
-            "predicate": ["parent:trait:water"]
+            "predicate": {
+              "nodes": ["parent:trait:water"],
+              "roots": [0]
+            }
           },
           {
             "value": "wood",
             "label": "Wood",
-            "predicate": ["parent:trait:wood"]
+            "predicate": {
+              "nodes": ["parent:trait:wood"],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -1369,32 +1439,50 @@
           {
             "value": "air",
             "label": "Air",
-            "predicate": ["parent:trait:air"]
+            "predicate": {
+              "nodes": ["parent:trait:air"],
+              "roots": [0]
+            }
           },
           {
             "value": "earth",
             "label": "Earth",
-            "predicate": ["parent:trait:earth"]
+            "predicate": {
+              "nodes": ["parent:trait:earth"],
+              "roots": [0]
+            }
           },
           {
             "value": "fire",
             "label": "Fire",
-            "predicate": ["parent:trait:fire"]
+            "predicate": {
+              "nodes": ["parent:trait:fire"],
+              "roots": [0]
+            }
           },
           {
             "value": "metal",
             "label": "Metal",
-            "predicate": ["parent:trait:metal"]
+            "predicate": {
+              "nodes": ["parent:trait:metal"],
+              "roots": [0]
+            }
           },
           {
             "value": "water",
             "label": "Water",
-            "predicate": ["parent:trait:water"]
+            "predicate": {
+              "nodes": ["parent:trait:water"],
+              "roots": [0]
+            }
           },
           {
             "value": "wood",
             "label": "Wood",
-            "predicate": ["parent:trait:wood"]
+            "predicate": {
+              "nodes": ["parent:trait:wood"],
+              "roots": [0]
+            }
           }
         ],
         "rollOption": "effect-resonance-element"
@@ -1444,7 +1532,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["target:mark:revealing-hypothesis"]
+        "predicate": {
+          "nodes": ["target:mark:revealing-hypothesis"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1735,16 +1826,24 @@
         "selectors": ["all-speeds"],
         "type": "circumstance",
         "value": -10,
-        "predicate": [
-          {
-            "or": ["stick-a-fork-in-it:success", "stick-a-fork-in-it:failure"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "stick-a-fork-in-it:success",
+            "stick-a-fork-in-it:failure",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
-        "predicate": ["stick-a-fork-in-it:critical-failure"]
+        "predicate": {
+          "nodes": ["stick-a-fork-in-it:critical-failure"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1886,7 +1985,10 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:fear"]
+        "predicate": {
+          "nodes": ["item:trait:fear"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1940,11 +2042,16 @@
         "selectors": ["attack", "saving-throw"],
         "type": "status",
         "value": -1,
-        "predicate": [
-          {
-            "or": ["target:trait:aeon", "origin:trait:aeon"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:aeon",
+            "origin:trait:aeon",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2041,7 +2148,10 @@
         "selectors": ["skill:survival"],
         "type": "status",
         "value": "@item.value * -2",
-        "predicate": ["action:sense-direction"]
+        "predicate": {
+          "nodes": ["action:sense-direction"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2095,7 +2205,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": -4,
-        "predicate": ["origin:trait:unholy"]
+        "predicate": {
+          "nodes": ["origin:trait:unholy"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",

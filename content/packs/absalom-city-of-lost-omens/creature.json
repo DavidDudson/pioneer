@@ -145,7 +145,10 @@
               "selectors": ["save:fortitude"],
               "type": "status",
               "value": -1,
-              "predicate": ["option:day-out-of-water"]
+              "predicate": {
+                "nodes": ["option:day-out-of-water"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -177,7 +180,10 @@
               "selectors": ["skill:acrobatics"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["action:balance"]
+              "predicate": {
+                "nodes": ["action:balance"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -201,7 +207,10 @@
               "selectors": ["skill:stealth"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["terrain:underwater"]
+              "predicate": {
+                "nodes": ["terrain:underwater"],
+                "roots": [0]
+              }
             }
           ]
         },

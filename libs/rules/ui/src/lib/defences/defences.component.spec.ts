@@ -246,7 +246,7 @@ describe(DefencesView, () => {
     it('marks a conditional defence without a summary by its badge alone', async () => {
       const unsummarised = {
         kind: DefenceStatusKind.Conditional,
-        when: Predicate.parse(['self:effect:rage']),
+        when: Predicate.parse({ nodes: ['self:effect:rage'], roots: [0] }),
         summary: undefined,
       };
 
@@ -282,7 +282,7 @@ describe(DefencesView, () => {
     });
 
     it('keeps saying a failed defence was conditional', async () => {
-      const failedWhileRaging = { ...OUT_OF_RANGE, when: Predicate.parse(['self:effect:rage']) };
+      const failedWhileRaging = { ...OUT_OF_RANGE, when: Predicate.parse({ nodes: ['self:effect:rage'], roots: [0] }) };
 
       const { weaknesses } = await render({
         ...NO_DEFENCES,

@@ -115,12 +115,18 @@
       {
         "key": "GrantItem",
         "item": "bbe0b0a4-f196-52d4-b5d2-77cb285b0e12",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "de07d64b-f3cb-51cb-90af-34363366b218",
-        "predicate": ["class:gunslinger"]
+        "predicate": {
+          "nodes": ["class:gunslinger"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

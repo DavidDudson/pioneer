@@ -19,7 +19,12 @@ const pack = new ContentPackBuilder()
     rules: [
       { key: 'Proficiency', selector: 'skill:arcana', rank: 'trained' },
       { key: 'Proficiency', selector: 'perception', rank: 'trained' },
-      { key: 'Proficiency', selector: 'save:will', rank: 'expert', predicate: [{ gte: ['self:level', 5] }] },
+      {
+        key: 'Proficiency',
+        selector: 'save:will',
+        rank: 'expert',
+        predicate: { nodes: [{ gte: ['self:level', 5] }], roots: [0] },
+      },
       { key: 'GrantItem', item: ids.idOf(ContentKind.ClassFeature, 'wizard-spellcasting') },
     ],
   })

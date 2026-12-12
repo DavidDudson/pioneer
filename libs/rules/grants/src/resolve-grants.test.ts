@@ -137,8 +137,8 @@ describe('resolveGrants', () => {
   test('follows a grant whose predicate holds and drops one whose predicate fails', () => {
     const content = [
       entry('fighter', [
-        { ...grantOf('weapon-mastery'), predicate: [{ gte: ['self:level', 5] }] },
-        { ...grantOf('battlefield-surveyor'), predicate: [{ gte: ['self:level', 7] }] },
+        { ...grantOf('weapon-mastery'), predicate: { nodes: [{ gte: ['self:level', 5] }], roots: [0] } },
+        { ...grantOf('battlefield-surveyor'), predicate: { nodes: [{ gte: ['self:level', 7] }], roots: [0] } },
       ]),
       entry('weapon-mastery'),
       entry('battlefield-surveyor'),
@@ -151,7 +151,7 @@ describe('resolveGrants', () => {
 
   test('reports a grant whose predicate is unknown as conditional, and does not follow it', () => {
     const content = [
-      entry('ranger', [{ ...grantOf('forest-stride'), predicate: ['terrain:forest'] }]),
+      entry('ranger', [{ ...grantOf('forest-stride'), predicate: { nodes: ['terrain:forest'], roots: [0] } }]),
       entry('forest-stride', [grantOf('trackless-step')]),
       entry('trackless-step'),
     ];
@@ -159,7 +159,7 @@ describe('resolveGrants', () => {
     const result = resolve(content, [picked('ranger')]);
     expect(names(result.items)).toEqual(['ranger']);
     expect(names(result.conditional)).toEqual(['forest-stride']);
-    expect(result.conditional[0]?.predicate).toEqual(Predicate.parse(['terrain:forest']));
+    expect(result.conditional[0]?.predicate).toEqual(Predicate.parse({ nodes: ['terrain:forest'], roots: [0] }));
     expect(result.conditional[0]?.summary.kind).toBe(SummaryKind.Phrase);
     expect(result.conditional[0]?.origin.hops.at(-1)).toEqual(granted('ranger', 0));
   });
@@ -167,7 +167,11 @@ describe('resolveGrants', () => {
   test('uses an authored summary for a conditional grant', () => {
     const content = [
       entry('ranger', [
-        { ...grantOf('forest-stride'), predicate: ['terrain:forest'], display: { summary: 'in a forest' } },
+        {
+          ...grantOf('forest-stride'),
+          predicate: { nodes: ['terrain:forest'], roots: [0] },
+          display: { summary: 'in a forest' },
+        },
       ]),
       entry('forest-stride'),
     ];

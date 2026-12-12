@@ -796,12 +796,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -993,12 +998,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -1234,12 +1244,17 @@
         "selectors": ["skill:nature"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:animal",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "target:trait:animal",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "display": {
           "label": "Animal Staff (identify animals)"
         }
@@ -1367,11 +1382,15 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": [
-          {
-            "not": "target:condition:persistent-damage:bleed"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:persistent-damage:bleed",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1769,7 +1788,10 @@
         "domain": "damage",
         "option": "chaplains-cudgel:two-action-spell",
         "toggleable": true,
-        "predicate": ["chaplains-cudgel:bow-to-a-higher-power"],
+        "predicate": {
+          "nodes": ["chaplains-cudgel:bow-to-a-higher-power"],
+          "roots": [0]
+        },
         "display": {
           "label": "Cast a divine spell that takes two or more actions"
         }
@@ -2558,12 +2580,17 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:identify-magic",
-          {
-            "or": ["item:trait:morph", "item:trait:polymorph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:identify-magic",
+            "item:trait:morph",
+            "item:trait:polymorph",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2753,12 +2780,17 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:identify-magic",
-          {
-            "or": ["item:trait:morph", "item:trait:polymorph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:identify-magic",
+            "item:trait:morph",
+            "item:trait:polymorph",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2992,12 +3024,17 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "action:identify-magic",
-          {
-            "or": ["item:trait:morph", "item:trait:polymorph"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:identify-magic",
+            "item:trait:morph",
+            "item:trait:polymorph",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3187,7 +3224,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["self:condition:undetected"]
+        "predicate": {
+          "nodes": ["self:condition:undetected"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4510,7 +4550,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -4702,7 +4745,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -4934,7 +4980,10 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:identify-magic", "option:mental"],
+        "predicate": {
+          "nodes": ["action:identify-magic", "option:mental"],
+          "roots": [0, 1]
+        },
         "display": {
           "label": "Mentalist's Staff (identifying mental magic)"
         }
@@ -5768,12 +5817,17 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": 4,
-        "predicate": [
-          "origin:deity:slug:zon-kuthon",
-          {
-            "or": ["option:death", "option:void"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "origin:deity:slug:zon-kuthon",
+            "option:death",
+            "option:void",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "RollOption",
@@ -5789,7 +5843,10 @@
         "selectors": ["etched-damage"],
         "diceNumber": 2,
         "dieSize": "d6",
-        "predicate": ["target:deity:slug:zon-kuthon"]
+        "predicate": {
+          "nodes": ["target:deity:slug:zon-kuthon"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -7975,7 +8032,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:request"]
+        "predicate": {
+          "nodes": ["action:request"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8181,7 +8241,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:request"]
+        "predicate": {
+          "nodes": ["action:request"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8431,7 +8494,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "status",
         "value": 1,
-        "predicate": ["action:request"]
+        "predicate": {
+          "nodes": ["action:request"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8626,12 +8692,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:elemental",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:elemental",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -8841,12 +8912,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:elemental",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:elemental",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -9096,12 +9172,17 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "target:trait:elemental",
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:elemental",
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -9873,7 +9954,10 @@
         "selectors": ["healing"],
         "type": "item",
         "value": 1,
-        "predicate": ["item:type:spell", "item:slug:heal"]
+        "predicate": {
+          "nodes": ["item:type:spell", "item:slug:heal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10080,7 +10164,10 @@
         "selectors": ["healing"],
         "type": "item",
         "value": 2,
-        "predicate": ["item:type:spell", "item:slug:heal"]
+        "predicate": {
+          "nodes": ["item:type:spell", "item:slug:heal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10331,7 +10418,10 @@
         "selectors": ["healing"],
         "type": "item",
         "value": 3,
-        "predicate": ["item:type:spell", "item:slug:heal"]
+        "predicate": {
+          "nodes": ["item:type:spell", "item:slug:heal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -10626,7 +10716,10 @@
         "selectors": ["healing"],
         "type": "item",
         "value": 4,
-        "predicate": ["item:type:spell", "item:slug:heal"]
+        "predicate": {
+          "nodes": ["item:type:spell", "item:slug:heal"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -11051,7 +11144,10 @@
         "selectors": ["perception", "save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11261,7 +11357,10 @@
         "selectors": ["perception", "save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11515,7 +11614,10 @@
         "selectors": ["perception", "save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:illusion"]
+        "predicate": {
+          "nodes": ["item:trait:illusion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11714,11 +11816,16 @@
         "selectors": ["save:reflex", "save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:trip", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:trip",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -11928,11 +12035,16 @@
         "selectors": ["save:reflex", "save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:trip", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:trip",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -12186,11 +12298,16 @@
         "selectors": ["save:reflex", "save:fortitude"],
         "type": "circumstance",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["action:trip", "action:shove"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:trip",
+            "action:shove",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -13667,7 +13784,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["check:type:initiative"]
+        "predicate": {
+          "nodes": ["check:type:initiative"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -13877,7 +13997,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["check:type:initiative"]
+        "predicate": {
+          "nodes": ["check:type:initiative"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14131,7 +14254,10 @@
         "selectors": ["perception"],
         "type": "status",
         "value": 1,
-        "predicate": ["check:type:initiative"]
+        "predicate": {
+          "nodes": ["check:type:initiative"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15026,14 +15152,21 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:fungus"]
-          },
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:fungus",
+            {
+              "or": [0, 1]
+            },
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {
@@ -15263,14 +15396,21 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["target:trait:plant", "target:trait:fungus"]
-          },
-          {
-            "or": ["action:recall-knowledge", "action:identify"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:plant",
+            "target:trait:fungus",
+            {
+              "or": [0, 1]
+            },
+            "action:recall-knowledge",
+            "action:identify",
+            {
+              "or": [3, 4]
+            }
+          ],
+          "roots": [2, 5]
+        }
       }
     ],
     "externalIds": {

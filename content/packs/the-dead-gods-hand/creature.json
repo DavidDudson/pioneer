@@ -910,12 +910,15 @@
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
               "value": 1,
-              "predicate": [
-                "option:aeon-black-star",
-                "option:aeon-gold-star",
-                "option:aeon-green-star",
-                "option:aeon-white-star"
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:aeon-black-star",
+                  "option:aeon-gold-star",
+                  "option:aeon-green-star",
+                  "option:aeon-white-star"
+                ],
+                "roots": [0, 1, 2, 3]
+              }
             }
           ]
         },
@@ -1113,16 +1116,23 @@
             {
               "key": "Immunity",
               "type": ["spirit"],
-              "predicate": ["item:slug:deravons-helm"]
+              "predicate": {
+                "nodes": ["item:slug:deravons-helm"],
+                "roots": [0]
+              }
             },
             {
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-              "predicate": [
-                {
-                  "not": "item:slug:deravons-helm"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "item:slug:deravons-helm",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -2019,12 +2029,15 @@
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
               "value": 1,
-              "predicate": [
-                "option:aeon-black-star",
-                "option:aeon-gold-star",
-                "option:aeon-green-star",
-                "option:aeon-white-star"
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:aeon-black-star",
+                  "option:aeon-gold-star",
+                  "option:aeon-green-star",
+                  "option:aeon-white-star"
+                ],
+                "roots": [0, 1, 2, 3]
+              }
             }
           ]
         },
@@ -3127,7 +3140,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:arcane"]
+              "predicate": {
+                "nodes": ["item:trait:arcane"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3294,11 +3310,17 @@
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:melee", "item:slug:jaws"],
+              "items": {
+                "nodes": ["item:type:melee", "item:slug:jaws"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "reach-20",
-              "predicate": ["option:lunging-bite"]
+              "predicate": {
+                "nodes": ["option:lunging-bite"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3323,7 +3345,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -3498,7 +3523,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3928,7 +3956,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4510,7 +4541,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5220,12 +5254,15 @@
               "key": "GrantItem",
               "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
               "value": 1,
-              "predicate": [
-                "option:aeon-black-star",
-                "option:aeon-gold-star",
-                "option:aeon-green-star",
-                "option:aeon-white-star"
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:aeon-black-star",
+                  "option:aeon-gold-star",
+                  "option:aeon-green-star",
+                  "option:aeon-white-star"
+                ],
+                "roots": [0, 1, 2, 3]
+              }
             }
           ]
         },
@@ -6230,11 +6267,16 @@
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 25,
-              "predicate": [
-                {
-                  "or": ["change-shape:hybrid", "change-shape:spider"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:hybrid",
+                  "change-shape:spider",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -6526,7 +6568,10 @@
               "selectors": ["save:will"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["option:bravado-in-numbers"]
+              "predicate": {
+                "nodes": ["option:bravado-in-numbers"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6551,7 +6596,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6609,7 +6657,10 @@
               "selectors": ["skill:intimidation"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["action:demoralize", "option:youre-next"]
+              "predicate": {
+                "nodes": ["action:demoralize", "option:youre-next"],
+                "roots": [0, 1]
+              }
             }
           ]
         }
@@ -6762,11 +6813,16 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": [
-                {
-                  "or": ["option:auditory", "option:visual"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:auditory",
+                  "option:visual",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -6824,7 +6880,10 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7173,7 +7232,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7557,7 +7619,10 @@
               "type": "untyped",
               "value": 22,
               "slug": "corpse-bonus",
-              "predicate": ["option:corpse"]
+              "predicate": {
+                "nodes": ["option:corpse"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -7890,7 +7955,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },

@@ -107,15 +107,21 @@
       "prerequisiteClauses": [
         {
           "text": "Faithful Steed",
-          "predicate": ["feat:faithful-steed"]
+          "predicate": {
+            "nodes": ["feat:faithful-steed"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Survival",
-          "predicate": [
-            {
-              "gte": ["skill:survival:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:survival:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ]
     }
@@ -467,7 +473,10 @@
       {
         "key": "MartialProficiency",
         "slug": "aldori-dueling-sword",
-        "definition": ["item:base:aldori-dueling-sword"],
+        "definition": {
+          "nodes": ["item:base:aldori-dueling-sword"],
+          "roots": [0]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Aldori Dueling Sword"
@@ -545,11 +554,17 @@
         "slug": "parry-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["hands-free:1", "option:aldori-dueling-sword"]
+        "predicate": {
+          "nodes": ["hands-free:1", "option:aldori-dueling-sword"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:aldori-dueling-sword"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:aldori-dueling-sword"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
@@ -842,7 +857,10 @@
       "prerequisiteClauses": [
         {
           "text": "Aldori Duelist Dedication",
-          "predicate": ["feat:aldori-duelist-dedication"]
+          "predicate": {
+            "nodes": ["feat:aldori-duelist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have taken the last name of Aldori, sworn to the Aldori swordpact, and demonstrated skill at swordplay by winning a duel using only a sword in the presence of an Aldori swordlord."
@@ -956,7 +974,10 @@
         "key": "Proficiency",
         "selector": "attack:advanced",
         "rank": "expert",
-        "predicate": ["feature:weapon-expertise"]
+        "predicate": {
+          "nodes": ["feature:weapon-expertise"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -983,11 +1004,17 @@
       "prerequisiteClauses": [
         {
           "text": "War Mage Dedication",
-          "predicate": ["feat:war-mage-dedication"]
+          "predicate": {
+            "nodes": ["feat:war-mage-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Bespell Strikes",
-          "predicate": ["feat:bespell-strikes"]
+          "predicate": {
+            "nodes": ["feat:bespell-strikes"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "62b36e0a-9c5f-57e4-8aca-5fb4aaf579da"
@@ -1131,7 +1158,10 @@
         "slug": "bulwark",
         "mode": "subtract",
         "value": 1,
-        "predicate": ["option:armor-break"]
+        "predicate": {
+          "nodes": ["option:armor-break"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1426,7 +1456,10 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": "floor(@level / 2)",
-        "predicate": ["option:armored-resistance"]
+        "predicate": {
+          "nodes": ["option:armored-resistance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1594,13 +1627,16 @@
         "flag": "feat",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:guardian",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:guardian",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -1664,13 +1700,16 @@
         "flag": "feat",
         "choices": {
           "kind": "feat",
-          "filter": [
-            "item:category:class",
-            "item:trait:commander",
-            {
-              "lte": ["item:level", 2]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:category:class",
+              "item:trait:commander",
+              {
+                "lte": ["item:level", 2]
+              }
+            ],
+            "roots": [0, 1, 2]
+          }
         },
         "prompt": "Select a 1st or 2nd-level class feat."
       },
@@ -2457,7 +2496,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:taunt"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:taunt"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "bodyguard"
@@ -2654,22 +2696,27 @@
       "prerequisiteClauses": [
         {
           "text": "Captain Dedication",
-          "predicate": ["feat:captain-dedication"]
+          "predicate": {
+            "nodes": ["feat:captain-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Diplomacy or Intimidation",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:diplomacy:rank", 2]
-                },
-                {
-                  "gte": ["skill:intimidation:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:diplomacy:rank", 2]
+              },
+              {
+                "gte": ["skill:intimidation:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "archetype": "b0ef3404-2369-5c1c-9aa0-6aa9871f6589"
@@ -2864,11 +2911,14 @@
       "prerequisiteClauses": [
         {
           "text": "Charisma +2",
-          "predicate": [
-            {
-              "gte": ["attribute:cha:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:cha:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "you don't have an animal companion, construct companion, or other companion that functions similarly"
@@ -3344,7 +3394,10 @@
         "slug": "commanders-banner",
         "radius": 30,
         "traits": [],
-        "predicate": ["option:commanders-banner"]
+        "predicate": {
+          "nodes": ["option:commanders-banner"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
@@ -3705,7 +3758,10 @@
       {
         "key": "MartialProficiency",
         "slug": "crescent-cross",
-        "definition": ["item:base:crescent-cross"],
+        "definition": {
+          "nodes": ["item:base:crescent-cross"],
+          "roots": [0]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Crescent Cross"
@@ -3807,23 +3863,34 @@
       },
       {
         "key": "CriticalSpecialization",
-        "predicate": [
-          {
-            "gte": ["item:proficiency:rank", 2]
-          },
-          {
-            "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow", "item:base:repeating-hand-crossbow"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["item:proficiency:rank", 2]
+            },
+            "item:base:hand-crossbow",
+            "item:base:gauntlet-bow",
+            "item:base:repeating-hand-crossbow",
+            {
+              "or": [1, 2, 3]
+            }
+          ],
+          "roots": [0, 4]
+        }
       },
       {
         "key": "MartialProficiency",
         "slug": "hand-crossbow-gauntlet-bow",
-        "definition": [
-          {
-            "or": ["item:base:hand-crossbow", "item:base:gauntlet-bow"]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:base:hand-crossbow",
+            "item:base:gauntlet-bow",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Hand Crossbow & Gauntlet Bow"
@@ -3832,7 +3899,10 @@
       {
         "key": "MartialProficiency",
         "slug": "repeating-hand-crossbow",
-        "definition": ["item:base:repeating-hand-crossbow"],
+        "definition": {
+          "nodes": ["item:base:repeating-hand-crossbow"],
+          "roots": [0]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Repeating Hand Crossbow"
@@ -3953,15 +4023,21 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Nature",
-          "predicate": [
-            {
-              "gte": ["skill:nature:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:nature:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -4162,22 +4238,27 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Acrobatics or Athletics",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:acrobatics:rank", 2]
-                },
-                {
-                  "gte": ["skill:athletics:rank", 2]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:acrobatics:rank", 2]
+              },
+              {
+                "gte": ["skill:athletics:rank", 2]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "action": {
@@ -4370,11 +4451,17 @@
       "prerequisiteClauses": [
         {
           "text": "Guerrilla Dedication",
-          "predicate": ["feat:guerrilla-dedication"]
+          "predicate": {
+            "nodes": ["feat:guerrilla-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Poisoned Sticks and Stones",
-          "predicate": ["feat:poisoned-sticks-and-stones"]
+          "predicate": {
+            "nodes": ["feat:poisoned-sticks-and-stones"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -5180,15 +5267,21 @@
       "prerequisiteClauses": [
         {
           "text": "master in Medicine",
-          "predicate": [
-            {
-              "gte": ["skill:medicine:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:medicine:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Officer's Medical Training",
-          "predicate": ["feat:officers-medical-training"]
+          "predicate": {
+            "nodes": ["feat:officers-medical-training"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -5857,7 +5950,10 @@
         "selectors": ["initiative"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:duelists-edge"]
+        "predicate": {
+          "nodes": ["option:duelists-edge"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -5874,7 +5970,10 @@
             ]
           }
         ],
-        "predicate": ["option:duelists-edge"]
+        "predicate": {
+          "nodes": ["option:duelists-edge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -6097,7 +6196,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:intercept-attack"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:intercept-attack"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -6644,14 +6746,20 @@
         "type": "circumstance",
         "value": 2,
         "slug": "field-propagandist-perception-dc-bonus",
-        "predicate": ["action:lie"]
+        "predicate": {
+          "nodes": ["action:lie"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["deception-dc"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["feat:lie-to-me"]
+        "predicate": {
+          "nodes": ["feat:lie-to-me"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
@@ -6682,22 +6790,28 @@
       "prerequisiteClauses": [
         {
           "text": "Charisma +2",
-          "predicate": [
-            {
-              "gte": ["attribute:cha:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:cha:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception and Diplomacy",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            },
-            {
-              "gte": ["skill:diplomacy:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              },
+              {
+                "gte": ["skill:diplomacy:rank", 1]
+              }
+            ],
+            "roots": [0, 1]
+          }
         }
       ],
       "archetype": "1593c2e8-c219-5666-a9cd-ddc0cdbc712b"
@@ -6775,7 +6889,10 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": ["action:trip", "option:flying-tackle"]
+        "predicate": {
+          "nodes": ["action:trip", "option:flying-tackle"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -6906,12 +7023,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:feat",
-          {
-            "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:feat",
+            "item:slug:guiding-shot",
+            "item:slug:set-up-strike",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -7480,7 +7602,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:taunt"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:taunt"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -7624,20 +7749,30 @@
           {
             "value": "light-and-medium",
             "label": "Light",
-            "predicate": [
-              {
-                "or": ["defense:light:rank:0", "defense:medium:rank:0"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "defense:light:rank:0",
+                "defense:medium:rank:0",
+                {
+                  "or": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           },
           {
             "value": "heavy",
             "label": "Heavy",
-            "predicate": [
-              {
-                "nor": ["defense:light:rank:0", "defense:medium:rank:0"]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "defense:light:rank:0",
+                "defense:medium:rank:0",
+                {
+                  "nor": [0, 1]
+                }
+              ],
+              "roots": [2]
+            }
           }
         ],
         "rollOption": "guardian-dedication"
@@ -7681,19 +7816,25 @@
       "prerequisiteClauses": [
         {
           "text": "Strength +2",
-          "predicate": [
-            {
-              "gte": ["attribute:str:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:str:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Constitution +2",
-          "predicate": [
-            {
-              "gte": ["attribute:con:mod", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["attribute:con:mod", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "6e255da8-0835-5e1f-a52d-567b0720df49"
@@ -7747,7 +7888,10 @@
       "prerequisiteClauses": [
         {
           "text": "Guardian Dedication",
-          "predicate": ["feat:guardian-dedication"]
+          "predicate": {
+            "nodes": ["feat:guardian-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "class granting no more Hit Points per level than 10 + your Constitution modifier"
@@ -7874,72 +8018,98 @@
           {
             "value": "deception-trained",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery-trained",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception-expert",
             "label": "Deception",
-            "predicate": [
-              "skill:deception:rank:1",
-              {
-                "gte": ["skill:thievery:rank", 1]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "skill:deception:rank:1",
+                {
+                  "gte": ["skill:thievery:rank", 1]
+                }
+              ],
+              "roots": [0, 1]
+            }
           },
           {
             "value": "thievery-expert",
             "label": "Thievery",
-            "predicate": [
-              {
-                "gte": ["skill:deception:rank", 1]
-              },
-              "skill:thievery:rank:1"
-            ]
+            "predicate": {
+              "nodes": [
+                {
+                  "gte": ["skill:deception:rank", 1]
+                },
+                "skill:thievery:rank:1"
+              ],
+              "roots": [0, 1]
+            }
           }
         ],
         "prompt": "Select a skill.",
         "rollOption": "guerrilla-dedication-skill",
-        "predicate": [
-          {
-            "or": [
-              {
-                "lte": ["skill:deception:rank", 1]
-              },
-              {
-                "lte": ["skill:thievery:rank", 1]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "lte": ["skill:deception:rank", 1]
+            },
+            {
+              "lte": ["skill:thievery:rank", 1]
+            },
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "trained",
-        "predicate": ["guerrilla-dedication-skill:deception-trained"]
+        "predicate": {
+          "nodes": ["guerrilla-dedication-skill:deception-trained"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:deception",
         "rank": "expert",
-        "predicate": ["guerrilla-dedication-skill:deception-expert"]
+        "predicate": {
+          "nodes": ["guerrilla-dedication-skill:deception-expert"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:thievery",
         "rank": "trained",
-        "predicate": ["guerrilla-dedication-skill:thievery-trained"]
+        "predicate": {
+          "nodes": ["guerrilla-dedication-skill:thievery-trained"],
+          "roots": [0]
+        }
       },
       {
         "key": "Proficiency",
         "selector": "skill:thievery",
         "rank": "expert",
-        "predicate": ["guerrilla-dedication-skill:thievery-expert"]
+        "predicate": {
+          "nodes": ["guerrilla-dedication-skill:thievery-expert"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8004,7 +8174,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:base:blowgun"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:base:blowgun"],
+          "roots": [0, 1]
+        },
         "property": "traits",
         "mode": "add",
         "value": "deadly-d4"
@@ -8226,15 +8399,21 @@
       "prerequisiteClauses": [
         {
           "text": "Guerrilla Dedication",
-          "predicate": ["feat:guerrilla-dedication"]
+          "predicate": {
+            "nodes": ["feat:guerrilla-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -8293,23 +8472,38 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:flicker"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:flicker"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:flicker"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:flicker"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:jotunborn",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:flicker"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:flicker"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -8323,7 +8517,10 @@
             ]
           }
         ],
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -8848,15 +9045,21 @@
       "prerequisiteClauses": [
         {
           "text": "Crossbow Infiltrator Dedication",
-          "predicate": ["feat:crossbow-infiltrator-dedication"]
+          "predicate": {
+            "nodes": ["feat:crossbow-infiltrator-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Stealth",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -8914,7 +9117,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:area"],
+        "items": {
+          "nodes": ["item:type:spell", "item:area"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -8928,7 +9134,10 @@
             ]
           }
         ],
-        "predicate": ["option:spellshape:intimidating-spell", "option:damaging-effect"]
+        "predicate": {
+          "nodes": ["option:spellshape:intimidating-spell", "option:damaging-effect"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "RollOption",
@@ -9362,7 +9571,10 @@
       "prerequisiteClauses": [
         {
           "text": "Guardian Dedication",
-          "predicate": ["feat:guardian-dedication"]
+          "predicate": {
+            "nodes": ["feat:guardian-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Fortitude saves"
@@ -9504,7 +9716,10 @@
       {
         "key": "GrantItem",
         "item": "50ac17a9-a644-58e8-8ee0-ce4c6cfbf17b",
-        "predicate": ["heritage:sage-jotunborn"]
+        "predicate": {
+          "nodes": ["heritage:sage-jotunborn"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9546,21 +9761,25 @@
       {
         "key": "MartialProficiency",
         "slug": "martial-jotunborn-weapons",
-        "definition": [
-          {
-            "or": [
-              {
-                "and": ["item:trait:jotunborn", "item:category:martial"]
-              },
-              "item:base:bola",
-              "item:base:greataxe",
-              "item:base:halberd",
-              "item:base:maul",
-              "item:base:longspear",
-              "item:base:war-flail"
-            ]
-          }
-        ],
+        "definition": {
+          "nodes": [
+            "item:trait:jotunborn",
+            "item:category:martial",
+            {
+              "and": [0, 1]
+            },
+            "item:base:bola",
+            "item:base:greataxe",
+            "item:base:halberd",
+            "item:base:maul",
+            "item:base:longspear",
+            "item:base:war-flail",
+            {
+              "or": [2, 3, 4, 5, 6, 7, 8]
+            }
+          ],
+          "roots": [9]
+        },
         "sameAs": "simple",
         "display": {
           "label": "Martial Jotunborn Weapons"
@@ -9569,7 +9788,10 @@
       {
         "key": "MartialProficiency",
         "slug": "advanced-jotunborn-weapons",
-        "definition": ["item:trait:jotunborn", "item:category:advanced"],
+        "definition": {
+          "nodes": ["item:trait:jotunborn", "item:category:advanced"],
+          "roots": [0, 1]
+        },
         "sameAs": "martial",
         "display": {
           "label": "Advanced Jotunborn Weapons"
@@ -9873,7 +10095,10 @@
         "option": "option:jotuns-heart-reach",
         "toggleable": true,
         "value": true,
-        "predicate": ["self:effect:jotuns-battle-stance"],
+        "predicate": {
+          "nodes": ["self:effect:jotuns-battle-stance"],
+          "roots": [0]
+        },
         "priority": 19,
         "display": {
           "label": "Jotun's Heart — Increase reach of weapon or fist"
@@ -9884,7 +10109,10 @@
         "selector": "reach",
         "mode": "add",
         "value": 5,
-        "predicate": ["option:jotuns-heart-reach"]
+        "predicate": {
+          "nodes": ["option:jotuns-heart-reach"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -9999,19 +10227,31 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:spell", "item:slug:interplanar-teleport"],
+        "items": {
+          "nodes": ["item:type:spell", "item:slug:interplanar-teleport"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "ancestral-spell:jotunborn",
-        "predicate": ["spellcasting:innate"]
+        "predicate": {
+          "nodes": ["spellcasting:innate"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -10382,12 +10622,18 @@
         "selectors": ["skill-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:coerce", "action:earn-income", "action:make-an-impression"]
-          },
-          "option:legendary-leader"
-        ]
+        "predicate": {
+          "nodes": [
+            "action:coerce",
+            "action:earn-income",
+            "action:make-an-impression",
+            {
+              "or": [0, 1, 2]
+            },
+            "option:legendary-leader"
+          ],
+          "roots": [3, 4]
+        }
       }
     ],
     "externalIds": {
@@ -10409,22 +10655,27 @@
       "prerequisiteClauses": [
         {
           "text": "Captain Dedication",
-          "predicate": ["feat:captain-dedication"]
+          "predicate": {
+            "nodes": ["feat:captain-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "legendary in Diplomacy or Intimidation",
-          "predicate": [
-            {
-              "or": [
-                {
-                  "gte": ["skill:diplomacy:rank", 4]
-                },
-                {
-                  "gte": ["skill:intimidation:rank", 4]
-                }
-              ]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:diplomacy:rank", 4]
+              },
+              {
+                "gte": ["skill:intimidation:rank", 4]
+              },
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         }
       ],
       "archetype": "b0ef3404-2369-5c1c-9aa0-6aa9871f6589"
@@ -11027,15 +11278,21 @@
       "prerequisiteClauses": [
         {
           "text": "Crossbow Infiltrator Dedication",
-          "predicate": ["feat:crossbow-infiltrator-dedication"]
+          "predicate": {
+            "nodes": ["feat:crossbow-infiltrator-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "03f0441b-db7d-55b3-b30d-20a8fcc5e528"
@@ -11286,7 +11543,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:taunt"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:taunt"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -11390,11 +11650,17 @@
       "prerequisiteClauses": [
         {
           "text": "War Mage Dedication",
-          "predicate": ["feat:war-mage-dedication"]
+          "predicate": {
+            "nodes": ["feat:war-mage-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "Battle Medicine",
-          "predicate": ["feat:battle-medicine"]
+          "predicate": {
+            "nodes": ["feat:battle-medicine"],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -11445,7 +11711,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat"],
+        "items": {
+          "nodes": ["item:type:feat"],
+          "roots": [0]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -11459,7 +11728,10 @@
             ]
           }
         ],
-        "predicate": ["feat:fabricate-truth"]
+        "predicate": {
+          "nodes": ["feat:fabricate-truth"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -11735,18 +12007,25 @@
         "selectors": ["save:reflex"],
         "slug": "dex",
         "suppress": true,
-        "predicate": ["armor:trait:bulwark"]
+        "predicate": {
+          "nodes": ["armor:trait:bulwark"],
+          "roots": [0]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["save:reflex"],
         "slug": "bulwark",
         "suppress": true,
-        "predicate": [
-          {
-            "not": "modifier:tag:mighty-bulwark"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "modifier:tag:mighty-bulwark",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -11902,15 +12181,21 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Athletics",
-          "predicate": [
-            {
-              "gte": ["skill:athletics:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:athletics:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -12166,7 +12451,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["option:never"]
+        "predicate": {
+          "nodes": ["option:never"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12414,7 +12702,10 @@
         "slug": "combat-assessment",
         "mode": "upgrade",
         "value": 4,
-        "predicate": ["option:observational-analysis-upgrade"]
+        "predicate": {
+          "nodes": ["option:observational-analysis-upgrade"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -12508,82 +12799,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["skill:acrobatics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:0"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["skill:athletics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:athletics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:0"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["skill:intimidation:rank:0"]
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["skill:medicine:rank:0"]
+            "predicate": {
+              "nodes": ["skill:medicine:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["skill:nature:rank:0"]
+            "predicate": {
+              "nodes": ["skill:nature:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["skill:occultism:rank:0"]
+            "predicate": {
+              "nodes": ["skill:occultism:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["skill:performance:rank:0"]
+            "predicate": {
+              "nodes": ["skill:performance:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["skill:religion:rank:0"]
+            "predicate": {
+              "nodes": ["skill:religion:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["skill:society:rank:0"]
+            "predicate": {
+              "nodes": ["skill:society:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["skill:stealth:rank:0"]
+            "predicate": {
+              "nodes": ["skill:stealth:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["skill:survival:rank:0"]
+            "predicate": {
+              "nodes": ["skill:survival:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -12602,82 +12941,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["skill:acrobatics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:0"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["skill:athletics:rank:0"]
+            "predicate": {
+              "nodes": ["skill:athletics:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:0"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:0"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:0"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["skill:intimidation:rank:0"]
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["skill:medicine:rank:0"]
+            "predicate": {
+              "nodes": ["skill:medicine:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["skill:nature:rank:0"]
+            "predicate": {
+              "nodes": ["skill:nature:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["skill:occultism:rank:0"]
+            "predicate": {
+              "nodes": ["skill:occultism:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["skill:performance:rank:0"]
+            "predicate": {
+              "nodes": ["skill:performance:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["skill:religion:rank:0"]
+            "predicate": {
+              "nodes": ["skill:religion:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["skill:society:rank:0"]
+            "predicate": {
+              "nodes": ["skill:society:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["skill:stealth:rank:0"]
+            "predicate": {
+              "nodes": ["skill:stealth:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["skill:survival:rank:0"]
+            "predicate": {
+              "nodes": ["skill:survival:rank:0"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:0"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:0"],
+              "roots": [0]
+            }
           }
         ]
       },
@@ -12688,82 +13075,130 @@
           {
             "value": "acrobatics",
             "label": "Acrobatics",
-            "predicate": ["skill:acrobatics:rank:1"]
+            "predicate": {
+              "nodes": ["skill:acrobatics:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "arcana",
             "label": "Arcana",
-            "predicate": ["skill:arcana:rank:1"]
+            "predicate": {
+              "nodes": ["skill:arcana:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "athletics",
             "label": "Athletics",
-            "predicate": ["skill:athletics:rank:1"]
+            "predicate": {
+              "nodes": ["skill:athletics:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "crafting",
             "label": "Crafting",
-            "predicate": ["skill:crafting:rank:1"]
+            "predicate": {
+              "nodes": ["skill:crafting:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "deception",
             "label": "Deception",
-            "predicate": ["skill:deception:rank:1"]
+            "predicate": {
+              "nodes": ["skill:deception:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "diplomacy",
             "label": "Diplomacy",
-            "predicate": ["skill:diplomacy:rank:1"]
+            "predicate": {
+              "nodes": ["skill:diplomacy:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "intimidation",
             "label": "Intimidation",
-            "predicate": ["skill:intimidation:rank:1"]
+            "predicate": {
+              "nodes": ["skill:intimidation:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "medicine",
             "label": "Medicine",
-            "predicate": ["skill:medicine:rank:1"]
+            "predicate": {
+              "nodes": ["skill:medicine:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "nature",
             "label": "Nature",
-            "predicate": ["skill:nature:rank:1"]
+            "predicate": {
+              "nodes": ["skill:nature:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "occultism",
             "label": "Occultism",
-            "predicate": ["skill:occultism:rank:1"]
+            "predicate": {
+              "nodes": ["skill:occultism:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "performance",
             "label": "Performance",
-            "predicate": ["skill:performance:rank:1"]
+            "predicate": {
+              "nodes": ["skill:performance:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "religion",
             "label": "Religion",
-            "predicate": ["skill:religion:rank:1"]
+            "predicate": {
+              "nodes": ["skill:religion:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "society",
             "label": "Society",
-            "predicate": ["skill:society:rank:1"]
+            "predicate": {
+              "nodes": ["skill:society:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "stealth",
             "label": "Stealth",
-            "predicate": ["skill:stealth:rank:1"]
+            "predicate": {
+              "nodes": ["skill:stealth:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "survival",
             "label": "Survival",
-            "predicate": ["skill:survival:rank:1"]
+            "predicate": {
+              "nodes": ["skill:survival:rank:1"],
+              "roots": [0]
+            }
           },
           {
             "value": "thievery",
             "label": "Thievery",
-            "predicate": ["skill:thievery:rank:1"]
+            "predicate": {
+              "nodes": ["skill:thievery:rank:1"],
+              "roots": [0]
+            }
           }
         ]
       }
@@ -13049,15 +13484,21 @@
       "prerequisiteClauses": [
         {
           "text": "Aldori Duelist Dedication",
-          "predicate": ["feat:aldori-duelist-dedication"]
+          "predicate": {
+            "nodes": ["feat:aldori-duelist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -14253,12 +14694,17 @@
         "selectors": ["skill:athletics"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:high-jump", "action:long-jump"]
-          },
-          "option:pounding-leap"
-        ]
+        "predicate": {
+          "nodes": [
+            "action:high-jump",
+            "action:long-jump",
+            {
+              "or": [0, 1]
+            },
+            "option:pounding-leap"
+          ],
+          "roots": [2, 3]
+        }
       }
     ],
     "externalIds": {
@@ -14475,15 +14921,21 @@
       "prerequisiteClauses": [
         {
           "text": "Field Propagandist Dedication",
-          "predicate": ["feat:field-propagandist-dedication"]
+          "predicate": {
+            "nodes": ["feat:field-propagandist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Deception",
-          "predicate": [
-            {
-              "gte": ["skill:deception:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:deception:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "1593c2e8-c219-5666-a9cd-ddc0cdbc712b"
@@ -14657,7 +15109,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 10), 2, 1))",
-        "predicate": ["option:proud-nail"]
+        "predicate": {
+          "nodes": ["option:proud-nail"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14788,7 +15243,10 @@
           }
         ],
         "outcome": ["success", "criticalSuccess"],
-        "predicate": ["action:shove"]
+        "predicate": {
+          "nodes": ["action:shove"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -14968,7 +15426,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:action", "item:slug:intercept-attack"],
+        "items": {
+          "nodes": ["item:type:action", "item:slug:intercept-attack"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -14985,7 +15446,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:shield-block"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:shield-block"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -15118,7 +15582,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:hands-held:2", "item:equipped"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:hands-held:2", "item:equipped"],
+          "roots": [0, 1, 2]
+        },
         "property": "traits",
         "mode": "add",
         "value": "parry"
@@ -15137,7 +15604,10 @@
         "slug": "parry-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["option:raise-haft"]
+        "predicate": {
+          "nodes": ["option:raise-haft"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -15234,7 +15704,10 @@
       "prerequisiteClauses": [
         {
           "text": "Guerrilla Dedication",
-          "predicate": ["feat:guerrilla-dedication"]
+          "predicate": {
+            "nodes": ["feat:guerrilla-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in either Diplomacy or Intimidation"
@@ -15485,14 +15958,20 @@
         "selectors": ["skill:intimidation"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["action:demoralize", "option:rearing-display"]
+        "predicate": {
+          "nodes": ["action:demoralize", "option:rearing-display"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["skill:intimidation"],
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["action:demoralize", "rearing-display:critical-success"]
+        "predicate": {
+          "nodes": ["action:demoralize", "rearing-display:critical-success"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -15514,15 +15993,21 @@
       "prerequisiteClauses": [
         {
           "text": "Cavalier Dedication",
-          "predicate": ["feat:cavalier-dedication"]
+          "predicate": {
+            "nodes": ["feat:cavalier-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "expert in Intimidation",
-          "predicate": [
-            {
-              "gte": ["skill:intimidation:rank", 2]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:intimidation:rank", 2]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "action": {
@@ -16054,7 +16539,10 @@
         "selectors": ["strike-attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:retaliating-rescue"]
+        "predicate": {
+          "nodes": ["option:retaliating-rescue"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16566,7 +17054,10 @@
     "rules": [
       {
         "key": "CriticalSpecialization",
-        "predicate": ["item:tag:bespell-strikes"]
+        "predicate": {
+          "nodes": ["item:tag:bespell-strikes"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -16958,14 +17449,20 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:shield-from-arrows"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:shield-from-arrows"],
+          "roots": [0, 1]
+        },
         "property": "other-tags",
         "mode": "add",
         "value": "shield-from-spells"
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:shield-from-arrows"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:shield-from-arrows"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -17149,7 +17646,10 @@
       "prerequisiteClauses": [
         {
           "text": "War Mage Dedication",
-          "predicate": ["feat:war-mage-dedication"]
+          "predicate": {
+            "nodes": ["feat:war-mage-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you can cast the shield cantrip"
@@ -17376,12 +17876,17 @@
         "selectors": ["ac", "save:fortitude", "save:reflex", "save:will"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          "self:effect:raise-a-shield",
-          {
-            "or": ["item:trait:light", "item:trait:visual"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:raise-a-shield",
+            "item:trait:light",
+            "item:trait:visual",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -17389,12 +17894,17 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          "self:effect:raise-a-shield",
-          {
-            "or": ["item:trait:light", "item:trait:visual"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:raise-a-shield",
+            "item:trait:light",
+            "item:trait:visual",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -17402,12 +17912,17 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          "self:effect:raise-a-shield",
-          {
-            "or": ["item:trait:light", "item:trait:visual"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:raise-a-shield",
+            "item:trait:light",
+            "item:trait:visual",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       },
       {
         "key": "AdjustDegreeOfSuccess",
@@ -17415,12 +17930,17 @@
         "adjustment": {
           "success": "to-critical-success"
         },
-        "predicate": [
-          "self:effect:raise-a-shield",
-          {
-            "or": ["item:trait:light", "item:trait:visual"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:effect:raise-a-shield",
+            "item:trait:light",
+            "item:trait:visual",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -18083,7 +18603,10 @@
         "selectors": ["warfare-lore"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:siege-ritualist"]
+        "predicate": {
+          "nodes": ["option:siege-ritualist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -18274,15 +18797,21 @@
       "prerequisiteClauses": [
         {
           "text": "Guerrilla Dedication",
-          "predicate": ["feat:guerrilla-dedication"]
+          "predicate": {
+            "nodes": ["feat:guerrilla-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "trained in Crafting",
-          "predicate": [
-            {
-              "gte": ["skill:crafting:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:crafting:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "662ea97a-53c8-5892-94b2-0fdcc48c0e88"
@@ -18947,7 +19476,10 @@
       "prerequisiteClauses": [
         {
           "text": "Aldori Duelist Dedication",
-          "predicate": ["feat:aldori-duelist-dedication"]
+          "predicate": {
+            "nodes": ["feat:aldori-duelist-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "you have broken or forsaken the Aldori swordpact"
@@ -19007,18 +19539,22 @@
         "flag": "first-tactic",
         "choices": {
           "kind": "action",
-          "filter": [
-            "item:trait:tactic",
-            {
-              "or": [
-                "item:tag:commander-mobility-tactic",
-                "item:tag:commander-offensive-tactic",
-                {
-                  "and": ["item:tag:commander-expert-tactic", "tactical-excellence:2"]
-                }
-              ]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:tactic",
+              "item:tag:commander-mobility-tactic",
+              "item:tag:commander-offensive-tactic",
+              "item:tag:commander-expert-tactic",
+              "tactical-excellence:2",
+              {
+                "and": [3, 4]
+              },
+              {
+                "or": [1, 2, 5]
+              }
+            ],
+            "roots": [0, 6]
+          }
         },
         "prompt": "Select a tactic."
       },
@@ -19033,18 +19569,22 @@
         "flag": "second-tactic",
         "choices": {
           "kind": "action",
-          "filter": [
-            "item:trait:tactic",
-            {
-              "or": [
-                "item:tag:commander-mobility-tactic",
-                "item:tag:commander-offensive-tactic",
-                {
-                  "and": ["item:tag:commander-expert-tactic", "tactical-excellence:2"]
-                }
-              ]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:tactic",
+              "item:tag:commander-mobility-tactic",
+              "item:tag:commander-offensive-tactic",
+              "item:tag:commander-expert-tactic",
+              "tactical-excellence:2",
+              {
+                "and": [3, 4]
+              },
+              {
+                "or": [1, 2, 5]
+              }
+            ],
+            "roots": [0, 6]
+          }
         },
         "prompt": "Select a tactic."
       },
@@ -19126,24 +19666,32 @@
         "flag": "first-tactic",
         "choices": {
           "kind": "action",
-          "filter": [
-            "item:trait:tactic",
-            {
-              "or": [
-                "item:tag:commander-mobility-tactic",
-                "item:tag:commander-offensive-tactic",
-                {
-                  "and": ["item:tag:commander-expert-tactic", "feature:expert-tactician"]
-                },
-                {
-                  "and": ["item:tag:commander-master-tactic", "feature:master-tactician"]
-                },
-                {
-                  "and": ["item:tag:commander-legendary-tactic", "feature:legendary-tactician"]
-                }
-              ]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:tactic",
+              "item:tag:commander-mobility-tactic",
+              "item:tag:commander-offensive-tactic",
+              "item:tag:commander-expert-tactic",
+              "feature:expert-tactician",
+              {
+                "and": [3, 4]
+              },
+              "item:tag:commander-master-tactic",
+              "feature:master-tactician",
+              {
+                "and": [6, 7]
+              },
+              "item:tag:commander-legendary-tactic",
+              "feature:legendary-tactician",
+              {
+                "and": [9, 10]
+              },
+              {
+                "or": [1, 2, 5, 8, 11]
+              }
+            ],
+            "roots": [0, 12]
+          }
         },
         "prompt": "Select a tactic."
       },
@@ -19158,24 +19706,32 @@
         "flag": "second-tactic",
         "choices": {
           "kind": "action",
-          "filter": [
-            "item:trait:tactic",
-            {
-              "or": [
-                "item:tag:commander-mobility-tactic",
-                "item:tag:commander-offensive-tactic",
-                {
-                  "and": ["item:tag:commander-expert-tactic", "feature:expert-tactician"]
-                },
-                {
-                  "and": ["item:tag:commander-master-tactic", "feature:master-tactician"]
-                },
-                {
-                  "and": ["item:tag:commander-legendary-tactic", "feature:legendary-tactician"]
-                }
-              ]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:trait:tactic",
+              "item:tag:commander-mobility-tactic",
+              "item:tag:commander-offensive-tactic",
+              "item:tag:commander-expert-tactic",
+              "feature:expert-tactician",
+              {
+                "and": [3, 4]
+              },
+              "item:tag:commander-master-tactic",
+              "feature:master-tactician",
+              {
+                "and": [6, 7]
+              },
+              "item:tag:commander-legendary-tactic",
+              "feature:legendary-tactician",
+              {
+                "and": [9, 10]
+              },
+              {
+                "or": [1, 2, 5, 8, 11]
+              }
+            ],
+            "roots": [0, 12]
+          }
         },
         "prompt": "Select a tactic."
       },
@@ -19307,12 +19863,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:feat",
-          {
-            "or": ["item:slug:guiding-shot", "item:slug:set-up-strike"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:feat",
+            "item:slug:guiding-shot",
+            "item:slug:set-up-strike",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -19524,18 +20085,24 @@
       "prerequisiteClauses": [
         {
           "text": "Guerrilla Dedication",
-          "predicate": ["feat:guerrilla-dedication"]
+          "predicate": {
+            "nodes": ["feat:guerrilla-dedication"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Stealth and Survival",
-          "predicate": [
-            {
-              "gte": ["skill:stealth:rank", 3]
-            },
-            {
-              "gte": ["skill:survival:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:stealth:rank", 3]
+              },
+              {
+                "gte": ["skill:survival:rank", 3]
+              }
+            ],
+            "roots": [0, 1]
+          }
         }
       ],
       "archetype": "662ea97a-53c8-5892-94b2-0fdcc48c0e88"
@@ -19851,7 +20418,10 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": ["item:type:feat", "item:slug:rapid-assessment"],
+        "items": {
+          "nodes": ["item:type:feat", "item:slug:rapid-assessment"],
+          "roots": [0, 1]
+        },
         "property": "description",
         "mode": "add",
         "value": [
@@ -20038,11 +20608,16 @@
         "key": "Resistance",
         "type": ["physical"],
         "value": "6 + floor(@level / 2)",
-        "predicate": [
-          {
-            "or": ["armor:category:heavy", "armor:category:medium"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:category:heavy",
+            "armor:category:medium",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -20142,12 +20717,17 @@
     "rules": [
       {
         "key": "ItemAlteration",
-        "items": [
-          "item:type:weapon",
-          {
-            "or": ["item:base:blowgun", "item:base:sling"]
-          }
-        ],
+        "items": {
+          "nodes": [
+            "item:type:weapon",
+            "item:base:blowgun",
+            "item:base:sling",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        },
         "property": "traits",
         "mode": "add",
         "value": "venomous"

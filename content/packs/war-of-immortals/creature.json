@@ -1041,16 +1041,24 @@
             {
               "key": "CreatureSize",
               "value": "small",
-              "predicate": ["change-shape:coyote"]
+              "predicate": {
+                "nodes": ["change-shape:coyote"],
+                "roots": [0]
+              }
             },
             {
               "key": "CreatureSize",
               "value": "tiny",
-              "predicate": [
-                {
-                  "or": ["change-shape:fox", "change-shape:raven"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:fox",
+                  "change-shape:raven",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "FlatModifier",
@@ -1058,11 +1066,16 @@
               "type": "untyped",
               "value": 5,
               "slug": "change-shape-land-speed-bonus",
-              "predicate": [
-                {
-                  "or": ["change-shape:coyote", "change-shape:fox"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "change-shape:coyote",
+                  "change-shape:fox",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "DamageDice",
@@ -1229,7 +1242,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1853,7 +1869,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2119,7 +2138,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:mythic-deadly-striker"]
+              "predicate": {
+                "nodes": ["option:mythic-deadly-striker"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2205,7 +2227,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2564,7 +2589,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:vitality"]
+              "predicate": {
+                "nodes": ["option:vitality"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3392,7 +3420,10 @@
               "type": "untyped",
               "value": 4,
               "slug": "mythic-skill-bonus",
-              "predicate": ["option:mythic-skill"]
+              "predicate": {
+                "nodes": ["option:mythic-skill"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4623,7 +4654,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 2,
-              "predicate": ["item:trait:emotion"]
+              "predicate": {
+                "nodes": ["item:trait:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4857,7 +4891,10 @@
             {
               "key": "CreatureSize",
               "value": "small",
-              "predicate": ["change-shape:humanoid-small"]
+              "predicate": {
+                "nodes": ["change-shape:humanoid-small"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6599,7 +6636,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },

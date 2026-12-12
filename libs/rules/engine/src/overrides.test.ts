@@ -74,8 +74,16 @@ describe('Change in the base phase', () => {
   });
 
   test('a change that does not hold, depends on the situation or fails leaves the value as it was', () => {
-    const inactive = inPlay({ ...change('ac', 'add', 1), predicate: ['self:effect:rage'] }, 'inactive');
-    const conditional = inPlay({ ...change('ac', 'add', 1), predicate: ['terrain:forest'] }, 'conditional');
+    const inactive = inPlay(
+      { ...change('ac', 'add', 1), predicate: { nodes: ['self:effect:rage'], roots: [0] } },
+      'inactive',
+    );
+
+    const conditional = inPlay(
+      { ...change('ac', 'add', 1), predicate: { nodes: ['terrain:forest'], roots: [0] } },
+      'conditional',
+    );
+
     const broken = inPlay(change('ac', 'add', '1 / 0'), 'broken');
     const value = derived([inactive, conditional, broken]);
     expect(value.overrides.map(({ status }) => status.kind).toSorted()).toStrictEqual([

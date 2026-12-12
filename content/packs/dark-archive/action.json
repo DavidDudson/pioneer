@@ -398,11 +398,17 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["option:death", "option:disease", "option:poison"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:death",
+            "option:disease",
+            "option:poison",
+            {
+              "or": [0, 1, 2]
+            }
+          ],
+          "roots": [3]
+        }
       }
     ],
     "externalIds": {
@@ -451,11 +457,14 @@
         "domain": "damage",
         "option": "option:clobber",
         "toggleable": true,
-        "predicate": [
-          {
-            "gte": ["self:level", 5]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            {
+              "gte": ["self:level", 5]
+            }
+          ],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1833,13 +1842,19 @@
         "selectors": ["save:will"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:empty-vessel"]
+        "predicate": {
+          "nodes": ["option:empty-vessel"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["mental"],
         "value": "@level",
-        "predicate": ["option:empty-vessel"]
+        "predicate": {
+          "nodes": ["option:empty-vessel"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -4105,7 +4120,10 @@
         "diceNumber": 1,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": ["option:tag-team"]
+        "predicate": {
+          "nodes": ["option:tag-team"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

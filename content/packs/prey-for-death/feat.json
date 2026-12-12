@@ -40,23 +40,25 @@
         "diceNumber": 3,
         "dieSize": "d6",
         "category": "precision",
-        "predicate": [
-          "target:condition:off-guard",
-          {
-            "or": [
-              "item:trait:finesse",
-              "item:trait:agile",
-              {
-                "and": [
-                  "item:ranged",
-                  {
-                    "not": "item:thrown"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:condition:off-guard",
+            "item:trait:finesse",
+            "item:trait:agile",
+            "item:ranged",
+            "item:thrown",
+            {
+              "not": 4
+            },
+            {
+              "and": [3, 5]
+            },
+            {
+              "or": [1, 2, 6]
+            }
+          ],
+          "roots": [0, 7]
+        }
       }
     ],
     "externalIds": {
@@ -380,15 +382,21 @@
       "prerequisiteClauses": [
         {
           "text": "trained in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 1]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 1]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Red Mantis Assassin Dedication",
-          "predicate": ["feat:red-mantis-assassin-dedication"]
+          "predicate": {
+            "nodes": ["feat:red-mantis-assassin-dedication"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "b8002528-daa6-566e-ba54-18b45041c301"
@@ -530,15 +538,21 @@
       "prerequisiteClauses": [
         {
           "text": "Basic Red Mantis Magic",
-          "predicate": ["feat:basic-red-mantis-magic"]
+          "predicate": {
+            "nodes": ["feat:basic-red-mantis-magic"],
+            "roots": [0]
+          }
         },
         {
           "text": "master in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 3]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 3]
+              }
+            ],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "b8002528-daa6-566e-ba54-18b45041c301"
@@ -654,15 +668,21 @@
       "prerequisiteClauses": [
         {
           "text": "legendary in Religion",
-          "predicate": [
-            {
-              "gte": ["skill:religion:rank", 4]
-            }
-          ]
+          "predicate": {
+            "nodes": [
+              {
+                "gte": ["skill:religion:rank", 4]
+              }
+            ],
+            "roots": [0]
+          }
         },
         {
           "text": "Expert Red Mantis Magic",
-          "predicate": ["feat:expert-red-mantis-magic"]
+          "predicate": {
+            "nodes": ["feat:expert-red-mantis-magic"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "b8002528-daa6-566e-ba54-18b45041c301"
@@ -751,7 +771,10 @@
         "diceNumber": 2,
         "dieSize": "d6",
         "damageType": "bleed",
-        "predicate": ["item:base:sawtooth-saber", "option:prayer-attack"]
+        "predicate": {
+          "nodes": ["item:base:sawtooth-saber", "option:prayer-attack"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -870,7 +893,10 @@
       {
         "key": "ActorTraits",
         "add": ["unholy"],
-        "predicate": ["sanctification:unholy"]
+        "predicate": {
+          "nodes": ["sanctification:unholy"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1017,11 +1043,17 @@
       "prerequisiteClauses": [
         {
           "text": "Achaekek's Grip",
-          "predicate": ["feat:achaekeks-grip"]
+          "predicate": {
+            "nodes": ["feat:achaekeks-grip"],
+            "roots": [0]
+          }
         },
         {
           "text": "Basic Red Mantis Magic",
-          "predicate": ["feat:basic-red-mantis-magic"]
+          "predicate": {
+            "nodes": ["feat:basic-red-mantis-magic"],
+            "roots": [0]
+          }
         }
       ],
       "archetype": "b8002528-daa6-566e-ba54-18b45041c301"

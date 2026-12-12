@@ -44,7 +44,10 @@ describe('prerequisite enrichment', () => {
 
     expect(enrich([SHIELD_BLOCK, warden])).toStrictEqual([
       SHIELD_BLOCK,
-      feat('Shield Warden', { prerequisites: prose('Shield Block'), prerequisitePredicate: ['feat:shield-block'] }),
+      feat('Shield Warden', {
+        prerequisites: prose('Shield Block'),
+        prerequisitePredicate: { nodes: ['feat:shield-block'], roots: [0] },
+      }),
     ]);
   });
 
@@ -57,7 +60,7 @@ describe('prerequisite enrichment', () => {
       feat('Shield Warden', {
         prerequisites,
         prerequisiteClauses: [
-          { text: 'Shield Block', predicate: ['feat:shield-block'] },
+          { text: 'Shield Block', predicate: { nodes: ['feat:shield-block'], roots: [0] } },
           { text: 'a construct companion', predicate: undefined },
         ],
       }),
@@ -66,16 +69,20 @@ describe('prerequisite enrichment', () => {
 
   test('adds the clauses to a feat whose predicate was corrected, leaving the predicate', () => {
     const prerequisites = prose('Shield Block; Shield Block');
-    const corrected = feat('Corrected', { prerequisites, prerequisitePredicate: ['feat:other'] });
+
+    const corrected = feat('Corrected', {
+      prerequisites,
+      prerequisitePredicate: { nodes: ['feat:other'], roots: [0] },
+    });
 
     expect(enrich([SHIELD_BLOCK, corrected])).toStrictEqual([
       SHIELD_BLOCK,
       feat('Corrected', {
         prerequisites,
-        prerequisitePredicate: ['feat:other'],
+        prerequisitePredicate: { nodes: ['feat:other'], roots: [0] },
         prerequisiteClauses: [
-          { text: 'Shield Block', predicate: ['feat:shield-block'] },
-          { text: 'Shield Block', predicate: ['feat:shield-block'] },
+          { text: 'Shield Block', predicate: { nodes: ['feat:shield-block'], roots: [0] } },
+          { text: 'Shield Block', predicate: { nodes: ['feat:shield-block'], roots: [0] } },
         ],
       }),
     ]);
@@ -93,7 +100,7 @@ describe('prerequisite enrichment', () => {
   test('leaves unmatched and corrected feats as they were', () => {
     const corrected = feat('Corrected', {
       prerequisites: prose('Shield Block'),
-      prerequisitePredicate: ['feat:other'],
+      prerequisitePredicate: { nodes: ['feat:other'], roots: [0] },
     });
 
     const unmatched = feat('Unmatched', { prerequisites: prose('a construct companion') });

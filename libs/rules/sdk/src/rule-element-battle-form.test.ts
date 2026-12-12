@@ -6,7 +6,7 @@ const SENSE = '00000000-0000-5000-8000-000000000000';
 
 const BAT_FORM = {
   key: 'BattleForm',
-  predicate: ['aerial-form:bat'],
+  predicate: { nodes: ['aerial-form:bat'], roots: [0] },
   form: {
     senses: [{ sense: SENSE, acuity: 'precise', range: 40 }],
     speeds: { fly: 30, land: 20 },

@@ -114,8 +114,8 @@ describe('resolveGrants choices', () => {
           flag: 'edge',
           choices: [
             option('flurry'),
-            option('outwit', { predicate: [{ gte: ['self:level', 5] }] }),
-            option('precision', { predicate: ['terrain:forest'] }),
+            option('outwit', { predicate: { nodes: [{ gte: ['self:level', 5] }], roots: [0] } }),
+            option('precision', { predicate: { nodes: ['terrain:forest'], roots: [0] } }),
           ],
         },
       ]),
@@ -130,7 +130,11 @@ describe('resolveGrants choices', () => {
   test('accepts a pick of an option that is offered conditionally', () => {
     const content = [
       entry('ranger', [
-        { key: 'ChoiceSet', flag: 'edge', choices: [option('precision', { predicate: ['terrain:forest'] })] },
+        {
+          key: 'ChoiceSet',
+          flag: 'edge',
+          choices: [option('precision', { predicate: { nodes: ['terrain:forest'], roots: [0] } })],
+        },
         grantChoice('edge'),
       ]),
       entry('precision'),
@@ -206,8 +210,16 @@ describe('resolveGrants choices', () => {
           flag: 'specialty',
           rollOption: 'specialty-crafting',
           choices: [
-            { value: 'alchemy', label: 'Alchemy', predicate: [{ not: 'specialty-crafting:alchemy' }] },
-            { value: 'pottery', label: 'Pottery', predicate: [{ not: 'specialty-crafting:pottery' }] },
+            {
+              value: 'alchemy',
+              label: 'Alchemy',
+              predicate: { nodes: ['specialty-crafting:alchemy', { not: 0 }], roots: [1] },
+            },
+            {
+              value: 'pottery',
+              label: 'Pottery',
+              predicate: { nodes: ['specialty-crafting:pottery', { not: 0 }], roots: [1] },
+            },
           ],
         },
       ]),
@@ -222,7 +234,12 @@ describe('resolveGrants choices', () => {
   test('opens no slot for a ChoiceSet whose predicate is not true, and its grant waits quietly', () => {
     const content = [
       entry('fighter', [
-        { key: 'ChoiceSet', flag: 'style', predicate: [{ gte: ['self:level', 2] }], choices: [option('dual')] },
+        {
+          key: 'ChoiceSet',
+          flag: 'style',
+          predicate: { nodes: [{ gte: ['self:level', 2] }], roots: [0] },
+          choices: [option('dual')],
+        },
         grantChoice('style'),
       ]),
     ];
@@ -256,7 +273,7 @@ const feature = (level: number): GrantEntry => ({
       rollOption: 'animal-feature',
       choices: [
         { value: 'claw', label: 'Claw' },
-        { value: 'wings', label: 'Wings', predicate: [{ gte: ['item:level', 4] }] },
+        { value: 'wings', label: 'Wings', predicate: { nodes: [{ gte: ['item:level', 4] }], roots: [0] } },
       ],
     },
   ]),

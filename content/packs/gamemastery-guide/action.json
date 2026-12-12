@@ -1284,7 +1284,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 1,
-        "predicate": ["option:divine-retribution"]
+        "predicate": {
+          "nodes": ["option:divine-retribution"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -1302,7 +1305,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -1320,7 +1326,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2101,7 +2110,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 1,
-        "predicate": ["option:divine-retribution"]
+        "predicate": {
+          "nodes": ["option:divine-retribution"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2119,7 +2131,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2137,7 +2152,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2749,7 +2767,10 @@
         "key": "DamageDice",
         "selectors": ["strike-damage"],
         "diceNumber": 1,
-        "predicate": ["option:divine-retribution"]
+        "predicate": {
+          "nodes": ["option:divine-retribution"],
+          "roots": [0]
+        }
       },
       {
         "key": "Note",
@@ -2767,7 +2788,10 @@
           }
         ],
         "outcome": ["criticalSuccess"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Note",
@@ -2785,7 +2809,10 @@
           }
         ],
         "outcome": ["success"],
-        "predicate": ["target:trait:evil", "option:divine-retribution"]
+        "predicate": {
+          "nodes": ["target:trait:evil", "option:divine-retribution"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

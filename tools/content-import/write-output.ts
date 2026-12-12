@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import { ImportFile } from '@pioneer/interop/foundry';
 import type { PackOutput } from '@pioneer/interop/foundry';
-import { ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile, tabledRule } from '@pioneer/rules/sdk';
 import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 
@@ -66,7 +66,7 @@ export async function committedEntries({ pack }: PackTargets): Promise<ReadonlyA
 
 async function write({ path: file, json }: PackWrite): Promise<void> {
   await mkdir(path.dirname(path.join(ROOT, file)), { recursive: true });
-  await Bun.write(path.join(ROOT, file), canonicalJson(json));
+  await Bun.write(path.join(ROOT, file), canonicalJson(file.startsWith(PACKS_DIRECTORY) ? tabledRule(json) : json));
 }
 
 /** Writes the committed file `text` as its entries print in the canonical layout. */

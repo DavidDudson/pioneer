@@ -749,17 +749,24 @@
         "selectors": ["land-speed"],
         "type": "untyped",
         "value": -5,
-        "predicate": [
-          {
-            "not": "armor:ignore-speed-penalty"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:ignore-speed-penalty",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical"],
         "value": 3,
-        "predicate": ["origin:trait:swarm"]
+        "predicate": {
+          "nodes": ["origin:trait:swarm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -811,17 +818,24 @@
         "selectors": ["land-speed"],
         "type": "untyped",
         "value": -5,
-        "predicate": [
-          {
-            "not": "armor:ignore-speed-penalty"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "armor:ignore-speed-penalty",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical"],
         "value": 10,
-        "predicate": ["origin:trait:swarm"]
+        "predicate": {
+          "nodes": ["origin:trait:swarm"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

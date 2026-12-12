@@ -30,7 +30,13 @@ const variants = ((): ReadonlyArray<VariantRuleEntry> => {
           name: 'No potency',
           sources: [BOOK],
           rules: [
-            { key: 'ItemAlteration', items: ['item:type:weapon'], property: 'potency', mode: 'override', value: 0 },
+            {
+              key: 'ItemAlteration',
+              items: { nodes: ['item:type:weapon'], roots: [0] },
+              property: 'potency',
+              mode: 'override',
+              value: 0,
+            },
           ],
         },
       ],

@@ -1212,7 +1212,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["option:emotion"]
+              "predicate": {
+                "nodes": ["option:emotion"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -2471,7 +2474,10 @@
               "slug": "bullying-bluster",
               "radius": 30,
               "traits": ["auditory", "emotion", "mental", "linguistic"],
-              "predicate": ["option:bullying-bluster-active"]
+              "predicate": {
+                "nodes": ["option:bullying-bluster-active"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -4881,26 +4887,36 @@
                 "failure": "one-degree-worse"
               },
               "checkType": "skill",
-              "predicate": [
-                {
-                  "not": "option:dig-in"
-                },
-                "action:trip"
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:dig-in",
+                  {
+                    "not": 0
+                  },
+                  "action:trip"
+                ],
+                "roots": [1, 2]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["save:reflex"],
               "type": "untyped",
               "value": -5,
-              "predicate": [
-                {
-                  "not": "option:dig-in"
-                },
-                {
-                  "or": ["inflicts:prone", "action:trip"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:dig-in",
+                  {
+                    "not": 0
+                  },
+                  "inflicts:prone",
+                  "action:trip",
+                  {
+                    "or": [2, 3]
+                  }
+                ],
+                "roots": [1, 4]
+              }
             }
           ]
         },
@@ -4930,7 +4946,10 @@
               "selectors": ["ac", "save:fortitude"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["option:dig-in"]
+              "predicate": {
+                "nodes": ["option:dig-in"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6808,7 +6827,10 @@
                   "events": ["enter"]
                 }
               ],
-              "predicate": ["option:dust-eternal"]
+              "predicate": {
+                "nodes": ["option:dust-eternal"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6831,19 +6853,21 @@
               "key": "AdjustModifier",
               "selectors": ["all-speeds"],
               "suppress": true,
-              "predicate": [
-                {
-                  "or": [
-                    "penalty:type:ability",
-                    "penalty:type:circumstance",
-                    "penalty:type:item",
-                    "penalty:type:potency",
-                    "penalty:type:proficiency",
-                    "penalty:type:status",
-                    "penalty:type:untyped"
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "penalty:type:ability",
+                  "penalty:type:circumstance",
+                  "penalty:type:item",
+                  "penalty:type:potency",
+                  "penalty:type:proficiency",
+                  "penalty:type:status",
+                  "penalty:type:untyped",
+                  {
+                    "or": [0, 1, 2, 3, 4, 5, 6]
+                  }
+                ],
+                "roots": [7]
+              }
             },
             {
               "key": "Immunity",
@@ -8048,7 +8072,10 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["action:sense-motive"]
+              "predicate": {
+                "nodes": ["action:sense-motive"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8113,7 +8140,10 @@
               "slug": "aura-of-hospitality",
               "radius": 60,
               "traits": ["emotion", "mental"],
-              "predicate": ["option:aura-of-hospitality-active"]
+              "predicate": {
+                "nodes": ["option:aura-of-hospitality-active"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -8277,7 +8307,10 @@
               "diceNumber": 3,
               "dieSize": "d6",
               "damageType": "bleed",
-              "predicate": ["item:melee", "option:to-the-hilt"]
+              "predicate": {
+                "nodes": ["item:melee", "option:to-the-hilt"],
+                "roots": [0, 1]
+              }
             }
           ]
         }
@@ -8756,67 +8789,97 @@
               "key": "Resistance",
               "type": ["electricity"],
               "value": 5,
-              "predicate": ["attuned-element:air"]
+              "predicate": {
+                "nodes": ["attuned-element:air"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["fire"],
               "value": 5,
-              "predicate": ["attuned-element:fire"]
+              "predicate": {
+                "nodes": ["attuned-element:fire"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["slashing"],
               "value": 5,
-              "predicate": ["attuned-element:metal"]
+              "predicate": {
+                "nodes": ["attuned-element:metal"],
+                "roots": [0]
+              }
             },
             {
               "key": "Resistance",
               "type": ["piercing"],
               "value": 5,
-              "predicate": ["attuned-element:wood"]
+              "predicate": {
+                "nodes": ["attuned-element:wood"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 30,
-              "predicate": ["attuned-element:air"]
+              "predicate": {
+                "nodes": ["attuned-element:air"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:burrow",
               "mode": "upgrade",
               "value": 15,
-              "predicate": ["attuned-element:earth"]
+              "predicate": {
+                "nodes": ["attuned-element:earth"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:fly",
               "mode": "upgrade",
               "value": 30,
-              "predicate": ["attuned-element:fire"]
+              "predicate": {
+                "nodes": ["attuned-element:fire"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:burrow",
               "mode": "upgrade",
               "value": 15,
-              "predicate": ["attuned-element:metal"]
+              "predicate": {
+                "nodes": ["attuned-element:metal"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:swim",
               "mode": "upgrade",
               "value": 20,
-              "predicate": ["attuned-element:water"]
+              "predicate": {
+                "nodes": ["attuned-element:water"],
+                "roots": [0]
+              }
             },
             {
               "key": "Change",
               "selector": "speed:climb",
               "mode": "upgrade",
               "value": 15,
-              "predicate": ["attuned-element:wood"]
+              "predicate": {
+                "nodes": ["attuned-element:wood"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -9403,7 +9466,10 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["option:raise-shells"]
+              "predicate": {
+                "nodes": ["option:raise-shells"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -10346,7 +10412,10 @@
               "slug": "turbulent-skies",
               "radius": 20,
               "traits": ["arcane", "air"],
-              "predicate": ["option:turbulent-skies-active"]
+              "predicate": {
+                "nodes": ["option:turbulent-skies-active"],
+                "roots": [0]
+              }
             },
             {
               "key": "RollOption",
@@ -11398,42 +11467,60 @@
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "electricity",
-              "predicate": ["all-made-one:air"]
+              "predicate": {
+                "nodes": ["all-made-one:air"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "bludgeoning",
-              "predicate": ["all-made-one:earth"]
+              "predicate": {
+                "nodes": ["all-made-one:earth"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "fire",
-              "predicate": ["all-made-one:fire"]
+              "predicate": {
+                "nodes": ["all-made-one:fire"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "electricity",
-              "predicate": ["all-made-one:metal"]
+              "predicate": {
+                "nodes": ["all-made-one:metal"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "bludgeoning",
-              "predicate": ["all-made-one:water"]
+              "predicate": {
+                "nodes": ["all-made-one:water"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
               "selectors": ["strike-damage"],
               "diceNumber": 1,
               "damageType": "piercing",
-              "predicate": ["all-made-one:wood"]
+              "predicate": {
+                "nodes": ["all-made-one:wood"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -12818,11 +12905,15 @@
               "key": "Weakness",
               "type": ["bludgeoning"],
               "value": 5,
-              "predicate": [
-                {
-                  "not": "option:molten-form"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:molten-form",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -13418,7 +13509,10 @@
               "selectors": ["ac"],
               "type": "status",
               "value": 3,
-              "predicate": ["option:defensive-camouflage"]
+              "predicate": {
+                "nodes": ["option:defensive-camouflage"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -13993,11 +14087,15 @@
               "key": "Weakness",
               "type": ["bludgeoning"],
               "value": 15,
-              "predicate": [
-                {
-                  "not": "option:molten-form"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:molten-form",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -15650,7 +15748,10 @@
                 "criticalFailure": "one-degree-better",
                 "success": "one-degree-better"
               },
-              "predicate": ["action:aid"]
+              "predicate": {
+                "nodes": ["action:aid"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -16550,7 +16651,10 @@
               "key": "DamageDice",
               "selectors": ["warhammer-damage"],
               "diceNumber": 1,
-              "predicate": ["option:volcanic-hammer"]
+              "predicate": {
+                "nodes": ["option:volcanic-hammer"],
+                "roots": [0]
+              }
             },
             {
               "key": "DamageDice",
@@ -16559,7 +16663,10 @@
               "dieSize": "d6",
               "damageType": "fire",
               "category": "persistent",
-              "predicate": ["option:volcanic-hammer"]
+              "predicate": {
+                "nodes": ["option:volcanic-hammer"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -16838,7 +16945,10 @@
               "diceNumber": 2,
               "dieSize": "d6",
               "damageType": "bludgeoning",
-              "predicate": ["option:swinging-spear"]
+              "predicate": {
+                "nodes": ["option:swinging-spear"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -17074,7 +17184,10 @@
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 0,
-              "predicate": ["form:barrier"]
+              "predicate": {
+                "nodes": ["form:barrier"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17163,12 +17276,18 @@
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 15,
-              "predicate": ["form:battle"]
+              "predicate": {
+                "nodes": ["form:battle"],
+                "roots": [0]
+              }
             },
             {
               "key": "GrantItem",
               "item": "69f88e3c-d871-5fb9-82c6-120348a7c0e8",
-              "predicate": ["form:battle"]
+              "predicate": {
+                "nodes": ["form:battle"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17277,7 +17396,10 @@
               "selector": "speed:land",
               "mode": "upgrade",
               "value": 25,
-              "predicate": ["form:swarm"]
+              "predicate": {
+                "nodes": ["form:swarm"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -17428,14 +17550,20 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -1,
-              "predicate": ["self:effect:rage"]
+              "predicate": {
+                "nodes": ["self:effect:rage"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["strike-damage"],
               "type": "untyped",
               "value": 2,
-              "predicate": ["self:effect:rage"]
+              "predicate": {
+                "nodes": ["self:effect:rage"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -17459,31 +17587,35 @@
               "value": 40,
               "type": "regeneration",
               "deactivatedBy": ["fire"],
-              "predicate": [
-                {
-                  "or": [
-                    {
-                      "lte": ["option:hp-remaining", 40]
-                    },
-                    "option:flesh-of-wood"
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lte": ["option:hp-remaining", 40]
+                  },
+                  "option:flesh-of-wood",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "Resistance",
               "type": ["all"],
               "value": 10,
-              "predicate": [
-                {
-                  "or": [
-                    {
-                      "lte": ["option:hp-remaining", 40]
-                    },
-                    "option:flesh-of-wood"
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  {
+                    "lte": ["option:hp-remaining", 40]
+                  },
+                  "option:flesh-of-wood",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             },
             {
               "key": "RollOption",
@@ -19019,7 +19151,10 @@
               "selectors": ["strike-damage"],
               "type": "circumstance",
               "value": 5,
-              "predicate": ["target:condition:grabbed"]
+              "predicate": {
+                "nodes": ["target:condition:grabbed"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -20380,13 +20515,19 @@
               "key": "Resistance",
               "type": ["physical"],
               "value": 10,
-              "predicate": ["option:roll-up"]
+              "predicate": {
+                "nodes": ["option:roll-up"],
+                "roots": [0]
+              }
             },
             {
               "key": "GrantItem",
               "item": "73c08daf-ef8e-5d9c-a2ac-dcdbfdafd759",
               "allowDuplicate": false,
-              "predicate": ["option:roll-up"]
+              "predicate": {
+                "nodes": ["option:roll-up"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -21495,30 +21636,36 @@
               "type": ["physical"],
               "value": 5,
               "exceptions": ["adamantine"],
-              "predicate": [
-                {
-                  "not": "option:carapace-broken"
-                },
-                {
-                  "gte": ["option:hp-percent", 50]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:carapace-broken",
+                  {
+                    "not": 0
+                  },
+                  {
+                    "gte": ["option:hp-percent", 50]
+                  }
+                ],
+                "roots": [1, 2]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["land-speed"],
               "type": "untyped",
               "value": 10,
-              "predicate": [
-                {
-                  "or": [
-                    "option:carapace-broken",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:carapace-broken",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -25494,7 +25641,10 @@
               "selectors": ["skill-check"],
               "type": "status",
               "value": 2,
-              "predicate": ["action:recall-knowledge", "option:earth"]
+              "predicate": {
+                "nodes": ["action:recall-knowledge", "option:earth"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -25575,7 +25725,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 1,
-              "predicate": ["item:magical"]
+              "predicate": {
+                "nodes": ["item:magical"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -25589,7 +25742,10 @@
               "selectors": ["saving-throw"],
               "type": "status",
               "value": 4,
-              "predicate": ["option:earth"]
+              "predicate": {
+                "nodes": ["option:earth"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -26170,7 +26326,10 @@
               "selectors": ["skill-check"],
               "type": "status",
               "value": 2,
-              "predicate": ["action:recall-knowledge", "option:earth"]
+              "predicate": {
+                "nodes": ["action:recall-knowledge", "option:earth"],
+                "roots": [0, 1]
+              }
             }
           ]
         },
@@ -27967,7 +28126,10 @@
                 "criticalFailure": "one-degree-better",
                 "success": "one-degree-better"
               },
-              "predicate": ["action:aid"]
+              "predicate": {
+                "nodes": ["action:aid"],
+                "roots": [0]
+              }
             }
           ]
         }

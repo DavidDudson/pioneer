@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, RollOption, Slug } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject, JsonValue, RuleJson } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 
@@ -40,7 +41,10 @@ const optionsOf = (
 const ofKind = (made: GrantEntry, kind: ContentKind): GrantEntry => ({ ...made, kind });
 
 /** A grant of `slug` while `predicate` holds. */
-const grantWhen = (slug: string, predicate: JsonValue): RuleJson => ({ ...grantOf(slug), predicate });
+const grantWhen = (slug: string, predicate: JsonValue): RuleJson => ({
+  ...grantOf(slug),
+  predicate: predicateTable(predicate),
+});
 
 const rollOption = (option: string, more: JsonObject = {}): RuleJson => ({ key: 'RollOption', option, ...more });
 
@@ -152,7 +156,10 @@ describe('resolveGrants to a fixpoint', () => {
   });
 
   test('a roll option that undoes itself is an error naming its entry', () => {
-    const content = [entry('flicker', [rollOption('self:lit', { predicate: [{ not: 'self:lit' }] })])];
+    const content = [
+      entry('flicker', [rollOption('self:lit', { predicate: { nodes: ['self:lit', { not: 0 }], roots: [1] } })]),
+    ];
+
     const result = resolve(content, [picked('flicker')]);
     expect(names(result)).toEqual(['flicker']);
     expect(options(result)).not.toContain('self:lit');
@@ -205,7 +212,7 @@ describe('roll options from the set', () => {
       entry('fighter', [
         rollOption('self:striking', { domain: 'attack-roll' }),
         rollOption('self:off', { value: false }),
-        rollOption('self:gated', { predicate: ['terrain:forest'] }),
+        rollOption('self:gated', { predicate: { nodes: ['terrain:forest'], roots: [0] } }),
       ]),
     ];
 
@@ -239,7 +246,7 @@ describe('roll options from the set', () => {
   test('a toggle that is on sets its suboption: the one picked if offered, else the first offered', () => {
     const suboptions = [
       { value: 'fire', label: 'Fire' },
-      { value: 'cold', label: 'Cold', predicate: [{ gte: ['self:level', 5] }] },
+      { value: 'cold', label: 'Cold', predicate: { nodes: [{ gte: ['self:level', 5] }], roots: [0] } },
       { value: 'acid', label: 'Acid' },
     ];
 

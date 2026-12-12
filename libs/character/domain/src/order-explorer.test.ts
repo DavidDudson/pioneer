@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import type { PredicateTableJson } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { characterGrants } from './class-build';
 import { characterFocus } from './focus-spells';
@@ -10,7 +11,6 @@ import type { SlotContent } from './slot-offer';
 import { spellContent } from './spell-content';
 import { characterSpellcasting } from './spellcasting-build';
 import { CharacterBuilder } from './testing';
-import type { JsonValue } from './testing/json-fixture';
 
 /**
  * A druid as the importer gives one (ADR-0050), shrunk to three orders: each order's focus entry and order spell unless
@@ -39,7 +39,7 @@ const FOCUS = {
   preparation: 'focus',
 };
 
-const explored = (order: string): ReadonlyArray<JsonValue> => [{ not: `feat:order-explorer:${order}` }];
+const explored = (order: string): PredicateTableJson => predicateTable([{ not: `feat:order-explorer:${order}` }]);
 
 for (const [order, spell] of ORDERS) {
   pack.withClassFeature(order, {
@@ -54,7 +54,11 @@ for (const [order, spell] of ORDERS) {
 pack
   .withClassFeature('druidic-order', {
     rules: [
-      { key: 'ChoiceSet', flag: 'druidic-order', choices: { kind: 'class-feature', filter: ['item:tag:druid-order'] } },
+      {
+        key: 'ChoiceSet',
+        flag: 'druidic-order',
+        choices: { kind: 'class-feature', filter: { nodes: ['item:tag:druid-order'], roots: [0] } },
+      },
       { key: 'GrantItem', item: { choice: 'druidic-order' } },
     ],
   })
@@ -67,7 +71,7 @@ pack
         choices: ORDERS.map(([order]) => ({
           value: orderId(order),
           label: order,
-          predicate: [{ or: [{ not: `feature:${order}` }, `feat:order-explorer:${order}`] }],
+          predicate: predicateTable([{ or: [{ not: `feature:${order}` }, `feat:order-explorer:${order}`] }]),
         })),
       },
       { key: 'GrantItem', item: { choice: 'order' } },
@@ -80,13 +84,17 @@ pack
         key: 'ChoiceSet',
         flag: 'order-magic',
         rollOption: 'order-magic',
-        choices: ORDERS.map(([order]) => ({ value: order, label: order, predicate: [`feat:order-explorer:${order}`] })),
+        choices: ORDERS.map(([order]) => ({
+          value: order,
+          label: order,
+          predicate: predicateTable([`feat:order-explorer:${order}`]),
+        })),
       },
       ...ORDERS.map(([order, spell]) => ({
         key: 'FocusSpells',
         entry: 'druid-focus',
         spells: [spellId(spell)],
-        predicate: [`order-magic:${order}`],
+        predicate: predicateTable([`order-magic:${order}`]),
       })),
     ],
   });

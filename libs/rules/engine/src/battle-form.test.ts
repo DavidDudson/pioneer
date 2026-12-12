@@ -85,7 +85,10 @@ describe('battle form: Armor Class', () => {
   });
 
   test('a form whose predicate does not hold changes nothing', () => {
-    const ac = valued([formRule({ armorClass: { modifier: 30 } }, { predicate: ['form:animal'] })], 'ac');
+    const ac = valued(
+      [formRule({ armorClass: { modifier: 30 } }, { predicate: { nodes: ['form:animal'], roots: [0] } })],
+      'ac',
+    );
 
     expect(Number(ac.total)).toBe(OWN_AC);
     expect(ac.form).toBeUndefined();

@@ -16,10 +16,10 @@ function issues(value: JsonValue): ReadonlyArray<FieldIssue> {
 
 /** Deity (Cleric)'s holy trait and fist, a plant heritage's traits, and the cleric's deity spells. */
 const examples: Array<object> = [
-  { key: 'ActorTraits', add: ['holy'], predicate: ['sanctification:holy'] },
+  { key: 'ActorTraits', add: ['holy'], predicate: { nodes: ['sanctification:holy'], roots: [0] } },
   { key: 'ActorTraits', add: ['plant'], remove: ['animal', 'beast', 'humanoid', 'construct'] },
-  { key: 'Strike', fist: true, predicate: ['deity:primary:favored-weapon:fist'] },
-  { key: 'DeitySpells', entry: 'cleric', predicate: ['class:cleric'] },
+  { key: 'Strike', fist: true, predicate: { nodes: ['deity:primary:favored-weapon:fist'], roots: [0] } },
+  { key: 'DeitySpells', entry: 'cleric', predicate: { nodes: ['class:cleric'], roots: [0] } },
 ];
 
 describe("a cleric's deity grant elements", () => {

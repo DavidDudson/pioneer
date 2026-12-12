@@ -25,6 +25,7 @@ import type { Arbitrary } from 'fast-check';
 import { TriggerEventType } from '../action';
 import { Attribute } from '../attribute';
 import { knownReference } from '../formula-reference';
+import { flattenPredicate } from '../predicate-table';
 import { withOptional } from './json-arbitraries';
 import type { JsonObject, JsonValue } from './json-value';
 
@@ -83,8 +84,15 @@ export const predicateStatementJson: Arbitrary<JsonValue> = letrec<{ statement: 
   };
 }).statement;
 
-/** A valid whole predicate, as plain JSON. */
-export const predicateJson: Arbitrary<JsonValue> = array(predicateStatementJson, { maxLength: PREDICATE_LENGTH_MAX });
+/** A valid whole predicate in Foundry's nested spelling, as plain JSON. */
+export const predicateTreeJson: Arbitrary<JsonValue> = array(predicateStatementJson, {
+  maxLength: PREDICATE_LENGTH_MAX,
+});
+
+/** A valid whole predicate, as the table it is stored as. */
+export const predicateJson: Arbitrary<JsonValue> = predicateTreeJson.map(
+  (tree): JsonValue => flattenPredicate(tree) ?? { nodes: [], roots: [] },
+);
 
 const AT = TextPosition.parse(1);
 const SMALL_NUMBER_MAX = 20;

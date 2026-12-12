@@ -312,7 +312,10 @@
         "selectors": ["counteract-check", "saving-throw", "skill-check"],
         "mode": "downgrade",
         "value": -2,
-        "predicate": ["curse-marked:cursed", "bonus:tag:curse-marked"]
+        "predicate": {
+          "nodes": ["curse-marked:cursed", "bonus:tag:curse-marked"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",
@@ -402,11 +405,16 @@
         "selectors": ["saving-throw", "counteract-check"],
         "type": "circumstance",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["item:trait:poison", "item:trait:disease"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:trait:poison",
+            "item:trait:disease",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "Proficiency",
@@ -512,7 +520,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:trait:mental", "origin:trait:fiend"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "origin:trait:fiend"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "GrantItem",
@@ -614,7 +625,10 @@
         "selectors": ["skill-check", "perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:bastardhall-topic", "action:research"]
+        "predicate": {
+          "nodes": ["option:bastardhall-topic", "action:research"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "Proficiency",

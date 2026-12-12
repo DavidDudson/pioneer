@@ -55,11 +55,18 @@
         "selectors": ["reflex-dc", "fortitude-dc"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:reposition", "action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:reposition",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {
@@ -136,11 +143,18 @@
         "selectors": ["reflex-dc", "fortitude-dc"],
         "type": "item",
         "value": 4,
-        "predicate": [
-          {
-            "or": ["action:grapple", "action:reposition", "action:shove", "action:trip"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:grapple",
+            "action:reposition",
+            "action:shove",
+            "action:trip",
+            {
+              "or": [0, 1, 2, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {

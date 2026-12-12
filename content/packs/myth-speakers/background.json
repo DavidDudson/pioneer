@@ -109,12 +109,18 @@
       {
         "key": "GrantItem",
         "item": "60f109bd-d3e9-52d7-b081-85d51399020d",
-        "predicate": ["choice-skill:athletics"]
+        "predicate": {
+          "nodes": ["choice-skill:athletics"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "88af3edf-2b57-5a2f-9a0d-4e7f540fc2ef",
-        "predicate": ["choice-skill:thievery"]
+        "predicate": {
+          "nodes": ["choice-skill:thievery"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -232,12 +238,18 @@
       {
         "key": "GrantItem",
         "item": "6421ce8e-13cd-5e56-a029-3a0d51a158af",
-        "predicate": ["choice-skill:diplomacy"]
+        "predicate": {
+          "nodes": ["choice-skill:diplomacy"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "7f7011f1-61c2-5cbd-8d5a-29a2b81efc13",
-        "predicate": ["choice-skill:society"]
+        "predicate": {
+          "nodes": ["choice-skill:society"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -360,12 +372,18 @@
       {
         "key": "GrantItem",
         "item": "83871ce2-c4f9-5a77-af0a-7d7f0708b5f0",
-        "predicate": ["choice-skill:intimidation"]
+        "predicate": {
+          "nodes": ["choice-skill:intimidation"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "73f460e2-feec-5d78-983c-ecf0c7a4b1e8",
-        "predicate": ["choice-skill:performance"]
+        "predicate": {
+          "nodes": ["choice-skill:performance"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -601,12 +619,18 @@
       {
         "key": "GrantItem",
         "item": "c3a8f7dc-3aca-50df-8358-827d0e215f7c",
-        "predicate": ["choice-skill:acrobatics"]
+        "predicate": {
+          "nodes": ["choice-skill:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "57542da4-3edc-5464-9143-2236defe9f0e",
-        "predicate": ["choice-skill:survival"]
+        "predicate": {
+          "nodes": ["choice-skill:survival"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

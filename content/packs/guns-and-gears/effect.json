@@ -598,7 +598,10 @@
         "selectors": ["skill:survival"],
         "type": "untyped",
         "value": 1,
-        "predicate": ["option:aromatic-ammo"]
+        "predicate": {
+          "nodes": ["option:aromatic-ammo"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -831,7 +834,10 @@
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -10,
-        "predicate": ["called-shot:legs"]
+        "predicate": {
+          "nodes": ["called-shot:legs"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -948,44 +954,53 @@
           {
             "value": "arms",
             "label": "Arms",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "self:effect:called-shot"
-                  },
-                  "called-shot:arms"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:effect:called-shot",
+                {
+                  "not": 0
+                },
+                "called-shot:arms",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "head",
             "label": "Head",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "self:effect:called-shot"
-                  },
-                  "called-shot:head"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:effect:called-shot",
+                {
+                  "not": 0
+                },
+                "called-shot:head",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "legs",
             "label": "Legs",
-            "predicate": [
-              {
-                "or": [
-                  {
-                    "not": "self:effect:called-shot"
-                  },
-                  "called-shot:legs"
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "self:effect:called-shot",
+                {
+                  "not": 0
+                },
+                "called-shot:legs",
+                {
+                  "or": [1, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "rollOption": "called-shot-critical"
@@ -993,34 +1008,46 @@
       {
         "key": "GrantItem",
         "item": "5aa15fa8-99a7-56a4-8237-f605177275dd",
-        "predicate": [
-          "called-shot-critical:arms",
-          {
-            "not": "called-shot:arms"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "called-shot-critical:arms",
+            "called-shot:arms",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "9e1dad43-36fe-5629-923f-2df63c12d90f",
-        "predicate": [
-          "called-shot-critical:head",
-          {
-            "not": "called-shot:head"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "called-shot-critical:head",
+            "called-shot:head",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["all-speeds"],
         "type": "status",
         "value": -5,
-        "predicate": [
-          "called-shot-critical:legs",
-          {
-            "not": "called-shot:legs"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "called-shot-critical:legs",
+            "called-shot:legs",
+            {
+              "not": 1
+            }
+          ],
+          "roots": [0, 2]
+        }
       }
     ],
     "externalIds": {
@@ -1131,16 +1158,24 @@
       {
         "key": "Sense",
         "sense": "67979b6a-4b24-5be5-b7ea-94783c497bcb",
-        "predicate": [
-          {
-            "or": ["clockwork-goggles:clockwork-goggles-greater", "clockwork-goggles:clockwork-goggles-major"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "clockwork-goggles:clockwork-goggles-greater",
+            "clockwork-goggles:clockwork-goggles-major",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       },
       {
         "key": "GrantItem",
         "item": "547b02a2-94d4-5880-8199-0d10b3c1f61a",
-        "predicate": ["clockwork-goggles:clockwork-goggles-major"]
+        "predicate": {
+          "nodes": ["clockwork-goggles:clockwork-goggles-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1149,44 +1184,53 @@
           {
             "value": "9f0350f6-9a86-523e-a077-d048bcdedbe1",
             "label": "Clockwork Goggles",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clockwork-goggles",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clockwork-goggles",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "3446e9fe-90ab-5f9e-b6e3-cb0a73dc99a6",
             "label": "Clockwork Goggles (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clockwork-goggles-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clockwork-goggles-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "68a15330-79ea-5e20-810a-27c20f1cf690",
             "label": "Clockwork Goggles (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:clockwork-goggles-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:clockwork-goggles-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1260,7 +1304,10 @@
         "selectors": ["perception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["option:seeking-hidden-undetected"]
+        "predicate": {
+          "nodes": ["option:seeking-hidden-undetected"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1344,27 +1391,45 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:core-cannon"],
+          "roots": [0, 1]
+        },
         "property": "potency",
         "mode": "upgrade",
         "value": 1,
-        "predicate": ["core-cannon:potency-rune:weapon-potency-1"]
+        "predicate": {
+          "nodes": ["core-cannon:potency-rune:weapon-potency-1"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:core-cannon"],
+          "roots": [0, 1]
+        },
         "property": "potency",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["core-cannon:potency-rune:weapon-potency-2"]
+        "predicate": {
+          "nodes": ["core-cannon:potency-rune:weapon-potency-2"],
+          "roots": [0]
+        }
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon", "item:slug:core-cannon"],
+        "items": {
+          "nodes": ["item:type:weapon", "item:slug:core-cannon"],
+          "roots": [0, 1]
+        },
         "property": "potency",
         "mode": "upgrade",
         "value": 3,
-        "predicate": ["core-cannon:potency-rune:weapon-potency-3"]
+        "predicate": {
+          "nodes": ["core-cannon:potency-rune:weapon-potency-3"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1488,7 +1553,10 @@
       {
         "key": "GrantItem",
         "item": "13584c6a-a624-511c-a5de-0c36a9136b9e",
-        "predicate": ["deep-freeze-penalty:15"]
+        "predicate": {
+          "nodes": ["deep-freeze-penalty:15"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1765,11 +1833,16 @@
         "flag": "weapon",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": [
-            {
-              "or": ["item:group:firearm", "item:group:crossbow"]
-            }
-          ]
+          "filter": {
+            "nodes": [
+              "item:group:firearm",
+              "item:group:crossbow",
+              {
+                "or": [0, 1]
+              }
+            ],
+            "roots": [2]
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -1779,7 +1852,10 @@
         "override": {
           "damageType": "acid"
         },
-        "predicate": ["effect-energized-cartridge-energy:acid"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1787,7 +1863,10 @@
         "override": {
           "damageType": "cold"
         },
-        "predicate": ["effect-energized-cartridge-energy:cold"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1795,7 +1874,10 @@
         "override": {
           "damageType": "electricity"
         },
-        "predicate": ["effect-energized-cartridge-energy:electricity"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1803,7 +1885,10 @@
         "override": {
           "damageType": "fire"
         },
-        "predicate": ["effect-energized-cartridge-energy:fire"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:fire"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1813,7 +1898,10 @@
         "damageType": "acid",
         "category": "persistent",
         "critical": true,
-        "predicate": ["effect-energized-cartridge-energy:acid"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:acid"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1823,7 +1911,10 @@
         "damageType": "cold",
         "category": "persistent",
         "critical": true,
-        "predicate": ["effect-energized-cartridge-energy:cold"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:cold"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1833,7 +1924,10 @@
         "damageType": "electricity",
         "category": "persistent",
         "critical": true,
-        "predicate": ["effect-energized-cartridge-energy:electricity"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:electricity"],
+          "roots": [0]
+        }
       },
       {
         "key": "DamageDice",
@@ -1843,7 +1937,10 @@
         "damageType": "fire",
         "category": "persistent",
         "critical": true,
-        "predicate": ["effect-energized-cartridge-energy:fire"]
+        "predicate": {
+          "nodes": ["effect-energized-cartridge-energy:fire"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2110,12 +2207,17 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
         "dieSize": "d6",
         "damageType": "acid",
-        "predicate": [
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          },
-          "effect-fulminating-shot-fulminating-shot:acid"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            "effect-fulminating-shot-fulminating-shot:acid"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "DamageDice",
@@ -2123,12 +2225,17 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
         "dieSize": "d6",
         "damageType": "cold",
-        "predicate": [
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          },
-          "effect-fulminating-shot-fulminating-shot:cold"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            "effect-fulminating-shot-fulminating-shot:cold"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "DamageDice",
@@ -2136,12 +2243,17 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
         "dieSize": "d6",
         "damageType": "electricity",
-        "predicate": [
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          },
-          "effect-fulminating-shot-fulminating-shot:electricity"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            "effect-fulminating-shot-fulminating-shot:electricity"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "DamageDice",
@@ -2149,12 +2261,17 @@
         "diceNumber": "ternary(gte(@level, 18), 3, ternary(gte(@level, 12), 2, 1))",
         "dieSize": "d6",
         "damageType": "fire",
-        "predicate": [
-          {
-            "or": ["item:group:firearm", "item:group:crossbow"]
-          },
-          "effect-fulminating-shot-fulminating-shot:fire"
-        ]
+        "predicate": {
+          "nodes": [
+            "item:group:firearm",
+            "item:group:crossbow",
+            {
+              "or": [0, 1]
+            },
+            "effect-fulminating-shot-fulminating-shot:fire"
+          ],
+          "roots": [2, 3]
+        }
       }
     ],
     "externalIds": {
@@ -2233,7 +2350,10 @@
       {
         "key": "GrantItem",
         "item": "64278392-4910-5a32-b819-56f6e54952dd",
-        "predicate": ["glue-bullet:critical-success"]
+        "predicate": {
+          "nodes": ["glue-bullet:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2408,7 +2528,10 @@
         "selectors": ["save:will"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:holy-steam-ball"]
+        "predicate": {
+          "nodes": ["option:holy-steam-ball"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2692,14 +2815,20 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["effect-living-fortification-bonus:2"]
+        "predicate": {
+          "nodes": ["effect-living-fortification-bonus:2"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["effect-living-fortification-bonus:1"]
+        "predicate": {
+          "nodes": ["effect-living-fortification-bonus:1"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2778,21 +2907,30 @@
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["target:mark:lock-on", "effect-lock-on-number:2"]
+        "predicate": {
+          "nodes": ["target:mark:lock-on", "effect-lock-on-number:2"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": 3,
-        "predicate": ["target:mark:lock-on", "effect-lock-on-number:3"]
+        "predicate": {
+          "nodes": ["target:mark:lock-on", "effect-lock-on-number:3"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["attack-roll"],
         "type": "circumstance",
         "value": 4,
-        "predicate": ["target:mark:lock-on", "effect-lock-on-number:4"]
+        "predicate": {
+          "nodes": ["target:mark:lock-on", "effect-lock-on-number:4"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2902,50 +3040,59 @@
           {
             "value": "failure",
             "label": "Failure",
-            "predicate": [
-              {
-                "or": [
-                  "parent:context:check:outcome:1",
-                  {
-                    "not": {
-                      "gte": ["parent:context:check:outcome", 0]
-                    }
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:context:check:outcome:1",
+                {
+                  "gte": ["parent:context:check:outcome", 0]
+                },
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "success",
             "label": "Success",
-            "predicate": [
-              {
-                "or": [
-                  "parent:context:check:outcome:2",
-                  {
-                    "not": {
-                      "gte": ["parent:context:check:outcome", 0]
-                    }
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:context:check:outcome:2",
+                {
+                  "gte": ["parent:context:check:outcome", 0]
+                },
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "critical-success",
             "label": "Critical Success",
-            "predicate": [
-              {
-                "or": [
-                  "parent:context:check:outcome:3",
-                  {
-                    "not": {
-                      "gte": ["parent:context:check:outcome", 0]
-                    }
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:context:check:outcome:3",
+                {
+                  "gte": ["parent:context:check:outcome", 0]
+                },
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select the degree of success.",
@@ -2958,22 +3105,34 @@
         "value": 1,
         "slug": "overdrive-failure",
         "damageType": "fire",
-        "predicate": ["overdrive:failure"]
+        "predicate": {
+          "nodes": ["overdrive:failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "self:effect:overdrive-failure",
-        "predicate": ["overdrive:failure"]
+        "predicate": {
+          "nodes": ["overdrive:failure"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "self:effect:overdrive-success",
-        "predicate": ["overdrive:success"]
+        "predicate": {
+          "nodes": ["overdrive:success"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
         "option": "self:effect:overdrive-critical-success",
-        "predicate": ["overdrive:critical-success"]
+        "predicate": {
+          "nodes": ["overdrive:critical-success"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -3194,12 +3353,17 @@
         "selectors": ["attack-roll"],
         "type": "status",
         "value": 1,
-        "predicate": [
-          "item:usage:hands:1",
-          {
-            "or": ["item:group:firearm", "item:melee"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:usage:hands:1",
+            "item:group:firearm",
+            "item:melee",
+            {
+              "or": [1, 2]
+            }
+          ],
+          "roots": [0, 3]
+        }
       }
     ],
     "externalIds": {
@@ -3309,7 +3473,10 @@
         "type": "item",
         "value": 1,
         "slug": "camouflage-suit-bonus",
-        "predicate": ["action:sneak", "action:hide"]
+        "predicate": {
+          "nodes": ["action:sneak", "action:hide"],
+          "roots": [0, 1]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -3317,7 +3484,10 @@
         "slug": "camouflage-suit-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["camouflage-suit:camouflage-suit-superb"]
+        "predicate": {
+          "nodes": ["camouflage-suit:camouflage-suit-superb"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -3326,30 +3496,36 @@
           {
             "value": "91b78267-79da-5fb5-b836-ecf0da3435f7",
             "label": "Camouflage Suit",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:camouflage-suit",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:camouflage-suit",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "b4284b21-a887-53e8-aa77-6abef74dc975",
             "label": "Camouflage Suit (Superb)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:camouflage-suit-superb",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:camouflage-suit-superb",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -3936,7 +4112,10 @@
         "flag": "effect-weapon-tampered-with-critical-success",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },
@@ -4013,7 +4192,10 @@
         "flag": "effect-weapon-tampered-with-success",
         "choices": {
           "ownedKinds": ["weapon"],
-          "filter": []
+          "filter": {
+            "nodes": [],
+            "roots": []
+          }
         },
         "prompt": "Select a weapon."
       },

@@ -9,7 +9,7 @@ const valid: Array<object> = [
     diceNumber: 1,
     dieSize: 'd6',
     category: 'precision',
-    predicate: ['self:condition:undetected'],
+    predicate: { nodes: ['self:condition:undetected'], roots: [0] },
   },
   { key: 'DamageDice', selectors: ['strike-damage'], diceNumber: '@level' },
   { key: 'DamageDice', selectors: ['strike-damage'], override: { damageType: 'bludgeoning' } },

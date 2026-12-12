@@ -148,7 +148,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 1,
-        "predicate": ["item:trait:emotion"]
+        "predicate": {
+          "nodes": ["item:trait:emotion"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -205,7 +208,10 @@
         "key": "RollTwice",
         "selectors": ["saving-throw"],
         "keep": "higher",
-        "predicate": ["option:bottled-omen"]
+        "predicate": {
+          "nodes": ["option:bottled-omen"],
+          "roots": [0]
+        }
       },
       {
         "key": "RollOption",
@@ -674,13 +680,19 @@
         "selectors": ["ac"],
         "type": "status",
         "value": 2,
-        "predicate": ["option:guardians-embrace-ac"]
+        "predicate": {
+          "nodes": ["option:guardians-embrace-ac"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["physical"],
         "value": 10,
-        "predicate": ["option:guardians-embrace-resist"]
+        "predicate": {
+          "nodes": ["option:guardians-embrace-resist"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -859,7 +871,10 @@
         "selectors": ["skill:deception"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["action:disguise", "option:disguise-as-living"]
+        "predicate": {
+          "nodes": ["action:disguise", "option:disguise-as-living"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -920,7 +935,10 @@
         "selectors": ["ac"],
         "type": "circumstance",
         "value": 2,
-        "predicate": ["item:ranged"]
+        "predicate": {
+          "nodes": ["item:ranged"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
@@ -1002,19 +1020,28 @@
         "key": "Resistance",
         "type": ["acid"],
         "value": 2,
-        "predicate": ["pickled-demon-tongue:pickled-demon-tongue"]
+        "predicate": {
+          "nodes": ["pickled-demon-tongue:pickled-demon-tongue"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": 5,
-        "predicate": ["pickled-demon-tongue:pickled-demon-tongue-greater"]
+        "predicate": {
+          "nodes": ["pickled-demon-tongue:pickled-demon-tongue-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["acid"],
         "value": 10,
-        "predicate": ["pickled-demon-tongue:pickled-demon-tongue-major"]
+        "predicate": {
+          "nodes": ["pickled-demon-tongue:pickled-demon-tongue-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1023,44 +1050,53 @@
           {
             "value": "4629953b-db42-5076-bf23-0cfeacdacc25",
             "label": "Pickled Demon Tongue",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0c326c98-a9ea-59db-8227-de5838291b10",
             "label": "Pickled Demon Tongue (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "675e1e32-b052-53d6-ac39-2bd4b41c1459",
             "label": "Pickled Demon Tongue (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1140,44 +1176,53 @@
           {
             "value": "4629953b-db42-5076-bf23-0cfeacdacc25",
             "label": "Pickled Demon Tongue",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "0c326c98-a9ea-59db-8227-de5838291b10",
             "label": "Pickled Demon Tongue (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "675e1e32-b052-53d6-ac39-2bd4b41c1459",
             "label": "Pickled Demon Tongue (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:pickled-demon-tongue-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:pickled-demon-tongue-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1260,44 +1305,53 @@
           {
             "value": "5f73884f-0cc9-5aa8-b8aa-ae17a3b96fb2",
             "label": "Polished Demon Horn",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "19928ae9-2710-5b91-92c5-7cfda4700ad1",
             "label": "Polished Demon Horn (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "93a3178d-2cb8-5e16-aeac-d798917d89cd",
             "label": "Polished Demon Horn (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1307,19 +1361,28 @@
         "key": "Resistance",
         "type": ["unholy"],
         "value": 2,
-        "predicate": ["polished-demon-horn:polished-demon-horn"]
+        "predicate": {
+          "nodes": ["polished-demon-horn:polished-demon-horn"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["unholy"],
         "value": 5,
-        "predicate": ["polished-demon-horn:polished-demon-horn-greater"]
+        "predicate": {
+          "nodes": ["polished-demon-horn:polished-demon-horn-greater"],
+          "roots": [0]
+        }
       },
       {
         "key": "Resistance",
         "type": ["unholy"],
         "value": 10,
-        "predicate": ["polished-demon-horn:polished-demon-horn-major"]
+        "predicate": {
+          "nodes": ["polished-demon-horn:polished-demon-horn-major"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1395,44 +1458,53 @@
           {
             "value": "5f73884f-0cc9-5aa8-b8aa-ae17a3b96fb2",
             "label": "Polished Demon Horn",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "19928ae9-2710-5b91-92c5-7cfda4700ad1",
             "label": "Polished Demon Horn (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "93a3178d-2cb8-5e16-aeac-d798917d89cd",
             "label": "Polished Demon Horn (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:polished-demon-horn-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:polished-demon-horn-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1746,12 +1818,17 @@
         "type": "item",
         "value": 1,
         "slug": "stalk-goggles-bonus",
-        "predicate": [
-          {
-            "or": ["stalk-goggles:stalk-goggles-greater", "stalk-goggles:stalk-goggles-major"]
-          },
-          "item:trait:visual"
-        ]
+        "predicate": {
+          "nodes": [
+            "stalk-goggles:stalk-goggles-greater",
+            "stalk-goggles:stalk-goggles-major",
+            {
+              "or": [0, 1]
+            },
+            "item:trait:visual"
+          ],
+          "roots": [2, 3]
+        }
       },
       {
         "key": "AdjustModifier",
@@ -1759,12 +1836,18 @@
         "slug": "stalk-goggles-bonus",
         "mode": "upgrade",
         "value": 2,
-        "predicate": ["stalk-goggles:stalk-goggles-major"]
+        "predicate": {
+          "nodes": ["stalk-goggles:stalk-goggles-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "Sense",
         "sense": "16b42c38-9373-58ec-a7ac-2221bb17a71c",
-        "predicate": ["stalk-goggles:stalk-goggles-major"]
+        "predicate": {
+          "nodes": ["stalk-goggles:stalk-goggles-major"],
+          "roots": [0]
+        }
       },
       {
         "key": "ChoiceSet",
@@ -1773,44 +1856,53 @@
           {
             "value": "99aad228-784d-5d03-9a1d-3f13108e8b83",
             "label": "Stalk Goggles",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:stalk-goggles",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:stalk-goggles",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "7cb431ed-b67f-5325-aa73-5bb351b6cf15",
             "label": "Stalk Goggles (Greater)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:stalk-goggles-greater",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:stalk-goggles-greater",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           },
           {
             "value": "c3038d64-e974-5296-b758-d66f867657c8",
             "label": "Stalk Goggles (Major)",
-            "predicate": [
-              {
-                "or": [
-                  "parent:origin:item:slug:stalk-goggles-major",
-                  {
-                    "not": "parent:origin:item"
-                  }
-                ]
-              }
-            ]
+            "predicate": {
+              "nodes": [
+                "parent:origin:item:slug:stalk-goggles-major",
+                "parent:origin:item",
+                {
+                  "not": 1
+                },
+                {
+                  "or": [0, 2]
+                }
+              ],
+              "roots": [3]
+            }
           }
         ],
         "prompt": "Select an item variety.",
@@ -1875,7 +1967,10 @@
         "selectors": ["save:will"],
         "type": "status",
         "value": 2,
-        "predicate": ["item:trait:mental", "item:type:spell"]
+        "predicate": {
+          "nodes": ["item:trait:mental", "item:type:spell"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -2051,16 +2146,20 @@
         "selectors": ["saving-throw"],
         "type": "status",
         "value": "ternary(gte(@item.level, 8), 2, 1)",
-        "predicate": [
-          {
-            "or": [
-              "item:slug:toxic-cloud",
-              {
-                "and": ["item:trait:poison", "item:trait:inhaled"]
-              }
-            ]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "item:slug:toxic-cloud",
+            "item:trait:poison",
+            "item:trait:inhaled",
+            {
+              "and": [1, 2]
+            },
+            {
+              "or": [0, 3]
+            }
+          ],
+          "roots": [4]
+        }
       }
     ],
     "externalIds": {

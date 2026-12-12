@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { SummaryKind } from '@pioneer/rules/predicate';
 import { ContentKind, ContentLevel, ContentText, OriginHop, Rarity, RollOption } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import { message } from '@pioneer/shared/kernel';
 
 import type { GrantEntry } from './grant-entry';
@@ -34,7 +35,12 @@ const offered = (result: GrantResolution): Array<string> =>
 /** A fighter whose rule 0 asks for a feat matching `filter`, granted by rule 1 and recorded as `class-feat:<pick>`. */
 function fighter(filter: ReadonlyArray<unknown>): GrantEntry {
   return entry('fighter', [
-    { key: 'ChoiceSet', flag: 'class-feat', rollOption: 'class-feat', choices: { kind: 'feat', filter } },
+    {
+      key: 'ChoiceSet',
+      flag: 'class-feat',
+      rollOption: 'class-feat',
+      choices: { kind: 'feat', filter: predicateTable(filter) },
+    },
     { key: 'GrantItem', item: { choice: 'class-feat' } },
   ]);
 }
@@ -78,7 +84,7 @@ describe('resolveGrants choice queries', () => {
       {
         key: 'ChoiceSet',
         flag: 'general-feat',
-        choices: { kind: 'feat', filter: ['item:trait:general'] },
+        choices: { kind: 'feat', filter: { nodes: ['item:trait:general'], roots: [0] } },
       },
     ]);
 
@@ -94,7 +100,11 @@ describe('resolveGrants choice queries', () => {
 
   test('an ancestry feat query offers a Universal Ancestry feat as the trait of the ancestry', () => {
     const query = entry('fighter', [
-      { key: 'ChoiceSet', flag: 'ancestry-feat', choices: { kind: 'feat', filter: ['item:trait:human'] } },
+      {
+        key: 'ChoiceSet',
+        flag: 'ancestry-feat',
+        choices: { kind: 'feat', filter: { nodes: ['item:trait:human'], roots: [0] } },
+      },
     ]);
 
     const content = [
@@ -113,7 +123,10 @@ describe('resolveGrants choice queries', () => {
       {
         key: 'ChoiceSet',
         flag: 'archetype-feat',
-        choices: { kind: 'feat', filter: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }] },
+        choices: {
+          kind: 'feat',
+          filter: { nodes: ['item:trait:archetype', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+        },
       },
     ]);
 
@@ -144,7 +157,11 @@ describe('resolveGrants choice queries', () => {
 
   test('a class feat query also offers archetype feats, which count as the character class feats', () => {
     const query = entry('fighter', [
-      { key: 'ChoiceSet', flag: 'class-feat', choices: { kind: 'feat', filter: ['item:trait:fighter'] } },
+      {
+        key: 'ChoiceSet',
+        flag: 'class-feat',
+        choices: { kind: 'feat', filter: { nodes: ['item:trait:fighter'], roots: [0] } },
+      },
     ]);
 
     const content = [
@@ -159,7 +176,11 @@ describe('resolveGrants choice queries', () => {
 
   test('ownTrait offers only entries with a trait named like the character class', () => {
     const query = entry('fighter', [
-      { key: 'ChoiceSet', flag: 'class-feat', choices: { kind: 'feat', filter: ['item:level:1'], ownTrait: 'class' } },
+      {
+        key: 'ChoiceSet',
+        flag: 'class-feat',
+        choices: { kind: 'feat', filter: { nodes: ['item:level:1'], roots: [0] }, ownTrait: 'class' },
+      },
     ]);
 
     const content = [query, ...feats.filter((each) => each.rollOptions.includes(RollOption.parse('level:1')))];
@@ -169,7 +190,11 @@ describe('resolveGrants choice queries', () => {
 
   test('ownTrait offers the feats of either class of a dual-class character, and none before a class is picked', () => {
     const query = entry('fighter', [
-      { key: 'ChoiceSet', flag: 'class-feat', choices: { kind: 'feat', filter: ['item:level:1'], ownTrait: 'class' } },
+      {
+        key: 'ChoiceSet',
+        flag: 'class-feat',
+        choices: { kind: 'feat', filter: { nodes: ['item:level:1'], roots: [0] }, ownTrait: 'class' },
+      },
     ]);
 
     const content = [query, ...feats];
@@ -186,7 +211,7 @@ describe('resolveGrants choice queries', () => {
       {
         key: 'ChoiceSet',
         flag: 'ancestry-feat',
-        choices: { kind: 'feat', filter: ['item:level:1'], ownTrait: 'ancestry' },
+        choices: { kind: 'feat', filter: { nodes: ['item:level:1'], roots: [0] }, ownTrait: 'ancestry' },
       },
     ]);
 
@@ -204,7 +229,7 @@ describe('resolveGrants choice queries', () => {
       {
         key: 'ChoiceSet',
         flag: 'ancestry-feat',
-        choices: { kind: 'feat', filter: ['item:level:1'], ownTrait: 'ancestry' },
+        choices: { kind: 'feat', filter: { nodes: ['item:level:1'], roots: [0] }, ownTrait: 'ancestry' },
       },
     ]);
 

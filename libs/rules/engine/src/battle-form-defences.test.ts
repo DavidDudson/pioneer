@@ -79,7 +79,7 @@ describe('battle form: defences', () => {
   });
 
   test('a form whose predicate fails gives nothing', () => {
-    const form = formRule({ immunities: [{ type: 'fire' }] }, { predicate: ['form:animal'] });
+    const form = formRule({ immunities: [{ type: 'fire' }] }, { predicate: { nodes: ['form:animal'], roots: [0] } });
 
     expect(defences([form]).immunities).toEqual([]);
   });

@@ -1213,7 +1213,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:silverscrap-bomb-lesser"],
+        "strikes": {
+          "nodes": ["item:slug:silverscrap-bomb-lesser"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -1303,7 +1306,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:silverscrap-bomb-lesser"],
+        "strikes": {
+          "nodes": ["item:slug:silverscrap-bomb-lesser"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"
@@ -1393,7 +1399,10 @@
     "rules": [
       {
         "key": "AdjustStrike",
-        "strikes": ["item:slug:silverscrap-bomb-lesser"],
+        "strikes": {
+          "nodes": ["item:slug:silverscrap-bomb-lesser"],
+          "roots": [0]
+        },
         "property": "materials",
         "mode": "add",
         "value": "silver"

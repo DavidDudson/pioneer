@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElement, tabledRule } from '@pioneer/rules/sdk';
 
 import { withActiveEffect } from './translate-active-effects';
 import type { Fields } from './translate-choice-reads';
@@ -21,14 +21,14 @@ describe('withActiveEffect on a number Pioneer derives', () => {
     const translated = withActiveEffect(effect({ mode: 'add', path: REACH, phase: 'afterDerived', value }));
 
     expect(translated).toEqual({ key: 'Change', selector: 'reach', mode: 'add', value });
-    expect(RuleElement.safeParse(translated).success).toBe(true);
+    expect(RuleElement.safeParse(tabledRule(translated)).success).toBe(true);
   });
 
   test("Mortalis Coin's upgrade is a Change on the dying limit", () => {
     const translated = withActiveEffect(effect({ mode: 'upgrade', path: DYING_MAX, value: 5 }));
 
     expect(translated).toEqual({ key: 'Change', selector: 'dying-max', mode: 'upgrade', value: 5 });
-    expect(RuleElement.safeParse(translated).success).toBe(true);
+    expect(RuleElement.safeParse(tabledRule(translated)).success).toBe(true);
   });
 
   test('its predicate is kept', () => {

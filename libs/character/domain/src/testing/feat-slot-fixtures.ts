@@ -1,6 +1,6 @@
 import { ContentId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { JsonObject } from './json-fixture';
 
@@ -32,14 +32,17 @@ export const FEAT_SLOT_FIGHTER = ContentId.parse(builder.idOf(ContentKind.Class,
 /** A class feat slot at `level`, as the importer writes one (`kind-fields.ts`). */
 function classFeatSlot(level: number): Array<JsonObject> {
   const flag = `class-feat-${level}`;
-  const predicate = level === 1 ? {} : { predicate: [{ gte: ['self:level', level] }] };
+  const predicate = level === 1 ? {} : { predicate: predicateTable([{ gte: ['self:level', level] }]) };
 
   return [
     {
       key: 'ChoiceSet',
       flag,
       prompt: 'Fighter feat',
-      choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+      choices: {
+        kind: 'feat',
+        filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+      },
       ...predicate,
     },
     { key: 'GrantItem', item: { choice: flag }, ...predicate },
@@ -56,7 +59,7 @@ const FOURTH = 4;
 const EIGHTH = 8;
 
 /** Features the fighter gains at 8th level: one with a feat slot of its own, one that grants Power Attack. */
-const AT_8 = { predicate: [{ gte: ['self:level', EIGHTH] }] };
+const AT_8 = { predicate: predicateTable([{ gte: ['self:level', EIGHTH] }]) };
 
 const rules = [
   { key: 'Proficiency', selector: 'skill:athletics', rank: 'trained' },
@@ -94,7 +97,7 @@ export const FEAT_SLOT_FIXTURES: ContentPack = builder
     traits: FIGHTER,
     data: {
       prerequisites: prerequisites('expert in Athletics'),
-      prerequisitePredicate: [{ gte: ['skill:athletics:rank', 2] }],
+      prerequisitePredicate: { nodes: [{ gte: ['skill:athletics:rank', 2] }], roots: [0] },
     },
   })
   .withFeat('reactive-shield', { traits: FIGHTER, data: { prerequisites: prerequisites('an animal companion') } })
@@ -103,8 +106,8 @@ export const FEAT_SLOT_FIXTURES: ContentPack = builder
     data: {
       prerequisites: prerequisites('expert in Athletics; expert in Perception; an animal companion'),
       prerequisiteClauses: [
-        { text: 'expert in Athletics', predicate: [{ gte: ['skill:athletics:rank', 2] }] },
-        { text: 'expert in Perception', predicate: [{ gte: ['perception:rank', 2] }] },
+        { text: 'expert in Athletics', predicate: { nodes: [{ gte: ['skill:athletics:rank', 2] }], roots: [0] } },
+        { text: 'expert in Perception', predicate: { nodes: [{ gte: ['perception:rank', 2] }], roots: [0] } },
         { text: 'an animal companion' },
       ],
     },
@@ -114,14 +117,24 @@ export const FEAT_SLOT_FIXTURES: ContentPack = builder
     data: {
       prerequisites: prerequisites('trained in Athletics; expert in Perception'),
       prerequisiteClauses: [
-        { text: 'trained in Athletics', predicate: [{ gte: ['skill:athletics:rank', 1] }] },
-        { text: 'expert in Perception', predicate: [{ gte: ['perception:rank', 2] }] },
+        { text: 'trained in Athletics', predicate: { nodes: [{ gte: ['skill:athletics:rank', 1] }], roots: [0] } },
+        { text: 'expert in Perception', predicate: { nodes: [{ gte: ['perception:rank', 2] }], roots: [0] } },
       ],
     },
   })
-  .withFeat('keen-eye', { traits: FIGHTER, data: { prerequisitePredicate: [{ gte: ['perception:rank', 2] }] } })
-  .withFeat('brawn', { traits: FIGHTER, data: { prerequisitePredicate: [{ gte: ['attribute:str:mod', 2] }] } })
-  .withFeat('brutish-shove', { level: 2, traits: FIGHTER, data: { prerequisitePredicate: ['feat:power-attack'] } })
+  .withFeat('keen-eye', {
+    traits: FIGHTER,
+    data: { prerequisitePredicate: { nodes: [{ gte: ['perception:rank', 2] }], roots: [0] } },
+  })
+  .withFeat('brawn', {
+    traits: FIGHTER,
+    data: { prerequisitePredicate: { nodes: [{ gte: ['attribute:str:mod', 2] }], roots: [0] } },
+  })
+  .withFeat('brutish-shove', {
+    level: 2,
+    traits: FIGHTER,
+    data: { prerequisitePredicate: { nodes: ['feat:power-attack'], roots: [0] } },
+  })
   .withFeat('lunge', { level: 2, traits: FIGHTER })
   .withFeat('knockdown', { level: 4, traits: FIGHTER })
   .withFeat('assurance')
@@ -141,18 +154,21 @@ export const FEAT_SLOT_FIXTURES: ContentPack = builder
   })
   .withFeat('acrobatic-flourish', {
     traits: FIGHTER,
-    data: { prerequisitePredicate: [{ gte: ['skill:acrobatics:rank', 1] }] },
+    data: { prerequisitePredicate: { nodes: [{ gte: ['skill:acrobatics:rank', 1] }], roots: [0] } },
   })
   .withFeat('eagle-eye', {
     traits: FIGHTER,
-    data: { prerequisitePredicate: [{ gte: ['perception:rank', MASTER_RANK] }] },
+    data: { prerequisitePredicate: predicateTable([{ gte: ['perception:rank', MASTER_RANK] }]) },
   })
   .withClassFeature('bonus-feat', {
     rules: [
       {
         key: 'ChoiceSet',
         flag: 'bonus-feat',
-        choices: { kind: 'feat', filter: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }] },
+        choices: {
+          kind: 'feat',
+          filter: { nodes: ['item:trait:fighter', { lte: ['item:level', 'self:level'] }], roots: [0, 1] },
+        },
       },
       { key: 'GrantItem', item: { choice: 'bonus-feat' } },
     ],

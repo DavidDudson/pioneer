@@ -180,11 +180,16 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": -2,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Breastplate of Command (Hide, Sneak)"
         }
@@ -194,7 +199,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": -2,
-        "predicate": ["action:impersonate"],
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Breastplate of Command (Impersonate)"
         }
@@ -369,11 +377,16 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": -3,
-        "predicate": [
-          {
-            "or": ["action:hide", "action:sneak"]
-          }
-        ],
+        "predicate": {
+          "nodes": [
+            "action:hide",
+            "action:sneak",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        },
         "display": {
           "label": "Breastplate of Command (Hide, Sneak)"
         }
@@ -383,7 +396,10 @@
         "selectors": ["skill:deception"],
         "type": "item",
         "value": -3,
-        "predicate": ["action:impersonate"],
+        "predicate": {
+          "nodes": ["action:impersonate"],
+          "roots": [0]
+        },
         "display": {
           "label": "Breastplate of Command (Impersonate)"
         }
@@ -567,18 +583,25 @@
         "selectors": ["ac", "saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["origin:trait:fiend"]
+        "predicate": {
+          "nodes": ["origin:trait:fiend"],
+          "roots": [0]
+        }
       },
       {
         "key": "FlatModifier",
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "not": "target:trait:fiend"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "target:trait:fiend",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -1166,7 +1189,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:swim"],
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Electric Eelskin (Swim)"
         }
@@ -1176,7 +1202,10 @@
         "selectors": ["skill:stealth"],
         "type": "item",
         "value": 2,
-        "predicate": ["terrain:water"],
+        "predicate": {
+          "nodes": ["terrain:water"],
+          "roots": [0]
+        },
         "display": {
           "label": "Electric Eelskin (Water)"
         }
@@ -1535,11 +1564,16 @@
         "selectors": ["saving-throw"],
         "type": "item",
         "value": 1,
-        "predicate": [
-          {
-            "or": ["option:disease", "option:paralysis"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "option:disease",
+            "option:paralysis",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {
@@ -2271,7 +2305,10 @@
         "selectors": ["skill:athletics"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:swim"],
+        "predicate": {
+          "nodes": ["action:swim"],
+          "roots": [0]
+        },
         "display": {
           "label": "Plate Armor of the Deep (Swim)"
         }
@@ -2367,7 +2404,10 @@
         "domain": "damage",
         "option": "action:sudden-charge",
         "toggleable": true,
-        "predicate": ["option:sudden-charge"],
+        "predicate": {
+          "nodes": ["option:sudden-charge"],
+          "roots": [0]
+        },
         "display": {
           "label": "Sudden Charge"
         }
@@ -2377,7 +2417,10 @@
         "selectors": ["strike-damage"],
         "diceNumber": 1,
         "dieSize": "d8",
-        "predicate": ["action:sudden-charge"]
+        "predicate": {
+          "nodes": ["action:sudden-charge"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -2556,7 +2599,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:arcane", "item:type:spell", "self:caster:tradition:arcane"],
+        "predicate": {
+          "nodes": ["item:trait:arcane", "item:type:spell", "self:caster:tradition:arcane"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Robe of the Archmagi (vs. Arcane Spells)"
         }
@@ -2566,32 +2612,44 @@
         "selectors": ["saving-throw"],
         "slug": "resilient",
         "suppress": true,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "slug": "explorers-clothing",
         "suppress": true,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "9e1dad43-36fe-5629-923f-2df63c12d90f",
         "value": 2,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {
@@ -2777,7 +2835,10 @@
         "selectors": ["saving-throw"],
         "type": "circumstance",
         "value": 1,
-        "predicate": ["item:trait:arcane", "item:type:spell", "self:caster:tradition:arcane"],
+        "predicate": {
+          "nodes": ["item:trait:arcane", "item:type:spell", "self:caster:tradition:arcane"],
+          "roots": [0, 1, 2]
+        },
         "display": {
           "label": "Robe of the Archmagi (Greater) (vs. Arcane Spells)"
         }
@@ -2787,32 +2848,44 @@
         "selectors": ["saving-throw"],
         "slug": "resilient",
         "suppress": true,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "AdjustModifier",
         "selectors": ["ac"],
         "slug": "explorers-clothing",
         "suppress": true,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       },
       {
         "key": "GrantItem",
         "item": "9e1dad43-36fe-5629-923f-2df63c12d90f",
         "value": 2,
-        "predicate": [
-          {
-            "not": "self:caster:tradition:arcane"
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "self:caster:tradition:arcane",
+            {
+              "not": 0
+            }
+          ],
+          "roots": [1]
+        }
       }
     ],
     "externalIds": {

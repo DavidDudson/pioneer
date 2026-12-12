@@ -16,7 +16,13 @@ describe('RepertoireCount element', () => {
   test('accepts a count of repertoire spells at a rank, gated by a predicate', () => {
     expect(issues({ key: 'RepertoireCount', entry: 'bard', rank: 10, value: 2 })).toStrictEqual([]);
     expect(
-      issues({ key: 'RepertoireCount', entry: 'bard', rank: 10, value: 2, predicate: [{ gte: ['self:level', 19] }] }),
+      issues({
+        key: 'RepertoireCount',
+        entry: 'bard',
+        rank: 10,
+        value: 2,
+        predicate: { nodes: [{ gte: ['self:level', 19] }], roots: [0] },
+      }),
     ).toStrictEqual([]);
   });
 

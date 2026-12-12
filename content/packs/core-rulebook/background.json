@@ -2169,12 +2169,18 @@
       {
         "key": "GrantItem",
         "item": "84d76127-c097-579f-b35e-c42d4e678483",
-        "predicate": ["martial-disciple:acrobatics"]
+        "predicate": {
+          "nodes": ["martial-disciple:acrobatics"],
+          "roots": [0]
+        }
       },
       {
         "key": "GrantItem",
         "item": "796a7bc1-aed5-5386-829f-5a709ba095d1",
-        "predicate": ["martial-disciple:athletics"]
+        "predicate": {
+          "nodes": ["martial-disciple:athletics"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {

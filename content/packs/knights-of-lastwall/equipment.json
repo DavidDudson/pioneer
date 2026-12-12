@@ -180,7 +180,10 @@
         "selectors": ["skill:performance"],
         "type": "item",
         "value": 2,
-        "predicate": ["option:playing"]
+        "predicate": {
+          "nodes": ["option:playing"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -629,7 +632,10 @@
         "selectors": ["skill:crafting"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:knights-repair"]
+        "predicate": {
+          "nodes": ["option:knights-repair"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -731,7 +737,10 @@
         "selectors": ["skill:diplomacy"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:knights-tabard", "action:make-an-impression"]
+        "predicate": {
+          "nodes": ["option:knights-tabard", "action:make-an-impression"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {
@@ -781,7 +790,10 @@
         "selectors": ["skill:diplomacy", "skill:intimidation"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:same-affiliation"],
+        "predicate": {
+          "nodes": ["option:same-affiliation"],
+          "roots": [0]
+        },
         "display": {
           "label": "Against a Creature of the Same Affiliation"
         }
@@ -835,7 +847,10 @@
         "selectors": ["skill:performance", "skill:religion"],
         "type": "item",
         "value": 1,
-        "predicate": ["option:religious-rite"]
+        "predicate": {
+          "nodes": ["option:religious-rite"],
+          "roots": [0]
+        }
       }
     ],
     "externalIds": {
@@ -1194,7 +1209,10 @@
         "selectors": ["skill:religion"],
         "type": "item",
         "value": 2,
-        "predicate": ["action:recall-knowledge", "target:trait:undead"]
+        "predicate": {
+          "nodes": ["action:recall-knowledge", "target:trait:undead"],
+          "roots": [0, 1]
+        }
       }
     ],
     "externalIds": {

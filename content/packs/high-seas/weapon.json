@@ -113,11 +113,16 @@
         "selectors": ["perception", "skill:survival"],
         "type": "item",
         "value": 2,
-        "predicate": [
-          {
-            "or": ["action:seek", "action:track"]
-          }
-        ]
+        "predicate": {
+          "nodes": [
+            "action:seek",
+            "action:track",
+            {
+              "or": [0, 1]
+            }
+          ],
+          "roots": [2]
+        }
       }
     ],
     "externalIds": {

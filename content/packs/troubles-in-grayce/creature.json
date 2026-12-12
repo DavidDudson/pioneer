@@ -124,7 +124,10 @@
               "selectors": ["reflex-dc"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["action:disarm"]
+              "predicate": {
+                "nodes": ["action:disarm"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -221,19 +224,27 @@
               "selectors": ["jaws-damage"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:tooth-decay"]
+              "predicate": {
+                "nodes": ["option:tooth-decay"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["skill:athletics"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                "option:tooth-decay",
-                {
-                  "or": ["action:swallow-whole", "action:grapple"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:tooth-decay",
+                  "action:swallow-whole",
+                  "action:grapple",
+                  {
+                    "or": [1, 2]
+                  }
+                ],
+                "roots": [0, 3]
+              }
             }
           ]
         },
@@ -798,7 +809,10 @@
               "selectors": ["orc-necksplitter-attack"],
               "type": "untyped",
               "value": -2,
-              "predicate": ["option:chopping-frenzy-penalty"]
+              "predicate": {
+                "nodes": ["option:chopping-frenzy-penalty"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -1330,16 +1344,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -4,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -2275,16 +2291,18 @@
               "selectors": ["ac"],
               "type": "untyped",
               "value": -2,
-              "predicate": [
-                {
-                  "or": [
-                    "option:construct-armor",
-                    {
-                      "lt": ["option:hp-percent", 50]
-                    }
-                  ]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:construct-armor",
+                  {
+                    "lt": ["option:hp-percent", 50]
+                  },
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -2837,7 +2855,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3143,7 +3164,10 @@
               "key": "DamageDice",
               "selectors": ["fist-damage"],
               "diceNumber": 2,
-              "predicate": ["option:cruel-bash"]
+              "predicate": {
+                "nodes": ["option:cruel-bash"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3453,7 +3477,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -3972,7 +3999,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -4131,22 +4161,31 @@
               "selectors": ["perception"],
               "type": "circumstance",
               "value": 1,
-              "predicate": [
-                "action:seek",
-                {
-                  "or": ["target:trait:trap", "target:trait:environmental"]
-                },
-                {
-                  "not": "target:trait:haunt"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "action:seek",
+                  "target:trait:trap",
+                  "target:trait:environmental",
+                  {
+                    "or": [1, 2]
+                  },
+                  "target:trait:haunt",
+                  {
+                    "not": 4
+                  }
+                ],
+                "roots": [0, 3, 5]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["saving-throw", "ac"],
               "type": "circumstance",
               "value": 1,
-              "predicate": ["origin:trait:trap"]
+              "predicate": {
+                "nodes": ["origin:trait:trap"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -4160,11 +4199,16 @@
               "selectors": ["perception"],
               "type": "untyped",
               "value": 3,
-              "predicate": [
-                {
-                  "or": ["action:seek", "action:search"]
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "action:seek",
+                  "action:search",
+                  {
+                    "or": [0, 1]
+                  }
+                ],
+                "roots": [2]
+              }
             }
           ]
         },
@@ -4845,12 +4889,21 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "damageType": "spirit",
-              "predicate": ["option:heretics-smite", "target:trait:holy"]
+              "predicate": {
+                "nodes": ["option:heretics-smite", "target:trait:holy"],
+                "roots": [0, 1]
+              }
             },
             {
               "key": "AdjustStrike",
-              "strikes": ["item:slug:longsword"],
-              "predicate": ["option:heretics-smite", "target:trait:holy"],
+              "strikes": {
+                "nodes": ["item:slug:longsword"],
+                "roots": [0]
+              },
+              "predicate": {
+                "nodes": ["option:heretics-smite", "target:trait:holy"],
+                "roots": [0, 1]
+              },
               "property": "traits",
               "mode": "add",
               "value": "unholy"
@@ -5482,7 +5535,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -5780,7 +5836,10 @@
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:flight-response"]
+              "predicate": {
+                "nodes": ["option:flight-response"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6402,14 +6461,20 @@
               "selectors": ["land-speed"],
               "type": "untyped",
               "value": 5,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -6434,7 +6499,10 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -7049,7 +7117,10 @@
               "diceNumber": 1,
               "dieSize": "d6",
               "category": "precision",
-              "predicate": ["option:studious-strike"]
+              "predicate": {
+                "nodes": ["option:studious-strike"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -7261,11 +7332,15 @@
             {
               "key": "FastHealing",
               "value": 7,
-              "predicate": [
-                {
-                  "not": "option:turn-to-mist"
-                }
-              ]
+              "predicate": {
+                "nodes": [
+                  "option:turn-to-mist",
+                  {
+                    "not": 0
+                  }
+                ],
+                "roots": [1]
+              }
             }
           ]
         },
@@ -7770,7 +7845,10 @@
             {
               "key": "Aura",
               "radius": 10,
-              "predicate": ["option:soporific-stench"]
+              "predicate": {
+                "nodes": ["option:soporific-stench"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8482,7 +8560,10 @@
               "selectors": ["skill:deception"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["action:pent-up-taunt"]
+              "predicate": {
+                "nodes": ["action:pent-up-taunt"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -8765,14 +8846,20 @@
               "selectors": ["land-speed"],
               "type": "untyped",
               "value": 5,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             }
           ]
         },
@@ -8797,7 +8884,10 @@
               "diceNumber": 1,
               "dieSize": "d4",
               "category": "precision",
-              "predicate": ["target:condition:off-guard"]
+              "predicate": {
+                "nodes": ["target:condition:off-guard"],
+                "roots": [0]
+              }
             }
           ]
         }
@@ -9065,14 +9155,20 @@
               "selectors": ["land-speed"],
               "type": "untyped",
               "value": 5,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             },
             {
               "key": "FlatModifier",
               "selectors": ["ac"],
               "type": "circumstance",
               "value": 2,
-              "predicate": ["option:scamper"]
+              "predicate": {
+                "nodes": ["option:scamper"],
+                "roots": [0]
+              }
             }
           ]
         }

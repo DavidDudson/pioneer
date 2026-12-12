@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { DeityDomain, RuleElement, RuleElementKey } from '@pioneer/rules/sdk';
+import { DeityDomain, RuleElement, RuleElementKey, tabledRule } from '@pioneer/rules/sdk';
 
 import { DOMAIN_SPELLS } from './domain-spells';
 import { rulesIn } from './testing/build-helpers';
@@ -182,7 +182,7 @@ describe('translateKindData: focus spells', () => {
       ['arcane-school-spell', ARCANE_SCHOOL_SPELL],
     ] as const) {
       for (const rule of rulesIn(translate([fixture]), name)) {
-        expect(RuleElement.safeParse(rule).success).toBe(true);
+        expect(RuleElement.safeParse(tabledRule(rule)).success).toBe(true);
       }
     }
 
