@@ -91,6 +91,9 @@ interface ItemAction {
   /** Why it cannot be used whatever the turn leaves. */
   /** The period it comes back over when its uses or charges are spent; absent otherwise. */
   readonly recharge?: FrequencyPeriod | undefined;
+  /** The effect using it puts on the character. */
+  readonly applies?: ContentId | undefined;
+  readonly unapplied?: true | undefined;
   readonly reasons: ReadonlyArray<MessageDescriptor>;
 }
 
@@ -113,6 +116,8 @@ function lineOf(item: ItemAction, turn: TurnState | undefined): ActionLine {
     status: reasons.length > 0 || fit.affordable === false ? ActionStatus.Unavailable : ActionStatus.Available,
     reasons,
     recharge: item.recharge,
+    applies: item.applies,
+    unapplied: item.unapplied,
     resource: item.resource,
     payment: item.payment,
     payOptions: item.payOptions,
@@ -179,7 +184,7 @@ function activationActions(registry: ContentRegistry, character: Character, play
 
     const own = bonded ? [] : heldReasons(held, entry);
 
-    return activations(held).flatMap(({ slug, name, cost, upTo, frequency }): Array<ItemAction> => {
+    return activations(held).flatMap(({ slug, name, cost, upTo, frequency, effect, unapplied }): Array<ItemAction> => {
       const key = activationUseKey(held.id, slug);
       const maximum = counted.uses.get(key);
       const itemName: string = held.name ?? entry.name;
@@ -192,6 +197,8 @@ function activationActions(registry: ContentRegistry, character: Character, play
         traits: [],
         cost,
         range: cost === undefined ? undefined : rangeOf(cost, upTo),
+        applies: effect,
+        unapplied,
       };
 
       if (frequency === undefined) {

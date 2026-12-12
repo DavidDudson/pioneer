@@ -6,6 +6,7 @@ import {
   abilityUseKey,
   cantripRank,
   characterPredicateFacts,
+  EffectInstanceId,
   InventoryItemId,
   PlayCommandField,
   SlotCountKey,
@@ -15,7 +16,6 @@ import {
   UseCountKey,
 } from '@pioneer/character/domain';
 import type {
-  EffectInstanceId,
   FormApply,
   FormShift,
   SpellSpend,
@@ -92,6 +92,11 @@ export interface FormSpend {
   readonly apply?: FormApply;
 }
 
+/** The effect an activation puts on the character in the same spend; nothing for a line with none. */
+function effectOf({ applies }: ActionUse['line']): FormSpend {
+  return applies === undefined ? {} : { apply: { id: EffectInstanceId.parse(newId()), effect: applies } };
+}
+
 /** The spend of an action, the one spend command that carries the attack and cast flags. */
 type ActionSpend = Extract<SpendCommand, { field: typeof PlayCommandField.SpendAction }>;
 
@@ -131,7 +136,7 @@ export function spendOf(registry: ContentRegistry, request: ActionUse, form: For
 
   const flaggedSpend = flagged(spend, attacks, casts);
 
-  return { ...(cast === undefined ? flaggedSpend : { ...flaggedSpend, spell: cast }), ...form };
+  return { ...(cast === undefined ? flaggedSpend : { ...flaggedSpend, spell: cast }), ...effectOf(line), ...form };
 }
 
 /** The form picked and the temporary Hit Points it gives, each left off when there is none. */

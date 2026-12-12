@@ -2,7 +2,7 @@ import { issueParams, message } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { ActionCount, Frequency, isVariableCost } from './action';
-import { Slug } from './content-id';
+import { ContentId, Slug } from './content-id';
 import { RulesMessage } from './messages';
 import { ActionCostSchema } from './rich-text';
 
@@ -20,6 +20,9 @@ export type ActivationName = z.infer<typeof ActivationName>;
  * One way to activate an item, limited by a `frequency` when the item's text gives one. Its `slug` is the name within the item, so the uses
  * spent on it stay with it when the content is imported again. An `overcharge` activation can be used once more per
  * period beyond its frequency, at the cost the item's rules give; play counts that use apart from the others.
+ *
+ * Using it applies its `effect`, an effect entry that ends when the effect does. `unapplied` records an activation
+ * whose effect the engine does not apply: the sheet marks it "not applied" so the player applies it by hand.
  */
 export const Activation = z
   .strictObject({
@@ -32,6 +35,9 @@ export const Activation = z
     cost: ActionCostSchema.optional(),
     /** With a `cost` that counts actions, the most it can take: a variable cost the user picks. */
     upTo: ActionCount.optional(),
+    /** The effect using it puts on the character; absent when it puts none. */
+    effect: ContentId.optional(),
+    unapplied: z.literal(true).optional(),
   })
   .refine(({ cost, upTo }) => upTo === undefined || isVariableCost(cost, upTo), UP_TO);
 

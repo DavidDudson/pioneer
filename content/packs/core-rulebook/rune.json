@@ -139,7 +139,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -277,7 +278,8 @@
           "frequency": {
             "max": 3,
             "per": "day"
-          }
+          },
+          "effect": "a1d95c0c-87e7-56f5-ae07-3700660c049a"
         }
       ],
       "type": "property",

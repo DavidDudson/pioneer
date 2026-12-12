@@ -26,13 +26,20 @@ const effects = new ContentPackBuilder()
   .withId('player-core')
   .withEffect('ape-form', 2, [FORM])
   .withEffect('bear-form', 2)
-  .withEffect('plant-form', 5, [FORM]);
+  .withEffect('plant-form', 5, [FORM])
+  .withEffect('take-to-the-skies', 1);
 
 const APE = ContentId.parse(effects.idOf(ContentKind.Effect, 'ape-form'));
 const BEAR = ContentId.parse(effects.idOf(ContentKind.Effect, 'bear-form'));
 const PLANT = ContentId.parse(effects.idOf(ContentKind.Effect, 'plant-form'));
 
+const SKIES = ContentId.parse(effects.idOf(ContentKind.Effect, 'take-to-the-skies'));
+
 const pack = effects
+  .withItem(ContentKind.Equipment, 'winged-cloak', {
+    bulk: 'light',
+    activations: [{ slug: 'take-to-the-skies', name: 'Take to the Skies', effect: SKIES }],
+  })
   .withFeat('power-attack', { traits: ['attack', 'flourish'] })
   .withFeat('hide')
   .withSpell('fireball', { rank: 3, traditions: [], traits: [] })
@@ -226,6 +233,21 @@ describe('contentRefusal for sustained spells', () => {
 
     expect(contentRefusal(apply(APE), registry, NO_SPELLS)).toBeUndefined();
     expect(contentRefusal(apply(BEAR), registry, NO_SPELLS)).toBe(SpendProblem.ShiftNotAllowed);
+  });
+
+  test('an item activation puts on the effect it gives, and no other effect', () => {
+    const cloak = idOf(ContentKind.Equipment, 'winged-cloak');
+    const apply = (effect: ContentId): SpendRequest => request(cloak, { apply: { id: EFFECT, effect } });
+    expect(contentRefusal(apply(SKIES), registry, NO_SPELLS)).toBeUndefined();
+    expect(contentRefusal(apply(BEAR), registry, NO_SPELLS)).toBe(SpendProblem.ShiftNotAllowed);
+  });
+
+  test.each([
+    ['a spell', idOf(ContentKind.Spell, 'fireball')],
+    ['a feat', idOf(ContentKind.Feat, 'hide')],
+  ])('an effect an item activation gives is refused on %s, which does not give it', (_name, action) => {
+    const spend = request(action, { apply: { id: EFFECT, effect: SKIES } });
+    expect(contentRefusal(spend, registry, NO_SPELLS)).toBe(SpendProblem.ShiftNotAllowed);
   });
 
   test('an action puts on the forms it lists, offered by its predicates, as a spell does', () => {

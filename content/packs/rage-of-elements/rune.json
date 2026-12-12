@@ -89,7 +89,8 @@
         {
           "slug": "reconfigure-armor",
           "name": "Reconfigure Armor",
-          "cost": "one"
+          "cost": "one",
+          "unapplied": true
         }
       ]
     }

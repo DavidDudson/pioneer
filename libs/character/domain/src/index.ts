@@ -126,7 +126,7 @@ export {
   ResourcesSpentSchema,
 } from './resources';
 
-export { abilityFrequencies, characterCounted, itemActivationsOf } from './ability-frequency';
+export { abilityFrequencies, characterCounted, itemActivations, itemActivationsOf } from './ability-frequency';
 
 export type { ActivationsOf, CarriedActivations } from './ability-frequency';
 

@@ -7226,5 +7226,164 @@
         "expiry": "turn-start"
       }
     }
+  },
+  {
+    "id": "a1d95c0c-87e7-56f5-ae07-3700660c049a",
+    "pack": "gm-core",
+    "kind": "effect",
+    "slug": "effect:effect-go-invisible",
+    "name": "Effect: Go Invisible",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "b845e180-6c72-501f-9c94-d32442d00eab"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "ref",
+            "id": "4f9ad182-65ae-5333-af43-bcf21f100b3b"
+          },
+          {
+            "type": "text",
+            "text": ". You are invisible."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "item": "53cf375b-c3fa-5d92-afde-135a3c001674"
+      }
+    ],
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "009ab746-e41f-5a38-8c59-aba0ac81fbdd",
+    "pack": "gm-core",
+    "kind": "effect",
+    "slug": "effect:effect-take-to-the-skies",
+    "name": "Effect: Take to the Skies",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "b46e1de3-4253-59f9-842a-d48f1e3654cb"
+          },
+          {
+            "type": "text",
+            "text": ". You have a fly Speed of 25 feet or your land Speed, whichever is slower."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "min(25, @stat.speed.land)"
+      }
+    ],
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "time",
+        "count": 5,
+        "unit": "minute",
+        "expiry": "turn-start"
+      }
+    }
+  },
+  {
+    "id": "285c7123-8b01-59e2-b996-08c9db826af5",
+    "pack": "gm-core",
+    "kind": "effect",
+    "slug": "effect:effect-take-to-the-skies-greater",
+    "name": "Effect: Take to the Skies (Greater)",
+    "level": 1,
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "gm-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Granted by "
+          },
+          {
+            "type": "ref",
+            "id": "32d6b957-8600-5244-a6a3-23510f349332"
+          },
+          {
+            "type": "text",
+            "text": ". You have a fly Speed of 25 feet or your land Speed, whichever is slower, until you Dismiss it."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "Change",
+        "selector": "speed:fly",
+        "mode": "upgrade",
+        "value": "min(25, @stat.speed.land)"
+      }
+    ],
+    "data": {
+      "category": "equipment",
+      "duration": {
+        "type": "unlimited"
+      }
+    }
   }
 ]

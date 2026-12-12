@@ -1,44 +1,18 @@
-import { TestBed } from '@angular/core/testing';
+import { activationUseKey, CarryState, InventoryItemId } from '@pioneer/character/domain';
 import {
-  activationUseKey,
-  addItem,
-  carryItem,
-  CarryState,
-  Character,
-  EMPTY_INVENTORY,
-  etchRune,
-  Hands,
-  InventoryItemId,
-  investItem,
-  ItemQuantity,
-  ResourcesSpentSchema,
-} from '@pioneer/character/domain';
-import type { Inventory } from '@pioneer/character/domain';
-import {
-  CharacterBuilder,
-  fundamental,
+  GO_INVISIBLE_EFFECT,
   ITEM_FIXTURE_FILES,
   ItemFixture,
-  itemFixtureId,
   RuneFixture,
-  runeFixtureId,
+  SKIES_EFFECT,
 } from '@pioneer/character/domain/testing';
-import { ContentLoader } from '@pioneer/rules/data-access';
 import { ActionStatus } from '@pioneer/rules/engine';
-import { FrequencyPeriod, FundamentalRune, RuneType, Slug } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import { FrequencyPeriod, Slug } from '@pioneer/rules/sdk';
 import { ActionResourceKind } from '@pioneer/rules/ui';
-import type { ActionLine } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import type { JsonObject } from '../testing/json-fixture';
-import {
-  PREBUILD_TIMEOUT,
-  prebuildServerStateTesting,
-  provideServerStateTesting,
-} from '../testing/provide-server-state-testing';
-import { ACTION_STAFF_CONTENT_KINDS } from './sheet-actions';
-import { statisticInputsOf } from './sheet-inputs';
+import { PREBUILD_TIMEOUT, prebuildServerStateTesting } from '../testing/provide-server-state-testing';
+import { carrying, listed, registryWithItems } from '../testing/sheet-item-actions-testing';
 import { holdsStaff, sheetItemActions } from './sheet-item-actions';
 
 const POTION = InventoryItemId.parse('11111111-1111-4111-8111-111111111111');
@@ -48,67 +22,6 @@ const ARMOR = InventoryItemId.parse('55555555-5555-4555-8555-555555555555');
 const STAFF = InventoryItemId.parse('33333333-3333-4333-8333-333333333333');
 const SKIES = Slug.parse('take-to-the-skies');
 const GO_INVISIBLE = Slug.parse('go-invisible');
-const HANDS_ONE = Hands.parse(1);
-
-interface Carried {
-  readonly id: InventoryItemId;
-  readonly fixture: ItemFixture;
-  readonly quantity?: number;
-  readonly carry?: CarryState;
-  /** Property runes etched onto it, over a +1 potency rune. */
-  readonly runes?: ReadonlyArray<RuneFixture>;
-  /** Whether it is invested, as armour with runes must be to be used. */
-  readonly invested?: boolean;
-}
-
-function carrying(...items: ReadonlyArray<Carried>): Character {
-  const built = new CharacterBuilder().build();
-  let inventory: Inventory = EMPTY_INVENTORY;
-
-  for (const { id, fixture, quantity = 1, carry = CarryState.Worn, runes = [], invested = false } of items) {
-    const added = addItem(inventory, {
-      id,
-      item: itemFixtureId(fixture),
-      quantity: ItemQuantity.parse(quantity),
-      container: undefined,
-    });
-
-    inventory = carryItem(added, id, carry === CarryState.Held ? { state: carry, hands: HANDS_ONE } : { state: carry });
-
-    if (runes.length > 0) {
-      inventory = etchRune(inventory, id, fundamental(FundamentalRune.Potency, 1));
-    }
-
-    for (const rune of runes) {
-      inventory = etchRune(inventory, id, { type: RuneType.Property, rune: runeFixtureId(rune) });
-    }
-
-    if (invested) {
-      inventory = investItem(inventory, id, true);
-    }
-  }
-
-  return new Character({
-    document: { ...built.document, inventory },
-    version: built.version,
-    createdAt: built.createdAt,
-    updatedAt: built.updatedAt,
-  });
-}
-
-async function registryWithItems(): Promise<ContentRegistry> {
-  TestBed.configureTestingModule({ providers: provideServerStateTesting([ITEM_FIXTURE_FILES]) });
-
-  return TestBed.inject(ContentLoader).registry(ACTION_STAFF_CONTENT_KINDS);
-}
-
-function listed(registry: ContentRegistry, character: Character, spent: JsonObject = {}): ReadonlyArray<ActionLine> {
-  return sheetItemActions(registry, character, {
-    resources: ResourcesSpentSchema.parse(spent),
-    turn: undefined,
-    inputs: statisticInputsOf(registry, character),
-  });
-}
 
 describe(sheetItemActions, () => {
   beforeAll(async () => {
@@ -185,6 +98,7 @@ describe(sheetItemActions, () => {
           status: ActionStatus.Available,
           resource: { kind: ActionResourceKind.Uses, current: 1, max: 1 },
           payment: { use: key },
+          applies: GO_INVISIBLE_EFFECT,
         },
       ]);
       expect(listed(registry, carrying(armor), { uses: { [key]: 1 } })).toMatchObject([
@@ -203,6 +117,7 @@ describe(sheetItemActions, () => {
           name: 'Leather-armor: Take to the Skies',
           status: ActionStatus.Unavailable,
           recharge: FrequencyPeriod.Hour,
+          applies: SKIES_EFFECT,
           reasons: [{ key: 'character.sheet.itemActions.usedThisHour', params: { rounds: 42 } }],
         },
       ]);
@@ -231,7 +146,12 @@ describe(sheetItemActions, () => {
 
       const [line] = listed(registry, carrying(sword));
 
-      expect(line).toMatchObject({ name: 'Longsword: Set Free', cost: 'two', status: ActionStatus.Available });
+      expect(line).toMatchObject({
+        name: 'Longsword: Set Free',
+        cost: 'two',
+        status: ActionStatus.Available,
+        unapplied: true,
+      });
       expect(line?.resource).toBeUndefined();
       expect(line?.payment).toBeUndefined();
     });

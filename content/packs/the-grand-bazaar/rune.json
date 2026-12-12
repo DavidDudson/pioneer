@@ -597,7 +597,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -1443,7 +1444,8 @@
           "frequency": {
             "max": 1,
             "per": "hour"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -1572,7 +1574,8 @@
           "frequency": {
             "max": 1,
             "per": "hour"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
