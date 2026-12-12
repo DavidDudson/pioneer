@@ -75,6 +75,90 @@
     }
   },
   {
+    "id": "8d26811a-d7eb-5f3b-9de7-21443653bf94",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:aerial-retreat",
+    "name": "Aerial Retreat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2794"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The hippogriff makes a talon Strike, then Flies with a +10-foot circumstance bonus to its fly Speed. The hippogriff and its rider gain a +2 circumstance bonus to AC against reactions triggered by this movement."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2794"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "19822de6-f78f-5530-8055-549a780920aa",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:antler-catapult",
+    "name": "Antler Catapult",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2781"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The elk Steps once and then makes an antlers Strike. If it moved and hits, the elk can fling its target into the space it just left, which is forced movement."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2781"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "0018faa1-56cd-5fa4-8543-5559d04a09bb",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -165,6 +249,132 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "8a77664d-a461-5884-a246-ef4b03b57467",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:bounding-retreat",
+    "name": "Bounding Retreat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 90,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2780"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The antelope Leaps twice. If it has a rider, it can leave them in an empty space as it Leaps out of it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2780"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "af71ab6a-3741-52e3-ae88-c33d6ae1ed69",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:breach",
+    "name": "Breach",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2795"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The orca Swims up to its swim Speed, then Leaps vertically out of the water up to 25 feet in the air, making a Strike against a creature at any point during the jump (this lets it attack a creature within 30 feet of the water's surface). After the Strike, the orca splashes back down into the water."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2795"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "f3f468de-21be-5bc1-b500-c75304c69f12",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:burrowing-ambush",
+    "name": "Burrowing Ambush",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2785"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your mole Burrows and makes a Strike. If the mole began its movement underground, the target is off-guard for this attack."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2785"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
@@ -282,6 +492,48 @@
         "max": 1,
         "per": "hour"
       }
+    }
+  },
+  {
+    "id": "b8511183-5feb-5e21-a7b8-545ac46f5171",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:darting-stab",
+    "name": "Darting Stab",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2791"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The giant wasp Flies up to 15 feet and then Strikes, or Strikes and then Flies up to 15 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2791"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
@@ -470,6 +722,76 @@
     "data": {
       "cost": "two",
       "category": "offensive"
+    }
+  },
+  {
+    "id": "1d5e343d-3f4e-526f-9c43-d99739330dcc",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:death-from-above",
+    "name": "Death From Above",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2782"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The flying squirrel is above the target"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The flying squirrel crashes down onto a target, furiously clawing at it. The flying squirrel falls to an empty space next to the target, taking no damage, and makes two claw Strikes. Both attacks count toward its multiple attack penalty, but the penalty doesn't increase until after both attacks have been made."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2782"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"],
+      "requirementsText": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The flying squirrel is above the target"
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -781,6 +1103,160 @@
     }
   },
   {
+    "id": "cb0e569d-cbde-587a-bc91-98b23e6ef2d7",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:float",
+    "name": "Float",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2798"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The umbrella mushroom is falling."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The umbrella mushroom inflates buoyant air bladders and begins rotating to arrest the fall. It slows its descent to 60 feet per round. It can take this reaction even when unconscious."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2798"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "modes": ["encounter"],
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The umbrella mushroom is falling."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "c6910f90-f1fc-53cd-935c-f74748bee576",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:flying-strafe",
+    "name": "Flying Strafe",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2792"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The griffon Flies up to its fly Speed and makes two talon Strikes at any point, each against a different creature."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2792"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "ec166055-6275-50be-87c1-40945859597f",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:hair-barrage",
+    "name": "Hair Barrage",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2796"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The tarantula flicks its legs, flinging spiky hairs in a 15-foot cone. This deals 4d6 piercing damage with a basic Reflex save. This uses a trained DC using the tarantula's Dexterity modifier or an expert DC if the tarantula is specialized. This damage increases by an additional 1d6 for every 4 levels you have beyond 6th."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2796"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "1fb78b7d-dbe9-56f8-b4e5-ebab82b5a4a5",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -1053,6 +1529,132 @@
     }
   },
   {
+    "id": "1f0e5a6b-c08c-57ad-8040-6c5b5834eff0",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:liberating-bite",
+    "name": "Liberating Bite",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2786"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The mongoose makes a jaws Strike that can help creatures break free of restraint, like the grasp of a cobra. If the Strike hits, each creature grappled or restrained by the target can Escape as a free action."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2786"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "ef59c21f-b585-56f0-ad1f-fe3709df855b",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:long-stomp",
+    "name": "Long Stomp",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2783"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your giraffe Strides twice and then makes a hoof Strike. As long as it moved at least 20 feet, it deals an additional 1d6 bludgeoning damage. Increase this to 2d6 if your giraffe is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2783"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "c1d601af-593a-53e7-ab93-bfd0b1111f21",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:poisonous-sweep",
+    "name": "Poisonous Sweep",
+    "rarity": "common",
+    "traits": ["flourish", "poison"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2787"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The salamander secretes poison from the glands on its tail and bludgeons an enemy to apply it to them. It makes a tail Strike. If the Strike hits, the target takes an additional 1d6 persistent poison damage. If your salamander is nimble or savage, increase this damage to 2d6 persistent poison damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2787"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "c63e1a93-6bf3-5c35-8216-7527f25efcf0",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -1214,6 +1816,48 @@
     }
   },
   {
+    "id": "abfb023a-bd12-52aa-b2d2-6ceb40ea5533",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:snatch",
+    "name": "Snatch",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 95,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2797"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The roc Strikes a creature with its talon and then attempts to Grab the creature. If the Grab is successful, the roc then Flies up to half its speed, carrying that creature along with it."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2797"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "29f4ee56-1863-5a7c-9bdc-58b9562a5247",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -1298,6 +1942,48 @@
         "max": 1,
         "per": "turn"
       }
+    }
+  },
+  {
+    "id": "45fe1368-8567-5343-ba65-0f9c2778d3f8",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:spring-kick",
+    "name": "Spring Kick",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 91,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2784"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The kangaroo balances on its tail and lashes out with a powerful two-legged kick. The kangaroo makes a foot Strike. If it hits, the target is pushed back 10 feet. On a critical hit, they are also knocked prone."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2784"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
@@ -1852,6 +2538,48 @@
     }
   },
   {
+    "id": "af05b9ad-6b84-553c-abff-df2d3e6bf08c",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:sudden-retreat",
+    "name": "Sudden Retreat",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 94,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2793"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The hippocampus makes a tail Strike, then Swims with a +10-foot circumstance bonus to its swim Speed. The hippocampus and its rider gain a +2 circumstance bonus to AC against reactions triggered by this movement."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2793"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "a72b8c6e-2772-52d5-8bde-698d2b11471c",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -1921,6 +2649,48 @@
     }
   },
   {
+    "id": "11a3aabe-d6c0-55be-86fb-d0d8be49b2c5",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:swimming-snap",
+    "name": "Swimming Snap",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2789"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The giant eel Swims and makes a jaws Strike at any point along the way."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2789"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "6d96b070-1aef-5fcf-82e8-ff5590e47487",
     "pack": "howl-of-the-wild",
     "kind": "action",
@@ -1973,6 +2743,141 @@
       "cost": "one",
       "category": "offensive",
       "selfEffect": "6b607777-f179-55af-b7e2-b26248f20a26"
+    }
+  },
+  {
+    "id": "a11db4a6-ccf0-534d-80cf-4e759d4c1cc2",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:telepathic-pounce",
+    "name": "Telepathic Pounce",
+    "rarity": "common",
+    "traits": ["mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 92,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2788"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The shotalashu hunts by pinning its foes with not just its claws, but with its mind as well. One creature within 30 feet must attempt a Will save, with the following effects. This uses a trained DC using the shotalashu's Charisma modifier or an expert DC if the shotalashu is specialized."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature is unaffected."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature takes a –5 foot status penalty to its Speeds for one round."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature takes a –10 foot status penalty to its Speeds for one round. The shotalashu can then Leap."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The creature is off-guard and immobilized for one round. The shotalashu can then Leap."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2788"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "04e59bc1-ecd4-5387-9e6d-c02c87e0e686",
+    "pack": "howl-of-the-wild",
+    "kind": "action",
+    "slug": "action:tongue-grab",
+    "name": "Tongue Grab",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "howl-of-the-wild",
+        "page": 93,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2790"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The giant frog lashes out with its tongue, making a tongue Strike. If the Strike hits, the target is automatically grabbed by the giant frog and pulled into a square adjacent to the frog. The grabbed condition lasts until the end of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2790"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
