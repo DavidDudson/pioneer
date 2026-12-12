@@ -47,6 +47,35 @@ turns them into the definitions it holds today and wraps each in `PackEntry`.
 | Play       | `effect` (spell and feat effects, GM effects), `environment` (underwater, darkness, extreme cold)                |
 | Bestiary   | `creature` (see [Creatures](#creatures)), `hazard` (later milestone)                                             |
 
+#### Page types that are not kinds
+
+The content gap audit (`bun run audit:remaster`, `classifyRemasterCandidate`) sorts AoN page types with no
+same-named entry. Each type is a kind to build, modelled under an existing kind, or out of scope.
+
+| AoN page types                                                                                                   | Decision                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Vehicles                                                                                                         | New kind `vehicle`. Foundry vehicle actors are skipped as `unsupported-type` until it lands |
+| Siege Weapons                                                                                                    | New kind `siege-weapon`                                                                     |
+| Diseases, Curse, Curses, Item Curses                                                                             | New kind `disease`; a curse is a disease with the `curse` trait                             |
+| Follower                                                                                                         | New kind `follower`                                                                         |
+| Planes                                                                                                           | New kind `plane`                                                                            |
+| Creature Adjustment                                                                                              | New kind `creature-adjustment` (elite, weak, templates)                                     |
+| Familiar Abilities, Hazard, Hazards, Relic Gifts, Set Relics                                                     | Taken by [#1244](https://github.com/DavidDudson/pioneer/issues/1244)                        |
+| Creature Family, Monsters                                                                                        | `creature`; a family is a trait and a creature field                                        |
+| Languages, Traits, Rules                                                                                         | `language`, `trait`, `variant-rule`                                                         |
+| Domains                                                                                                          | `spell` (domain and advanced domain spells); the domain is a trait on the deity             |
+| Class Kits                                                                                                       | `kit`                                                                                       |
+| Armor Specialization, Weapon Critical Specialization                                                             | `effect`                                                                                    |
+| Animal Companion, Companions, Apparitions, Arcane Schools, Arcane Thesis, Bloodlines, Champion Causes, Doctrines | `class-feature` (a choice for the class slot)                                               |
+| Druidic Orders, Eidolons, Epithets, Hunter's Edges, Hybrid Studies, Ikons, Implements, Innovations, Instincts    | `class-feature`                                                                             |
+| Kineticist Element, Lessons, Methodologies, Muses, Mysteries, Patron Themes, Rackets, Research Fields            | `class-feature`                                                                             |
+| Runesmith Rune, Swashbuckler Styles, Ways                                                                        | `class-feature`                                                                             |
+| Class Sample Builds                                                                                              | Out of scope: guidance about building a character, not content                              |
+| Foundry armies, loot and party actors                                                                            | Out of scope: not rules content a character or creature holds                               |
+
+Each new kind is its own story (schema, importer translation, content browser entry, tests) and leaves
+`MISSING_KIND_TYPES` when it lands.
+
 Class progression (features by level, feat slots, skill increases, boosts) is data on the `class` entry, expressed
 as `GrantItem` and slot-granting rule elements keyed by level, and its skill increase levels. The builder's feat and
 subclass slots fall out of the engine; its boost and skill slots are the character domain's, with Player Core's default

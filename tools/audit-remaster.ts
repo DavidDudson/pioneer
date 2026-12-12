@@ -30,7 +30,17 @@ const BOOKS: ReadonlyArray<string> = [
   'rival-academies',
 ];
 
-const CLASSES: ReadonlyArray<RemasterClass> = ['activation', 'variant', 'missing-kind', 'non-entry', 'typo', 'review'];
+const CLASSES: ReadonlyArray<RemasterClass> = [
+  'activation',
+  'variant',
+  'missing-kind',
+  'modelled',
+  'out-of-scope',
+  'non-entry',
+  'typo',
+  'review',
+];
+
 const JsonArray = z.array(z.unknown()).readonly();
 
 /** The pack names AoN's matcher reads: the name, without its parenthetical, and without its comma suffix. */

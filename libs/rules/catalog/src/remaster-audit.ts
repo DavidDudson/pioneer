@@ -7,7 +7,8 @@
 import { foldName } from '@pioneer/shared/utils';
 
 /** Why a row has no pack entry of its name. */
-export type RemasterClass = 'activation' | 'variant' | 'missing-kind' | 'non-entry' | 'typo' | 'review';
+export type RemasterClass =
+  'activation' | 'variant' | 'missing-kind' | 'modelled' | 'out-of-scope' | 'non-entry' | 'typo' | 'review';
 
 /** An AoN listing row: the page type it sits under and its name. */
 export interface RemasterCandidate {
@@ -15,67 +16,77 @@ export interface RemasterCandidate {
   readonly name: string;
 }
 
-/**
- * The AoN page types with no matching `ContentKind`, so none of their rows can be an entry (#1244). Equipment, Feats,
- * Spells and the like are not here: a row of those has a kind and is either explained by another rule or a gap.
- */
 /** Rows of a book's page furniture, not content: a sidebar, a category index, the book's own source row. */
 const NON_ENTRY_TYPES: ReadonlySet<string> = new Set(['Category Page', 'Sidebar', 'Source']);
 
+/**
+ * AoN page types that need a `ContentKind` nobody has built yet, so none of their rows can be an entry. Vehicles, siege
+ * weapons, diseases (curses and item curses are diseases with another trait), followers, planes and creature
+ * adjustments are decided in #2571; the rest wait on #1244.
+ */
 const MISSING_KIND_TYPES: ReadonlySet<string> = new Set([
-  'Animal Companion',
-  'Apparitions',
-  'Armor Specialization',
-  'Arcane Schools',
-  'Arcane Thesis',
-  'Bloodlines',
-  'Champion Causes',
-  'Class Kits',
-  'Class Sample Builds',
-  'Companions',
+  'Creature Adjustment',
   'Curse',
   'Curses',
   'Diseases',
-  'Doctrines',
-  'Domains',
-  'Druidic Orders',
-  'Eidolons',
-  'Epithets',
   'Familiar Abilities',
+  'Follower',
   'Hazard',
   'Hazards',
-  "Hunter's Edges",
-  'Hybrid Studies',
-  'Ikons',
-  'Implements',
-  'Innovations',
-  'Instincts',
-  'Creature Adjustment',
-  'Creature Family',
-  'Follower',
   'Item Curses',
-  'Kineticist Element',
-  'Languages',
-  'Lessons',
-  'Methodologies',
-  'Monsters',
-  'Muses',
-  'Mysteries',
-  'Patron Themes',
   'Planes',
-  'Rackets',
-  'Runesmith Rune',
   'Relic Gifts',
-  'Research Fields',
-  'Rules',
   'Set Relics',
   'Siege Weapons',
-  'Swashbuckler Styles',
-  'Traits',
   'Vehicles',
-  'Ways',
-  'Weapon Critical Specialization',
 ]);
+
+/**
+ * AoN page types the packs already model, with where each lives (docs/architecture/content-model.md, "Page types that
+ * are not kinds"). A row of one is explained, not a gap in a kind.
+ */
+const MODELLED_TYPES: ReadonlyMap<string, string> = new Map([
+  ['Animal Companion', 'class-feature'],
+  ['Apparitions', 'class-feature'],
+  ['Arcane Schools', 'class-feature'],
+  ['Arcane Thesis', 'class-feature'],
+  ['Armor Specialization', 'effect'],
+  ['Bloodlines', 'class-feature'],
+  ['Champion Causes', 'class-feature'],
+  ['Class Kits', 'kit'],
+  ['Companions', 'class-feature'],
+  ['Creature Family', 'creature'],
+  ['Doctrines', 'class-feature'],
+  ['Domains', 'spell'],
+  ['Druidic Orders', 'class-feature'],
+  ['Eidolons', 'class-feature'],
+  ['Epithets', 'class-feature'],
+  ["Hunter's Edges", 'class-feature'],
+  ['Hybrid Studies', 'class-feature'],
+  ['Ikons', 'class-feature'],
+  ['Implements', 'class-feature'],
+  ['Innovations', 'class-feature'],
+  ['Instincts', 'class-feature'],
+  ['Kineticist Element', 'class-feature'],
+  ['Languages', 'language'],
+  ['Lessons', 'class-feature'],
+  ['Methodologies', 'class-feature'],
+  ['Monsters', 'creature'],
+  ['Muses', 'class-feature'],
+  ['Mysteries', 'class-feature'],
+  ['Patron Themes', 'class-feature'],
+  ['Rackets', 'class-feature'],
+  ['Research Fields', 'class-feature'],
+  ['Rules', 'variant-rule'],
+  ['Runesmith Rune', 'class-feature'],
+  ['Swashbuckler Styles', 'class-feature'],
+  ['Traits', 'trait'],
+  ['Ways', 'class-feature'],
+  ['Weapon Critical Specialization', 'effect'],
+]);
+
+/** Guidance about building a character, not content a character can hold. */
+const OUT_OF_SCOPE_TYPES: ReadonlySet<string> = new Set(['Class Sample Builds']);
 
 /**
  * An item activation AoN lists as an action has no name of its own: the row's name is its trait list and time, however
@@ -148,10 +159,28 @@ function isVariant(name: string, packNames: ReadonlySet<string>): boolean {
   return base !== foldName(name) && packNames.has(base);
 }
 
+/** The class an AoN page type gives all its rows, or nothing when its rows are judged by name. */
+function classifyPageType(type: string): RemasterClass | undefined {
+  if (NON_ENTRY_TYPES.has(type)) {
+    return 'non-entry';
+  }
+
+  if (MODELLED_TYPES.has(type)) {
+    return 'modelled';
+  }
+
+  if (OUT_OF_SCOPE_TYPES.has(type)) {
+    return 'out-of-scope';
+  }
+
+  return MISSING_KIND_TYPES.has(type) ? 'missing-kind' : undefined;
+}
+
 /**
  * Classifies one row that has no pack entry of its name. `packNames` holds the normalised names of the packs' entries
- * (`normaliseName`). A row is a non-entry when it is page furniture, an activation when it is an action row named only by its traits, a missing kind when its
- * AoN page type has no `ContentKind`, a variant when it is a precious-material grade, a tiered or runed form of a pack
+ * (`normaliseName`). A row is a non-entry when it is page furniture, an activation when it is an action row named only by its traits, a modelled row when its AoN
+ * page type lives under another kind, out of scope when it is build guidance, a missing kind when its
+ * AoN page type has no `ContentKind` yet, a variant when it is a precious-material grade, a tiered or runed form of a pack
  * entry, or a generic magic item, and a typo when a pack name is one or two edits away.
  */
 export function classifyRemasterCandidate(
@@ -162,12 +191,10 @@ export function classifyRemasterCandidate(
     return 'activation';
   }
 
-  if (NON_ENTRY_TYPES.has(type)) {
-    return 'non-entry';
-  }
+  const typeClass = classifyPageType(type);
 
-  if (MISSING_KIND_TYPES.has(type)) {
-    return 'missing-kind';
+  if (typeClass) {
+    return typeClass;
   }
 
   if (isVariant(name, packNames)) {
