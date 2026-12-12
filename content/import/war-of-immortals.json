@@ -4594,14 +4594,6 @@
             "sameAs": "martial",
             "visible": false
           }
-        },
-        {
-          "type": "markup",
-          "markup": "span[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },
@@ -5634,11 +5626,6 @@
             "key": "CriticalSpecialization",
             "predicate": ["item:base:{item|origin.flags.system.godlingWeapon}"]
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.Weapon.Base.{item|origin.flags.system.godlingWeapon}"
         }
       ]
     },
@@ -6417,22 +6404,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:anarchic-arcana",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ngNzsvIpnj1iLfSC",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "td[data-colwidth]"
         }
       ]
     },
@@ -7470,11 +7441,6 @@
             "key": "CriticalSpecialization",
             "predicate": ["item:base:{actor|flags.system.godlingWeapon}"]
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.Weapon.Base.{actor|flags.system.godlingWeapon}"
         }
       ]
     },
@@ -8338,18 +8304,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:spelldrinker",
-      "foundry": "Compendium.pf2e.feats-srd.Item.XhblStN7dwnWKmrO",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

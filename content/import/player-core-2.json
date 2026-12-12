@@ -404,18 +404,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "armor:dragonplate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3xsQ1AA4dyMHLxpw",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "armor:unholy-plate",
       "foundry": "Compendium.pf2e.equipment-srd.Item.hYBZK1kaGPeR85CH",
       "gaps": [
@@ -788,10 +776,6 @@
             "property": "other-tags",
             "value": "instinct-unarmed-strike"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         },
         {
           "type": "markup",
@@ -4164,10 +4148,6 @@
             "property": "traits",
             "value": "{actor|flags.system.barbarian.instinct.dragon.tradition}"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -14126,18 +14106,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:signature-crafting",
-      "foundry": "Compendium.pf2e.feats-srd.Item.niQY3XR2VWp3GWDx",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:snare-genius",
       "foundry": "Compendium.pf2e.feats-srd.Item.8DIzXO1YpsU3DpJw",
       "gaps": [
@@ -15996,54 +15964,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "shield:exploding-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.slQRh4FVDzP8h1wj",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "shield:glamorous-buckler",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.IxuDS3POB6EH8TVN",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "shield:medusas-scream",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nzQKwdUxzmmwWtzT",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "shield:medusas-scream-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.TyW1XOWYMM2xHGaI",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "spell:aberrant-whispers",
       "foundry": "Compendium.pf2e.spells-srd.Item.qhJfRnkCRrMI4G1O",
       "gaps": [
@@ -16080,18 +16000,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 unholy creature"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "spell:chthonian-wrath",
-      "foundry": "Compendium.pf2e.spells-srd.Item.crF4g9jRN1y84MSD",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

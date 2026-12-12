@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "action:balance",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.M76ycLAqHoAgbcej",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "h2[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "action:cover-tracks",
       "foundry": "Compendium.pf2e.actionspf2e.Item.SB7cMECVtE06kByk",
       "gaps": [
@@ -50,26 +38,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "action:decipher-writing",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.d9gbpiQjChYDYA2L",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "action:disable-a-device",
       "foundry": "Compendium.pf2e.actionspf2e.Item.cYdz2grcOcRt4jk6",
       "gaps": [
@@ -87,47 +55,7 @@
       "gaps": [
         {
           "type": "markup",
-          "markup": "h2[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
-        },
-        {
-          "type": "markup",
           "markup": "p[title]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:gather-information",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.plBGdZhqq5JBl1D8",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "h2[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:learn-a-spell",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.Q5iIYCFdqJFM31GW",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -154,34 +82,6 @@
             "type": "{actor|flags.system.resistance.resistanceTwo}",
             "value": "@actor.level"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:maneuver-in-flight",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.Qf1ylAbdVi1rkc8M",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "h2[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:perform",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.EEDElIyin4z60PXx",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "h2[class]"
         }
       ]
     },
@@ -234,64 +134,12 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "action:sense-direction",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.fJImDBQfqfjKJOhk",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:squeeze",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.kMcV8e5EZUxa6evt",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "h2[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:subsist",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.49y9Ec4bDii8pcD3",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "action:track",
       "foundry": "Compendium.pf2e.actionspf2e.Item.EA5vuSgJfiHH7plD",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        },
-        {
-          "type": "markup",
-          "markup": "section[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "section"
         }
       ]
     },
@@ -986,11 +834,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.Spellcaster.{actor|class.slug}.Expert"
         }
       ]
     },
@@ -1097,16 +940,6 @@
             "slug": "weapon-mastery-advanced",
             "value": 2
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.FighterWeaponMasteryLegend.SimpleMartial.{item|flags.system.rulesSelections.fighterWeaponMastery}"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.FighterWeaponMasteryLegend.Advanced.{item|flags.system.rulesSelections.fighterWeaponMastery}"
         }
       ]
     },
@@ -1216,11 +1049,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.FortitudeExpertise.{actor|class.slug}.Description"
         }
       ]
     },
@@ -1348,11 +1176,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.Spellcaster.{actor|class.slug}.Legendary"
         }
       ]
     },
@@ -1387,11 +1210,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.MagicalFortitude.{actor|class.slug}.Description"
         }
       ]
     },
@@ -1426,11 +1244,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.Spellcaster.{actor|class.slug}.Master"
         }
       ]
     },
@@ -1578,11 +1391,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.PerceptionMastery.{actor|class.slug}.Description"
         }
       ]
     },
@@ -1857,26 +1665,6 @@
             "property": "traits",
             "value": "{actor|class.slug}"
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.SpellRepertoire.{actor|class.slug}.PartOne"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.SpellRepertoire.{actor|class.slug}.PartTwo"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.SpellRepertoire.{actor|class.slug}.PartThree"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.SpellRepertoire.{actor|class.slug}.SpellSwapping"
         }
       ]
     },
@@ -2098,11 +1886,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.ClassFeatures.WeaponExpertise.{actor|class.slug}.Description"
         }
       ]
     },
@@ -2148,16 +1931,6 @@
             "slug": "weapon-legend-advanced",
             "value": 3
           }
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.FighterWeaponMasteryLegend.SimpleMartial.{item|flags.system.rulesSelections.weaponLegend}"
-        },
-        {
-          "type": "text",
-          "reason": "runtime-key",
-          "key": "PF2E.SpecificRule.FighterWeaponMasteryLegend.Advanced.{item|flags.system.rulesSelections.weaponLegend}"
         }
       ]
     },
@@ -2227,14 +2000,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Lost Omens Legends"
-        },
-        {
-          "type": "markup",
-          "markup": "ul[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "li[class]"
         }
       ]
     },
@@ -7936,18 +7701,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:hold-mark",
-      "foundry": "Compendium.pf2e.feats-srd.Item.aQNsD2t0Tb4vToA4",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:hunters-aim",
       "foundry": "Compendium.pf2e.feats-srd.Item.GFtNQvpzuqtsdOTG",
       "gaps": [
@@ -9429,14 +9182,6 @@
             "type": "circumstance",
             "value": "ternary(gte(@actor.system.skills.crafting.rank,3),2,1)"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[style]"
         }
       ]
     },
@@ -9872,18 +9617,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:virtuosic-performer",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lFwfUvH2708rl6i3",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:warpriests-armor",
       "foundry": "Compendium.pf2e.feats-srd.Item.0XdK3BJBA66jBcbQ",
       "gaps": [
@@ -10286,18 +10019,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "ritual:animate-object",
-      "foundry": "Compendium.pf2e.spells-srd.Item.sLzPzk7DJnfuORJ0",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "ritual:atone",
       "foundry": "Compendium.pf2e.spells-srd.Item.7Fd4lxozd11MQ55N",
       "gaps": [
@@ -10320,22 +10041,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 animal up to the level on the table"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "ritual:create-undead",
-      "foundry": "Compendium.pf2e.spells-srd.Item.c3b6LdLlQDPngNIb",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -10378,54 +10083,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 object or a 10-foot-by-10-foot area"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "shield:buckler",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.1k3AsSW7lpU0kEpY",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "shield:steel-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Yr9yCuJiAlFh3QEB",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "shield:tower-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ltundBNFAnP7bgPr",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "shield:wooden-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ezVp13Uw8cWW08Da",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
@@ -10570,18 +10227,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:creative-splash",
-      "foundry": "Compendium.pf2e.spells-srd.Item.xTpp8dHZsNMDm75B",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:darkvision",
       "foundry": "Compendium.pf2e.spells-srd.Item.pZTqGY1MLRjgKasV",
       "gaps": [
@@ -10602,26 +10247,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature, unattended object, or force construct"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:dragon-form",
-      "foundry": "Compendium.pf2e.spells-srd.Item.5c692cCcTDXjSEzk",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[border]"
-        },
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        },
-        {
-          "type": "markup",
-          "markup": "tr[style]"
         }
       ]
     },
@@ -11568,18 +11193,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "you and up to 10 willing creatures touched"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:unfathomable-song",
-      "foundry": "Compendium.pf2e.spells-srd.Item.FmNDwqMEjeTEGPrY",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },

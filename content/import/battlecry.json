@@ -699,14 +699,6 @@
             "path": "flags.system.eidolon.tradition",
             "value": "primal"
           }
-        },
-        {
-          "type": "markup",
-          "markup": "span[style]"
-        },
-        {
-          "type": "markup",
-          "markup": "span"
         }
       ]
     },

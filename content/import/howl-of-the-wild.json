@@ -26,18 +26,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "ancestry-feature:animal-attack",
-      "foundry": "Compendium.pf2e.ancestryfeatures.Item.oj532l4YXqzedBBn",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "ancestry-feature:hydration-merfolk",
       "foundry": "Compendium.pf2e.ancestryfeatures.Item.DWNRIgt3f92fSTBM",
       "gaps": [
@@ -2804,18 +2792,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:portents-of-the-haruspex",
-      "foundry": "Compendium.pf2e.feats-srd.Item.tz0gvfTwcDq0yEfg",
-      "gaps": [
-        {
-          "type": "markup",
-          "markup": "table[class]"
         }
       ]
     },
