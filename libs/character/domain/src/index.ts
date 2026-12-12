@@ -247,6 +247,10 @@ export {
 
 export type { FamiliarAbilitySlot } from './familiar-ability-slots';
 
+export { VERSATILE_FORM, versatileFormSwaps } from './versatile-form';
+
+export type { VersatileFormSwap } from './versatile-form';
+
 export { familiarAbilityContent } from './familiar-ability-content';
 
 export { picksOf } from './slot-reads';

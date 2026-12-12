@@ -32,6 +32,20 @@ describe('translateKindData: familiar abilities', () => {
     });
   });
 
+  test('Versatile Form is once per day though Foundry gives it no frequency', () => {
+    expect(
+      dataOf(
+        [
+          action(
+            { actions: { value: FOUNDRY_NULL }, actionType: { value: 'passive' }, category: 'familiar' },
+            'Versatile Form',
+          ),
+        ],
+        'versatile-form',
+      ),
+    ).toMatchObject({ frequency: { max: 1, per: FrequencyPeriod.Day } });
+  });
+
   test('an action of another category is neither', () => {
     expect(
       dataOf([action({ actions: { value: 1 }, category: 'offensive' }, 'Familiar Focus')], 'familiar-focus'),

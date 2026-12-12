@@ -138,9 +138,17 @@ function categoryOf({ category }: FoundryActionSystem, log: GapLog): ActionCateg
   return mapped(log, { value: known.data, field: 'category', raw: category });
 }
 
-function frequencyOf({ frequency }: FoundryActionSystem, log: GapLog): Frequency | undefined {
+/**
+ * Frequencies the book states only in the description, so Foundry's data carries none: Versatile Form lets a familiar's
+ * master change one ability once per day (Tian Xia Character Guide).
+ */
+const WORDED_FREQUENCIES: ReadonlyMap<string, Frequency> = new Map([
+  ['action:versatile-form', { max: Uses.parse(1), per: FrequencyPeriod.Day }],
+]);
+
+function frequencyOf({ frequency }: FoundryActionSystem, log: GapLog, slug: EntrySlug): Frequency | undefined {
   if (frequency === null || frequency === undefined) {
-    return undefined;
+    return WORDED_FREQUENCIES.get(slug);
   }
 
   const per = FOUNDRY_FREQUENCY_PERIODS.get(frequency.per);
@@ -234,7 +242,7 @@ function usage(fields: FoundryActionSystem, { references, links, log, envelope }
     familiarAbility: familiarAbilityIn(category, envelope.slug),
     requirementsText: usageOf('requirements', fields, links),
     trigger: usageOf('trigger', fields, links),
-    frequency: frequencyOf(fields, log),
+    frequency: frequencyOf(fields, log, envelope.slug),
     selfEffect: selfEffectOf(fields, references, log),
   };
 

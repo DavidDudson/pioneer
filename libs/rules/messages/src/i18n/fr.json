@@ -470,6 +470,13 @@
           "master": "Capacité de maître"
         }
       },
+      "swap": {
+        "heading": "Forme polyvalente",
+        "hint": "Une fois par jour, passez 10 minutes pour changer une capacité du familier.",
+        "change": "Changer {name}",
+        "label": "Capacité remplaçant {name}",
+        "spent": "Une capacité a déjà été changée aujourd'hui. Elle revient aux préparatifs quotidiens."
+      },
       "status": {
         "active": "Actif",
         "absent": "Absent",
