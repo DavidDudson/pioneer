@@ -30,7 +30,7 @@ export function familiarSwapRead(
   const swaps = versatileFormSwaps(reads.character.document, content, kind);
   const id = familiarAbilityContent(reads.registry).bySlug(VERSATILE_FORM)?.id;
 
-  const uses = familiarAbilityViews(reads, { name: '', active: true }).find((view) => view.id === id)?.uses;
+  const uses = familiarAbilityViews(reads, { name: '', active: true, senses: [] }).find((view) => view.id === id)?.uses;
 
   if (swaps.length === 0 || uses === undefined) {
     return NOTHING;
