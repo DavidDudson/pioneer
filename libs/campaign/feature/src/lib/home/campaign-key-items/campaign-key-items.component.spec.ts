@@ -205,7 +205,7 @@ describe('CampaignKeyItemsPanel', () => {
     const root = await open(keyItems('kyra'), true);
     expect(root.textContent).toContain('(Longsword)');
     expect(root.textContent).toContain('Potency +3');
-    expect(root.textContent).toContain('6 property runes: Flaming, Frost, Shock, Corrosive, Ghost Touch, Grievous');
+    expect(root.textContent).toContain('6 property runes: Flaming, Frost, Shock, Corrosive, Ghost Touch, and Grievous');
     expect(root.textContent).toContain('Drawn from the stone.');
     expect(root.textContent).toContain('Held by Kyra');
   });
