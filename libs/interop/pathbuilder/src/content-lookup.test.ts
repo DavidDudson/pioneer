@@ -24,6 +24,7 @@ const lookup: ContentLookup = entryLookup({
     item(lesserId, 'Wholesome Bandages'),
     item(plusOneId, 'Potency Crystal +1'),
   ],
+  [ImportKind.Formula]: [item(toolkitId, "Healer's Toolkit")],
   [ImportKind.Feat]: [item(toolkitId, 'Shield Blocking')],
   [ImportKind.Spell]: [item(ringOfTruthId, 'Ring of Truth')],
 });
@@ -41,7 +42,11 @@ describe('legacy names', () => {
     expect(resolvedId(ImportKind.Spell, 'Zone of Truth')).toBe(ringOfTruthId);
   });
 
-  test('applies to items and spells only', () => {
+  test("resolves a formula's pre-remaster item name to its remaster entry", () => {
+    expect(resolvedId(ImportKind.Formula, "Healer's Tools")).toBe(toolkitId);
+  });
+
+  test('applies to items, formulas and spells only', () => {
     expect(resolvedId(ImportKind.Feat, "Healer's Tools")).toBeUndefined();
   });
 });

@@ -17,6 +17,8 @@ export const ImportKind = {
   Spell: 'spell',
   Ritual: 'ritual',
   Item: 'item',
+  /** A crafting formula: named like the item it makes, and matched against the same items. */
+  Formula: 'formula',
   Language: 'language',
 } as const;
 

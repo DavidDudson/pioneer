@@ -13,6 +13,7 @@ export const KIND_KEYS: Readonly<Record<ImportKind, string>> = {
   [ImportKind.Spell]: 'character.import.kind.spell',
   [ImportKind.Ritual]: 'character.import.kind.ritual',
   [ImportKind.Item]: 'character.import.kind.item',
+  [ImportKind.Formula]: 'character.import.kind.formula',
   [ImportKind.Language]: 'character.import.kind.language',
 };
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { LanguageName } from '@pioneer/character/domain';
+import { FormulaSource, LanguageName } from '@pioneer/character/domain';
 import { ImportKind, PathbuilderName } from '@pioneer/interop/pathbuilder';
 import type { ContentLookup, ImportedFeat } from '@pioneer/interop/pathbuilder';
 import { ContentId, contentId, ContentText, EntrySlug, Level, PackId } from '@pioneer/rules/sdk';
@@ -14,6 +14,7 @@ const planarBinding = ContentId.parse(contentId(pack, EntrySlug.parse('ritual:pl
 const layOnHands = ContentId.parse(contentId(pack, EntrySlug.parse('class-feature:lay-on-hands')));
 const iomedae = ContentId.parse(contentId(pack, EntrySlug.parse('deity:iomedae')));
 const fireball = ContentId.parse(contentId(pack, EntrySlug.parse('spell:fireball')));
+const torch = ContentId.parse(contentId(pack, EntrySlug.parse('equipment:torch')));
 
 /** A lookup that knows Elven and Nimble Dodge, by name. */
 const lookup: ContentLookup = {
@@ -26,6 +27,7 @@ const lookup: ContentLookup = {
       [ImportKind.ClassFeature]: { 'Lay on Hands': layOnHands },
       [ImportKind.Deity]: { Iomedae: iomedae },
       [ImportKind.Spell]: { Fireball: fireball },
+      [ImportKind.Formula]: { Torch: torch },
     };
 
     const id = known[kind]?.[name];
@@ -49,7 +51,7 @@ function feat(value: string): ImportedFeat {
 }
 
 /** The picks a test is not about. */
-const NOTHING_ELSE = { classFeatures: [], deity: undefined, spells: [] } as const;
+const NOTHING_ELSE = { formulas: [], classFeatures: [], deity: undefined, spells: [] } as const;
 
 describe('keptPicks', () => {
   test('keeps each matched feat and language once, and leaves out a name that matched nothing', () => {
@@ -65,6 +67,7 @@ describe('keptPicks', () => {
       unplacedLanguages: [elven],
       customLanguages: [],
       rituals: [],
+      formulas: [],
       classFeatures: [],
       deity: undefined,
       unplacedSpells: [],
@@ -84,6 +87,17 @@ describe('keptPicks', () => {
     ).toStrictEqual([planarBinding]);
   });
 
+  test('keeps each matched formula once as a manual entry, and leaves out one that matched nothing', () => {
+    const formulas = [name('Torch'), name('Torch'), name('Moonlit Ink')];
+
+    const picks = keptPicks(
+      { feats: [], languages: [], customLanguages: [], rituals: [], ...NOTHING_ELSE, formulas },
+      lookup,
+    );
+
+    expect(picks.formulas).toStrictEqual([{ item: torch, source: FormulaSource.Manual, archived: false }]);
+  });
+
   test('keeps each matched class feature once, the deity and the spells no slot took', () => {
     const picks = keptPicks(
       {
@@ -91,6 +105,7 @@ describe('keptPicks', () => {
         languages: [],
         customLanguages: [],
         rituals: [],
+        formulas: [],
         classFeatures: [name('Lay on Hands'), name('Lay on Hands'), name('Domain: Fate')],
         deity: name('Iomedae'),
         spells: [name('Fireball'), name('Fireball'), name('Wish')],
@@ -110,6 +125,7 @@ describe('keptPicks', () => {
         languages: [],
         customLanguages: [],
         rituals: [],
+        formulas: [],
         classFeatures: [],
         deity: name('Zeus'),
         spells: [],

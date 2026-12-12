@@ -15,6 +15,7 @@ export type UnplacedPicks = Partial<
     Build,
     | 'lores'
     | 'rituals'
+    | 'formulas'
     | 'classFeatures'
     | 'deity'
     | 'unplacedSpells'

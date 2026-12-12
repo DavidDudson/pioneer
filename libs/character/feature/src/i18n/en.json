@@ -1297,6 +1297,7 @@
       "spell": "Spells",
       "ritual": "Rituals",
       "item": "Items",
+      "formula": "Formulas",
       "language": "Languages"
     },
     "status": {

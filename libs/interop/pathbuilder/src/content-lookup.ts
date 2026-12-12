@@ -35,8 +35,13 @@ export interface LookupEntry extends ContentMatch {
 const MIN_FUZZY_LENGTH = 10;
 
 /** Pre-remaster names per kind, as match keys: legacy key to remaster key. */
+const LEGACY_ITEM_KEYS: ReadonlyMap<string, string> = new Map(
+  LEGACY_ITEM_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)]),
+);
+
 const LEGACY_KEYS: Partial<Record<ImportKind, ReadonlyMap<string, string>>> = {
-  [ImportKind.Item]: new Map(LEGACY_ITEM_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
+  [ImportKind.Item]: LEGACY_ITEM_KEYS,
+  [ImportKind.Formula]: LEGACY_ITEM_KEYS,
   [ImportKind.Spell]: new Map(LEGACY_SPELL_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
 };
 
@@ -180,6 +185,8 @@ const ITEM_KINDS = [
  * loaded until content storage (Epic 2.3) indexes it.
  */
 export function registryLookup(registry: ContentRegistry): ContentLookup {
+  const items = envelopeEntries(registry, ...ITEM_KINDS);
+
   return entryLookup({
     [ImportKind.Ancestry]: registry.ancestries().map((entry) => ({ id: entry.id, name: entry.definition.name })),
     [ImportKind.Heritage]: envelopeEntries(registry, ContentKind.Heritage),
@@ -190,7 +197,8 @@ export function registryLookup(registry: ContentRegistry): ContentLookup {
     [ImportKind.Language]: envelopeEntries(registry, ContentKind.Language),
     [ImportKind.Spell]: envelopeEntries(registry, ContentKind.Spell),
     [ImportKind.Ritual]: envelopeEntries(registry, ContentKind.Ritual),
-    [ImportKind.Item]: envelopeEntries(registry, ...ITEM_KINDS),
+    [ImportKind.Item]: items,
+    [ImportKind.Formula]: items,
     [ImportKind.ClassFeature]: envelopeEntries(
       registry,
       ContentKind.ClassFeature,

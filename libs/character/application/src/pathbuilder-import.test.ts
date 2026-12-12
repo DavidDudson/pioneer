@@ -21,7 +21,16 @@ import {
 } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, UnmatchedName } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { Attribute, ChoiceValue, ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
+import {
+  Attribute,
+  ChoiceValue,
+  ContentId,
+  contentId,
+  ContentKind,
+  EntrySlug,
+  Level,
+  PackId,
+} from '@pioneer/rules/sdk';
 import type { ContentSource } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, SortDirection, UserId, ValidationError } from '@pioneer/shared/kernel';
@@ -121,6 +130,40 @@ describe('PathbuilderImportService.importPathbuilder', () => {
   test('reads a JSON string the same as the parsed export', async () => {
     const { character } = await service.importPathbuilder(amiri, JSON.stringify(mordredExport));
     expect(character.level).toBe(CharacterLevel.parse(12));
+  });
+
+  test('puts each formula that matches an item in the formula book, and reports the rest', async () => {
+    const gear = fixedContent(
+      new ContentPackBuilder()
+        .withId('gm-core')
+        .withAncestry('human')
+        .withItem(ContentKind.Equipment, 'torch', { bulk: 'light' })
+        .build(),
+    );
+
+    const formulas = [{ type: 'equipment', known: ['Torch', 'Torch', 'Moonlit Ink'] }];
+    const withFormulas = { ...mordredExport, build: { ...mordredExport.build, formula: formulas } };
+    const { character, report } = await importerOver(gear, repository).importPathbuilder(amiri, withFormulas);
+
+    const torch = ContentId.parse(contentId(PackId.parse('gm-core'), EntrySlug.parse('equipment:torch')));
+
+    expect(character.document.build.formulas).toStrictEqual([
+      {
+        item: torch,
+        source: 'manual',
+        archived: false,
+      },
+    ]);
+
+    const group = report.unmatched.find((each) => each.kind === ImportKind.Formula);
+
+    expect(group?.names).toStrictEqual([
+      {
+        name: PathbuilderName.parse('Moonlit Ink'),
+        occurrences: Occurrences.parse(1),
+        reason: UnmatchedReason.Unmatched,
+      },
+    ]);
   });
 
   test('reports unmatched names by kind', async () => {

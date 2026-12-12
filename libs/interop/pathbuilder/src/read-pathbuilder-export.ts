@@ -153,6 +153,11 @@ function spellNames(build: PathbuilderBuild): Array<string | undefined> {
   return [...casters, ...focus.flatMap((entry) => entry.focusCantrips), ...focus.flatMap((entry) => entry.focusSpells)];
 }
 
+/** The names of the formulas Pathbuilder lists, across its groups. */
+function formulaNames(build: PathbuilderBuild): Array<string> {
+  return build.formula.flatMap((row) => row.known);
+}
+
 function contentNames(build: PathbuilderBuild): Array<ImportedName> {
   return [
     ...named(ImportKind.Ancestry, [build.ancestry]),
@@ -171,6 +176,7 @@ function contentNames(build: PathbuilderBuild): Array<ImportedName> {
       ImportKind.Item,
       importedItems(build).map((item) => item.name),
     ),
+    ...named(ImportKind.Formula, formulaNames(build)),
     ...named(ImportKind.Language, build.languages),
   ];
 }

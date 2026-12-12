@@ -27,6 +27,9 @@ const LIST_MAX = 500;
 const Name = z.string().max(NAME_MAX);
 const Names = z.array(Name).max(LIST_MAX).default([]);
 const Count = z.int().nonnegative();
+
+/** A formula row: Pathbuilder groups the formulas it knows by the kind of item (`type`), each by name in `known`. */
+const FormulaRow = z.looseObject({ type: Name.optional(), known: Names });
 const ProficiencyNumber = z.int().min(0).max(PROFICIENCY_MAX);
 const Score = z.int().min(SCORE_MIN).max(SCORE_MAX);
 
@@ -171,6 +174,7 @@ export const PathbuilderBuild = z.looseObject({
   keyability: Name.optional(),
   languages: Names,
   rituals: Names,
+  formula: z.array(FormulaRow).max(LIST_MAX).default([]),
   abilities: AbilityScores,
   attributes: z
     .looseObject({
@@ -221,8 +225,6 @@ export const IGNORED_BUILD_FIELDS = {
     'A list of weapons and armor ranked by name, empty in both fixtures; proficiencies come from rules, and the discrepancy report compares the ranks.',
   inventorMods:
     "An Inventor's innovation modifications, empty in both fixtures; no class feature of that shape is imported yet.",
-  formula:
-    'Crafting formulas wait for the formula book (#2388 feat(play): formula book), then #2572 feat(interop): carry the crafting formulas a Pathbuilder export lists.',
   pets: 'Pets are carried by #2166 feat(interop): import a Pathbuilder pet.',
 } as const satisfies Readonly<Record<string, string>>;
 

@@ -118,6 +118,32 @@ describe('readPathbuilderExport: golden fixture (Briar Rose)', () => {
   });
 });
 
+describe('readPathbuilderExport: formulas', () => {
+  const withFormulas = {
+    ...mordredFixture,
+    build: {
+      ...mordredFixture.build,
+      formula: [
+        { type: 'consumable', known: ['Healing Potion (Minor)', 'Antidote (Lesser)'] },
+        { type: 'weapon', known: ['Dagger'] },
+      ],
+    },
+  };
+
+  test('lists the formulas of every group, in export order', () => {
+    expect(namesOf(read(withFormulas), ImportKind.Formula)).toEqual([
+      'Healing Potion (Minor)',
+      'Antidote (Lesser)',
+      'Dagger',
+    ]);
+  });
+
+  test('lists none for the fixtures, whose lists are empty', () => {
+    expect(namesOf(read(mordredFixture), ImportKind.Formula)).toEqual([]);
+    expect(namesOf(read(briarRose), ImportKind.Formula)).toEqual([]);
+  });
+});
+
 describe('readPathbuilderExport: golden fixture (Mordred)', () => {
   const mordred = read(mordredFixture);
 

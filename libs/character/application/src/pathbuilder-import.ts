@@ -255,6 +255,7 @@ function slotFills(value: PathbuilderImport, content: ImportContent, { create, c
           languages: languages.unplaced,
           customLanguages: languages.custom,
           rituals: namesOf(value, ImportKind.Ritual),
+          formulas: namesOf(value, ImportKind.Formula),
           classFeatures: features,
           deity: namesOf(value, ImportKind.Deity)[0],
           spells: gaps.map(({ name }) => name),
