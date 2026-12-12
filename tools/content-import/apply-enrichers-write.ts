@@ -61,24 +61,31 @@ function totalReport(merges: ReadonlyArray<FileMerge>): EnrichersReport {
   return report;
 }
 
+/** The entries (`<pack>/<slug>`) the import returned whose description was not skipped as hand-fixed. */
+function settledEntries(output: PackOutput, { handFixed }: EnrichersReport): ReadonlySet<string> {
+  const skipped = new Set(handFixed);
+
+  return new Set(output.entries.map(({ pack, slug }) => `${pack}/${slug}`).filter((key) => !skipped.has(key)));
+}
+
 /**
- * Puts the import's description runs that carry more enrichers into the committed descriptions, and swaps the pack's
- * `enricher` backlog gaps for the import's.
+ * Puts the import's description runs that carry more enrichers into the committed descriptions, and swaps the
+ * `enricher` backlog gaps of the entries it settled for the import's.
  */
 export async function applyEnrichers(output: PackOutput, targets: PackTargets): Promise<EnrichersOutput> {
   const fresh = new Map(output.entries.map((entry) => [entry.id, entry.description]));
   const files = await entryFiles(targets);
   const merges = await Promise.all(files.map(async (file) => merged(file, fresh)));
-  const changed = merges.filter(({ report }) => report.changed.length > 0);
+  const report = totalReport(merges);
   const committed = await committedBacklog(targets);
-  const gaps = withEnricherGaps(committed.backlog, output.backlog);
+  const gaps = withEnricherGaps(committed.backlog, output.backlog, settledEntries(output, report));
   const backlogChanged = JSON.stringify(gaps) !== JSON.stringify(committed.backlog);
   const writes = backlogChanged ? [backlogWrite(targets.pack, committed, gaps)] : [];
-  const written = await writeAll(changed, writes);
 
-  return {
-    written,
-    report: totalReport(merges),
-    cleared: enricherGapCount(committed.backlog) - enricherGapCount(gaps),
-  };
+  const written = await writeAll(
+    merges.filter((merge) => merge.report.changed.length > 0),
+    writes,
+  );
+
+  return { written, report, cleared: enricherGapCount(committed.backlog) - enricherGapCount(gaps) };
 }

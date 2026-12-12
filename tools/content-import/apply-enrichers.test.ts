@@ -106,6 +106,28 @@ describe('replaceEnrichersInText', () => {
     expect(merged.report).toEqual({ changed: [], handFixed: [] });
   });
 
+  test('replaces several runs in one file, whatever their order in the text', () => {
+    const twoBefore = [paragraph(plain('Take '), plain(' damage.')), paragraph(plain('Then '), plain(' more.'))];
+
+    const twoAfter = [
+      paragraph(plain('Take '), damage, plain(' damage.')),
+      paragraph(plain('Then '), damage, plain(' more.')),
+    ];
+
+    const source = fileOf(entry('a', twoBefore), entry('b', before));
+
+    const merged = replaceEnrichersInText(
+      source,
+      new Map([
+        ['a', twoAfter],
+        ['b', after],
+      ]),
+    );
+
+    expect(JSON.parse(merged.text)).toEqual([entry('a', twoAfter), entry('b', after)]);
+    expect(merged.report.changed).toEqual(['p/slug-a', 'p/slug-b']);
+  });
+
   test('a second run changes nothing', () => {
     const fresh = new Map([['a', after]]);
     const once = replaceEnrichersInText(fileOf(entry('a', before)), fresh);
@@ -134,6 +156,8 @@ function leftOutItem(slug: string, gaps: ReadonlyArray<object>): BacklogItem {
   });
 }
 
+const SETTLED = new Set(['p/feat:a', 'p/feat:c']);
+
 describe('withEnricherGaps', () => {
   test("swaps an entry's enricher gaps for the import's, in place, and drops an emptied item", () => {
     const backlog = [
@@ -144,17 +168,32 @@ describe('withEnricherGaps', () => {
 
     const fresh = [item('a', [enricher('[[/act]]'), ruleGap]), item('c', [])];
 
-    expect(withEnricherGaps(backlog, fresh)).toEqual([
+    expect(withEnricherGaps(backlog, fresh, SETTLED)).toEqual([
       item('a', [enricher('[[/act]]'), ruleGap]),
+      item('b', [enricher('@Check[y]')]),
       leftOutItem('c', []),
     ]);
   });
 
+  test("adds the import's enricher gaps after the others when the item held none", () => {
+    const fresh = [item('a', [enricher('[[/act]]')])];
+
+    expect(withEnricherGaps([item('a', [ruleGap])], fresh, SETTLED)).toEqual([
+      item('a', [ruleGap, enricher('[[/act]]')]),
+    ]);
+  });
+
+  test('keeps the gaps of an entry the import did not settle, a hand-fixed one included', () => {
+    const backlog = [item('b', [enricher('@Check[y]')])];
+
+    expect(withEnricherGaps(backlog, [], SETTLED)).toEqual(backlog);
+  });
+
   test('a second run changes nothing', () => {
     const fresh = [item('a', [enricher('[[/act]]')])];
-    const once = withEnricherGaps([item('a', [enricher('@Damage[x]'), enricher('[[/act]]')])], fresh);
+    const once = withEnricherGaps([item('a', [enricher('@Damage[x]'), enricher('[[/act]]')])], fresh, SETTLED);
 
-    expect(withEnricherGaps(once, fresh)).toEqual(once);
+    expect(withEnricherGaps(once, fresh, SETTLED)).toEqual(once);
     expect(enricherGapCount(once)).toBe(1);
   });
 });

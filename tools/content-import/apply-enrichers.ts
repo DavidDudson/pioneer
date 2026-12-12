@@ -18,11 +18,9 @@ import { InlineKind } from '@pioneer/rules/sdk';
 import { isRecord } from '@pioneer/shared/utils';
 
 import { withoutOutcomes } from './apply-outcomes.ts';
+import type { FreshDescriptions } from './apply-outcomes.ts';
 import { spansOf } from './json-spans.ts';
 import type { SpanNode } from './json-spans.ts';
-
-/** The import's description of each entry, by id. */
-export type FreshDescriptions = ReadonlyMap<string, unknown>;
 
 const INLINE_KINDS: ReadonlySet<string> = new Set(Object.values(InlineKind));
 const WHITESPACE = /\s+/gu;
@@ -267,11 +265,14 @@ function swapped(gaps: ReadonlyArray<BacklogGap>, incoming: ReadonlyArray<Backlo
 
 /**
  * The backlog with each committed entry's enricher gaps swapped for the import's: the mapped and dropped-on-purpose ones
- * leave. An item left with no gap and no reason to be left out goes. Other gaps and items stay as they were.
+ * leave. Only entries in `settled` are swapped: the ones the import returned, whose description was taken or already
+ * read as the import's. An item left with no gap and no reason to be left out goes. Other gaps and items stay as they
+ * were.
  */
 export function withEnricherGaps(
   backlog: ReadonlyArray<BacklogItem>,
   fresh: ReadonlyArray<BacklogItem>,
+  settled: ReadonlySet<string>,
 ): ReadonlyArray<BacklogItem> {
   const incoming = new Map(
     fresh.flatMap((item): Array<readonly [string, ReadonlyArray<BacklogGap>]> =>
@@ -280,7 +281,7 @@ export function withEnricherGaps(
   );
 
   return backlog.flatMap((item): ReadonlyArray<BacklogItem> => {
-    if (item.type !== BacklogItemType.Entry) {
+    if (item.type !== BacklogItemType.Entry || !settled.has(entryKey(item))) {
       return [item];
     }
 
