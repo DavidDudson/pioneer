@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113327793,
+  "lastUpdate": 1797113428988,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14038,6 +14038,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a64704608458df8ea73beca1afe2a6f6c37e0570",
+          "message": "feat(rules): shared senses and spell delivery through the familiar (#2989)\n\n* feat(rules): show shared senses and spell delivery through the familiar\n\nShare Senses lists the familiar's senses and Spell Delivery says the\nfamiliar carries touch spells, in the abilities of the day. Spirit Touch\nis offered only while another slot holds Spell Delivery. The gaps the\nengine cannot model are recorded in familiars.md with stories.\n\nRefs #2183\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): update familiar ability notes with the locale\n\nThe through-the-familiar note now reads its messages reactively, so a\nlocale switch re-renders it. It sits on its own line, names a familiar\nwith no special senses without a dangling colon, and has component specs\nand a story.\n\nRefs #2183\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): pass the familiar's senses where the swap reads uses\n\nRefs #2183\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:01:53+10:00",
+          "tree_id": "651182a2a0b9d9af13b3e5ece0efdf25f41f74e1",
+          "url": "https://github.com/DavidDudson/pioneer/commit/a64704608458df8ea73beca1afe2a6f6c37e0570"
+        },
+        "date": 1797113423068,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2967,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3071,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
