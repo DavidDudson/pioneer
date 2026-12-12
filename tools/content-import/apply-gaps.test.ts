@@ -82,6 +82,19 @@ describe('withoutAnsweredGaps', () => {
     expect(result.cleared).toBe(2);
   });
 
+  test('a text gap stays when only markup is asked for', () => {
+    const committed = [text('PF2E.A.{actor|x}'), markup('span')];
+
+    const result = withoutAnsweredGaps([entry('feat:a', committed)], [entry('feat:a', [])], {
+      pack: PACK,
+      types: MARKUP,
+      imported: imported('feat:a'),
+    });
+
+    expect(result.backlog).toEqual([entry('feat:a', [text('PF2E.A.{actor|x}')])]);
+    expect(result.cleared).toBe(1);
+  });
+
   test('an entry left with no gap leaves the backlog, unless it is left out of the pack', () => {
     const leftOut = { leftOut: { reason: 'no-kind-data', detail: 'x' } };
     const backlog = [entry('feat:a', [markup('h2[class]')]), entry('feat:b', [markup('h2[class]')], leftOut)];

@@ -46,7 +46,7 @@ export function withoutAnsweredGaps(
     ),
   );
 
-  let cleared = 0;
+  const cleared = new Set<BacklogGap>();
 
   const kept = backlog.flatMap((item) => {
     if (item.type !== BacklogItemType.Entry || item.pack !== scope.pack || !scope.imported.has(item.slug)) {
@@ -55,14 +55,17 @@ export function withoutAnsweredGaps(
 
     const still = reported.get(item.slug);
 
-    const gaps = item.gaps.filter((gap) => {
+    const answered = (gap: BacklogGap): boolean => {
       const id = gapId(gap);
-      const answered = id !== undefined && scope.types.has(gap.type) && still?.has(id) !== true;
 
-      cleared += answered ? 1 : 0;
+      return id !== undefined && scope.types.has(gap.type) && still?.has(id) !== true;
+    };
 
-      return !answered;
-    });
+    const gaps = item.gaps.filter((gap) => !answered(gap));
+
+    for (const gap of item.gaps.filter((each) => answered(each))) {
+      cleared.add(gap);
+    }
 
     if (gaps.length === item.gaps.length) {
       return [item];
@@ -71,5 +74,5 @@ export function withoutAnsweredGaps(
     return gaps.length === 0 && item.leftOut === undefined ? [] : [{ ...item, gaps }];
   });
 
-  return { backlog: kept, cleared };
+  return { backlog: kept, cleared: cleared.size };
 }

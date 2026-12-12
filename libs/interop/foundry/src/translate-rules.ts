@@ -265,8 +265,8 @@ function settle(
 }
 
 /**
- * The lang keys that did not resolve, against `entry`: those of an element kept for the backlog only when the lang
- * table lacks them.
+ * The unresolved lang keys of the elements, as text gaps of `entry`. An element kept for the backlog reports only the
+ * keys the lang table lacks (`backlogged`); one that translates reports all of them.
  */
 function unresolvedTextOf(
   entry: ContentId,

@@ -152,7 +152,7 @@ describe('translateRules: lang keys', () => {
     expect(envelopes.unresolvedText).toEqual([]);
   });
 
-  test('reports a key only play can fill for an element that translates, not for one kept in the backlog', () => {
+  test('an element kept in the backlog reports only a key the lang table lacks', () => {
     const kept = { key: 'Note', selector: 'perception', text: 'PF2E.SpecificRule.{actor|class.slug}.Text' };
     const missing = { key: 'Note', selector: 'perception', text: 'PF2E.Nope' };
     const { envelopes } = translate([feat([kept, missing])], { lang });
