@@ -108,6 +108,22 @@ describe(LocalePreferences, () => {
     expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
   });
 
+  it.each([
+    { languages: ['de-AT', 'en'], shown: 'de' },
+    { languages: ['ja', 'fr-CA', 'de'], shown: 'fr' },
+    { languages: ['ja', 'pt-BR'], shown: 'en' },
+    { languages: [], shown: 'en' },
+  ])("seeds the language from the browser's $languages without storing it", async ({ languages, shown }) => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+    const preferences = await setup();
+
+    expect(preferences.ui()).toBe(shown);
+    expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
+
+    await preferences.chooseAsVisitor(Locale.English);
+    expect(preferences.ui()).toBe('en');
+  });
+
   it('shows the thematic fonts by default and tells the CSS which faces to use', async () => {
     const preferences = await setup();
     const root = TestBed.inject(DOCUMENT).documentElement;

@@ -55,6 +55,19 @@ export const PREFERENCE_STORAGE = new InjectionToken<Storage | undefined>('PREFE
   },
 });
 
+/** The first of the browser's preferred languages (its `Accept-Language`) that Pioneer ships, or `undefined`. */
+function readBrowserLocale(document: Document): Locale | undefined {
+  for (const tag of document.defaultView?.navigator.languages ?? []) {
+    const parsed = LocaleSchema.safeParse(tag.split('-')[0]?.toLowerCase());
+
+    if (parsed.success) {
+      return parsed.data;
+    }
+  }
+
+  return undefined;
+}
+
 /** The language a signed-out visitor chose in this browser, or `undefined` when none or unreadable. */
 function readVisitor(storage: Storage | undefined): Locale | undefined {
   try {
@@ -108,10 +121,14 @@ export class LocalePreferences {
   readonly #cached = readCached(this.#storage);
   /** The visitor's own choice; it applies wherever the account chose nothing. */
   #visitor = readVisitor(this.#storage);
+  /** What the browser asks for, which shows until the visitor chooses (ADR-0013); it is never stored. */
+  readonly #browser = readBrowserLocale(this.#document);
   /** The visitor's switch under way; the next one waits for it, so a slower switch finishing late cannot undo a newer one. */
   #visitorSwitch: Promise<void> = Promise.resolve();
-  readonly #ui = signal(this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
-  readonly #content = signal(this.#cached.content ?? this.#cached.ui ?? this.#visitor ?? SOURCE_LOCALE);
+  readonly #ui = signal(this.#cached.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE);
+  readonly #content = signal(
+    this.#cached.content ?? this.#cached.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE,
+  );
   readonly #distanceUnit = signal(this.#cached.distanceUnit ?? DistanceUnit.Feet);
   readonly #bodyFont = signal(this.#cached.bodyFont ?? BodyFont.Thematic);
   readonly #monoFont = signal(this.#cached.monoFont ?? MonoFont.Standard);
@@ -134,7 +151,7 @@ export class LocalePreferences {
    */
   public async adopt(choices: DisplayChoices): Promise<void> {
     // Activating the current locale again is cheap: its messages are already loaded.
-    const ui = choices.ui ?? this.#visitor ?? SOURCE_LOCALE;
+    const ui = choices.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE;
     await this.#activate(ui);
     this.#ui.set(ui);
     // An unchosen content locale follows the UI locale (ADR-0084).
