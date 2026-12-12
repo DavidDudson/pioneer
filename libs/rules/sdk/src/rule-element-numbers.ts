@@ -32,7 +32,7 @@ const flatModifierFields = {
  */
 const FlatModifierTargets = z.union([ModifierTargets, ChoiceSelector]);
 
-export type FlatModifierTargets = z.infer<typeof FlatModifierTargets>;
+type FlatModifierTargets = z.infer<typeof FlatModifierTargets>;
 
 const flatModifierKey = { key: z.literal(RuleElementKey.FlatModifier), selectors: FlatModifierTargets };
 
