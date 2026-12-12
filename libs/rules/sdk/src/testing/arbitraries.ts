@@ -59,7 +59,11 @@ const STATEMENT_DEPTH_MAX = 4;
 const LIST_OPERATORS = ['and', 'or', 'xor', 'nand', 'nor', 'iff'] as const;
 const COMPARISON_OPERATORS = ['eq', 'gt', 'gte', 'lt', 'lte'] as const;
 
-const operand: Arbitrary<string | number> = oneof(rollOptionText, double({ noNaN: true, noDefaultInfinity: true }));
+const operand: Arbitrary<string | number> = oneof(
+  rollOptionText,
+  // Adding zero turns -0 into 0: JSON has no negative zero, so a stored table cannot keep it.
+  double({ noNaN: true, noDefaultInfinity: true }).map((value) => value + 0),
+);
 
 /**
  * Valid predicate statements in Foundry's JSON shape, as plain JSON (unparsed), covering every

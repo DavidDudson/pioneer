@@ -12,7 +12,7 @@ export const PredicateNumber = z.number().brand<'PredicateNumber'>();
 export type PredicateNumber = z.infer<typeof PredicateNumber>;
 
 /**
- * Foundry pf2e predicate syntax, unchanged so imported content needs no rewriting (ADR-0002).
+ * Foundry pf2e predicate syntax once parsed, stored as a node table (ADR-0094; evaluated as ADR-0002 says).
  * This file is the shape only; evaluation (three-valued, Kleene) lives in the engine.
  */
 export type PredicateStatement = RollOption | PredicateComparison | PredicateCompound;
@@ -137,13 +137,24 @@ function childrenOf(node: Node): ReadonlyArray<NodeIndex> {
   return 'if' in node ? [node.if, node.then] : listChildren(node);
 }
 
+/** The most levels any of `positions` adds; a fold, so a table of any width is measured without spreading it onto the stack. */
+function deepestOf(positions: ReadonlyArray<NodeIndex>, levels: ReadonlyArray<Depth>): Depth {
+  let deepest = 0;
+
+  for (const position of positions) {
+    deepest = Math.max(deepest, levels[position] ?? 0);
+  }
+
+  return Depth.parse(deepest);
+}
+
 /** JSON levels a node adds under itself: an object is one, and so is each array it holds. */
 function levelsOf(node: Node, levels: ReadonlyArray<Depth>): Depth {
   if (isRollOptionNode(node)) {
     return Depth.parse(0);
   }
 
-  const deepest = Math.max(0, ...childrenOf(node).map((child) => levels[child] ?? 0));
+  const deepest = deepestOf(childrenOf(node), levels);
 
   return Depth.parse('not' in node || 'if' in node ? 1 + deepest : 2 + deepest);
 }
@@ -280,7 +291,7 @@ function readTable(
     return undefined;
   }
 
-  const deepest = Math.max(0, ...table.roots.map((root) => built.levels[root] ?? 0));
+  const deepest = deepestOf(table.roots, built.levels);
 
   if (rootLevels + deepest > PREDICATE_DEPTH_MAX) {
     reportTooDeep(payload);

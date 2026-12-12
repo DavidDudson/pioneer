@@ -11,7 +11,8 @@ adjustments and resolved at roll time.
 
 ## Decision
 
-Predicates keep Foundry's JSON syntax but are evaluated with Kleene three-valued logic. Roll option namespaces are
+Predicates keep Foundry's JSON syntax (stored as a node table since
+[0094](0094-predicates-are-stored-as-node-tables.md)) but are evaluated with Kleene three-valued logic. Roll option namespaces are
 classified as known (absent means false) or situational (absent means unknown). Unknown predicates produce
 conditional breakdown lines with a human-readable summary. Roll dialogs offer them as toggles and record the
 choice.

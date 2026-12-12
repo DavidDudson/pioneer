@@ -125,8 +125,16 @@ export interface RuleDraft {
   readonly key?: unknown;
 }
 
+/** What reading a rule element gives: the element, or why it is not one. */
+export type ParsedRule = z.ZodSafeParseResult<RuleElement>;
+
+/** A rule element as Foundry spells it, read once its predicates are tables. */
+export function parseRuleElement(raw: unknown): ParsedRule {
+  return RuleElement.safeParse(tabledRule(raw));
+}
+
 export function addRule({ rules, log }: KindInput, field: string, raw: Fields | RuleDraft): void {
-  const element = RuleElement.safeParse(tabledRule(raw));
+  const element = parseRuleElement(raw);
 
   if (element.success) {
     rules.push(element.data);
