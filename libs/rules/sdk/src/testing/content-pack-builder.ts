@@ -76,7 +76,11 @@ interface FeatFields {
 }
 
 /** A test ancestry: its definition, with `rules` as JSON (the ancestry features it grants). */
-type AncestryFields = Sourceable<typeof AncestryDefinition> & { readonly rules?: ReadonlyArray<JsonObject> };
+type AncestryFields = Sourceable<typeof AncestryDefinition> & {
+  readonly rules?: ReadonlyArray<JsonObject>;
+  /** The ids of the entries it replaces; none when absent. */
+  readonly supersedes?: ReadonlyArray<string>;
+};
 
 /**
  * Test builder for content packs. Defaults to a valid, empty homebrew pack whose entries cite it as their homebrew

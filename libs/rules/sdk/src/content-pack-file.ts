@@ -37,17 +37,32 @@ type PackParts = z.output<typeof ContentPackSchema>;
 
 /** Files an entry as a definition `ContentRegistry` serves, or with the kinds it doesn't serve yet. */
 function addDefinition(definitions: PackDefinitions, entry: ContentEntry): void {
-  const { slug, name, sources } = entry;
+  const { slug, name, sources, supersedes } = entry;
 
   if (entry.kind === ContentKind.Ancestry) {
     const { reach: _reach, ...data } = entry.data;
-    definitions.ancestries.push({ slug, name, sources, traits: entry.traits, rules: entry.rules, ...data });
+    definitions.ancestries.push({ slug, name, sources, supersedes, traits: entry.traits, rules: entry.rules, ...data });
   } else if (entry.kind === ContentKind.Creature) {
-    definitions.creatures.push({ slug, name, sources, traits: entry.traits, level: entry.level, ...entry.data });
+    definitions.creatures.push({
+      slug,
+      name,
+      sources,
+      supersedes,
+      traits: entry.traits,
+      level: entry.level,
+      ...entry.data,
+    });
   } else if (entry.kind === ContentKind.Statistic) {
-    definitions.statistics.push({ slug, name, sources, ...entry.data });
+    definitions.statistics.push({ slug, name, sources, supersedes, ...entry.data });
   } else if (entry.kind === ContentKind.VariantRule) {
-    definitions.variantRules.push({ slug, name, sources: [...sources], rules: [...entry.rules], ...entry.data });
+    definitions.variantRules.push({
+      slug,
+      name,
+      sources: [...sources],
+      supersedes,
+      rules: [...entry.rules],
+      ...entry.data,
+    });
   } else {
     definitions.otherEntries.push(entry);
   }
