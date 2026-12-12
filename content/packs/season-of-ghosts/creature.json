@@ -5653,6 +5653,346 @@
     }
   },
   {
+    "id": "c876c186-9464-55b8-bc0d-9761ad505743",
+    "pack": "season-of-ghosts",
+    "kind": "creature",
+    "slug": "creature:heh-shan-bao",
+    "name": "Heh Shan-Bao",
+    "level": 9,
+    "rarity": "unique",
+    "traits": ["human", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "season-of-ghosts"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.season-of-ghosts-bestiary.Actor.bIoWSQbvs2yeL7PG"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 15,
+      "attributes": {
+        "str": 3,
+        "dex": 2,
+        "con": 1,
+        "int": 4,
+        "wis": 0,
+        "cha": 4
+      },
+      "armorClass": 25,
+      "saves": {
+        "fortitude": 15,
+        "reflex": 18,
+        "will": 16
+      },
+      "hitPoints": 135,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 25,
+      "skills": [
+        {
+          "skill": "arcana",
+          "modifier": 19
+        },
+        {
+          "skill": "crafting",
+          "modifier": 17
+        },
+        {
+          "skill": "deception",
+          "modifier": 17
+        },
+        {
+          "skill": "diplomacy",
+          "modifier": 19
+        },
+        {
+          "skill": "intimidation",
+          "modifier": 17
+        },
+        {
+          "skill": "religion",
+          "modifier": 13
+        },
+        {
+          "skill": "society",
+          "modifier": 19
+        },
+        {
+          "skill": "esoteric-lore",
+          "modifier": 15
+        },
+        {
+          "skill": "willowshore-lore",
+          "modifier": 19
+        }
+      ],
+      "languages": ["aklo", "common", "draconic", "empyrean", "minkaian", "nagaji", "samsaran", "tengu"],
+      "strikes": [
+        {
+          "name": "Longsword",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 3,
+              "die": "d8",
+              "damageType": "slashing",
+              "bonus": 6
+            }
+          ],
+          "traits": ["magical", "versatile-p"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Esoteric Lore",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Heh Shan-Bao can attempt to Recall Knowledge on any topic with a +15 modifier."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Reflecting Ward",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Heh Shan-Bao would take any form of energy damage"
+                }
+              ]
+            }
+          ],
+          "frequency": {
+            "max": 2,
+            "per": "day"
+          },
+          "traits": ["occult"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " twice per day"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Heh Shan-Bao would take any form of energy damage"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " One of the many otherwise non-magical fulus Heh Shan-Bao keeps on his person flashes with golden light and crumbles to ash, granting him resistance 10 to the triggering damage type for 1 minute, or until he uses this ability again."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Scroll Esoterica",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Heh Shan-Bao creates a set of nine temporary scrolls each morning that lose their magic after 24 hours. On a typical day, the governor has the scrolls listed below available for use."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Crisis of Faith (4th level)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Fire Shield"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Flame Strike"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Haste"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Hydraulic Torrent"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Illusory Creature (5th level)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Illusory Scene"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Invisibility"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "scroll of Soothe (4th level)"
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Scroll Thaumaturgy",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Heh Shan-Bao's magical training allows him to activate scrolls of any tradition despite having no actual spellcasting power of his own. His spell DC is 28, and his spell attack is +20 for any scroll he uses."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "items": [
+        {
+          "item": "b5786ee4-cc76-56ed-abd2-fbd72ced36c5"
+        },
+        {
+          "item": "62e92e41-67b3-59bc-aaa6-014000d8ede9"
+        },
+        {
+          "item": "3bfc92bb-bb29-57b0-ad55-2fcc91887a27"
+        },
+        {
+          "item": "bc4c57aa-1f04-57e5-beda-f7666a754a5a"
+        },
+        {
+          "item": "41779547-820c-5215-991d-67d28b9554d6"
+        },
+        {
+          "item": "bc4c57aa-1f04-57e5-beda-f7666a754a5a"
+        },
+        {
+          "item": "ed8d00a4-05b7-5c58-8a91-b2c48feb8122"
+        },
+        {
+          "item": "bc4c57aa-1f04-57e5-beda-f7666a754a5a"
+        },
+        {
+          "item": "41779547-820c-5215-991d-67d28b9554d6"
+        },
+        {
+          "item": "41779547-820c-5215-991d-67d28b9554d6"
+        },
+        {
+          "item": "c778bb89-3002-5577-8f81-4a1629db9d2f"
+        },
+        {
+          "item": "bc4c57aa-1f04-57e5-beda-f7666a754a5a"
+        },
+        {
+          "item": "45fd8d2f-67b3-58f2-b1f3-48f65690fac9"
+        }
+      ]
+    }
+  },
+  {
     "id": "cd9b27b1-13ea-502c-9180-f130f87588c5",
     "pack": "season-of-ghosts",
     "kind": "creature",

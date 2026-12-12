@@ -1,4 +1,4 @@
-import { DamageAdjustmentTargetSchema, Immunity } from '@pioneer/rules/sdk';
+import { DamageAdjustmentTargetSchema, Immunity, MovementType } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
@@ -64,7 +64,8 @@ const Speed = z.looseObject({
   ...Detailed,
 });
 
-const AllSaves = z.looseObject({ value: Name.default('') });
+// A few actors carry a null here (a Bestiary 2 triton), which says nothing.
+const AllSaves = z.looseObject({ value: Name.nullish().transform((text) => text ?? '') });
 
 const Attributes = z.looseObject({
   ac: ArmorClass,
@@ -217,12 +218,27 @@ function listed(key: string, list: ReadonlyArray<unknown>): object {
   return list.length > 0 ? { [key]: list } : {};
 }
 
+const MOVEMENT_TYPES: ReadonlySet<string> = new Set(Object.values(MovementType));
+
+/** The speeds besides walking; one of a kind the stat block has no movement for (a thanadaemon's "Air Walk") is reported. */
+function otherSpeeds(list: ReadonlyArray<z.infer<typeof OtherSpeed>>, log: GapLog): ReadonlyArray<Fields> {
+  return list.flatMap(({ type, value }) => {
+    if (!MOVEMENT_TYPES.has(type)) {
+      report(log, { reason: KindDataGapReason.UnmappedValue, field: 'attributes.speed.otherSpeeds.type', raw: type });
+
+      return [];
+    }
+
+    return [{ movement: type, speed: value }];
+  });
+}
+
 /** The optional parts the actor's `system` makes: skills, senses, languages and the other speeds. */
-function optionalParts(system: System, lores: ReadonlyArray<unknown>): Fields {
+function optionalParts(system: System, lores: ReadonlyArray<unknown>, log: GapLog): Fields {
   const { attributes, perception } = system;
   const skills = Object.entries(system.skills).map(([skill, { base }]) => ({ skill, modifier: base }));
   const senses = perception.senses.map((sense) => senseOf(sense));
-  const speeds = attributes.speed.otherSpeeds.map(({ type, value }) => ({ movement: type, speed: value }));
+  const speeds = otherSpeeds(attributes.speed.otherSpeeds, log);
 
   return {
     ...listed('skills', [...skills, ...lores]),
@@ -270,7 +286,7 @@ export function creatureData(input: KindInput): object | undefined {
     weaknesses: adjustments(attributes.weaknesses, 'attributes.weaknesses', log),
     resistances: adjustments(attributes.resistances, 'attributes.resistances', log),
     speed: attributes.speed.value ?? NO_LAND_SPEED,
-    ...optionalParts(system, lores),
+    ...optionalParts(system, lores, log),
     ...parts,
   };
 }
