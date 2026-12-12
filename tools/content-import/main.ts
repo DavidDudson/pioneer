@@ -55,6 +55,7 @@ import { BookId, PackId, Trait } from '@pioneer/rules/sdk';
 
 import { appendEntries } from './append-entries-write.ts';
 import { DESCRIBED_KINDS } from './apply-descriptions.ts';
+import { applyEnrichers } from './apply-enrichers-write.ts';
 import { applyReferences } from './apply-references-write.ts';
 import { REFERENCE_FIELDS } from './apply-references.ts';
 import { formatCoverage, formatCreatureCoverage } from './coverage-table.ts';
@@ -97,6 +98,8 @@ interface Options {
   readonly applyRules: ReadonlySet<string>;
   /** Whether to lay the import's check outcomes on the committed descriptions (`apply-outcomes.ts`). */
   readonly applyOutcomes: boolean;
+  /** Whether to put the import's enrichers into the committed descriptions and swap their backlog gaps (`apply-enrichers.ts`). */
+  readonly applyEnrichers: boolean;
   /** The vocabulary kinds whose empty committed descriptions the import now fills (`apply-descriptions.ts`). */
   readonly applyDescriptions: ReadonlySet<string>;
   /** The data fields whose unresolved references the import now resolves, taken into the committed entries (`apply-references.ts`). */
@@ -144,7 +147,7 @@ function referenceFields(argument: string | undefined): ReadonlySet<string> {
 function rejectMixedModes(requested: ReadonlyArray<boolean>): void {
   if (requested.filter(Boolean).length > 1) {
     throw new Error(
-      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes, --apply-descriptions and --apply-references are separate runs',
+      '--creatures, --replaced-legacy, --append-entries, --apply-outcomes, --apply-enrichers, --apply-descriptions and --apply-references are separate runs',
     );
   }
 }
@@ -158,6 +161,7 @@ const FLAGS = {
   'append-entries': { type: 'boolean', default: false },
   'apply-rules': { type: 'string' },
   'apply-outcomes': { type: 'boolean', default: false },
+  'apply-enrichers': { type: 'boolean', default: false },
   'apply-descriptions': { type: 'string' },
   'apply-references': { type: 'string' },
 } as const;
@@ -186,6 +190,7 @@ function options(): Options {
     values['append-entries'],
     values['replaced-legacy'],
     values['apply-outcomes'],
+    values['apply-enrichers'],
     values['apply-descriptions'] !== undefined,
     values['apply-references'] !== undefined,
   ]);
@@ -201,6 +206,7 @@ function options(): Options {
       values['apply-rules'],
       values['dry-run'] ||
         values['apply-outcomes'] ||
+        values['apply-enrichers'] ||
         values['replaced-legacy'] ||
         values.creatures ||
         values['append-entries'] ||
@@ -208,6 +214,7 @@ function options(): Options {
         values['apply-references'] !== undefined,
     ),
     applyOutcomes: values['apply-outcomes'],
+    applyEnrichers: values['apply-enrichers'],
     applyDescriptions: describedKinds(values['apply-descriptions']),
     applyReferences: referenceFields(values['apply-references']),
   };
@@ -418,6 +425,7 @@ const {
   appendEntries: entriesOnly,
   applyRules: rulesOnly,
   applyOutcomes: outcomesOnly,
+  applyEnrichers: enrichersOnly,
   applyDescriptions: describedOnly,
   applyReferences: referencesOnly,
 } = options();
@@ -488,6 +496,16 @@ if (!dryRun && outcomesOnly) {
       `Laid check outcomes on ${report.added} checks in ${report.changed} committed entries; wrote:`,
       ...written.map((file) => `  ${file}`),
       `Left alone: ${report.kept} basic or already filled, ${report.ambiguous} ambiguous checks.`,
+      `Skipped ${report.handFixed.length} hand-fixed descriptions:`,
+      ...report.handFixed.map((entry) => `  ${entry}`),
+    ].join('\n'),
+  );
+} else if (!dryRun && enrichersOnly) {
+  const { written, report, cleared } = await applyEnrichers(output, targets);
+  console.log(
+    [
+      `Put the import's enrichers into ${report.changed.length} committed descriptions and cleared ${cleared} enricher gaps; wrote:`,
+      ...written.map((file) => `  ${file}`),
       `Skipped ${report.handFixed.length} hand-fixed descriptions:`,
       ...report.handFixed.map((entry) => `  ${entry}`),
     ].join('\n'),
