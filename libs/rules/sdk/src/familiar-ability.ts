@@ -122,6 +122,7 @@ const ABILITY = {
   ManualDexterity: EntrySlug.parse('action:manual-dexterity'),
   Resistance: EntrySlug.parse('action:resistance'),
   Skilled: EntrySlug.parse('action:skilled'),
+  SpellDelivery: EntrySlug.parse('action:spell-delivery'),
   Speech: EntrySlug.parse('action:speech'),
 } as const;
 
@@ -202,6 +203,7 @@ const PREREQUISITES: ReadonlyMap<EntrySlug, ReadonlyArray<FamiliarAbilityPrerequ
   needs('action:poison-reservoir', kind(FamiliarKind.Homunculus)),
   needs('action:second-opinion', carries(ABILITY.Skilled)),
   needs('action:spell-battery', slotRank(RANK_FOUR)),
+  needs('action:spirit-touch', carries(ABILITY.SpellDelivery)),
   needs('action:spellcasting', slotRank(RANK_SIX)),
   needs('action:toolbearer', carries(ABILITY.ManualDexterity)),
   needs('action:verdant-burst', slotRank(RANK_TWO)),

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DescriptionItem, DescriptionList, Distance, LocaleFormat, Meter, Stack, Text } from '@pioneer/frontier';
 
-import { FamiliarCardMovement, FamiliarCardSense } from './familiar-card';
+import { FAMILIAR_SENSE_MESSAGES, FamiliarCardMovement } from './familiar-card';
 import type { FamiliarCardView } from './familiar-card';
 
 /** Message keys the numbers render with, spelled out so the key check sees them. */
@@ -26,14 +26,6 @@ const MOVEMENT_MESSAGES = {
   [FamiliarCardMovement.Swim]: 'rules.familiar.movement.swim',
 } as const satisfies Record<FamiliarCardMovement, string>;
 
-/** The word for each sense. */
-const SENSE_MESSAGES = {
-  [FamiliarCardSense.LowLightVision]: 'rules.familiar.sense.lowLightVision',
-  [FamiliarCardSense.Darkvision]: 'rules.familiar.sense.darkvision',
-  [FamiliarCardSense.Echolocation]: 'rules.familiar.sense.echolocation',
-  [FamiliarCardSense.Scent]: 'rules.familiar.sense.scent',
-} as const satisfies Record<FamiliarCardSense, string>;
-
 /** The creature's numbers on a familiar card: Hit Points, defences, skills, Speeds, senses and traits. */
 @Component({
   selector: 'pio-familiar-stats',
@@ -48,7 +40,7 @@ export class FamiliarStats {
 
   protected readonly Message = FamiliarStatsMessage;
   protected readonly movementMessages = MOVEMENT_MESSAGES;
-  protected readonly senseMessages = SENSE_MESSAGES;
+  protected readonly senseMessages = FAMILIAR_SENSE_MESSAGES;
 
   /** A modifier with its sign, in the active locale: +9, −1. */
   protected readonly signed = (value: number): string => this.#format.number(value, { signDisplay: 'always' });

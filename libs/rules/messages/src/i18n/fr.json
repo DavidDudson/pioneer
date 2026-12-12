@@ -466,6 +466,9 @@
         "uses": "{current}/{max} utilisations",
         "spent": "Épuisée.",
         "from": "Familier : {source}",
+        "shares": "Perception par {name} : {senses}.",
+        "sharesNone": "Perception par {name}.",
+        "delivers": "{name} transmet vos sorts de contact.",
         "type": {
           "familiar": "Capacité de familier",
           "master": "Capacité de maître"

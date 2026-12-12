@@ -7,6 +7,7 @@ import {
 } from '@pioneer/character/domain/testing';
 import { ContentRegistry } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import type { FamiliarAbilityView } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 
 import { familiarAbilityViews } from './sheet-familiar-abilities';
@@ -21,6 +22,8 @@ registry.register(
   new ContentPackBuilder()
     .withId('familiar-abilities')
     .withAction('amphibious', { familiarAbility: { type: 'familiar' } })
+    .withAction('share-senses', { familiarAbility: { type: 'master' } })
+    .withAction('spell-delivery', { familiarAbility: { type: 'master' } })
     .withAction('recall', {
       familiarAbility: { type: 'master' },
       frequency: { max: 1, per: 'day' },
@@ -41,7 +44,16 @@ function registryId(name: string): string {
 }
 
 const reads = { registry, character, spent: ResourcesSpentSchema.parse({}) };
-const PIP = { name: 'Pip', active: true };
+const PIP = { name: 'Pip', active: true, senses: ['low-light-vision' as const] };
+
+function through(name: string): Array<FamiliarAbilityView> {
+  const sharing = new CharacterBuilder()
+    .picking('class', playerCoreClassId('fighter'))
+    .picking('familiar-ability:0', registryId(name))
+    .build();
+
+  return familiarAbilityViews({ ...reads, character: sharing }, PIP);
+}
 
 describe(familiarAbilityViews, () => {
   it('lists familiar abilities before master abilities', () => {
@@ -71,8 +83,24 @@ describe(familiarAbilityViews, () => {
     expect(after?.uses?.current).toBe(0);
   });
 
+  it('lends the familiar senses through Share Senses', () => {
+    const [view] = through('Share-senses');
+
+    expect(view?.through).toStrictEqual({ kind: 'senses', senses: ['low-light-vision'] });
+  });
+
+  it('says Spell Delivery carries touch spells through the familiar', () => {
+    const [view] = through('Spell-delivery');
+
+    expect(view?.through).toStrictEqual({ kind: 'delivery' });
+  });
+
+  it('leaves other abilities without a through note', () => {
+    expect(familiarAbilityViews(reads, PIP).map(({ through: note }) => note)).toStrictEqual([undefined, undefined]);
+  });
+
   it('hides master abilities while the familiar is not active', () => {
-    const names = familiarAbilityViews(reads, { name: 'Pip', active: false }).map(({ name }) => name);
+    const names = familiarAbilityViews(reads, { ...PIP, active: false }).map(({ name }) => name);
 
     expect(names).toStrictEqual(['Amphibious']);
   });

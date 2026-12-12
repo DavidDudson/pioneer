@@ -51,6 +51,12 @@ describe('familiar ability prerequisites', () => {
     expect(of('action:kinspeech')).toEqual(expected);
   });
 
+  test('Spirit Touch needs the Spell Delivery master ability', () => {
+    expect(of('action:spirit-touch').prerequisites).toEqual([
+      { type: FamiliarPrerequisiteType.Ability, ability: EntrySlug.parse('action:spell-delivery') },
+    ]);
+  });
+
   test('every hex familiar ability needs hex cantrips', () => {
     expect(of('action:familiar-of-balanced-luck').prerequisites).toEqual([
       { type: FamiliarPrerequisiteType.Feature, feature: 'hex-cantrips' },

@@ -46,6 +46,29 @@ export const SWAP_AMPHIBIOUS: FamiliarSwapView = {
   ],
 };
 
+/** A master ability that shares the familiar's senses. */
+export const SHARE_SENSES: FamiliarAbilityView = {
+  id: ContentId.parse('0198a3c0-0000-7000-8000-00000000a003'),
+  name: 'Share Senses',
+  type: FamiliarAbilityType.Master,
+  text: paragraph('You can project your senses into your familiar.'),
+  sources: PLAYER_CORE,
+  source: 'Pip',
+  through: { kind: 'senses', senses: ['low-light-vision', 'scent'] },
+  uses: undefined,
+};
+
+/** Share Senses with a familiar that has no special senses. */
+export const SHARE_SENSES_PLAIN: FamiliarAbilityView = { ...SHARE_SENSES, through: { kind: 'senses', senses: [] } };
+
+/** A master ability that sends touch spells through the familiar. */
+export const SPELL_DELIVERY: FamiliarAbilityView = {
+  ...SHARE_SENSES,
+  id: ContentId.parse('0198a3c0-0000-7000-8000-00000000a004'),
+  name: 'Spell Delivery',
+  through: { kind: 'delivery' },
+};
+
 /** A spend that does nothing, for stories and specs that do not read the result. */
 export async function spendNothing(): Promise<void> {
   await Promise.resolve();

@@ -115,6 +115,11 @@ const SENSES: Readonly<Record<FamiliarSense, FamiliarCardSense>> = {
   [FamiliarSense.Scent]: FamiliarCardSense.Scent,
 };
 
+/** What the familiar senses with, as the card names it. */
+export function familiarSenses(statistics: FamiliarStatistics): ReadonlyArray<FamiliarCardSense> {
+  return statistics.senses.map((sense) => SENSES[sense]);
+}
+
 /** The other Speeds in the order the card lists them. */
 const MOVEMENTS: ReadonlyArray<readonly [CompanionMovement, FamiliarCardMovement]> = [
   [CompanionMovement.Burrow, FamiliarCardMovement.Burrow],
@@ -189,7 +194,7 @@ export function familiarCardView({ companion, statistics, play, translate }: Fam
       { name: translate(SkillMessage.Other), modifier: statistics.otherSkills.total },
     ],
     speeds: speedsOf(statistics),
-    senses: statistics.senses.map((sense) => SENSES[sense]),
+    senses: familiarSenses(statistics),
     traits: FAMILIAR_TRAITS,
   };
 }

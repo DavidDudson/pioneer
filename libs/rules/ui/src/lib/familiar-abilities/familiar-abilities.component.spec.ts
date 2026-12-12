@@ -5,7 +5,15 @@ import { describe, expect, it, vi } from 'vitest';
 import { provideRulesUiI18nTesting } from '../testing/provide-rich-text-testing';
 import type { FamiliarAbilityView } from './familiar-abilities';
 import { FamiliarAbilities } from './familiar-abilities.component';
-import { AMPHIBIOUS, RECALL_FAMILIAR, RECALL_FAMILIAR_SPENT, spendNothing } from './familiar-abilities.fixtures';
+import {
+  AMPHIBIOUS,
+  RECALL_FAMILIAR,
+  RECALL_FAMILIAR_SPENT,
+  SHARE_SENSES,
+  SHARE_SENSES_PLAIN,
+  SPELL_DELIVERY,
+  spendNothing,
+} from './familiar-abilities.fixtures';
 
 async function render(
   abilities: ReadonlyArray<FamiliarAbilityView>,
@@ -37,6 +45,24 @@ describe(FamiliarAbilities, () => {
     const text = textOf(await render([RECALL_FAMILIAR]));
 
     expect(text).toContain('Familiar: Pip');
+  });
+
+  it.each([
+    [SHARE_SENSES, 'Perceiving through Pip: Low-light vision and Scent.'],
+    [SHARE_SENSES_PLAIN, 'Perceiving through Pip.'],
+    [SPELL_DELIVERY, 'Pip delivers your touch spells.'],
+  ])('says what %# does through the familiar', async (ability, note) => {
+    const text = textOf(await render([ability]));
+
+    expect(text).toContain('Familiar: Pip');
+    expect(text).toContain(note);
+  });
+
+  it('says nothing through the familiar for an ability that does neither', async () => {
+    const text = textOf(await render([RECALL_FAMILIAR]));
+
+    expect(text).not.toContain('Perceiving through');
+    expect(text).not.toContain('delivers your touch spells');
   });
 
   it('opens an ability to its rules text and source', async () => {
