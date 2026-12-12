@@ -8,7 +8,7 @@ import {
   PackId,
 } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 
 import { kitContent } from '../kit-content';
 import type { KitContent } from '../kit-content';
@@ -82,6 +82,6 @@ export const KIT_FIXTURE_FILES: PackContentsLoader = {
   id: PackId.parse(KIT_PACK),
   load: async (): Promise<PackContents> =>
     packContentsFromFiles({ id: KIT_PACK, title: 'Kit fixtures', publisher: 'Pioneer tests', license: 'homebrew' }, [
-      KIT_FIXTURES.otherEntries,
+      encodedEntries(KIT_FIXTURES.otherEntries),
     ]),
 };

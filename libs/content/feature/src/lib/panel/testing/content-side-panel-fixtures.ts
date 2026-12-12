@@ -1,6 +1,6 @@
 import { ContentEntry, contentId, ContentKind, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 
 const SLUG = EntrySlug.parse('statistic:acrobatics');
 
@@ -48,5 +48,5 @@ const PACK: ContentPack = new ContentPackBuilder()
 
 export const LOADER: PackContentsLoader = {
   id: PACK.id,
-  load: async () => packContentsFromFiles(PACK.manifest, [PACK.otherEntries, [acrobatics(PACK.id)]]),
+  load: async () => packContentsFromFiles(PACK.manifest, [encodedEntries(PACK.otherEntries), [acrobatics(PACK.id)]]),
 };

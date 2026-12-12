@@ -7,7 +7,7 @@ import { CharacterBuilder, playerCoreClassId } from '@pioneer/character/domain/t
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { FacetId, packContentsFromFiles, PackId, RangeBound, SelectionKind } from '@pioneer/rules/sdk';
 import type { ContentRegistry, PackContents, PackContentsLoader, QueryParams } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { classFeatSlotKey } from '../testing/class-feat-slots';
@@ -52,7 +52,7 @@ const GATED_FEATS: PackContentsLoader = {
   load: async (): Promise<PackContents> =>
     packContentsFromFiles(
       { id: GATED_FEATS_PACK, title: 'Gated feats', publisher: 'Pioneer tests', license: 'homebrew' },
-      [gatedFeats.otherEntries],
+      [encodedEntries(gatedFeats.otherEntries)],
     ),
 };
 

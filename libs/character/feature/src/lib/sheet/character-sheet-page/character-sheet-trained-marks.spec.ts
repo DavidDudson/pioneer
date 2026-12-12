@@ -1,7 +1,7 @@
 import { playerCoreClassId, playerCoreId } from '@pioneer/character/domain/testing';
 import { ContentKind, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import { TablePicker } from '@pioneer/rules/ui';
 import type { ClassPickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -31,7 +31,7 @@ const MARKS: PackContentsLoader = {
   id: PackId.parse(MARKS_PACK),
   load: async (): Promise<PackContents> =>
     packContentsFromFiles({ id: MARKS_PACK, title: 'Trained marks', publisher: 'Pioneer tests', license: 'homebrew' }, [
-      marks.otherEntries,
+      encodedEntries(marks.otherEntries),
     ]),
 };
 
