@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079689976,
+  "lastUpdate": 1797079711137,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12652,6 +12652,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1945e4415912b1e48559214465eb988109a62f1f",
+          "message": "perf(character): reuse feat slot levels across unrelated picks (#2960)\n\n* perf(character): reuse feat slot levels across unrelated picks\n\nfeatSlotLevelsOf re-resolved grants at every level for each new document,\nand generateCharacter makes a new document per pick. Watch which picks a\nread consults and reuse the levels for a document that differs only in\npicks it never asked about (a skill increase, a spell). Reads that walk\nevery pick (lore topics, companion tiers) are kept as summaries, so only\na pick that changes the summary invalidates the entry. The attribute\nmodifiers read their boost sets only when a predicate asks for them.\n\nRefs #2778\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(character): cover the reuse guard and whole-set reads\n\nReview of the slot-level cache: trap own-property checks on the watched\npicks, and test that a changed level or field, a listed or walked pick set\nand a changed summary each stop the reuse, while an unrelated pick keeps it.\n\nRefs #2778\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:44:33+10:00",
+          "tree_id": "b171a0731e94bb3bbe4f62a11457f6353669451d",
+          "url": "https://github.com/DavidDudson/pioneer/commit/1945e4415912b1e48559214465eb988109a62f1f"
+        },
+        "date": 1797079707385,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7266,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
