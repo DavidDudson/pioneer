@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111358709,
+  "lastUpdate": 1797111406821,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13438,6 +13438,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "aeeca150518f61659a206183609d4612cff356ed",
+          "message": "feat(content): Howl of the Wild and Rage of Elements companion species (#2974)\n\n* feat(content): Howl of the Wild and Rage of Elements companion species\n\nAuthor the 19 Howl of the Wild kinds and 6 Rage of Elements elementals as\ncompanion-species entries with stat blocks read from Archives of Nethys,\nplus their 25 advanced maneuver actions. A Medium or Large kind is two\nentries, as the Player Core horse is. Support benefits use existing rule\nelements; nine with no element yet are Notes.\n\nRefs #2523\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): point companion Notes at the roll they describe\n\nGriffon, Mongoose, Giraffe and Salamander support notes named the\nstrike-damage selector though they describe saves, AC and Shove checks.\nAlso fix the \"+10- foot\" spacing in Sudden Retreat and rename the spec\nhelpers.\n\nRefs #2523\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:32:41+10:00",
+          "tree_id": "59946f995ff78327a3cbd3afe5a229aa99a753c5",
+          "url": "https://github.com/DavidDudson/pioneer/commit/aeeca150518f61659a206183609d4612cff356ed"
+        },
+        "date": 1797111402705,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
