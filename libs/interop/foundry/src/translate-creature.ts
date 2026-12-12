@@ -64,7 +64,7 @@ const Speed = z.looseObject({
   ...Detailed,
 });
 
-// A few actors carry a null here (a Bestiary 2 triton), which says nothing.
+// Foundry sometimes stores null here, which means no note.
 const AllSaves = z.looseObject({ value: Name.nullish().transform((text) => text ?? '') });
 
 const Attributes = z.looseObject({

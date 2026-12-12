@@ -74,10 +74,12 @@ function placedIn(item: Embedded, entry: string): boolean {
 
 function entryOf(entry: Embedded, items: ReadonlyArray<Embedded>, input: KindInput): object | undefined {
   const system = itemSystem(FoundrySpellcasting, entry, input);
-  const { _id: id } = entry;
-  const spells = items.filter((item) => item.type === 'spell' && placedIn(item, id));
 
-  if (system !== undefined && !PREPARATIONS.has(system.prepared.value)) {
+  if (system === undefined) {
+    return undefined;
+  }
+
+  if (!PREPARATIONS.has(system.prepared.value)) {
     report(input.log, {
       reason: KindDataGapReason.UnmappedValue,
       field: 'spellcasting.preparation',
@@ -87,16 +89,17 @@ function entryOf(entry: Embedded, items: ReadonlyArray<Embedded>, input: KindInp
     return undefined;
   }
 
-  return system === undefined
-    ? undefined
-    : {
-        name: entry.name,
-        tradition: system.tradition.value,
-        preparation: system.prepared.value,
-        dc: system.spelldc.dc,
-        attack: system.spelldc.value,
-        spells: spells.flatMap((item) => spellOf(item, input) ?? []),
-      };
+  const { _id: id } = entry;
+  const spells = items.filter((item) => item.type === 'spell' && placedIn(item, id));
+
+  return {
+    name: entry.name,
+    tradition: system.tradition.value,
+    preparation: system.prepared.value,
+    dc: system.spelldc.dc,
+    attack: system.spelldc.value,
+    spells: spells.flatMap((item) => spellOf(item, input) ?? []),
+  };
 }
 
 /** The creature's spellcasting, one entry per `spellcastingEntry` item. */
