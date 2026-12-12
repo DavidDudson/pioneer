@@ -365,6 +365,13 @@
       "when": 1795958188280,
       "tag": "0051_character_list_sort_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1797066182616,
+      "tag": "0052_character_portraits",
+      "breakpoints": true
     }
   ]
 }
