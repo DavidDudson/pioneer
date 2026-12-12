@@ -18,6 +18,17 @@ const NOW = fixedClock('2026-10-15T08:00:00Z').now();
 const archiving = { actor: fixtureOwnerId, command: HomebrewCommand.ArchivePack } as const;
 const restoring = { actor: fixtureOwnerId, command: HomebrewCommand.RestorePack } as const;
 
+/** Resolves once some transaction on `database` is waiting for a lock another holds. */
+async function untilLockWaiter(database: TestDatabase): Promise<void> {
+  const waiting = await database.db.execute(
+    sql`select 1 from pg_locks where not granted and database = (select oid from pg_database where datname = current_database())`,
+  );
+
+  if (waiting.length === 0) {
+    await untilLockWaiter(database);
+  }
+}
+
 describe.skipIf(adminUrl === undefined)('archived homebrew packs (postgres)', () => {
   const recorder = new QueryRecorder();
   let database: TestDatabase;
@@ -88,16 +99,18 @@ describe.skipIf(adminUrl === undefined)('archived homebrew packs (postgres)', ()
     await repository.insert(second);
     await repository.archive(second.id, NOW, { audit: archiving });
     const gate = Promise.withResolvers<undefined>();
+    const holding = Promise.withResolvers<undefined>();
     let secondChecked = false;
 
     const archiveFirst = repository.archive(first.id, NOW, {
       audit: archiving,
       whileLocked: async () => {
+        holding.resolve(undefined);
         await gate.promise;
       },
     });
 
-    await Bun.sleep(100);
+    await holding.promise;
 
     const restoreSecond = repository.restore(second.id, {
       audit: restoring,
@@ -106,7 +119,7 @@ describe.skipIf(adminUrl === undefined)('archived homebrew packs (postgres)', ()
       },
     });
 
-    await Bun.sleep(200);
+    await untilLockWaiter(database);
     expect(secondChecked).toBe(false);
     gate.resolve(undefined);
     await Promise.all([archiveFirst, restoreSecond]);

@@ -67,6 +67,26 @@ interface SelectedCharacter {
   readonly document: { readonly inventory: { readonly items: ReadonlyArray<Line> } };
 }
 
+/** A loader and how often the slot has asked it for the component. */
+interface Counted {
+  readonly load: LoadContainer;
+  readonly loads: () => number;
+}
+
+/** Wraps `load` and counts how often the slot asked for the component. */
+function counting(load: LoadContainer): Counted {
+  let loads = 0;
+
+  return {
+    load: async () => {
+      loads += 1;
+
+      return load();
+    },
+    loads: () => loads,
+  };
+}
+
 /** The sheet of a character carrying `items`, in `campaignId` or in none. */
 function render(campaignId: string | undefined, loader: LoadContainer): ComponentFixture<PartyInventory> {
   TestBed.configureTestingModule({
@@ -116,22 +136,22 @@ describe(PartyInventory, () => {
   });
 
   it('shows nothing, and loads nothing, for a character in no campaign', () => {
-    const loader = vi.fn<LoadContainer>(async () => StubPartyInventory);
-    const fixture = render(undefined, loader);
+    const loader = counting(async () => StubPartyInventory);
+    const fixture = render(undefined, loader.load);
 
     expect(container(fixture)).toBeUndefined();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.loads()).toBe(0);
   });
 
   it('shows nothing when the container fails to load', async () => {
-    const loader = vi.fn<LoadContainer>(async () => {
+    const loader = counting(async () => {
       throw new Error('offline');
     });
 
-    const fixture = render(campaign, loader);
+    const fixture = render(campaign, loader.load);
 
     await vi.waitFor(() => {
-      expect(loader).toHaveBeenCalledWith();
+      expect(loader.loads()).toBe(1);
     });
     fixture.detectChanges();
     expect(container(fixture)).toBeUndefined();

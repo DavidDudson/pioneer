@@ -71,9 +71,19 @@ export function fakeDialog(): void {
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      public readonly observe = vi.fn<() => void>();
-      public readonly unobserve = vi.fn<() => void>();
-      public readonly disconnect = vi.fn<() => void>();
+      private readonly observed = new Set<Element>();
+
+      public observe(target: Element): void {
+        this.observed.add(target);
+      }
+
+      public unobserve(target: Element): void {
+        this.observed.delete(target);
+      }
+
+      public disconnect(): void {
+        this.observed.clear();
+      }
     },
   );
   onTestFinished(() => {

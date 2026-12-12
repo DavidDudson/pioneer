@@ -2,11 +2,11 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
-import { describe, expect, it, onTestFinished, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
 import { id, MERISIEL, openSheet, present } from '../../testing/sheet-page-harness';
-import { openConfiguration } from '../../testing/sheet-tabs-testing';
+import { fakeDialog, openConfiguration } from '../../testing/sheet-tabs-testing';
 
 const AUTHOR = '00000000-0000-4000-8000-00000000de01';
 const OVERRIDE = '00000000-0000-4000-8000-00000000ff01';
@@ -29,36 +29,6 @@ const GOGGLES = {
 };
 
 const NAMES = [{ userId: AUTHOR, displayName: 'Ada' }];
-
-const DIALOG_METHODS = ['show', 'showModal', 'close'];
-
-/** Gives jsdom the dialog methods the drawer opens its panel with. */
-function fakeDialog(): void {
-  for (const name of DIALOG_METHODS) {
-    Object.defineProperty(HTMLDialogElement.prototype, name, {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        this.toggleAttribute('open', name !== 'close');
-      },
-    });
-  }
-
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      public readonly observe = vi.fn<() => void>();
-      public readonly unobserve = vi.fn<() => void>();
-      public readonly disconnect = vi.fn<() => void>();
-    },
-  );
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-
-    for (const name of DIALOG_METHODS) {
-      Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
-  });
-}
 
 async function openWith(overrides: ReadonlyArray<JsonObject>): Promise<HTMLElement> {
   fakeDialog();

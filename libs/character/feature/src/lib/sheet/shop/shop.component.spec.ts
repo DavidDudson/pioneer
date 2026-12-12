@@ -1,3 +1,4 @@
+import type { TestRequest } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { ItemFixture, itemFixtureId, KitFixture, kitFixtureId } from '@pioneer/character/domain/testing';
@@ -77,6 +78,54 @@ const bill = (order: HTMLElement): Array<string> =>
     return `${item.textContent.replace(value, '').trim()}: ${value}`;
   });
 
+/** Answers a patch the way the server does when it saves: the character one version on. */
+function flushSaved(request: TestRequest): void {
+  request.flush({ character: { ...VALEROS, version: 4 }, slots: [], cleared: [], languages: { known: [], open: 0 } });
+}
+
+/** Answers a patch the way the server does when it refuses `key` at `path`. */
+function flushRefused(request: TestRequest, path: string, key: string): void {
+  request.flush(
+    {
+      type: 'validation',
+      title: 'Validation failed',
+      status: 422,
+      message: { key: 'problem.validation' },
+      issues: [{ path: ['patch', path], message: { key } }],
+    },
+    { status: 422, statusText: 'Unprocessable Content' },
+  );
+}
+
+/** Waits until `scope`'s `selector` shows `text`. */
+const toShow = async (scope: HTMLElement, selector: string, text: string): Promise<string> => {
+  await vi.waitFor(async () => {
+    await settle();
+    expect(present(scope.querySelector(selector)).textContent).toContain(text);
+  });
+
+  return present(scope.querySelector(selector)).textContent;
+};
+
+/** Waits until `element` shows `text`. */
+const textShows = async (element: HTMLElement, text: string): Promise<string> => {
+  await vi.waitFor(async () => {
+    await settle();
+    expect(element.textContent).toContain(text);
+  });
+
+  return element.textContent;
+};
+
+/** Expects Buy off, for `reason`, while Add without paying stays on. */
+function expectBuyBlocked(order: HTMLElement, reason: string): void {
+  const buy = button(order, 'Buy');
+  expect(buy.hasAttribute('disabled')).toBe(true);
+  const reasonId = present(buy.getAttribute('aria-describedby'));
+  expect(present(order.querySelector(`#${reasonId}`)).textContent).toContain(reason);
+  expect(button(order, 'Add without paying').hasAttribute('disabled')).toBe(false);
+}
+
 describe('Shop', () => {
   // Loads and bundles the packs once, outside every test's timeout.
   beforeAll(async () => {
@@ -108,11 +157,8 @@ describe('Shop', () => {
       expectedVersion: 3,
       patch: { field: 'giftItem', item: itemFixtureId(ItemFixture.Diamond), quantity: 1 },
     });
-    request.flush({ character: { ...VALEROS, version: 4 }, slots: [], cleared: [], languages: { known: [], open: 0 } });
-    await vi.waitFor(async () => {
-      await settle();
-      expect(present(shop.querySelector('pio-shop-order')).textContent).toContain('Added');
-    });
+    flushSaved(request);
+    await expect(toShow(shop, 'pio-shop-order', 'Added')).resolves.toContain('Added');
   });
 
   it('shows the cost against the character’s coins, and buys a picked item as buyItem', async () => {
@@ -125,11 +171,8 @@ describe('Shop', () => {
       expectedVersion: 3,
       patch: { field: 'buyItem', item: itemFixtureId(ItemFixture.Longsword), quantity: 1 },
     });
-    request.flush({ character: { ...VALEROS, version: 4 }, slots: [], cleared: [], languages: { known: [], open: 0 } });
-    await vi.waitFor(async () => {
-      await settle();
-      expect(present(shop.querySelector('pio-shop-order')).textContent).toContain('Bought');
-    });
+    flushSaved(request);
+    await expect(toShow(shop, 'pio-shop-order', 'Bought')).resolves.toContain('Bought');
   });
 
   it('disables Buy, with the reason, when the coins do not cover the quantity', async () => {
@@ -140,12 +183,7 @@ describe('Shop', () => {
     quantity.dispatchEvent(new Event('input'));
     await settle();
     expect(bill(order)).toStrictEqual(['Cost: 16 gp', 'Your coins: 15 gp']);
-    const buy = button(order, 'Buy');
-    expect(buy.hasAttribute('disabled')).toBe(true);
-    const reasonId = present(buy.getAttribute('aria-describedby'));
-    const reason = present(order.querySelector(`#${reasonId}`));
-    expect(reason.textContent).toContain("Your coins don't cover the cost.");
-    expect(button(order, 'Add without paying').hasAttribute('disabled')).toBe(false);
+    expectBuyBlocked(order, "Your coins don't cover the cost.");
   });
 
   it('shows the server’s reason under Buy when it refuses the purchase', async () => {
@@ -153,20 +191,10 @@ describe('Shop', () => {
     const order = await pickOffer(shop, 'Longsword');
     button(order, 'Buy').click();
     const request = await patchSent();
-    request.flush(
-      {
-        type: 'validation',
-        title: 'Validation failed',
-        status: 422,
-        message: { key: 'problem.validation' },
-        issues: [{ path: ['patch', 'quantity'], message: { key: 'character.validation.cannotAfford' } }],
-      },
-      { status: 422, statusText: 'Unprocessable Content' },
+    flushRefused(request, 'quantity', 'character.validation.cannotAfford');
+    await expect(textShows(order, "This character can't afford that")).resolves.toContain(
+      "This character can't afford that",
     );
-    await vi.waitFor(async () => {
-      await settle();
-      expect(order.textContent).toContain("This character can't afford that");
-    });
   });
 
   it('drops the picked item’s form once the list no longer offers it', async () => {
@@ -204,39 +232,28 @@ describe('Shop', () => {
     expect(offered(shop)).not.toContain('Explorer');
   });
 
-  it('shows what a picked kit holds and its price, and adds it without paying as giftKit', async () => {
+  it('shows what a picked kit holds and its price', async () => {
     const shop = await openShop();
     const order = await pickKit(shop, 'Explorer');
     const contents = [...order.querySelectorAll('pio-kit-contents fr-text')].map((text) => text.textContent.trim());
     expect(contents).toStrictEqual(['Backpack', 'Rope', '10 × Arrows', 'Longsword']);
     expect(bill(order)).toStrictEqual(['Cost: 2 gp', 'Your coins: 15 gp']);
-    button(order, 'Add without paying').click();
-    const request = await patchSent();
-    expect(request.request.body).toStrictEqual({
-      expectedVersion: 3,
-      patch: { field: 'giftKit', kit: kitFixtureId(KitFixture.Explorer) },
-    });
-    request.flush({ character: { ...VALEROS, version: 4 }, slots: [], cleared: [], languages: { known: [], open: 0 } });
-    await vi.waitFor(async () => {
-      await settle();
-      expect(present(shop.querySelector('pio-shop-kit-order')).textContent).toContain('Added');
-    });
   });
 
-  it('buys a picked kit as buyKit', async () => {
+  it.each([
+    { action: 'Add without paying', field: 'giftKit', done: 'Added' },
+    { action: 'Buy', field: 'buyKit', done: 'Bought' },
+  ])('sends a picked kit as $field with $action', async ({ action, field, done }) => {
     const shop = await openShop();
     const order = await pickKit(shop, 'Explorer');
-    button(order, 'Buy').click();
+    button(order, action).click();
     const request = await patchSent();
     expect(request.request.body).toStrictEqual({
       expectedVersion: 3,
-      patch: { field: 'buyKit', kit: kitFixtureId(KitFixture.Explorer) },
+      patch: { field, kit: kitFixtureId(KitFixture.Explorer) },
     });
-    request.flush({ character: { ...VALEROS, version: 4 }, slots: [], cleared: [], languages: { known: [], open: 0 } });
-    await vi.waitFor(async () => {
-      await settle();
-      expect(present(shop.querySelector('pio-shop-kit-order')).textContent).toContain('Bought');
-    });
+    flushSaved(request);
+    await expect(toShow(shop, 'pio-shop-kit-order', done)).resolves.toContain(done);
   });
 
   it('shows the server’s reason under Buy when it refuses the kit', async () => {
@@ -244,32 +261,17 @@ describe('Shop', () => {
     const order = await pickKit(shop, 'Explorer');
     button(order, 'Buy').click();
     const request = await patchSent();
-    request.flush(
-      {
-        type: 'validation',
-        title: 'Validation failed',
-        status: 422,
-        message: { key: 'problem.validation' },
-        issues: [{ path: ['patch', 'kit'], message: { key: 'character.validation.cannotAffordKit' } }],
-      },
-      { status: 422, statusText: 'Unprocessable Content' },
+    flushRefused(request, 'kit', 'character.validation.cannotAffordKit');
+    await expect(textShows(order, "This character can't afford that kit")).resolves.toContain(
+      "This character can't afford that kit",
     );
-    await vi.waitFor(async () => {
-      await settle();
-      expect(order.textContent).toContain("This character can't afford that kit");
-    });
   });
 
   it('disables Buy for a kit the coins do not cover, saying it can only be added without paying', async () => {
     const shop = await openShop();
     const order = await pickKit(shop, 'Smithy');
     expect(bill(order)).toStrictEqual(['Cost: 20 gp', 'Your coins: 15 gp']);
-    const buy = button(order, 'Buy');
-    expect(buy.hasAttribute('disabled')).toBe(true);
-    const reasonId = present(buy.getAttribute('aria-describedby'));
-    const reason = present(order.querySelector(`#${reasonId}`));
-    expect(reason.textContent).toContain("Your coins don't cover the kit's price.");
-    expect(button(order, 'Add without paying').hasAttribute('disabled')).toBe(false);
+    expectBuyBlocked(order, "Your coins don't cover the kit's price.");
   });
 
   it('narrows the list by name', async () => {
