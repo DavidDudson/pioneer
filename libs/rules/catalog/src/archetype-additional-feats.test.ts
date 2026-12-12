@@ -48,6 +48,10 @@ const LISTED: ReadonlyArray<Listed> = [
   { archetype: 'Chelaxian Scion', pack: 'hells-destiny', feat: 'Point Blank Stance', level: 4 },
   { archetype: 'Chelaxian Scion', pack: 'hells-destiny', feat: 'Knowledge is Power', level: 8 },
   { archetype: 'Chelaxian Scion', pack: 'hells-destiny', feat: 'Knowledge is Power', level: 4 },
+  { archetype: 'Elementalist', pack: 'rage-of-elements', feat: 'Familiar', level: 1 },
+  { archetype: 'Elementalist', pack: 'rage-of-elements', feat: 'Enhanced Familiar', level: 2 },
+  { archetype: 'Infernal Pactbreaker', pack: 'cheliax-infernal-inheritance', feat: 'Familiar', level: 1 },
+  { archetype: 'Infernal Pactbreaker', pack: 'cheliax-infernal-inheritance', feat: 'Enhanced Familiar', level: 2 },
 ];
 
 interface Offered {

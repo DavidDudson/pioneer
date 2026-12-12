@@ -170,6 +170,7 @@ export async function seasonOfGhostsPack() {
     import('@pioneer/content/packs/season-of-ghosts/armor.json'),
     import('@pioneer/content/packs/season-of-ghosts/consumable.json'),
     import('@pioneer/content/packs/season-of-ghosts/creature.json'),
+    import('@pioneer/content/packs/season-of-ghosts/deity.json'),
     import('@pioneer/content/packs/season-of-ghosts/effect.json'),
     import('@pioneer/content/packs/season-of-ghosts/equipment.json'),
     import('@pioneer/content/packs/season-of-ghosts/feat.json'),

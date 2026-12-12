@@ -232,7 +232,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -314,7 +315,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -378,7 +380,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -486,7 +489,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -1213,7 +1217,8 @@
           "max": 1,
           "per": "ten-minutes"
         }
-      }
+      },
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -1344,7 +1349,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -1504,7 +1510,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -1627,7 +1634,8 @@
       ],
       "action": {
         "cost": "two"
-      }
+      },
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -1674,7 +1682,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -2229,7 +2238,8 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -2276,7 +2286,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -2353,7 +2364,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -2456,7 +2468,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -2535,7 +2548,8 @@
             "roots": [2]
           }
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -2659,7 +2673,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -3095,7 +3110,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -3199,7 +3215,8 @@
           "max": 1,
           "per": "ten-minutes"
         }
-      }
+      },
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -3925,7 +3942,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -4314,7 +4332,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -4470,7 +4489,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -4574,7 +4594,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -4653,7 +4674,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -4717,7 +4739,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -5442,7 +5465,8 @@
             "roots": [2]
           }
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -5523,7 +5547,8 @@
         {
           "text": "worshipper of Zon-Kuthon"
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -5733,7 +5758,8 @@
       ],
       "action": {
         "cost": "one"
-      }
+      },
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -5853,7 +5879,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -6077,7 +6104,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "b58c7232-cf5b-5cac-b0aa-f955a5125ccf"
     }
   },
   {
@@ -7766,7 +7794,8 @@
           "max": 1,
           "per": "day"
         }
-      }
+      },
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -7844,7 +7873,8 @@
             ]
           }
         ]
-      }
+      },
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -8076,7 +8106,8 @@
             "roots": [0]
           }
         }
-      ]
+      ],
+      "archetype": "5777adab-e5dc-50d8-8195-055667f69881"
     }
   },
   {
@@ -8175,7 +8206,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
@@ -8685,7 +8717,8 @@
             }
           ]
         }
-      ]
+      ],
+      "archetype": "ce4c445b-e3b1-5803-8ced-a6916535cda7"
     }
   },
   {
