@@ -1,7 +1,12 @@
 <fr-stack align="center" gap="xs">
-  <fr-file-button size="sm" accept="image/png" [variant]="ghost" [readAs]="base64" (chosen)="upload($event)">{{
-    'character.sheet.portrait.upload' | transloco
-  }}</fr-file-button>
+  <fr-file-button
+    size="sm"
+    accept="image/png,image/jpeg,image/webp"
+    [variant]="ghost"
+    [readAs]="base64"
+    (chosen)="upload($event)"
+    >{{ 'character.sheet.portrait.upload' | transloco }}</fr-file-button
+  >
   @if (hasPortrait()) {
     <fr-button size="sm" [variant]="ghost" (pressed)="remove()">{{
       'character.sheet.portrait.remove' | transloco

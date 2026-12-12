@@ -1,4 +1,4 @@
-import type { CharacterPortraitService, PortraitImage } from '@pioneer/character/application';
+import type { CharacterPortraitService, CharacterService, PortraitImage } from '@pioneer/character/application';
 import { CharacterId, CharacterPortraitContract, PortraitVariant } from '@pioneer/character/domain';
 import { ContractRouter } from '@pioneer/shared/server';
 import type { RequestAuthenticator } from '@pioneer/shared/server';
@@ -23,14 +23,15 @@ function etagOf({ updatedAt }: PortraitImage): string {
  */
 export function characterPortraitRoutes(
   service: CharacterPortraitService,
+  characters: Pick<CharacterService, 'patchedSheet'>,
   auth: RequestAuthenticator,
 ): ContractRouter['app'] {
   const router = new ContractRouter('character-portrait-routes')
     .handleSignedIn(CharacterPortraitContract.setPortrait, auth, async ({ actor, params, body }) =>
-      service.set(actor, params.id, body),
+      characters.patchedSheet(await service.set(actor, params.id, body)),
     )
-    .handleSignedIn(CharacterPortraitContract.removePortrait, auth, async ({ actor, params }) =>
-      service.remove(actor, params.id),
+    .handleSignedIn(CharacterPortraitContract.removePortrait, auth, async ({ actor, params, query }) =>
+      characters.patchedSheet(await service.remove(actor, params.id, query)),
     );
 
   router.app.get('/characters/:id/portrait/:variant', async ({ params, request, set }) => {

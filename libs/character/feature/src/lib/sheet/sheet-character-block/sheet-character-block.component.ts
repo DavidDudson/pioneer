@@ -6,6 +6,8 @@ import {
   CharacterLevel,
   CharacterPatchField,
   DEATH_VALUE_MAX,
+  portraitPath,
+  PortraitVariant,
 } from '@pioneer/character/domain';
 import {
   Badge,
@@ -20,6 +22,7 @@ import {
   Text,
 } from '@pioneer/frontier';
 import { ConditionBadge, VitalsAvatar } from '@pioneer/rules/ui';
+import { API_BASE_URL } from '@pioneer/shared/web';
 
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
@@ -35,7 +38,7 @@ import { SheetState } from '../sheet-state';
  * The character at the left of the sheet's header: the same avatar the party shows (#1743), with its Hit Point arc,
  * wounds, death track and the worst of its conditions, and the "Level 11 Goloma Animist" line below it. Pressing the
  * avatar opens the Hit Points modal, which also holds the level editor; the avatar shows the character's portrait, which a
- * button under it uploads (a square PNG) or removes; the level shows as a badge at the avatar's
+ * button under it uploads (any picture, cropped square) or removes; the level shows as a badge at the avatar's
  * top right. The name is
  * the avatar's own; the page header keeps it as the page's heading for screen readers.
  */
@@ -64,6 +67,7 @@ import { SheetState } from '../sheet-state';
   host: { class: 'contents' },
 })
 export class SheetCharacterBlock {
+  readonly #apiBase = inject(API_BASE_URL);
   readonly #play = inject(PlayStore);
   readonly #registry = injectContentRegistry(CONDITION_CONTENT_KINDS);
 
@@ -81,9 +85,12 @@ export class SheetCharacterBlock {
   });
   /** The portrait as an image address, or undefined for the empty circle. */
   protected readonly portrait = computed((): string | undefined => {
-    const portrait = this.character()?.document.portrait;
+    const character = this.character();
+    const stamp = character?.document.portrait;
 
-    return portrait === undefined ? undefined : `data:image/png;base64,${portrait}`;
+    return character === undefined || stamp === undefined
+      ? undefined
+      : `${this.#apiBase}${portraitPath(character.id, PortraitVariant.Full, stamp)}`;
   });
   /** Whether the Hit Points modal is open. */
   protected readonly open = signal(false);

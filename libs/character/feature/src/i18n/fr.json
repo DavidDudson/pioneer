@@ -231,9 +231,8 @@
     "portrait": {
       "upload": "Téléverser un portrait",
       "remove": "Retirer le portrait",
-      "notPng": "Ce fichier n’est pas un PNG. Choisissez un PNG carré.",
-      "notSquare": "Cette image n’est pas carrée. Recadrez-la en carré et réessayez.",
-      "tooLarge": "Cette image dépasse 256 Kio. Réduisez-la et réessayez."
+      "unreadable": "Ce fichier n’est pas une image lisible. Choisissez une image PNG, JPEG ou WebP.",
+      "failed": "Le portrait n’a pas été enregistré. Réessayez."
     },
     "created": "Créé",
     "updated": "· mis à jour",

@@ -1,6 +1,11 @@
 import { computed, inject, Injectable, linkedSignal, signal } from '@angular/core';
 import type { Signal } from '@angular/core';
-import { CharacterContract, CharacterPatchField, DEFAULT_SHEET_MODE } from '@pioneer/character/domain';
+import {
+  CharacterContract,
+  CharacterPatchField,
+  CharacterPortraitContract,
+  DEFAULT_SHEET_MODE,
+} from '@pioneer/character/domain';
 import type {
   Character,
   CharacterId,
@@ -13,6 +18,8 @@ import type {
   LoreName,
   OverrideAuthor,
   PatchedCharacterSheet,
+  PortraitFull,
+  PortraitThumb,
   SheetDeity,
   SheetMode,
   SheetModeChoice,
@@ -302,6 +309,46 @@ export class CharacterStore {
     this.#client.setQueryData(characterKeys.detail(sheet.character.id), sheet);
     this.#current.set(sheet);
     this.#cleared.set(cleared);
+  }
+
+  /** Stores the images as the open character's portrait, which the sheet then shows. A failure is thrown for the caller to say. */
+  public async setPortrait(images: { readonly full: PortraitFull; readonly thumb: PortraitThumb }): Promise<void> {
+    const current = this.#openCharacter();
+
+    const saved = await this.#api.call(CharacterPortraitContract.setPortrait, {
+      params: { id: current.id },
+      body: { expectedVersion: current.version, ...images },
+    });
+
+    await this.#afterPortrait(saved);
+  }
+
+  /** Removes the open character's portrait, back to the empty circle. */
+  public async removePortrait(): Promise<void> {
+    const current = this.#openCharacter();
+
+    const saved = await this.#api.call(CharacterPortraitContract.removePortrait, {
+      params: { id: current.id },
+      query: { expectedVersion: current.version },
+      body: undefined,
+    });
+
+    await this.#afterPortrait(saved);
+  }
+
+  #openCharacter(): Character {
+    const current = this.selected();
+
+    if (current === undefined) {
+      throw new Error('No character selected');
+    }
+
+    return current;
+  }
+
+  async #afterPortrait(saved: PatchedCharacterSheet): Promise<void> {
+    this.#saved(saved);
+    await this.#client.invalidateQueries({ queryKey: characterKeys.list(), refetchType: 'none' });
   }
 
   /** Picks `selection` in `slot`, a custom Lore with the name the player gave it. The server refuses a slot the character has at no level, or an option it doesn't offer. */
