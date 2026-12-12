@@ -54,6 +54,8 @@ interface PresentFamiliar {
   readonly active: boolean;
   /** What the familiar senses with, which Share Senses lends its master. */
   readonly senses: ReadonlyArray<FamiliarCardSense>;
+  /** The ability a familiar morsel gave it: a familiar ability held beside the day's picks. */
+  readonly fed?: ContentId | undefined;
 }
 
 const SHARE_SENSES = EntrySlug.parse('action:share-senses');
@@ -85,7 +87,12 @@ export function familiarAbilityViews(
   const source: UseSource = { registry, counted: sheetCounted(registry, character), spent };
   const entries = registry.packs.flatMap((pack) => pack.otherEntries);
 
-  return picked
+  const held =
+    familiar.fed === undefined || picked.some(({ id }) => id === familiar.fed)
+      ? picked
+      : [...picked, { id: familiar.fed, type: FamiliarAbilityType.Familiar }];
+
+  return held
     .flatMap(({ id, type }): Array<FamiliarAbilityView> => {
       const entry = entries.find((candidate) => candidate.id === id);
       const master = type === FamiliarAbilityType.Master;

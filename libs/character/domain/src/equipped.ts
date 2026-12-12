@@ -8,6 +8,7 @@ import { Level, SlotKey } from '@pioneer/rules/sdk';
 import { activeItems, inventoryHop } from './active-items';
 import type { CharacterDocument } from './character-document';
 import { handsFreeOptions } from './character-state-options';
+import { worksOnMaster } from './companion-items';
 import { conditionRoots } from './conditions';
 import { exclusiveEffects } from './effect-exclusivity';
 import { badgeOptions, boonRoots, effectRoots } from './effects';
@@ -40,7 +41,11 @@ export interface EquippedRules extends ModifierInputs {
  */
 function equippedResolution(document: CharacterDocument, content: ItemContent, slots: SlotContent): GrantResolution {
   const { lookup, namespaces, rootSlots } = slots;
-  const active = activeItems(document.inventory, content);
+
+  const active = activeItems(document.inventory, content).filter(({ item, entry }) =>
+    worksOnMaster(item, entry, document.play.companions),
+  );
+
   const exclusive = exclusiveEffects(document.play.effects, lookup);
   const level = Level.parse(document.level);
 

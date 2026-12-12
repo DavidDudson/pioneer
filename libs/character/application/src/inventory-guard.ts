@@ -1,4 +1,5 @@
 import {
+  CharacterPatchField,
   inventoryRefusal,
   inventoryTarget,
   isCraftingPatch,
@@ -14,6 +15,7 @@ import {
 } from '@pioneer/character/domain';
 import type {
   Character,
+  CharacterId,
   CharacterPatch,
   CraftingPatch,
   FormulaPatch,
@@ -23,8 +25,9 @@ import type {
   RuleLimits,
 } from '@pioneer/character/domain';
 import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
-import { ValidationError } from '@pioneer/shared/kernel';
+import { message, ValidationError } from '@pioneer/shared/kernel';
 
+import type { CharacterCompanionRepository } from './character-companion-repository';
 import { assertCraftingAllowed } from './crafting-guard';
 import { assertFormulaAllowed } from './formula-guard';
 
@@ -127,4 +130,24 @@ async function assertTargetAllowed(
 
   const registry = await content.registry();
   refuse(contentRefusal({ registry, limits }, inventory, target));
+}
+
+/** Refuses giving an item to a companion the character does not have, or has archived (a 422 on `companion`). */
+export async function assertCompanionLive(
+  companions: CharacterCompanionRepository,
+  character: CharacterId,
+  patch: CharacterPatch,
+): Promise<void> {
+  if (patch.field !== CharacterPatchField.SetItemCompanion || patch.companion === undefined) {
+    return;
+  }
+
+  const { companion } = patch;
+  const held = await companions.listForCharacter(character);
+
+  if (!held.some((each) => each.id === companion && each.archived === undefined)) {
+    throw new ValidationError([
+      { path: ['patch', 'companion'], message: message('character.validation.unknownCompanion') },
+    ]);
+  }
 }

@@ -51,6 +51,9 @@ const UNDRAWN_FIELDS: ReadonlySet<CharacterPatchField> = new Set([
   CharacterPatchField.SetPortrait,
   // The fake makes an empty list, which its `min(1)` refuses, and the service refuses a starting book here anyway.
   CharacterPatchField.StartFormulas,
+  // The fake cannot draw a predicate since predicates became node tables (they trip `rules.predicate.table`), so an override cannot be drawn either.
+  CharacterPatchField.AddOverride,
+  CharacterPatchField.EditOverride,
 ]);
 
 const GeneratedPatchSchema = z.union(
@@ -182,6 +185,7 @@ type IdOnlyPatch = Extract<
       | typeof CharacterPatchField.CarryItem
       | typeof CharacterPatchField.InvestItem
       | typeof CharacterPatchField.SetItemState
+      | typeof CharacterPatchField.SetItemCompanion
       | typeof CharacterPatchField.SetItemBroken;
   }
 >;
@@ -194,6 +198,7 @@ const ID_ONLY: ReadonlySet<CharacterPatchField> = new Set<IdOnlyPatch['field']>(
   CharacterPatchField.CarryItem,
   CharacterPatchField.InvestItem,
   CharacterPatchField.SetItemState,
+  CharacterPatchField.SetItemCompanion,
   CharacterPatchField.SetItemBroken,
 ]);
 

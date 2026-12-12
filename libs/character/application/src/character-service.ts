@@ -52,7 +52,7 @@ import { editInputs } from './edit-inputs';
 import { InMemoryCharacterCampaignRoles } from './in-memory-character-campaign-roles';
 import { InMemoryCharacterCompanionRepository } from './in-memory-character-companion-repository';
 import { InMemoryOverrideAuthorDirectory } from './in-memory-override-author-directory';
-import { assertInventoryAllows } from './inventory-guard';
+import { assertCompanionLive, assertInventoryAllows } from './inventory-guard';
 import type { OverrideAuthorDirectory } from './override-author-directory';
 import { assertOverrideAllowed } from './override-guard';
 import { SlotContentCache } from './slot-content-cache';
@@ -305,6 +305,7 @@ export class CharacterService {
       assertGrantAllowed(await this.#contentOf(current).registry(), current, patch);
     }
 
+    await assertCompanionLive(this.#companions, current.id, patch);
     assertOverrideAllowed(current, patch, actorRole);
     assertCustomEffectAllowed(current, patch, actorRole);
     await assertInventoryAllows(current, patch, {

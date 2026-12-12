@@ -67,8 +67,37 @@ function runeTarget(patch: RunePatch): InventoryTarget {
   }
 }
 
+/** The edits to the purse, which touch no item. */
+type CoinPatch = Extract<
+  CharacterPatch,
+  {
+    readonly field:
+      | typeof CharacterPatchField.SetCoins
+      | typeof CharacterPatchField.EarnIncome
+      | typeof CharacterPatchField.GiftCoins
+      | typeof CharacterPatchField.TakeCoins
+      | typeof CharacterPatchField.SimplifyCoins;
+  }
+>;
+
+const COIN_FIELDS: ReadonlySet<CharacterPatchField> = new Set<CoinPatch['field']>([
+  CharacterPatchField.SetCoins,
+  CharacterPatchField.EarnIncome,
+  CharacterPatchField.GiftCoins,
+  CharacterPatchField.TakeCoins,
+  CharacterPatchField.SimplifyCoins,
+]);
+
+function isCoinPatch(patch: CharacterPatch): patch is CoinPatch {
+  return COIN_FIELDS.has(patch.field);
+}
+
 /** What an edit that is neither a kit nor untargeted touches in the inventory. */
 function itemTarget(patch: Exclude<CharacterPatch, KitPatch | UntargetedPatch>): InventoryTarget {
+  if (isCoinPatch(patch)) {
+    return {};
+  }
+
   switch (patch.field) {
     case CharacterPatchField.GiftItem:
     case CharacterPatchField.BuyItem: {
@@ -95,6 +124,7 @@ function itemTarget(patch: Exclude<CharacterPatch, KitPatch | UntargetedPatch>):
 
     case CharacterPatchField.SetItemBroken:
     case CharacterPatchField.SetItemState:
+    case CharacterPatchField.SetItemCompanion:
     case CharacterPatchField.SetItemQuantity:
     case CharacterPatchField.RenameItem: {
       return { id: patch.id };
@@ -106,14 +136,6 @@ function itemTarget(patch: Exclude<CharacterPatch, KitPatch | UntargetedPatch>):
 
     case CharacterPatchField.SetCustomItemBulk: {
       return { id: patch.id, line: EditLine.Custom };
-    }
-
-    case CharacterPatchField.SetCoins:
-    case CharacterPatchField.EarnIncome:
-    case CharacterPatchField.GiftCoins:
-    case CharacterPatchField.TakeCoins:
-    case CharacterPatchField.SimplifyCoins: {
-      return {};
     }
 
     default: {
