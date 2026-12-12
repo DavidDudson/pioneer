@@ -7,20 +7,24 @@ What the web app ships and fetches as images and fonts, and why it stays this sm
 
 Measured on `bunx nx run web:build:production`.
 
-| What                         | Where                                          | Before | After | Notes                                                        |
-| ---------------------------- | ---------------------------------------------- | ------ | ----- | ------------------------------------------------------------ |
-| Blood-splatter mask          | `libs/frontier/src/styles/blood-splatter.webp` | 36 KB  | 11 KB | CSS mask: only the alpha channel is read, so only it is kept |
-| Portraits, content art, icon | none                                           | -      | -     | Nothing is stored or shipped yet (see below)                 |
-| Font files                   | none shipped                                   | -      | -     | All faces come from Google Fonts or jsDelivr (see below)     |
+| What                | Where                                                                | Before                        | After                                                            | Notes                                                        |
+| ------------------- | -------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| Blood-splatter mask | `libs/frontier/src/styles/blood-splatter.webp`                       | 36 KB                         | 11 KB                                                            | CSS mask: only the alpha channel is read, so only it is kept |
+| Portraits           | `character_portraits` table, `/api/characters/:id/portrait/:variant` | inline base64 PNG, up to 1 MB | 256 px WebP (at most 64 KB) and a 64 px thumbnail (at most 8 KB) | See [Images](#images)                                        |
+| Content art, icon   | none                                                                 | -                             | -                                                                | Nothing is stored or shipped yet (see below)                 |
+| Font files          | none shipped                                                         | -                             | -                                                                | All faces come from Google Fonts or jsDelivr (see below)     |
 
 The built app has no other image, and no font file, in `dist/apps/web/browser`.
 
 ## Images
 
-- **Portraits do not exist yet.** No character or campaign document has a portrait field, and `fr-avatar` and
-  `fr-character-avatar` are never given a `src` outside stories. Resized storage and list thumbnails belong to the story
-  that adds portrait upload; until then there is nothing to resize. Whoever adds it should store a bounded size (for
-  example 512 px on the long side, WebP) and a small thumbnail for lists, and not inline base64 in the document.
+- **Portraits are stored as WebP, apart from the document.** The browser crops the chosen picture (PNG, JPEG or WebP)
+  to a square and encodes a 256 px image and a 64 px thumbnail; the server accepts only WebP within the byte caps
+  (`PORTRAIT_FULL_MAX_BYTES`, `PORTRAIT_THUMB_MAX_BYTES`). They live in `character_portraits`, and the character
+  document keeps only the upload time (`portrait`). Each image has its own address with that time in the query, so a new
+  upload is a new URL; the response carries an ETag and `Cache-Control: private, no-cache`. The sheet shows the full
+  image; the characters list shows the thumbnail (`CharacterNameCell`). Neither request is made for a character with no
+  portrait, and no list response carries image bytes.
 - **`NgOptimizedImage` is not used by `fr-image`**, on purpose: it throws on `data:` and `blob:` URLs (inlined logos,
   upload previews) and there is no image CDN loader for it to target. `fr-image` already sets `decoding="async"`,
   lazy loading unless `eager`, and a token-sized frame (`aspect-*`, `w-image-*`) that holds the space, so a late image
