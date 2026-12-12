@@ -12,7 +12,7 @@ import {
 import { CharacterId, ReviewedItemId } from '@pioneer/campaign/domain';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
-import { actingAs, FakeAuthenticator } from '@pioneer/shared/server/testing';
+import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
 import type { AnyElysia } from 'elysia';
 import * as z from 'zod';
@@ -67,44 +67,17 @@ export function table(): AnyElysia {
   return new Elysia().use(problemHandler).use(campaignRoutes(services, new FakeAuthenticator()));
 }
 
-interface RequestOptions {
-  readonly as?: UserId;
-  readonly body?: unknown;
-}
-
-function request(method: string, path: string, { as, body }: RequestOptions): Request {
-  const headers = { 'content-type': 'application/json' };
-
-  if (as !== undefined) {
-    Object.assign(headers, actingAs(as));
-  }
-
-  const init: RequestInit = { method, headers };
-
-  if (body !== undefined) {
-    init.body = JSON.stringify(body);
-  }
-
-  return new Request(`http://localhost${path}`, init);
-}
-
-async function json<Output>(response: Response, schema: z.ZodType<Output>): Promise<Output> {
-  return schema.parse(await response.json());
-}
-
 /** A campaign run by Amiri with Ezren as a player, whose Kyra and Mordred are in the party. */
 export async function campaign(handler: AnyElysia): Promise<string> {
-  const created = await handler.handle(
-    request('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } }),
-  );
-
-  const { id } = await json(created, z.object({ id: z.string() }));
-  const issued = await handler.handle(request('POST', `/campaigns/${id}/invites`, { as: amiri }));
-  const { token } = await json(issued, z.object({ token: z.string() }));
-  await handler.handle(request('POST', '/campaigns/join', { as: ezren, body: { token } }));
+  const web = routeClient(handler);
+  const created = await web.json('POST', '/campaigns', { as: amiri, body: { name: 'Abomination Vaults' } });
+  const { id } = z.object({ id: z.string() }).parse(created.body);
+  const issued = await web.json('POST', `/campaigns/${id}/invites`, { as: amiri });
+  const { token } = z.object({ token: z.string() }).parse(issued.body);
+  await web.send('POST', '/campaigns/join', { as: ezren, body: { token } });
   await Promise.all(
     [kyra, mordred].map(async (characterId) =>
-      handler.handle(request('POST', `/campaigns/${id}/characters`, { as: ezren, body: { characterId } })),
+      web.send('POST', `/campaigns/${id}/characters`, { as: ezren, body: { characterId } }),
     ),
   );
 
@@ -115,14 +88,10 @@ const Answer = z.object({ id: z.string(), status: z.string() });
 
 /** Ezren offers Kyra's longsword to Mordred, whom he also owns, and gets the offer's id. */
 export async function offered(handler: AnyElysia, id: string): Promise<string> {
-  const response = await handler.handle(
-    request('POST', `/campaigns/${id}/transfers/items`, {
-      as: ezren,
-      body: { from: kyra, to: mordred, item: longsword },
-    }),
-  );
+  const response = await routeClient(handler).json('POST', `/campaigns/${id}/transfers/items`, {
+    as: ezren,
+    body: { from: kyra, to: mordred, item: longsword },
+  });
 
-  const offer = await json(response, Answer);
-
-  return offer.id;
+  return Answer.parse(response.body).id;
 }
