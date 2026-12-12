@@ -71,6 +71,11 @@ function rulesBeforeHealth(
 
   return {
     ...equipped,
-    rules: [...buildRules(document, items, slots), ...equipped.rules, ...variantRulesInPlay(variants), ...added],
+    rules: [
+      ...buildRules(document, items, slots),
+      ...equipped.rules,
+      ...variantRulesInPlay(variants, document.build.choices),
+      ...added,
+    ],
   };
 }

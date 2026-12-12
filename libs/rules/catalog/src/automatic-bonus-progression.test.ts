@@ -7,6 +7,7 @@ import { FormulaValue } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import type { Origin } from '@pioneer/rules/sdk';
 import {
+  ChoiceValue,
   ContentId,
   contentId,
   ContentRegistry,
@@ -16,7 +17,9 @@ import {
   OriginHopKind,
   RollOption,
   RollOptionTail,
+  RuleElementKey,
   Selector,
+  SlotKey,
   VariantRuleId,
   VariantStructure,
 } from '@pioneer/rules/sdk';
@@ -26,8 +29,19 @@ import { core, coreRules } from './testing/core-rules';
 
 const LEVEL_MAX = 20;
 
-/** GM Core's skill item bonuses: the level each starts at (+1 first), the same for every skill. */
-const SKILL_LEVELS: readonly [number, number, number] = [3, 9, 17];
+/** GM Core's skill potency: the levels at which each of the six picked skills reaches +1, then +2, then +3. */
+const SKILL_PICKS: ReadonlyArray<{
+  readonly flag: string;
+  readonly skill: string;
+  readonly levels: ReadonlyArray<number>;
+}> = [
+  { flag: 'skill-potency-a', skill: 'skill:acrobatics', levels: [3, 9, 17] },
+  { flag: 'skill-potency-b', skill: 'skill:athletics', levels: [6, 13, 20] },
+  { flag: 'skill-potency-c', skill: 'skill:stealth', levels: [13, 15] },
+  { flag: 'skill-potency-d', skill: 'skill:arcana', levels: [15, 20] },
+  { flag: 'skill-potency-e', skill: 'skill:crafting', levels: [17] },
+  { flag: 'skill-potency-f', skill: 'skill:deception', levels: [20] },
+];
 
 /** GM Core's Automatic Bonus Progression table: the level each potency bonus starts at, +1 first. */
 const POTENCY_LEVELS = {
@@ -56,7 +70,18 @@ function automaticBonus(): ReadonlyArray<RuleInPlay> {
     throw new Error('The core pack has no Automatic Bonus Progression');
   }
 
-  return variantRulesInPlay([variant]);
+  const picks = Object.fromEntries(
+    variant.definition.rules.flatMap((rule, index) => {
+      const picked =
+        rule.key === RuleElementKey.ChoiceSet ? SKILL_PICKS.find(({ flag }) => flag === rule.flag) : undefined;
+
+      return picked === undefined
+        ? []
+        : [[SlotKey.parse(`${VARIANT}:${index}`), ChoiceValue.parse(picked.skill.slice('skill:'.length))]];
+    }),
+  );
+
+  return variantRulesInPlay([variant], picks);
 }
 
 const RULES = automaticBonus();
@@ -116,7 +141,7 @@ function appliedAcPotency(level: number): ReadonlyArray<PotencyLine> {
     .map(({ modifier }) => ({ origin: modifier.origin }));
 }
 
-const SKILLS = ['skill:acrobatics', 'skill:athletics', 'skill:stealth', 'skill:lore'] as const;
+const UNPICKED = ['skill:nature', 'skill:diplomacy', 'skill:lore'] as const;
 
 const LEVELS = Array.from(Array.from({ length: LEVEL_MAX }).keys(), (index) => index + 1);
 
@@ -127,12 +152,13 @@ describe('Automatic Bonus Progression potency bonuses, levels 1 to 20', () => {
     }
   });
 
-  test.each(LEVELS)('level %i adds the GM Core item bonus to every skill', (level) => {
-    for (const selector of SKILLS) {
-      expect({ selector, shift: shiftAt(level, selector) }).toStrictEqual({
-        selector,
-        shift: bonusAt(level, SKILL_LEVELS),
-      });
+  test.each(LEVELS)('level %i adds the GM Core item bonus to the six picked skills only', (level) => {
+    for (const { skill, levels } of SKILL_PICKS) {
+      expect({ skill, shift: shiftAt(level, skill) }).toStrictEqual({ skill, shift: bonusAt(level, levels) });
+    }
+
+    for (const selector of UNPICKED) {
+      expect({ selector, shift: shiftAt(level, selector) }).toStrictEqual({ selector, shift: 0 });
     }
   });
 
@@ -231,6 +257,9 @@ describe('Automatic Bonus Progression apex increase', () => {
     const registry = new ContentRegistry();
     registry.register(coreRules);
 
-    expect(registry.variantRule(VARIANT)?.definition.structure).toStrictEqual([VariantStructure.ApexBoost]);
+    expect(registry.variantRule(VARIANT)?.definition.structure).toStrictEqual([
+      VariantStructure.ApexBoost,
+      VariantStructure.ChoiceSlots,
+    ]);
   });
 });

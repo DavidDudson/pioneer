@@ -55,14 +55,18 @@ export function labelOf(rule: RuleInPlay): ModifierLabel {
   return text === undefined ? { entry: rule.origin.entry } : { text };
 }
 
-function modifierSource(rule: RuleInPlay, element: FlatModifierElement): ModifierSource {
+function modifierSource(
+  rule: RuleInPlay,
+  element: FlatModifierElement,
+  targets: ReadonlyArray<ModifierTarget>,
+): ModifierSource {
   return {
     modifier: {
       id: ruleIdOf(rule),
       slug: element.slug,
       label: labelOf(rule),
       type: element.type,
-      targets: element.selectors,
+      targets,
       predicate: element.predicate,
       origin: rule.origin,
     },
@@ -99,7 +103,10 @@ export function modifierRules(rules: ReadonlyArray<RuleInPlay>): ModifierRules {
     const { element } = rule;
 
     if (element.key === RuleElementKey.FlatModifier) {
-      modifiers.push(modifierSource(rule, element));
+      // A pick still to make (or one `resolvedRules` has not resolved) reaches nothing.
+      if (Array.isArray(element.selectors)) {
+        modifiers.push(modifierSource(rule, element, element.selectors));
+      }
     } else if (element.key === RuleElementKey.AdjustModifier) {
       adjustments.push(adjustment(rule, element));
     }

@@ -49,7 +49,8 @@ export function characterRootSlots(variants: ReadonlyArray<VariantRuleEntry>): R
 
 /**
  * The variant rules in force that add feat slots of their own (a `structure` of `extraSlots`: Free Archetype's) or
- * put a roll option in play (No Dedication Lock's), as grant roots, so the `ChoiceSet`s and `RollOption`s in their
+ * put a roll option in play (No Dedication Lock's) or ask for picks of their own (`choiceSlots`: Automatic Bonus
+ * Progression's skills), as grant roots, so the `ChoiceSet`s and `RollOption`s in their
  * rules count beside the character's. A pick for a slot it does not have is kept and read again when the variant
  * comes back.
  */
@@ -59,6 +60,7 @@ export function variantGrantRoots(variants: ReadonlyArray<VariantRuleEntry>): Re
     .filter(
       ({ definition }) =>
         definition.structure?.includes(VariantStructure.ExtraSlots) === true ||
+        definition.structure?.includes(VariantStructure.ChoiceSlots) === true ||
         definition.rules.some(({ key }) => key === RuleElementKey.RollOption),
     )
     .map(({ id }): GrantRoot => {

@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonObject } from '@pioneer/character/domain/testing';
 import type { PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { Attribute, ContentKind, ContentRegistry, VariantRuleId } from '@pioneer/rules/sdk';
+import { Attribute, ContentKind, ContentRegistry, VariantRuleId, VariantStructure } from '@pioneer/rules/sdk';
 import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
@@ -82,5 +83,68 @@ describe('PathbuilderImportService.importPathbuilder: Automatic Bonus Progressio
   test('enables nothing for an export without them', async () => {
     const stripped = { ...mordredExport, build: { ...mordredExport.build, mods: {} } };
     expect(await enabledFor(stripped)).toStrictEqual([]);
+  });
+});
+
+describe('PathbuilderImportService.importPathbuilder: Automatic Bonus Progression skill picks', () => {
+  const all = Object.values(Attribute);
+  const skills = ['athletics', 'nature', 'religion'].map((value) => ({ value, label: value }));
+
+  const pick = (flag: string, level: number): JsonObject => ({
+    key: 'ChoiceSet',
+    flag,
+    choices: skills,
+    predicate: [{ gte: ['self:level', level] }],
+  });
+
+  const FLAGS = ['skill-potency-a', 'skill-potency-b', 'skill-potency-c'];
+
+  const pack = new ContentPackBuilder()
+    .withId('core-rules')
+    .withAncestry('human', { boosts: [all] })
+    .withBackground('cursed', [['cha', 'str'], all])
+    .withClass('champion', ['str', 'dex'])
+    .withVariantRuleElements(
+      'automatic-bonus-progression',
+      [VariantStructure.ChoiceSlots],
+      FLAGS.map((flag, index) => pick(flag, [3, 6, 13][index] ?? 1)),
+    );
+
+  const variant = pack.idOf(ContentKind.VariantRule, 'automatic-bonus-progression');
+
+  /** The skill each skill potency pick holds, by its flag, after importing Mordred with `mods`. */
+  async function picksFor(
+    mods: Readonly<Record<string, Readonly<Record<string, number>>>>,
+  ): Promise<Record<string, string>> {
+    const importer = new PathbuilderImportService(
+      {
+        characters: new InMemoryCharacterRepository(),
+        content: fixedContent(pack.build()),
+        variants: new InMemoryCharacterVariantRepository(),
+      },
+      fixedClock('2026-10-07T10:00:00Z'),
+    );
+
+    const raw = { ...mordredExport, build: { ...mordredExport.build, mods } };
+    const { character } = await importer.importPathbuilder(UserId.parse(newId()), raw);
+    const { choices } = character.document.build;
+
+    return Object.fromEntries(
+      Object.entries(choices).flatMap(([slot, value]) => {
+        const index = Number(slot.slice(slot.lastIndexOf(':') + 1));
+        const flag = FLAGS[index];
+
+        return flag === undefined || !slot.startsWith(variant) ? [] : [[flag, String(value)]];
+      }),
+    );
+  }
+
+  test('puts the skill with the largest Potency Bonus in the first pick', async () => {
+    const picks = await picksFor({ Religion: { 'Potency Bonus': 1 }, Nature: { 'Potency Bonus': 2 } });
+    expect(picks).toStrictEqual({ 'skill-potency-a': 'nature', 'skill-potency-b': 'religion' });
+  });
+
+  test('picks nothing for an export that lists no skill Potency Bonus', async () => {
+    expect(await picksFor({ Perception: { 'Potency Bonus': 1 } })).toStrictEqual({});
   });
 });
