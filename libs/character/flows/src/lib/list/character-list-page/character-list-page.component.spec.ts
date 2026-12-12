@@ -11,6 +11,7 @@ import {
   provideServerStateTesting,
 } from '@pioneer/character/feature/testing';
 import { frontierMessages } from '@pioneer/frontier';
+import { AncestryId } from '@pioneer/rules/sdk';
 import { provideI18n } from '@pioneer/shared/web';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
@@ -129,6 +130,28 @@ describe('CharacterListPage', () => {
     expect(headers).toStrictEqual(expect.arrayContaining(['Name', 'Ancestry', 'Class', 'Level', 'Updated']));
     const names = [...root.querySelectorAll('fr-table tbody tr a')].map((link) => link.textContent.trim());
     expect(names).toStrictEqual(['Amiri', 'Kyra']);
+  });
+
+  it('lists a character whose ancestry no loaded content has, with its name and no error', async () => {
+    const stranger = new CharacterBuilder()
+      .named('Stranger')
+      .withAncestry(AncestryId.parse('0b7c4f5e-8d1a-5c2b-9e3f-4a6b7c8d9e0f'))
+      .build();
+
+    const list = z.encode(CharacterPage, {
+      items: [stranger],
+      total: CharacterCount.parse(1),
+      page: PageNumber.parse(1),
+      pageSize: PAGE_SIZE,
+    });
+
+    const root = await open('/characters', list);
+
+    const row = present(root.querySelector('fr-table tbody tr'));
+    expect(row.textContent).toContain('Stranger');
+    expect(row.textContent).toContain('Ancestry not loaded');
+    expect(row.textContent).not.toContain('0b7c4f5e');
+    expect(root.querySelector('[role="alert"]')).toBeNull();
   });
 
   it('asks the server for the order its address holds', async () => {

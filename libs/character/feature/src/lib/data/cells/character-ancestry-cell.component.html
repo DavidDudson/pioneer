@@ -1,5 +1,7 @@
 @if (value() !== '' && ancestries.loading()) {
   <fr-skeleton width="md" />
+} @else if (value() !== '' && ancestries.isUnknown(value())) {
+  {{ 'character.list.unknownAncestry' | transloco }}
 } @else {
   {{ ancestries.name(value()) }}
 }

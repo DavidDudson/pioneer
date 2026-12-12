@@ -71,7 +71,9 @@
       "class": "Klasse",
       "level": "Stufe",
       "updated": "Aktualisiert"
-    }
+    },
+    "unknownAncestry": "Abstammung nicht geladen",
+    "unknownClass": "Klasse nicht geladen"
   },
   "generate": {
     "title": "Charakter erzeugen",
