@@ -66,7 +66,7 @@ function activationsOf(entry: ContentEntry): ReadonlyArray<Activation> {
 }
 
 /** The activations with a frequency of each item in the registry that has any; read once per registry. */
-function itemActivations(registry: ContentRegistry): ReadonlyMap<ContentId, ReadonlyArray<Activation>> {
+export function itemActivations(registry: ContentRegistry): ReadonlyMap<ContentId, ReadonlyArray<Activation>> {
   const existing = ACTIVATIONS_READ.get(registry);
 
   if (existing !== undefined) {
