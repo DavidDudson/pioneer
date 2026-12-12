@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { SheetMode } from '@pioneer/character/domain';
 import { packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
 import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
@@ -20,7 +20,7 @@ const PICKS: PackContentsLoader = {
   load: async (): Promise<PackContents> =>
     packContentsFromFiles(
       { id: PICKS_PACK, title: 'Unplaced picks', publisher: 'Pioneer tests', license: 'homebrew' },
-      [picks.otherEntries],
+      [encodedEntries(picks.otherEntries)],
     ),
 };
 

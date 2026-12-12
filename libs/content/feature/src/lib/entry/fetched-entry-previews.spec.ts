@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { prebuildContentTesting, provideContentTesting, TestContentDelivery } from '@pioneer/rules/data-access/testing';
 import { ContentKind, packContentsFromFiles, Trait, traitId } from '@pioneer/rules/sdk';
 import type { PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import { canPreview } from '@pioneer/rules/ui';
 import type { EntryPreviews } from '@pioneer/rules/ui';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
@@ -22,7 +22,7 @@ const PACK = new ContentPackBuilder()
 
 const LOADER: PackContentsLoader = {
   id: PACK.id,
-  load: async () => packContentsFromFiles(PACK.manifest, [PACK.otherEntries]),
+  load: async () => packContentsFromFiles(PACK.manifest, [encodedEntries(PACK.otherEntries)]),
 };
 
 function previews(): EntryPreviews {

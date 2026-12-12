@@ -7,7 +7,7 @@ import { frontierMessages } from '@pioneer/frontier';
 import { prebuildContentTesting, provideContentTesting, TestContentDelivery } from '@pioneer/rules/data-access/testing';
 import { ContentKind, packContentsFromFiles } from '@pioneer/rules/sdk';
 import type { ContentPack, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
 import { IDLE_SCHEDULER, provideI18n } from '@pioneer/shared/web';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -30,7 +30,7 @@ const PACK: ContentPack = BUILDER.withFeat('sudden-charge', {
 
 const LOADER: PackContentsLoader = {
   id: PACK.id,
-  load: async () => packContentsFromFiles(PACK.manifest, [PACK.otherEntries]),
+  load: async () => packContentsFromFiles(PACK.manifest, [encodedEntries(PACK.otherEntries)]),
 };
 
 /** The shell's messages the search reads: the app owns them, so the spec holds the ones it needs. */
