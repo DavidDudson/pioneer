@@ -39,6 +39,7 @@ export class ActionSummary {
   public readonly action = input.required<ShownAction>();
 
   protected readonly level = HeadingLevel.Four;
+  protected readonly unapplied = ActionsMessage.SummaryUnapplied;
   /** What an item action spends and has left as a plain badge, then its traits as chips that open their cards. */
   protected readonly badges = computed((): ReadonlyArray<Chip> => {
     const { resource, line } = this.action();

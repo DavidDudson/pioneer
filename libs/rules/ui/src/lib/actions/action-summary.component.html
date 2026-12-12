@@ -16,6 +16,9 @@
   }
   <pio-action-recharge [period]="action().line.recharge" />
   <pio-rich-text [text]="effect()" [headingLevel]="level" />
+  @if (action().line.unapplied === true) {
+    <fr-text variant="caption" tone="muted">{{ unapplied | transloco }}</fr-text>
+  }
   <pio-statistic-conditions [conditions]="action().conditions" />
   @for (reason of action().reasons; track reason) {
     <fr-text variant="caption" tone="muted">{{ reason }}</fr-text>

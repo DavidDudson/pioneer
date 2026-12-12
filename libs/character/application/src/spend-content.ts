@@ -2,6 +2,8 @@ import {
   activeSpellOf,
   effectContent,
   isSpellEffectOffered,
+  itemActivations,
+  itemContent,
   spellContent,
   SpellSpendKind,
   SpendProblem,
@@ -116,13 +118,32 @@ function listsForm(
   return effects.some((listed) => spellEffectId(listed) === to && isSpellEffectOffered(listed, facts));
 }
 
-/** Whether the spend puts on the character a form that the action's content does not list, or does not offer the character. */
+/**
+ * Whether using `action` can put `effect` on the user: one of its own activations gives it, or it is an item and a
+ * property rune, which works on the item it is etched on, has an activation that gives it.
+ */
+function activationGives(registry: ContentRegistry, action: ContentId, effect: ContentId): boolean {
+  const all = itemActivations(registry);
+  const gives = (id: ContentId): boolean => all.get(id)?.some((activation) => activation.effect === effect) === true;
+
+  return (
+    gives(action) ||
+    (itemContent(registry).has(action) &&
+      [...all.keys()].some((id) => entryOf(registry, id)?.kind === ContentKind.Rune && gives(id)))
+  );
+}
+
+/** Whether the spend puts on the character an effect that neither the action's content lists as a form nor an item activation gives. */
 function wrongApply(
   { action, apply }: SpendRequest,
   registry: ContentRegistry,
   facts: PredicateFacts | undefined,
 ): boolean {
-  return apply !== undefined && !listsForm({ action, to: apply.effect }, registry, facts);
+  return (
+    apply !== undefined &&
+    !listsForm({ action, to: apply.effect }, registry, facts) &&
+    !activationGives(registry, action, apply.effect)
+  );
 }
 
 /** Whether the spend shifts a form that the action's content does not: the effect must be a polymorph one, the spell must shift forms, and list the form it shifts to, offered to the character by its roll options. */

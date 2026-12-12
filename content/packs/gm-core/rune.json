@@ -140,7 +140,8 @@
         {
           "slug": "set-free",
           "name": "Set Free",
-          "cost": "two"
+          "cost": "two",
+          "unapplied": true
         }
       ]
     },
@@ -285,7 +286,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -2355,7 +2357,8 @@
           "frequency": {
             "max": 1,
             "per": "hour"
-          }
+          },
+          "unapplied": true
         },
         {
           "slug": "seal-of-mending",
@@ -2363,7 +2366,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -3200,7 +3204,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -3333,7 +3338,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "effect": "a1d95c0c-87e7-56f5-ae07-3700660c049a"
         }
       ],
       "type": "property",
@@ -3465,7 +3471,8 @@
           "frequency": {
             "max": 3,
             "per": "day"
-          }
+          },
+          "effect": "a1d95c0c-87e7-56f5-ae07-3700660c049a"
         }
       ],
       "type": "property",
@@ -3693,7 +3700,8 @@
         {
           "slug": "costume-change",
           "name": "Costume Change",
-          "cost": "one"
+          "cost": "one",
+          "unapplied": true
         }
       ]
     },
@@ -5045,7 +5053,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -5417,12 +5426,14 @@
         {
           "slug": "channeled-release",
           "name": "Channeled Release",
-          "cost": "two"
+          "cost": "two",
+          "unapplied": true
         },
         {
           "slug": "safe-release",
           "name": "Safe Release",
-          "cost": "one"
+          "cost": "one",
+          "unapplied": true
         }
       ]
     },
@@ -6040,7 +6051,8 @@
           "frequency": {
             "max": 1,
             "per": "day"
-          }
+          },
+          "unapplied": true
         }
       ],
       "type": "property",
@@ -6734,7 +6746,8 @@
           "frequency": {
             "max": 1,
             "per": "hour"
-          }
+          },
+          "effect": "009ab746-e41f-5a38-8c59-aba0ac81fbdd"
         }
       ],
       "type": "property",
@@ -6838,7 +6851,8 @@
         {
           "slug": "take-to-the-skies",
           "name": "Take to the Skies",
-          "cost": "two"
+          "cost": "two",
+          "effect": "285c7123-8b01-59e2-b996-08c9db826af5"
         }
       ]
     },

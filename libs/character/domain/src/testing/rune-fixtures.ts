@@ -2,6 +2,12 @@ import type { MagicItemFields } from '@pioneer/rules/sdk/testing';
 
 import { clumsyFixtureId } from './condition-fixture-ids';
 
+/** The effect the Invisibility fixture's activation puts on the wearer. */
+export const GO_INVISIBLE_EFFECT = 'ee111111-1111-4111-8111-111111111111';
+
+/** The effect the Winged fixture's activation puts on the wearer. */
+export const SKIES_EFFECT = 'ee222222-2222-4222-8222-222222222222';
+
 /** The property runes `ITEM_FIXTURES` holds, by name. */
 export const RuneFixture = {
   /** A weapon rune that gives +1 status to Perception, so a test sees its rules work. */
@@ -81,7 +87,10 @@ export const RUNES: Readonly<Record<RuneFixture, MagicItemFields>> = {
     data: { ...weaponRune().data, activations: [{ slug: 'coating', name: 'Coating', cost: 'one' }] },
   },
   [RuneFixture.Animated]: {
-    data: { ...weaponRune('melee').data, activations: [{ slug: 'set-free', name: 'Set Free', cost: 'two' }] },
+    data: {
+      ...weaponRune('melee').data,
+      activations: [{ slug: 'set-free', name: 'Set Free', cost: 'two', unapplied: true }],
+    },
   },
   [RuneFixture.SpellReservoir]: {
     data: {
@@ -98,7 +107,7 @@ export const RUNES: Readonly<Record<RuneFixture, MagicItemFields>> = {
   [RuneFixture.Holy]: {
     data: {
       ...weaponRune('without-unholy-rune').data,
-      activations: [{ slug: 'holy-healing', name: 'Holy Healing', frequency: { max: 1, per: 'day' } }],
+      activations: [{ slug: 'holy-healing', name: 'Holy Healing', frequency: { max: 1, per: 'day' }, unapplied: true }],
     },
   },
   [RuneFixture.Unholy]: weaponRune('without-holy-rune'),
@@ -110,13 +119,22 @@ export const RUNES: Readonly<Record<RuneFixture, MagicItemFields>> = {
   [RuneFixture.Invisibility]: {
     data: {
       ...armorRune().data,
-      activations: [{ slug: 'go-invisible', name: 'Go Invisible', frequency: { max: 1, per: 'day' } }],
+      activations: [
+        { slug: 'go-invisible', name: 'Go Invisible', frequency: { max: 1, per: 'day' }, effect: GO_INVISIBLE_EFFECT },
+      ],
     },
   },
   [RuneFixture.Winged]: {
     data: {
       ...armorRune().data,
-      activations: [{ slug: 'take-to-the-skies', name: 'Take to the Skies', frequency: { max: 1, per: 'hour' } }],
+      activations: [
+        {
+          slug: 'take-to-the-skies',
+          name: 'Take to the Skies',
+          frequency: { max: 1, per: 'hour' },
+          effect: SKIES_EFFECT,
+        },
+      ],
     },
   },
   [RuneFixture.Ready]: armorRune(),

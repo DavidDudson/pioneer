@@ -84,6 +84,8 @@ interface ActivationRune {
   readonly activation: string;
   readonly name: string;
   readonly cost: string;
+  /** The effect the activation puts on the wearer; absent when the engine applies none, which the content records as `unapplied`. */
+  readonly applied?: object;
 }
 
 /** The armour runes whose only mechanic is an activation the content lists with a cost and no frequency. */
@@ -92,8 +94,18 @@ const ACTIVATION_RUNES: ReadonlyArray<ActivationRune> = [
   { slug: 'rune:advancing-greater', activation: 'advancing-greater', name: 'Advancing (Greater)', cost: 'free' },
   { slug: 'rune:gliding', activation: 'gliding', name: 'Gliding', cost: 'one' },
   { slug: 'rune:portable', activation: 'portable', name: 'Portable', cost: 'three' },
-  { slug: 'rune:raiment', activation: 'costume-change', name: 'Costume Change', cost: 'one' },
-  { slug: 'rune:malleable', activation: 'reconfigure-armor', name: 'Reconfigure Armor', cost: 'one' },
+  {
+    slug: 'rune:raiment',
+    activation: 'costume-change',
+    name: 'Costume Change',
+    cost: 'one',
+  },
+  {
+    slug: 'rune:malleable',
+    activation: 'reconfigure-armor',
+    name: 'Reconfigure Armor',
+    cost: 'one',
+  },
   { slug: 'rune:swallow-spike', activation: 'swallow-spike', name: 'Swallow-Spike', cost: 'reaction' },
   {
     slug: 'rune:swallow-spike-greater',
@@ -107,7 +119,13 @@ const ACTIVATION_RUNES: ReadonlyArray<ActivationRune> = [
     name: 'Swallow-Spike (Major)',
     cost: 'reaction',
   },
-  { slug: 'rune:winged-greater', activation: 'take-to-the-skies', name: 'Take to the Skies', cost: 'two' },
+  {
+    slug: 'rune:winged-greater',
+    activation: 'take-to-the-skies',
+    name: 'Take to the Skies',
+    cost: 'two',
+    applied: { effect: '285c7123-8b01-59e2-b996-08c9db826af5' },
+  },
 ];
 
 const MOONWEAVE_HEALING: ReadonlyArray<readonly [string, number]> = [
@@ -190,7 +208,9 @@ describe('armour property rune rules', () => {
 
     expect(entry?.data).toStrictEqual(
       expect.objectContaining({
-        activations: [{ slug: rune.activation, name: rune.name, cost: rune.cost }],
+        activations: [
+          { slug: rune.activation, name: rune.name, cost: rune.cost, ...(rune.applied ?? { unapplied: true }) },
+        ],
       }),
     );
   });

@@ -55,6 +55,23 @@ describe('spendOf with a form', () => {
   });
 });
 
+describe('spendOf for an activation with an effect', () => {
+  it('puts the effect on the character in the same spend, so taking the spend back removes it', () => {
+    const effect = ContentId.parse(newId());
+
+    const spend = spendOf(registry, {
+      line: { id: BARRIER, name: 'Go Invisible', cost: ActionCost.One, applies: effect },
+      actions: undefined,
+    });
+
+    expect(spend).toMatchObject({ apply: { effect } });
+  });
+
+  it('puts nothing on the character for an activation with no effect', () => {
+    expect(spendOf(registry, useOf(BARRIER))).not.toHaveProperty('apply');
+  });
+});
+
 describe('spendOf for breath', () => {
   it('marks a spell cast, which costs a character holding its breath an extra round', () => {
     expect(spendOf(registry, useOf(BARRIER, 'wizard:2'))).toMatchObject({ cast: true });

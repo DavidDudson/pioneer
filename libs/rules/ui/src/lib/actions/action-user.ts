@@ -4,7 +4,7 @@ export type { UsePayment, UsePayOption } from './action-line';
 
 /** What using something needs to know of it: what it is, its cost and how much of it the turn can pay. */
 export type UsableLine = Pick<ActionLine, 'id' | 'name' | 'cost' | 'upTo' | 'affordable' | 'affordableUpTo'> &
-  Partial<Pick<ActionLine, 'status' | 'payment' | 'payOptions'>> & {
+  Partial<Pick<ActionLine, 'status' | 'payment' | 'payOptions' | 'applies'>> & {
     /** Whether using it is an attack, which moves the multiple attack penalty on. */
     readonly attack?: true | undefined;
   };

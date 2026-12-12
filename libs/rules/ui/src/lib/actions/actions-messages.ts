@@ -39,6 +39,8 @@ export const ActionsMessage = {
   SummaryRequirements: 'rules.actions.summary.requirements',
   /** Label of when a spent action can be used again in its hover summary. */
   SummaryRecharge: 'rules.actions.summary.recharge',
+  /** Says the effect of an item activation is not applied, so the player applies it by hand. */
+  SummaryUnapplied: 'rules.actions.summary.unapplied',
 } as const;
 
 /** When a spent action can be used again, by the period its frequency refreshes over. */

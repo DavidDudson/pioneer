@@ -398,7 +398,8 @@
       "summary": {
         "trigger": "Auslöser",
         "requirements": "Voraussetzungen",
-        "recharge": "Wieder einsetzbar"
+        "recharge": "Wieder einsetzbar",
+        "unapplied": "Nicht angewendet: Wende die Wirkung von Hand an."
       },
       "recharge": {
         "turn": "Im nächsten Zug.",
