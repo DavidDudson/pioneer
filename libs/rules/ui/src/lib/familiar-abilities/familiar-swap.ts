@@ -15,14 +15,8 @@ export interface FamiliarSwapView {
   readonly rows: ReadonlyArray<FamiliarSwapRow>;
 }
 
-/** The ability picked for a slot. */
-export interface FamiliarSwapChoice {
-  readonly slot: string;
-  readonly selection: string;
-}
-
 /** Saves the ability picked for a slot. */
-export type SaveFamiliarSwap = (choice: FamiliarSwapChoice) => Promise<void>;
+export type SaveFamiliarSwap = (choice: { readonly slot: string; readonly selection: string }) => Promise<void>;
 
 /** Changes the ability in a slot to another; resolves once it is saved. */
 export type SwapFamiliarAbility = (slot: string, selection: string) => Promise<void>;

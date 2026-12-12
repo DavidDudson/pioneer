@@ -93,7 +93,7 @@ describe(FamiliarSwap, () => {
     expect(host(fixture).querySelector('pio-table-picker')).toBeNull();
   });
 
-  it('keeps the table open with the failure beside it when the change fails', async () => {
+  it('closes the table and shows the failure beside the Change button when the change fails', async () => {
     const fixture = await render({
       swap: async () => {
         throw new Error('offline');
@@ -102,8 +102,9 @@ describe(FamiliarSwap, () => {
 
     await choose(fixture, 'Lifelink');
     await vi.waitFor(() => {
-      expect(host(fixture).querySelector('fr-alert')).not.toBeNull();
+      expect(host(fixture).querySelector('fr-alert')?.textContent.trim()).not.toBe('');
     });
-    expect(host(fixture).querySelector('pio-table-picker')).not.toBeNull();
+    expect(host(fixture).querySelector('pio-table-picker')).toBeNull();
+    expect(changeButton(fixture)).toBeDefined();
   });
 });
