@@ -125,10 +125,8 @@ export class LocalePreferences {
   readonly #browser = readBrowserLocale(this.#document);
   /** The visitor's switch under way; the next one waits for it, so a slower switch finishing late cannot undo a newer one. */
   #visitorSwitch: Promise<void> = Promise.resolve();
-  readonly #ui = signal(this.#cached.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE);
-  readonly #content = signal(
-    this.#cached.content ?? this.#cached.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE,
-  );
+  readonly #ui = signal(this.#cached.ui ?? this.#unchosen());
+  readonly #content = signal(this.#cached.content ?? this.#cached.ui ?? this.#unchosen());
   readonly #distanceUnit = signal(this.#cached.distanceUnit ?? DistanceUnit.Feet);
   readonly #bodyFont = signal(this.#cached.bodyFont ?? BodyFont.Thematic);
   readonly #monoFont = signal(this.#cached.monoFont ?? MonoFont.Standard);
@@ -138,6 +136,11 @@ export class LocalePreferences {
   public readonly distanceUnit = this.#distanceUnit.asReadonly();
   public readonly bodyFont = this.#bodyFont.asReadonly();
   public readonly monoFont = this.#monoFont.asReadonly();
+
+  /** The UI locale shown when the account chose none: the visitor's choice, else the browser's, else the source. */
+  #unchosen(): Locale {
+    return this.#visitor ?? this.#browser ?? SOURCE_LOCALE;
+  }
 
   /** Loads the UI locale's root messages and activates it. Runs once before bootstrap. */
   public async apply(): Promise<void> {
@@ -151,7 +154,7 @@ export class LocalePreferences {
    */
   public async adopt(choices: DisplayChoices): Promise<void> {
     // Activating the current locale again is cheap: its messages are already loaded.
-    const ui = choices.ui ?? this.#visitor ?? this.#browser ?? SOURCE_LOCALE;
+    const ui = choices.ui ?? this.#unchosen();
     await this.#activate(ui);
     this.#ui.set(ui);
     // An unchosen content locale follows the UI locale (ADR-0084).
