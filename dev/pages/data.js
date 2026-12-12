@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797065573029,
+  "lastUpdate": 1797065589528,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12358,6 +12358,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "753bda3fe1cbb5e616e52a341b2889c9cef499c2",
+          "message": "feat(content): resolve supersession per character and campaign (#2956)\n\n* feat(content): resolve supersession per character and campaign\n\nA homebrew entry's supersedes hides the entry it names for whoever has its\npack in force, and for no one else: the resolver reads the entries of one\nregistry, which already holds only that character's or campaign's packs.\nChains are followed, two packs naming one entry are reported as a conflict,\nand a cycle is reported and replaces nothing. Stored ids are never rewritten.\n\nCloses #1150\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): find supersession cycles over every declared edge\n\nA loop is now found from every declared supersedes edge, so one that runs\nthrough an entry two others also name is still reported and replaces nothing,\nand so does a chain running into it. A cycle is reported once as the ids on it.\nPacks kept only for held picks no longer replace anything.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): keep supersedes on ancestries, creatures and statistics\n\nA pack file files these kinds as definitions, which dropped the entry's\nsupersedes, so a homebrew ancestry could never replace anything. The\ndefinitions now carry it, and supersession reads them with the other entries.\nVariant rules still do not carry it.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): keep supersedes on variant rules\n\nVariant rule definitions now carry supersedes through pack conversion, and\nsupersession reads them with the other definitions.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T18:49:20+10:00",
+          "tree_id": "e940deab1c49fe1c1a91037ef0f3da1b0f0bf3db",
+          "url": "https://github.com/DavidDudson/pioneer/commit/753bda3fe1cbb5e616e52a341b2889c9cef499c2"
+        },
+        "date": 1797065585928,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4900,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
