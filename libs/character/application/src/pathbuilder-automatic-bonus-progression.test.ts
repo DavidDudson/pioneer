@@ -94,7 +94,7 @@ describe('PathbuilderImportService.importPathbuilder: Automatic Bonus Progressio
     key: 'ChoiceSet',
     flag,
     choices: skills,
-    predicate: [{ gte: ['self:level', level] }],
+    predicate: { nodes: [{ gte: ['self:level', level] }], roots: [0] },
   });
 
   const FLAGS = ['skill-potency-a', 'skill-potency-b', 'skill-potency-c'];

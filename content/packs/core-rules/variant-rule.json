@@ -1157,28 +1157,40 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "potency",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor"],
+        "items": {
+          "nodes": ["item:type:armor"],
+          "roots": [0]
+        },
         "property": "potency",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:armor"],
+        "items": {
+          "nodes": ["item:type:armor"],
+          "roots": [0]
+        },
         "property": "resilient",
         "mode": "override",
         "value": 0
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 0,
@@ -1196,7 +1208,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 1,
@@ -1217,7 +1232,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 2,
@@ -1238,7 +1256,10 @@
       },
       {
         "key": "ItemAlteration",
-        "items": ["item:type:weapon"],
+        "items": {
+          "nodes": ["item:type:weapon"],
+          "roots": [0]
+        },
         "property": "striking",
         "mode": "override",
         "value": 3,
