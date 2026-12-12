@@ -231,9 +231,8 @@
     "portrait": {
       "upload": "Upload portrait",
       "remove": "Remove portrait",
-      "notPng": "That file is not a PNG. Choose a square PNG.",
-      "notSquare": "That image is not square. Crop it to a square and try again.",
-      "tooLarge": "That image is over 256 KiB. Shrink it and try again."
+      "unreadable": "That file is not an image we can read. Choose a PNG, JPEG or WebP image.",
+      "failed": "The portrait was not saved. Try again."
     },
     "created": "Created",
     "updated": "· updated",

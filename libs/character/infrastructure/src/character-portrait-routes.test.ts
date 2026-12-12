@@ -14,11 +14,16 @@ import { problemHandler } from '@pioneer/shared/server';
 import { actingAs, FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';
 import type { RouteClient } from '@pioneer/shared/server/testing';
 import { Elysia } from 'elysia';
+import * as z from 'zod';
 
 import { characterPortraitRoutes } from './character-portrait-routes';
 
 const amiri = UserId.parse(newId());
 const ezren = UserId.parse(newId());
+
+/** What an edit's answer says about the portrait: the character's version and its stamp, absent for none. */
+const Answer = z.object({ character: z.object({ version: z.number(), portrait: z.number().optional() }) });
+
 const NUL = String.fromCodePoint(0);
 
 /** A WebP file's opening twelve bytes (`RIFF`, a size, `WEBP`) then `tail` more bytes, as base64. */
@@ -34,6 +39,7 @@ async function base64Of(response: Response): Promise<string> {
 }
 
 interface SetUp {
+  readonly version: number;
   readonly web: RouteClient;
   readonly api: Pick<Elysia, 'handle'>;
   readonly path: string;
@@ -50,20 +56,34 @@ async function setUp(): Promise<SetUp> {
     ancestry: humanAncestryId,
   });
 
-  const service = new CharacterPortraitService(repository, new InMemoryCharacterPortraitRepository(), clock);
-  const api = new Elysia().use(problemHandler).use(characterPortraitRoutes(service, new FakeAuthenticator()));
+  const characters = new CharacterService(repository, content, clock);
 
-  return { web: routeClient(api), api, path: `/characters/${kyra.id}/portrait` };
+  const service = new CharacterPortraitService({
+    characters: repository,
+    portraits: new InMemoryCharacterPortraitRepository(),
+    edits: characters,
+    clock,
+  });
+
+  const routes = characterPortraitRoutes(service, characters, new FakeAuthenticator());
+  const api = new Elysia().use(problemHandler).use(routes);
+
+  return { version: kyra.version, web: routeClient(api), api, path: `/characters/${kyra.id}/portrait` };
 }
 
 describe('character portrait routes', () => {
-  test('the images are stored, then read back as WebP at each size', async () => {
-    const { web, path } = await setUp();
+  test('the images are stored and marked on the character, then read back as WebP at each size', async () => {
+    const { web, path, version } = await setUp();
     const full = webp(40);
     const thumb = webp(8);
 
-    const set = await web.json('PUT', path, { as: amiri, body: { full, thumb } });
-    expect(set).toStrictEqual({ status: 200, body: { hasPortrait: true } });
+    const set = await web.json('PUT', path, { as: amiri, body: { expectedVersion: version, full, thumb } });
+    const answer = Answer.parse(set.body);
+    expect([set.status, answer.character.version, answer.character.portrait === undefined]).toStrictEqual([
+      200,
+      version + 1,
+      false,
+    ]);
 
     const readFull = await web.send('GET', `${path}/full`, { as: amiri });
     expect(readFull.headers.get('content-type')).toBe('image/webp');
@@ -72,8 +92,8 @@ describe('character portrait routes', () => {
   });
 
   test('a browser holding the current image is told it has not changed', async () => {
-    const { web, api, path } = await setUp();
-    await web.json('PUT', path, { as: amiri, body: { full: webp(4), thumb: webp(4) } });
+    const { web, api, path, version } = await setUp();
+    await web.json('PUT', path, { as: amiri, body: { expectedVersion: version, full: webp(4), thumb: webp(4) } });
     const first = await web.send('GET', `${path}/thumb`, { as: amiri });
     const etag = first.headers.get('etag') ?? '';
 
@@ -85,22 +105,35 @@ describe('character portrait routes', () => {
     expect(first.headers.get('cache-control')).toBe('private, max-age=31536000, immutable');
   });
 
-  test('removing the portrait leaves nothing to read', async () => {
-    const { web, path } = await setUp();
-    await web.json('PUT', path, { as: amiri, body: { full: webp(4), thumb: webp(4) } });
-    const removed = await web.json('DELETE', path, { as: amiri });
-    expect(removed).toStrictEqual({ status: 200, body: { hasPortrait: false } });
+  test('removing the portrait clears the mark and leaves nothing to read', async () => {
+    const { web, path, version } = await setUp();
+    await web.json('PUT', path, { as: amiri, body: { expectedVersion: version, full: webp(4), thumb: webp(4) } });
+    const removed = await web.json('DELETE', `${path}?expectedVersion=${version + 1}`, { as: amiri });
+    const answer = Answer.parse(removed.body);
+    expect([removed.status, answer.character.version, answer.character.portrait]).toStrictEqual([
+      200,
+      version + 2,
+      undefined,
+    ]);
+
     expect(await web.status('GET', `${path}/full`, { as: amiri })).toBe(404);
+  });
+
+  test('a stale version is a conflict and stores nothing the character shows', async () => {
+    const { web, path, version } = await setUp();
+    const images = { full: webp(4), thumb: webp(4) };
+
+    expect(await web.status('PUT', path, { as: amiri, body: { expectedVersion: version + 5, ...images } })).toBe(409);
   });
 
   test.each([
     ['not WebP', { full: btoa('PNG....'), thumb: webp(4) }],
     ['a full image over the cap', { full: webp(70_000), thumb: webp(4) }],
     ['a thumbnail over the cap', { full: webp(4), thumb: webp(9000) }],
-  ])('%s is refused', async (_what, body) => {
-    const { web, path } = await setUp();
+  ])('%s is refused', async (_what, images) => {
+    const { web, path, version } = await setUp();
 
-    expect(await web.status('PUT', path, { as: amiri, body })).toBe(422);
+    expect(await web.status('PUT', path, { as: amiri, body: { expectedVersion: version, ...images } })).toBe(422);
   });
 
   test('signed out, nothing is read', async () => {
@@ -109,14 +142,14 @@ describe('character portrait routes', () => {
     expect(await web.status('GET', `${path}/thumb`)).toBe(401);
   });
 
-  test("another user's portrait is not found to read or to set", async () => {
-    const { web, path } = await setUp();
-    const images = { full: webp(4), thumb: webp(4) };
+  test("another user's character has no portrait to read, set or remove", async () => {
+    const { web, path, version } = await setUp();
+    const images = { expectedVersion: version, full: webp(4), thumb: webp(4) };
     await web.json('PUT', path, { as: amiri, body: images });
 
     expect(await web.status('GET', `${path}/thumb`, { as: ezren })).toBe(404);
     expect(await web.status('PUT', path, { as: ezren, body: images })).toBe(404);
-    expect(await web.status('DELETE', path, { as: ezren })).toBe(404);
+    expect(await web.status('DELETE', `${path}?expectedVersion=${version + 1}`, { as: ezren })).toBe(404);
   });
 
   test('a character with no portrait has nothing to read', async () => {

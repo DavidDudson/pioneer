@@ -4,7 +4,7 @@ import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { CharacterLevel, CharacterName } from './character-fields';
-import { CharacterPortrait } from './character-portrait';
+import { PortraitStamp } from './character-portrait-image';
 import { CoinGrantFields } from './coin-grant';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
@@ -198,7 +198,7 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   ...DowntimePatchSchemas,
   z.object({ field: z.literal(CharacterPatchField.SetAppearance), value: RichText }),
   z.object({ field: z.literal(CharacterPatchField.SetPersonality), value: RichText }),
-  z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: CharacterPortrait.optional() }),
+  z.object({ field: z.literal(CharacterPatchField.SetPortrait), value: PortraitStamp.optional() }),
 ]);
 
 export type CharacterPatch = z.infer<typeof CharacterPatchSchema>;

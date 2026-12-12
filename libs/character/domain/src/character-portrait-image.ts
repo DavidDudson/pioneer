@@ -1,5 +1,8 @@
 /* oxlint-disable pioneer/no-primitive-domain-types -- reads the first bytes of an image file as text and numbers, which are not domain values */
+import { Version } from '@pioneer/shared/kernel';
 import * as z from 'zod';
+
+import type { CharacterId } from './character-fields';
 
 /** The most bytes the full portrait takes: a 256 px square WebP. */
 export const PORTRAIT_FULL_MAX_BYTES = 65_536;
@@ -63,12 +66,22 @@ export const PortraitThumb = webpOfAtMost(PORTRAIT_THUMB_MAX_BYTES)
 
 export type PortraitThumb = z.infer<typeof PortraitThumb>;
 
-/** Both images of one portrait, as the upload sends them. */
-export const SetPortraitBody = z.object({ full: PortraitFull, thumb: PortraitThumb });
+/** When a portrait was uploaded, in milliseconds since the epoch: the character document's mark that it has one. */
+export const PortraitStamp = z.int().positive().brand<'PortraitStamp'>();
+
+export type PortraitStamp = z.infer<typeof PortraitStamp>;
+
+/** Both images of one portrait, as the upload sends them, and the version of the character the client last saw. */
+export const SetPortraitBody = z.object({ expectedVersion: Version, full: PortraitFull, thumb: PortraitThumb });
 
 export type SetPortraitBody = z.infer<typeof SetPortraitBody>;
 
-/** What a portrait edit answers with: whether the character has a portrait now. */
-export const PortraitState = z.object({ hasPortrait: z.boolean() });
+/** The version of the character the client last saw, in the query of the request that removes the portrait. */
+export const RemovePortraitQuery = z.object({ expectedVersion: z.coerce.number().pipe(Version) });
 
-export type PortraitState = z.infer<typeof PortraitState>;
+export type RemovePortraitQuery = z.output<typeof RemovePortraitQuery>;
+
+/** The path, under the API's base, of a character's portrait image; the stamp makes a new upload a new address. */
+export function portraitPath(id: CharacterId, variant: PortraitVariant, stamp: PortraitStamp): string {
+  return `/characters/${id}/portrait/${variant}?v=${stamp}`;
+}

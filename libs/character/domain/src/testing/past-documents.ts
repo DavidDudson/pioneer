@@ -238,6 +238,13 @@ const VERSION_28 = {
   schemaVersion: 28,
 };
 
+/** Version 29, before the portrait was stored apart (#2774): the document held it inline, as base64. */
+const VERSION_29 = {
+  ...VERSION_28,
+  schemaVersion: 29,
+  portrait: 'iVBORw0KGgo=',
+};
+
 /**
  * One stored document of every past schema version, in the shape that version wrote. A new upgrade step adds the
  * shape it upgrades from; `character-document.test.ts` fails until it does.
@@ -271,4 +278,5 @@ export const PAST_DOCUMENTS: ReadonlyMap<CharacterSchemaVersion, unknown> = new 
   [CharacterSchemaVersion.parse(VERSION_26.schemaVersion), VERSION_26],
   [CharacterSchemaVersion.parse(VERSION_27.schemaVersion), VERSION_27],
   [CharacterSchemaVersion.parse(VERSION_28.schemaVersion), VERSION_28],
+  [CharacterSchemaVersion.parse(VERSION_29.schemaVersion), VERSION_29],
 ]);

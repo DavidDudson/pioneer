@@ -2,7 +2,7 @@ import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';
 import { CharacterPatchField } from './character-patch';
-import type { CharacterPortrait } from './character-portrait';
+import type { PortraitStamp } from './character-portrait-image';
 import type { ProsePatch } from './prose-patch';
 
 /** The most characters of plain text one prose field (appearance, personality) takes. */
@@ -13,8 +13,8 @@ export const CharacterProseInput = z.string().trim().max(CHARACTER_PROSE_MAX_LEN
 
 export type CharacterProseInput = z.infer<typeof CharacterProseInput>;
 
-/** `document` with the portrait `value` sets, or none when it carries none. */
-function withPortrait(document: CharacterDocument, value: CharacterPortrait | undefined): CharacterDocument {
+/** `document` with the portrait stamp `value` sets, or none when it carries none. */
+function withPortrait(document: CharacterDocument, value: PortraitStamp | undefined): CharacterDocument {
   const { portrait: _previous, ...rest } = document;
 
   return value === undefined ? rest : { ...rest, portrait: value };
