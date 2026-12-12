@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797067637558,
+  "lastUpdate": 1797079689976,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12598,6 +12598,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "12134e459b4272fd481ade6910d964d7b1bdb89b",
+          "message": "test(character): swap spies for stateful fakes in sheet and web specs (#2959)\n\nClear the spec-audit leftovers: the overrides and breakdown specs share\nfakeDialog (its ResizeObserver is now a small fake), item-offer,\nparty-inventory, language-menu and report-bug-page record state instead\nof using vi.fn, app.component drops a stale ResizeObserver stub,\ncampaign-party and shop share setup helpers, and the archive pack db\ntest waits on lock state instead of sleeping.\n\nRefs #2843\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:44:08+10:00",
+          "tree_id": "1e9de33c25e4990a63750c18ec63591dcba49a21",
+          "url": "https://github.com/DavidDudson/pioneer/commit/12134e459b4272fd481ade6910d964d7b1bdb89b"
+        },
+        "date": 1797079685577,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4900,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7264,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
