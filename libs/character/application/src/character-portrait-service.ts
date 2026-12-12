@@ -58,7 +58,7 @@ export class CharacterPortraitService {
     return { bytes: variant === PortraitVariant.Full ? stored.full : stored.thumb, updatedAt: stored.updatedAt };
   }
 
-  /** Stores both images, then marks the character as having them. */
+  /** Marks the character as having a portrait, then stores both images; a stale version stores nothing. */
   public async set(
     actor: UserId,
     id: CharacterId,
@@ -66,12 +66,15 @@ export class CharacterPortraitService {
   ): Promise<PatchedCharacter> {
     await this.#assertAccess(actor, id);
     const now = this.#clock.now();
-    await this.#portraits.save(id, { full: bytesOf(full), thumb: bytesOf(thumb), updatedAt: now });
 
-    return this.#edits.patch(actor, id, {
+    const patched = await this.#edits.patch(actor, id, {
       expectedVersion,
       patch: { field: CharacterPatchField.SetPortrait, value: PortraitStamp.parse(now.epochMilliseconds) },
     });
+
+    await this.#portraits.save(id, { full: bytesOf(full), thumb: bytesOf(thumb), updatedAt: now });
+
+    return patched;
   }
 
   /** Marks the character as having none, then drops the images. */

@@ -124,6 +124,7 @@ describe('character portrait routes', () => {
     const images = { full: webp(4), thumb: webp(4) };
 
     expect(await web.status('PUT', path, { as: amiri, body: { expectedVersion: version + 5, ...images } })).toBe(409);
+    expect(await web.status('GET', `${path}/full`, { as: amiri })).toBe(404);
   });
 
   test.each([
