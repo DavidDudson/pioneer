@@ -5,7 +5,7 @@ import type { LoadOptions, Translation } from '@jsverse/transloco';
 import { BodyFont, DistanceUnit, Locale, MonoFont } from '@pioneer/shared/kernel';
 import { throwError } from 'rxjs';
 import type { Observable } from 'rxjs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { provideI18n } from './i18n';
 import type { RootLocaleMessages } from './i18n';
@@ -46,6 +46,10 @@ async function setup(
 describe(LocalePreferences, () => {
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'languages');
   });
 
   it('shows the defaults with nothing cached, and applies the locale before bootstrap', async () => {
@@ -114,7 +118,7 @@ describe(LocalePreferences, () => {
     { languages: ['ja', 'pt-BR'], shown: 'en' },
     { languages: [], shown: 'en' },
   ])("seeds the language from the browser's $languages without storing it", async ({ languages, shown }) => {
-    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+    Object.defineProperty(navigator, 'languages', { value: languages, configurable: true });
     const preferences = await setup();
 
     expect(preferences.ui()).toBe(shown);
