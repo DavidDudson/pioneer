@@ -33,6 +33,26 @@ class StubOffer {
   public readonly name = input.required<string>();
 }
 
+/** A loader and how often the slot has asked it for the component. */
+interface Counted {
+  readonly load: LoadOffer;
+  readonly loads: () => number;
+}
+
+/** Wraps `load` and counts how often the slot asked for the component. */
+function counting(load: LoadOffer): Counted {
+  let loads = 0;
+
+  return {
+    load: async () => {
+      loads += 1;
+
+      return load();
+    },
+    loads: () => loads,
+  };
+}
+
 /** The sheet of a character carrying a plain line and a key item's, in `campaignId` or in none. */
 function render(campaignId: string | undefined, loader: LoadOffer, line: string): ComponentFixture<ItemOffer> {
   const items = [
@@ -84,22 +104,22 @@ describe(ItemOffer, () => {
   });
 
   it('shows nothing for a key item, which the GM controls', async () => {
-    const loader = vi.fn<LoadOffer>(async () => StubOffer);
-    const fixture = render(campaign, loader, gmLine);
+    const loader = counting(async () => StubOffer);
+    const fixture = render(campaign, loader.load, gmLine);
     await Promise.resolve();
     fixture.detectChanges();
 
     expect(control(fixture)).toBeUndefined();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.loads()).toBe(0);
   });
 
   it('shows nothing, and loads nothing, outside a campaign', async () => {
-    const loader = vi.fn<LoadOffer>(async () => StubOffer);
-    const fixture = render(undefined, loader, plain);
+    const loader = counting(async () => StubOffer);
+    const fixture = render(undefined, loader.load, plain);
     await Promise.resolve();
     fixture.detectChanges();
 
     expect(control(fixture)).toBeUndefined();
-    expect(loader).not.toHaveBeenCalled();
+    expect(loader.loads()).toBe(0);
   });
 });

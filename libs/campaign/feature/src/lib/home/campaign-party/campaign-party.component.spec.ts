@@ -101,6 +101,20 @@ async function open(party: PartyJson, viewerRole: 'gm' | 'player' = 'player'): P
   return harness;
 }
 
+/** The open page with the pieces most tests reach for. */
+interface Opened {
+  readonly harness: RouterTestingHarness;
+  readonly http: HttpTestingController;
+  readonly root: HTMLElement;
+}
+
+/** Opens the page as `open` does, with its HTTP controller and root at hand. */
+async function opened(party: PartyJson): Promise<Opened> {
+  const harness = await open(party);
+
+  return { harness, http: TestBed.inject(HttpTestingController), root: present(harness.routeNativeElement) };
+}
+
 /** What the spec reads of a row. */
 interface AttachRowFields {
   readonly characterId: string;
@@ -122,6 +136,15 @@ function badges(root: HTMLElement): Array<string> {
 function pick(harness: RouterTestingHarness, characterId: string): void {
   picker(harness).value.set(characterId);
   harness.detectChanges();
+}
+
+/** Picks `characterId` and presses the form's submit button, which it returns. */
+function bringIn({ harness, root }: Pick<Opened, 'harness' | 'root'>, characterId: string): HTMLButtonElement {
+  pick(harness, characterId);
+  const submit = present(root.querySelector<HTMLButtonElement>('button[type="submit"]'));
+  submit.click();
+
+  return submit;
 }
 
 describe('CampaignPartyPanel', () => {
@@ -163,12 +186,9 @@ describe('CampaignPartyPanel', () => {
   });
 
   it('brings a picked character in, which joins the party and leaves the picker', async () => {
-    const harness = await open({ characters: [], attachable: [valeros, merisiel] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { harness, http, root } = await opened({ characters: [], attachable: [valeros, merisiel] });
 
-    pick(harness, valeros.characterId);
-    present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    bringIn({ harness, root }, valeros.characterId);
     await vi.waitFor(() => {
       const posted = http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/characters` });
       expect(posted.request.body).toStrictEqual({ characterId: valeros.characterId });
@@ -187,12 +207,9 @@ describe('CampaignPartyPanel', () => {
   });
 
   it('says so when another campaign took the character first', async () => {
-    const harness = await open({ characters: [], attachable: [valeros] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { harness, http, root } = await opened({ characters: [], attachable: [valeros] });
 
-    pick(harness, valeros.characterId);
-    present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    bringIn({ harness, root }, valeros.characterId);
     await vi.waitFor(() => {
       http.expectOne({ method: 'POST', url: `/api/campaigns/${id}/characters` }).flush(
         {
@@ -210,9 +227,7 @@ describe('CampaignPartyPanel', () => {
   });
 
   it('detaches on the first press, marks the row with focus kept, and offers the character again', async () => {
-    const harness = await open({ characters: [inParty(valeros, true)], attachable: [] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { http, root } = await opened({ characters: [inParty(valeros, true)], attachable: [] });
     expect(root.textContent).toContain('None of your characters is free to bring.');
 
     const [detach] = buttons(root, 'Detach');
@@ -235,9 +250,7 @@ describe('CampaignPartyPanel', () => {
 
 describe('CampaignPartyPanel, past the first attach', () => {
   it('keeps the form and its focus after bringing in the last free character', async () => {
-    const harness = await open({ characters: [], attachable: [valeros] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { harness, http, root } = await opened({ characters: [], attachable: [valeros] });
 
     pick(harness, valeros.characterId);
     const submit = present(root.querySelector<HTMLButtonElement>('button[type="submit"]'));
@@ -256,9 +269,7 @@ describe('CampaignPartyPanel, past the first attach', () => {
   });
 
   it('drops the Detached mark when the character is brought back', async () => {
-    const harness = await open({ characters: [inParty(valeros, true)], attachable: [] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { harness, http, root } = await opened({ characters: [inParty(valeros, true)], attachable: [] });
 
     present(buttons(root, 'Detach')[0]).click();
     await vi.waitFor(() => {
@@ -270,8 +281,7 @@ describe('CampaignPartyPanel, past the first attach', () => {
       expect(badges(root)).toContain('Detached');
     });
 
-    pick(harness, valeros.characterId);
-    present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    bringIn({ harness, root }, valeros.characterId);
     await vi.waitFor(() => {
       http
         .expectOne({ method: 'POST', url: `/api/campaigns/${id}/characters` })
@@ -283,13 +293,10 @@ describe('CampaignPartyPanel, past the first attach', () => {
   });
 
   it('asks to try again when bringing in or detaching fails', async () => {
-    const harness = await open({ characters: [inParty(valeros, true)], attachable: [merisiel] });
-    const http = TestBed.inject(HttpTestingController);
-    const root = present(harness.routeNativeElement);
+    const { harness, http, root } = await opened({ characters: [inParty(valeros, true)], attachable: [merisiel] });
     const failure = { type: 'internal', title: 'Internal error', status: 500, message: { key: 'problem.internal' } };
 
-    pick(harness, merisiel.characterId);
-    present(root.querySelector<HTMLButtonElement>('button[type="submit"]')).click();
+    bringIn({ harness, root }, merisiel.characterId);
     await vi.waitFor(() => {
       http
         .expectOne({ method: 'POST', url: `/api/campaigns/${id}/characters` })

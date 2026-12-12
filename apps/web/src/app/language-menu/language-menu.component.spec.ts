@@ -5,7 +5,6 @@ import { SessionStore } from '@pioneer/identity/data-access';
 import type { IdentityContract } from '@pioneer/identity/domain';
 import { ApiClient, LocalePreferences, provideI18n } from '@pioneer/shared/web';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
 
 import { appMessages } from '../messages';
 import { LanguageMenu } from './language-menu.component';
@@ -26,14 +25,18 @@ interface SavedRequest {
 
 interface Rendered {
   readonly fixture: ComponentFixture<LanguageMenu>;
-  /** The account's API: what the real `AccountPreferences` asks it to save. */
-  readonly call: Mock<(contract: Contract, request: SavedRequest) => Promise<Saved>>;
+  /** What the real `AccountPreferences` asked the account's API to save, in order. */
+  readonly saved: ReadonlyArray<Saved>;
 }
 
 async function render(signedIn: boolean): Promise<Rendered> {
-  const call = vi.fn<(contract: Contract, request: SavedRequest) => Promise<Saved>>(
-    async (_contract, request) => request.body,
-  );
+  const saved: Array<Saved> = [];
+
+  const call = async (_contract: Contract, request: SavedRequest): Promise<Saved> => {
+    saved.push(request.body);
+
+    return request.body;
+  };
 
   const user = signedIn ? { displayName: 'Amiri' } : undefined;
   TestBed.configureTestingModule({
@@ -59,7 +62,7 @@ async function render(signedIn: boolean): Promise<Rendered> {
     expect(document.querySelector('fr-button[lang]')).not.toBeNull();
   });
 
-  return { fixture, call };
+  return { fixture, saved };
 }
 
 function option(name: string): HTMLButtonElement {
@@ -96,7 +99,7 @@ describe(LanguageMenu, () => {
   });
 
   it('switches a visitor to German at once and keeps the choice in this browser', async () => {
-    const { fixture, call } = await render(false);
+    const { fixture, saved } = await render(false);
 
     option('Deutsch').click();
     await vi.waitFor(() => {
@@ -108,15 +111,15 @@ describe(LanguageMenu, () => {
     expect(document.querySelector('button[aria-label$="(Sprache)"]')).not.toBeNull();
     expect(localStorage.getItem('pioneer.locale.visitor')).toBe('"de"');
     expect(TestBed.inject(LocalePreferences).content()).toBe('de');
-    expect(call).not.toHaveBeenCalled();
+    expect(saved).toStrictEqual([]);
   });
 
   it("saves a signed-in user's choice to their account instead of this browser", async () => {
-    const { call } = await render(true);
+    const { saved } = await render(true);
 
     option('français').click();
     await vi.waitFor(() => {
-      expect(call).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ body: { uiLocale: 'fr' } }));
+      expect(saved).toStrictEqual([{ uiLocale: 'fr' }]);
     });
     expect(localStorage.getItem('pioneer.locale.visitor')).toBeNull();
   });

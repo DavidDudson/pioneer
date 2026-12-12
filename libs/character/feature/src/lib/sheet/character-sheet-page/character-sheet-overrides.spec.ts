@@ -4,10 +4,11 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { OverrideMode, SheetMode } from '@pioneer/character/domain';
 import { playerCoreClassId } from '@pioneer/character/domain/testing';
-import { describe, expect, it, onTestFinished, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../../testing/json-fixture';
 import { id, MERISIEL, openerAt, present } from '../../testing/sheet-page-harness';
+import { fakeDialog } from '../../testing/sheet-tabs-testing';
 
 const openSheet = openerAt(SheetMode.Encounter);
 
@@ -15,36 +16,6 @@ const FIGHTER = {
   ...MERISIEL,
   build: { choices: { ...MERISIEL.build.choices, class: playerCoreClassId('fighter'), 'boost:1:class:0': 'str' } },
 };
-
-const DIALOG_METHODS = ['show', 'showModal', 'close'];
-
-/** Gives jsdom the dialog methods the drawer opens its panel with. */
-function fakeDialog(): void {
-  for (const name of DIALOG_METHODS) {
-    Object.defineProperty(HTMLDialogElement.prototype, name, {
-      configurable: true,
-      value(this: HTMLDialogElement): void {
-        this.toggleAttribute('open', name !== 'close');
-      },
-    });
-  }
-
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      public readonly observe = vi.fn<() => void>();
-      public readonly unobserve = vi.fn<() => void>();
-      public readonly disconnect = vi.fn<() => void>();
-    },
-  );
-  onTestFinished(() => {
-    vi.unstubAllGlobals();
-
-    for (const name of DIALOG_METHODS) {
-      Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-    }
-  });
-}
 
 /** Opens the override drawer on Perception the way the sheet's own URL does: no row offers a link to it. */
 async function open(mode: OverrideMode): Promise<HTMLElement> {

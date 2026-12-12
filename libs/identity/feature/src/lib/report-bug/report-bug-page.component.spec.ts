@@ -8,7 +8,6 @@ import { HttpStatus } from '@pioneer/shared/kernel';
 import { ApiError, PREFERENCE_STORAGE, provideI18n } from '@pioneer/shared/web';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
 import { describe, expect, it, vi } from 'vitest';
-import type { Mock } from 'vitest';
 
 import { identityRoutes } from '../identity.routes';
 
@@ -16,17 +15,22 @@ const CHARACTER_ID = '0b9ab0c4-1d0a-4a5e-8d0d-0d3f0c1d2e3f';
 
 interface Rendered {
   readonly harness: RouterTestingHarness;
-  readonly submit: Mock<(draft: BugReportDraft) => Promise<object>>;
+  /** The drafts the page handed the reporter, in order. */
+  readonly submitted: ReadonlyArray<BugReportDraft>;
 }
 
 async function render(url: string, failure?: Error, snapshotTaken = true): Promise<Rendered> {
-  const submit = vi.fn<(draft: BugReportDraft) => Promise<object>>(async () => {
+  const submitted: Array<BugReportDraft> = [];
+
+  const submit = async (draft: BugReportDraft): Promise<object> => {
+    submitted.push(draft);
+
     if (failure !== undefined) {
       throw failure;
     }
 
     return { snapshotTaken };
-  });
+  };
 
   TestBed.configureTestingModule({
     providers: [
@@ -46,7 +50,7 @@ async function render(url: string, failure?: Error, snapshotTaken = true): Promi
   const harness = await RouterTestingHarness.create(url);
   await harness.fixture.whenStable();
 
-  return { harness, submit };
+  return { harness, submitted };
 }
 
 function root(harness: RouterTestingHarness): HTMLElement {
@@ -94,7 +98,7 @@ async function send(harness: RouterTestingHarness): Promise<void> {
 
 describe('ReportBugPage', () => {
   it('sends what the reporter wrote and says so beside the form', async () => {
-    const { harness, submit } = await render('/account/report-bug');
+    const { harness, submitted } = await render('/account/report-bug');
     const page = root(harness);
     await write(harness, 'What went wrong?', 'The sheet will not save');
     await write(harness, 'Steps to see it', 'Raise Strength, then reload');
@@ -103,18 +107,20 @@ describe('ReportBugPage', () => {
     await vi.waitFor(() => {
       expect(page.textContent).toContain('Your report was sent');
     });
-    expect(submit).toHaveBeenCalledWith({
-      description: 'The sheet will not save',
-      steps: 'Raise Strength, then reload',
-      characterId: undefined,
-      shareCharacter: false,
-    });
+    expect(submitted).toStrictEqual([
+      {
+        description: 'The sheet will not save',
+        steps: 'Raise Strength, then reload',
+        characterId: undefined,
+        shareCharacter: false,
+      },
+    ]);
     expect(page.textContent).not.toContain('Character attached');
     expect(field(page, 'What went wrong?').value).toBe('');
   });
 
   it('names the character a sheet attached and sends its id', async () => {
-    const { harness, submit } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
+    const { harness, submitted } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
     const page = root(harness);
     expect(page.textContent).toContain('Character attached');
     expect(page.textContent).toContain('A copy of Valeros as it is now goes to the maintainers');
@@ -123,27 +129,22 @@ describe('ReportBugPage', () => {
     await send(harness);
 
     await vi.waitFor(() => {
-      expect(submit).toHaveBeenCalledWith(expect.objectContaining({ characterId: CHARACTER_ID }));
+      expect(submitted.map((draft) => draft.characterId)).toStrictEqual([CHARACTER_ID]);
     });
   });
 
   it('shares the character by default and sends that', async () => {
-    const { harness, submit } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
+    const { harness, submitted } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
     await write(harness, 'What went wrong?', 'The AC is wrong');
     await send(harness);
 
     await vi.waitFor(() => {
-      expect(submit).toHaveBeenCalledWith(
-        expect.objectContaining({
-          characterId: CHARACTER_ID,
-          shareCharacter: true,
-        }),
-      );
+      expect(submitted.map((draft) => [draft.characterId, draft.shareCharacter])).toStrictEqual([[CHARACTER_ID, true]]);
     });
   });
 
   it('sends the report without the character once the reporter unticks sharing', async () => {
-    const { harness, submit } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
+    const { harness, submitted } = await render(`/account/report-bug?character=${CHARACTER_ID}&name=Valeros`);
     const page = root(harness);
     const toggle = page.querySelector<HTMLElement>('fr-toggle-button button');
     toggle?.click();
@@ -152,7 +153,7 @@ describe('ReportBugPage', () => {
     await send(harness);
 
     await vi.waitFor(() => {
-      expect(submit).toHaveBeenCalledWith(expect.objectContaining({ shareCharacter: false }));
+      expect(submitted.map((draft) => draft.shareCharacter)).toStrictEqual([false]);
     });
     expect(page.textContent).toContain('Your report was sent.');
   });
@@ -174,10 +175,10 @@ describe('ReportBugPage', () => {
   });
 
   it('asks for a description under the field and sends nothing without one', async () => {
-    const { harness, submit } = await render('/account/report-bug');
+    const { harness, submitted } = await render('/account/report-bug');
     await send(harness);
 
-    expect(submit).not.toHaveBeenCalled();
+    expect(submitted).toStrictEqual([]);
     expect(root(harness).querySelector('[role="alert"]')).not.toBeNull();
   });
 
