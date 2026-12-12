@@ -21,6 +21,7 @@ const PLAIN_NAMES = {
   [ReferenceKind.ItemLevel]: 'rules.breakdown.reference.itemLevel',
   [ReferenceKind.ItemValue]: 'rules.breakdown.reference.itemValue',
   [ReferenceKind.ItemOriginLevel]: 'rules.breakdown.reference.itemOriginLevel',
+  [ReferenceKind.ItemRank]: 'rules.breakdown.reference.itemRank',
   [ReferenceKind.WeaponAttributeModifier]: 'rules.breakdown.reference.weaponAttribute',
   [ReferenceKind.WeaponDamageModifier]: 'rules.breakdown.reference.weaponDamage',
   [ReferenceKind.WeaponProficiencyBonus]: 'rules.breakdown.reference.weaponProficiency',

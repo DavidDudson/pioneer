@@ -7380,6 +7380,84 @@
     }
   },
   {
+    "id": "7ae0a4d5-d3fb-5b6e-9772-d34b97b9f775",
+    "pack": "divine-mysteries",
+    "kind": "spell",
+    "slug": "spell:purging-toxins",
+    "name": "Purging Toxins",
+    "level": 3,
+    "rarity": "uncommon",
+    "traits": ["concentrate", "focus", "manipulate", "oracle", "poison"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "divine-mysteries"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In the right dose, a scourge can become a cure. Deal poison damage equal to the spell's rank to the target, then attempt a counteract check against one disease or poison afflicting the target. The target is then temporarily immune for 24 hours. If the target is immune to poison, this spell has no effect."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Heightened (5th)",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You can attempt counteract checks against any number of poisons or diseases afflicting the target."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.spells-srd.Item.CBPcGH1FFDG9vf4Z"
+    },
+    "data": {
+      "rank": 3,
+      "time": {
+        "type": "actions",
+        "cost": "two"
+      },
+      "range": {
+        "type": "feet",
+        "feet": 30
+      },
+      "targets": {
+        "any": [
+          {
+            "count": 1,
+            "of": "creature",
+            "qualifiers": ["willing"]
+          }
+        ]
+      },
+      "traditions": [],
+      "damage": [
+        {
+          "key": "gicievwjlpo0wpsv",
+          "formula": "@item.rank",
+          "damageType": "poison",
+          "kinds": ["damage"]
+        }
+      ],
+      "counteraction": true
+    }
+  },
+  {
     "id": "78971e96-49e2-5c13-83a9-6c53e6fd11de",
     "pack": "divine-mysteries",
     "kind": "spell",
