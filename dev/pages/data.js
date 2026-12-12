@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113428988,
+  "lastUpdate": 1797113592959,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14098,6 +14098,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f9fbfcca33de96b07e6f4fefe3425700c70d75c5",
+          "message": "feat(content): decide kinds for vehicles, diseases, planes and more (#2987)\n\nSplit MISSING_KIND_TYPES in the remaster audit: types that still need a kind\n(vehicle, siege-weapon, disease, follower, plane, creature-adjustment, plus\nthose #1244 takes), types modelled under an existing kind, and out-of-scope\nbuild guidance. Document each decision in content-model.md.\n\nRefs 2571\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:02:34+10:00",
+          "tree_id": "de04710cf843f6f1c798a60f4e9ba91e1987c9e9",
+          "url": "https://github.com/DavidDudson/pioneer/commit/f9fbfcca33de96b07e6f4fefe3425700c70d75c5"
+        },
+        "date": 1797113587728,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2967,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3071,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
