@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111511620,
+  "lastUpdate": 1797111530799,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13618,6 +13618,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3bfa9245d2c94419f37bb9db2b06c1f35301291c",
+          "message": "feat(builder): swap a familiar ability once a day (Versatile Form) (#2985)\n\n* feat(builder): swap a familiar ability once a day (Versatile Form)\n\nVersatile Form lets a construct familiar's master change one familiar or\nmaster ability once a day. The sheet offers it in the familiar section: pick\nthe ability to change and what takes its place, from the same options and\nprerequisites as the daily picks. The change spends Versatile Form's use,\nwhich daily preparations give back, and the use is refunded if the slot is\nrefused.\n\n- Versatile Form gets a once-per-day frequency in the importer and the\n  committed pack, since Foundry words it only in the description.\n- FamiliarForm records an optional kind. A familiar with no recorded kind\n  is not ruled out, as for the daily pick; nothing sets it yet.\n\nRefs #2184\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(builder): keep the slot error when the use refund fails\n\nA failed refund replaced the error from the refused slot, so the sheet\nshowed the refund failure and not why the change was refused. The refund\nerror is now dropped and the original error rethrown.\n\nRefs #2184\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(builder): close the swap picker on failure and keep its feedback mounted\n\nA failed change now closes the picker, so picking the same row again\nstarts a new save. The save indicator and the alert live outside the\npicker branch, the alert stays mounted, and every Change button waits\nwhile a save is pending. FamiliarSwapChoice is inlined, since nothing\nimported it.\n\nRefs #2184\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:34:13+10:00",
+          "tree_id": "c965a0956ef3dcf8820ddeeebe6d4e185ca4819a",
+          "url": "https://github.com/DavidDudson/pioneer/commit/3bfa9245d2c94419f37bb9db2b06c1f35301291c"
+        },
+        "date": 1797111525969,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2963,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3067,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 214,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
