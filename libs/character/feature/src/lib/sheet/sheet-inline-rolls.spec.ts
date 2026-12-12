@@ -3,13 +3,16 @@ import { OutcomeKind, RANDOM_SOURCE, RollPresenter } from '@pioneer/play/ui';
 import type { RollPresentation } from '@pioneer/play/ui';
 import { DieFace } from '@pioneer/rules/dice';
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
-import { DamageFormula, DamageType, Dc, InlineKind, RichTextString, Selector } from '@pioneer/rules/sdk';
+import { DamageFormula, DamageType, Dc, InlineKind, RichTextString, Selector, Slug } from '@pioneer/rules/sdk';
 import type { CheckNode, DamageNode } from '@pioneer/rules/sdk';
+import type { RollableStatistic } from '@pioneer/rules/ui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { harnessOf, openSheet, present } from '../testing/sheet-page-harness';
 import { SheetInlineRolls } from './sheet-inline-rolls';
+import { sheetRollSetup } from './sheet-roll-setup';
 import { SheetRolls } from './sheet-rolls';
+import { SheetState } from './sheet-state';
 
 const REFLEX = Selector.parse('save:reflex');
 const MISSING = Selector.parse('skill:lore:basket-weaving');
@@ -30,6 +33,8 @@ function toastLine(): DamageLine | undefined {
 interface Opened {
   readonly inline: SheetInlineRolls;
   readonly rolls: SheetRolls;
+  /** The Reflex save as the sheet rolls it. */
+  readonly reflex: RollableStatistic;
 }
 
 /** Opens the sheet and reaches the roller its page provides. */
@@ -47,7 +52,15 @@ async function open(...faces: ReadonlyArray<number>): Promise<Opened> {
     expect(inline.hasStatistic(REFLEX)).toBe(true);
   });
 
-  return { inline, rolls: injector.get(SheetRolls) };
+  const state = injector.get(SheetState);
+  const engine = present(state.engine());
+  const character = present(state.character());
+
+  const { statistic } = present(
+    sheetRollSetup(engine, character, { selector: REFLEX, chosen: new Set(), as: undefined }),
+  );
+
+  return { inline, rolls: injector.get(SheetRolls), reflex: { name: 'Reflex', statistic } };
 }
 
 describe(SheetInlineRolls, () => {
@@ -112,6 +125,36 @@ describe(SheetInlineRolls, () => {
     expect(toast?.lines.map(({ typeKey }) => typeKey)).toStrictEqual(['roll.damageType.fire']);
     expect(rolls.last()?.statistic).toBeUndefined();
     expect(rolls.cardDc()).toBeUndefined();
+  });
+
+  describe('the feats a roll is made with', () => {
+    const castFeat = Slug.parse('consecrate-spell');
+    const finisher = Slug.parse('perfect-finisher');
+
+    it('are chosen for one roll, and gone from the next set up, whether it was rolled or dropped', async () => {
+      const { rolls, reflex } = await open(10);
+      rolls.setUp(reflex);
+      expect(rolls.setup()).toMatchObject({ applied: new Set(), finisher: undefined });
+
+      rolls.applyCastFeat(castFeat, true);
+      rolls.finishWith(finisher);
+      expect(rolls.setup()).toMatchObject({ applied: new Set([castFeat]), finisher });
+
+      rolls.applyCastFeat(castFeat, false);
+      rolls.finishWith(undefined);
+      expect(rolls.setup()).toMatchObject({ applied: new Set(), finisher: undefined });
+
+      rolls.applyCastFeat(castFeat, true);
+      rolls.finishWith(finisher);
+      rolls.rollSetUp();
+      rolls.setUp(reflex);
+      expect(rolls.setup()).toMatchObject({ applied: new Set(), finisher: undefined });
+
+      rolls.applyCastFeat(castFeat, true);
+      rolls.cancel();
+      rolls.setUp(reflex);
+      expect(rolls.setup()).toMatchObject({ applied: new Set(), finisher: undefined });
+    });
   });
 
   describe('damage after a basic save', () => {
