@@ -247,6 +247,10 @@ export type { FamiliarAbilityUses, FamiliarAbilityView } from './lib/familiar-ab
 
 export { FamiliarAbilities } from './lib/familiar-abilities/familiar-abilities.component';
 
+export type { FamiliarSwapRow, FamiliarSwapView, SwapFamiliarAbility } from './lib/familiar-abilities/familiar-swap';
+
+export { FamiliarSwap } from './lib/familiar-abilities/familiar-swap.component';
+
 export {
   CompanionCardMovement,
   CompanionCardStatus,

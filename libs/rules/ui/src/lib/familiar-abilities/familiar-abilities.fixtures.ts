@@ -1,6 +1,7 @@
 import { ContentId, FamiliarAbilityType, FrequencyPeriod, RichText, SourceRef } from '@pioneer/rules/sdk';
 
 import type { FamiliarAbilityView } from './familiar-abilities';
+import type { FamiliarSwapView } from './familiar-swap';
 
 function paragraph(text: string): RichText {
   return RichText.parse([{ type: 'paragraph', content: [{ type: 'text', text }] }]);
@@ -33,6 +34,16 @@ export const RECALL_FAMILIAR: FamiliarAbilityView = {
 export const RECALL_FAMILIAR_SPENT: FamiliarAbilityView = {
   ...RECALL_FAMILIAR,
   uses: { key: 'recall-familiar', current: 0, max: 1, recharge: FrequencyPeriod.Day },
+};
+
+/** Amphibious as the one ability Versatile Form can change, to either of two others. */
+export const SWAP_AMPHIBIOUS: FamiliarSwapView = {
+  slot: 'familiar-ability:1',
+  name: 'Amphibious',
+  rows: [
+    { id: 'lifelink', name: 'Lifelink', disabledReason: undefined },
+    { id: 'tough', name: 'Tough', disabledReason: undefined },
+  ],
 };
 
 /** A spend that does nothing, for stories and specs that do not read the result. */

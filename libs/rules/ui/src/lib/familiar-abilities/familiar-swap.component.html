@@ -1,0 +1,35 @@
+@if (swaps().length > 0) {
+  <fr-stack gap="xs">
+    <fr-heading [level]="headingLevel()">{{ Message.Heading | transloco }}</fr-heading>
+    @if (spent() && changing() === undefined) {
+      <fr-text>{{ Message.Spent | transloco }}</fr-text>
+    } @else {
+      <fr-text variant="caption" tone="subtle">{{ Message.Hint | transloco }}</fr-text>
+      @for (view of swaps(); track view.slot) {
+        @if (changing() === view.slot) {
+          <pio-table-picker
+            [properties]="properties"
+            [columns]="columns"
+            [ariaLabel]="Message.Label | transloco: { name: view.name }"
+            [rows]="view.rows"
+            [disabled]="saving.isPending()"
+            (valueChange)="pick(view.slot, $event)"
+            (cancelled)="cancel()"
+          />
+        } @else {
+          <fr-stack direction="horizontal">
+            <fr-button [disabled]="saving.isPending()" (pressed)="start(view.slot)">{{
+              Message.Change | transloco: { name: view.name }
+            }}</fr-button>
+          </fr-stack>
+        }
+      }
+    }
+    <fr-async-indicator showLabel [status]="saving.status()" />
+    <fr-alert>
+      @if (saving.errorMessage(); as error) {
+        {{ error }}
+      }
+    </fr-alert>
+  </fr-stack>
+}
