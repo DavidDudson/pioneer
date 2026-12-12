@@ -9,7 +9,16 @@ import { foldName } from '@pioneer/shared/utils';
 
 /** Why a row has no pack entry of its name. */
 export type RemasterClass =
-  'activation' | 'embedded' | 'variant' | 'missing-kind' | 'modelled' | 'out-of-scope' | 'non-entry' | 'tracked' | 'typo' | 'review';
+  | 'activation'
+  | 'embedded'
+  | 'variant'
+  | 'missing-kind'
+  | 'modelled'
+  | 'out-of-scope'
+  | 'non-entry'
+  | 'tracked'
+  | 'typo'
+  | 'review';
 
 /** An AoN listing row: the page type it sits under and its name. */
 export interface RemasterCandidate {
