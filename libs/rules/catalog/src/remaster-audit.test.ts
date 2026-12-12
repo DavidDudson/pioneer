@@ -25,9 +25,31 @@ describe('classifyRemasterCandidate', () => {
     expect(classify('Action', 'Eagle Eye Lens (concentrate)')).toBe('review');
   });
 
-  test('a page type with no content kind is a missing kind', () => {
-    expect(classify('Traits', 'Aquadynamic')).toBe('missing-kind');
-    expect(classify('Vehicles', 'Chariot')).toBe('missing-kind');
+  test.each([
+    ['Vehicles', 'Chariot'],
+    ['Siege Weapons', 'Catapult'],
+    ['Diseases', 'Filth Fever'],
+    ['Item Curses', 'Cursed Dagger'],
+    ['Follower', 'Squire'],
+    ['Planes', 'Elysium'],
+    ['Creature Adjustment', 'Elite'],
+  ])('%s has no kind yet, so a row is a missing kind', (type, name) => {
+    expect(classify(type, name)).toBe('missing-kind');
+  });
+
+  test.each([
+    ['Traits', 'Aquadynamic'],
+    ['Languages', 'Draconic'],
+    ['Rules', 'Flat Checks'],
+    ['Bloodlines', 'Draconic'],
+    ['Creature Family', 'Dragon'],
+    ['Monsters', 'Goblin Warrior'],
+  ])('%s lives under another kind, so a row is modelled', (type, name) => {
+    expect(classify(type, name)).toBe('modelled');
+  });
+
+  test('build guidance is out of scope', () => {
+    expect(classify('Class Sample Builds', 'Fighter Sample')).toBe('out-of-scope');
   });
 
   test('page furniture is a non-entry', () => {
