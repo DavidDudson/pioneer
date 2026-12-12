@@ -2271,6 +2271,66 @@
     }
   },
   {
+    "id": "e85701c1-355a-52c3-81f3-bf0fc4528f96",
+    "pack": "draconic-codex",
+    "kind": "action",
+    "slug": "action:enamoring-exhalation",
+    "name": "Enamoring Exhalation",
+    "rarity": "common",
+    "traits": ["olfactory"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "draconic-codex",
+        "page": 221,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=122"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per 10 minutes"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your riding dragonet enraptures those nearby, exhaling a 15-foot cone of pheromones that fascinates those within it. Each creature in the area is fascinated with you and your dragonet until the end of your next turn unless it succeeds at a Fortitude save. This uses a trained DC using the dragonet’s Charisma modifier, or an expert DC if the dragonet is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=122"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "ten-minutes"
+      },
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "5574fa53-695b-586b-ba30-32e5dc8ef403",
     "pack": "draconic-codex",
     "kind": "action",

@@ -1,5 +1,131 @@
 [
   {
+    "id": "e34e99a5-841f-59b1-b0d6-3db4d7cbafb3",
+    "pack": "high-seas",
+    "kind": "action",
+    "slug": "action:barbed-dash",
+    "name": "Barbed Dash",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "high-seas",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=129"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The pufferfish inflates and swims past an enemy, piercing it with its spines. It attempts to Tumble Through a foe. On a success, the pufferfish deals 1 piercing damage and an additional 1d6 persistent poison damage to the foe as it passes through its space. If your pufferfish is nimble or savage, the persistent poison increases to 2d6."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=129"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "ebfc5e39-bad8-5154-94e8-646a69b801a2",
+    "pack": "high-seas",
+    "kind": "action",
+    "slug": "action:color-swirl",
+    "name": "Color Swirl",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "high-seas",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=128"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your salamander rapidly changes color in a dizzying pattern. A creature within 30 feet must attempt a Fortitude save against the higher of your class DC or spell DC. On a failure, the creature is sickened 1, or sickened 2 on a critical failure."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=128"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "8bc7882b-3c43-5179-ac90-75e220f4697f",
+    "pack": "high-seas",
+    "kind": "action",
+    "slug": "action:crushing-embrace",
+    "name": "Crushing Embrace",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "high-seas",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=127"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The cephalopod wraps its tentacles around a foe and crushes them. It makes an arm Strike. If the Strike hits, the target creature automatically becomes grabbed by the cephalopod, then takes 1d6 bludgeoning damage. If your cephalopod is nimble or savage, the bludgeoning damage increases to 2d6."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=127"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "ca1b7c93-110d-573d-9796-d50108e30fd9",
     "pack": "high-seas",
     "kind": "action",
@@ -89,6 +215,48 @@
           ]
         }
       ]
+    }
+  },
+  {
+    "id": "fe385744-736c-5496-805c-e05ce1f64cc3",
+    "pack": "high-seas",
+    "kind": "action",
+    "slug": "action:ingest-magic",
+    "name": "Ingest Magic",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "high-seas",
+        "page": 109,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=130"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The silt frog makes a jaws Strike. If the Strike hits, it attempts to counteract a spell or magical effect on the target (its counteract modifier is equal to its attack modifier with its tongue Strike, unmodified by any bonuses or effects that apply to attack rolls, and its counteract rank is equal to half its level, rounded up)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=130"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {

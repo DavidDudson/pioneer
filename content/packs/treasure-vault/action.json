@@ -1204,6 +1204,48 @@
     }
   },
   {
+    "id": "57c2b0d8-97c4-5013-a3f1-b4ba40be9df9",
+    "pack": "treasure-vault",
+    "kind": "action",
+    "slug": "action:extend-pseudopod",
+    "name": "Extend Pseudopod",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=55"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your chair lengthens itself, granting its pseudopod Strike the reach 10 feet trait until the beginning of your next turn."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=55"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "2519a6ab-e460-58ff-b96a-b9af758f8d2e",
     "pack": "treasure-vault",
     "kind": "action",
@@ -2090,6 +2132,48 @@
         "max": 1,
         "per": "hour"
       }
+    }
+  },
+  {
+    "id": "b47701ed-c808-5224-ab12-80f481fb45cd",
+    "pack": "treasure-vault",
+    "kind": "action",
+    "slug": "action:seedpod-spring",
+    "name": "Seedpod Spring",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "treasure-vault",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=56"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A seedpod within the chair bursts and uncoils, releasing a light clump of cottony material. Your rootball chair Leaps up to 30 feet vertically or horizontally and drifts down, sinking 5 feet for every 5 feet traveled horizontally and causing you to take no falling damage. The cottony material disperses when you land."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=56"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {

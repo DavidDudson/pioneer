@@ -33,7 +33,12 @@ horse). 89 are missing.
 | Pathfinder adventure paths (#149, #154, #177, #181, #201, #208, #209)            |      18 | no              | Camel, Hyena, Vulture, Cave Gecko, Cave Pterosaur, Monitor Lizard, Elephant, Rhinoceros, Triceratops, Tyrannosaurus, five undead (#181), Chetamog, War Pig, Wyvern                                             |
 | Feybound, Highhelm, Monsters of Myth, Jimothy                                    |       8 | no              | Cu Sith, Giant Dragonfly, Unicorn, Augdunar, Draft Lizard, Goat, Ulgrem-Lurann, Jimothy                                                                                                                        |
 
-73 entries sit in books pioneer already registers (57 not yet imported); 32 sit in books it has no pack for. Player
+73 entries sit in books pioneer already registers (57 not yet imported); 32 sit in books it has no pack for. Of the
+registered ones, the 32 outside Player Core, Howl of the Wild and Rage of Elements are authored (Shining Kingdoms,
+Book of the Dead, Cheliax Infernal Inheritance, Tian Xia, High Seas, Treasure Vault and the single-kind books). The
+32 unregistered ones (Grand Bazaar, the adventure paths, Feybound, Highhelm, Monsters of Myth, Jimothy) are not
+authored: pioneer has no pack for those books, and an entry takes the licence class of its pack. They wait for the
+pack. Their Support Benefits are `Note` rule elements until the rule elements can express them. Player
 Core 2 holds no companion kinds (its companions are archetype feats). Legacy-only kinds do not exist: every legacy
 entry has a remaster twin. Specializations: 6 in Player Core p. 211 (pioneer's `CompanionSpecialization`), plus Deep
 Diver, Steadfast Strider, Wildfire Scorcher and Wind Chaser (Legends) and Shade (Secrets of Magic). Advanced options:

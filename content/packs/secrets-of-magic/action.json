@@ -257,6 +257,48 @@
     }
   },
   {
+    "id": "adec6da2-3a15-544a-8fab-f095619f1984",
+    "pack": "secrets-of-magic",
+    "kind": "action",
+    "slug": "action:bay",
+    "name": "Bay",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "secrets-of-magic",
+        "page": 228,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=24"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The shadow hound releases an eerie bay, attempting to Demoralize each foe in a 20-foot emanation. These Demoralize attempts don't require a language and don't take any penalty due to not sharing a language."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=24"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "2fe77445-3490-5b87-857b-efe6eddd4117",
     "pack": "secrets-of-magic",
     "kind": "action",

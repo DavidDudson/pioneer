@@ -423,6 +423,164 @@
     }
   },
   {
+    "id": "94d1df9d-0f38-523b-aa6d-4f10c0fb83ce",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:gnash",
+    "name": "Gnash",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=121"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The severed head’s last action was a successful jaws Strike."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your severed head violently shakes itself back and forth, trying to tear away a mouthful of flesh. It makes another jaws Strike against the same target. If the Strike hits, it deals 1d6 persistent bleed damage in addition to its usual damage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=121"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "bdfa8470-a45d-568b-823e-228041d36aeb",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:lizard-leap",
+    "name": "Lizard Leap",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=117"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The keulia Leaps and then makes a bite Strike. As long as it moved at least 10 feet, its Strike deals an additional 1d6 piercing damage, or 2d6 piercing damage if your keulia is nimble or savage."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=117"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "7cfaa787-247e-55f6-929c-6a255db6c9c4",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:possessing-strike",
+    "name": "Possessing Strike",
+    "rarity": "common",
+    "traits": ["curse", "mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=120"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per hour"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your gray bladeling attempts to inject a malevolent soul fragment into a victim to seize control of their actions. The gray bladeling makes a blade Strike against a living creature. If it hits and deals damage, the target must attempt a Will saving throw against your class DC or spell DC, whichever is higher. Regardless of the result, the target is temporarily immune to Possessing Strike for 24 hours. Critical Success The target is unaffected. Success The target fights off the possessing soul fragment but is stunned 1. Failure The target is confused for 1 round and can’t use offensive actions against you or your gray bladeling. Critical Failure As failure, but if the target takes damage from an attack or spell, the DC of the flat check to recover from the confusion is 15."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=120"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "hour"
+      },
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "9983ccd2-c25a-5e59-b330-e1c883683c4f",
     "pack": "shining-kingdoms",
     "kind": "action",
@@ -487,6 +645,164 @@
     "data": {
       "cost": "one",
       "category": "interaction"
+    }
+  },
+  {
+    "id": "74f2b679-dfa7-5adb-9c2f-c734942de8dc",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:rolling-charge",
+    "name": "Rolling Charge",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=118"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The cragstone bear tucks itself into a ball and Strides twice in a straight line. It can make a slam Strike against one creature it’s adjacent to at any point during this movement. If the Strike is a critical hit, the target is also knocked prone."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=118"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "032a1ca2-ce51-5589-8266-61bc491ee1af",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:spit",
+    "name": "Spit",
+    "rarity": "common",
+    "traits": ["flourish"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 77,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=116"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The bacallia regurgitates a portion of its stomach’s contents as a ranged spit Strike that deals a base of 1d6 acid damage with a range increment of 10 feet. The damage is 2d6 for a mature bacallia and 3d6 for a specialized one. A living creature hit with this Strike is also sickened 1 (sickened 2 on a critical hit)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=116"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "41f0e5f4-c1f0-515f-bb71-a25e43148ef3",
+    "pack": "shining-kingdoms",
+    "kind": "action",
+    "slug": "action:tail-escape",
+    "name": "Tail Escape",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "shining-kingdoms",
+        "page": 100,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=119"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per 10 minutes"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The giant rock tuatara is grabbed or restrained."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The giant rock tuatara detaches its tail to free itself from an enemy’s grip. It automatically Escapes and can Step. It then can’t use its tail slam Strike until it can regenerate its tail, which takes 10 minutes or an application of healing magic that restores Hit Points."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=119"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "ten-minutes"
+      },
+      "modes": ["encounter"]
     }
   }
 ]
