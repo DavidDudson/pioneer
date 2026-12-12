@@ -15,8 +15,8 @@
           </fr-text>
           <fr-stack gap="sm">
             <pio-rich-text [text]="ability.text" [headingLevel]="headingLevel()" />
-            @if (caption(ability); as text) {
-              <fr-text variant="caption" tone="subtle">{{ text }}</fr-text>
+            @for (line of captions().get(ability.id); track line) {
+              <fr-text variant="caption" tone="subtle">{{ line }}</fr-text>
             }
             <pio-source-line [sources]="ability.sources" />
             @if (ability.uses; as uses) {

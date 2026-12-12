@@ -2,7 +2,14 @@ import type { Meta, StoryObj } from '@analogjs/storybook-angular';
 import { expect, within } from 'storybook/test';
 
 import { FamiliarAbilities } from './familiar-abilities.component';
-import { AMPHIBIOUS, RECALL_FAMILIAR, RECALL_FAMILIAR_SPENT, spendNothing } from './familiar-abilities.fixtures';
+import {
+  AMPHIBIOUS,
+  RECALL_FAMILIAR,
+  RECALL_FAMILIAR_SPENT,
+  SHARE_SENSES,
+  SPELL_DELIVERY,
+  spendNothing,
+} from './familiar-abilities.fixtures';
 
 type FamiliarAbilitiesStory = StoryObj<FamiliarAbilities>;
 
@@ -26,6 +33,11 @@ export const OfTheDay: FamiliarAbilitiesStory = {
 /** A used ability says it is used up and when it comes back. */
 export const Spent: FamiliarAbilitiesStory = {
   args: { abilities: [AMPHIBIOUS, RECALL_FAMILIAR_SPENT] },
+};
+
+/** Share Senses names the familiar's senses; Spell Delivery says the familiar carries touch spells. */
+export const ThroughTheFamiliar: FamiliarAbilitiesStory = {
+  args: { abilities: [SHARE_SENSES, SPELL_DELIVERY] },
 };
 
 /** No abilities chosen yet. */

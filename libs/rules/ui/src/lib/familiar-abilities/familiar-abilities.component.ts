@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   AsyncButton,
   Badge,
@@ -9,6 +9,7 @@ import {
   EmptyStateTitle,
   Heading,
   HeadingLevel,
+  injectTranslate,
   List,
   ListItem,
   LocaleFormat,
@@ -16,6 +17,7 @@ import {
   Text,
 } from '@pioneer/frontier';
 import { FamiliarAbilityType } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { ActionRecharge } from '../actions/action-recharge.component';
 import { FAMILIAR_SENSE_MESSAGES } from '../familiar-card/familiar-card';
@@ -33,6 +35,7 @@ const AbilitiesMessage = {
   From: 'rules.familiar.abilities.from',
   Delivers: 'rules.familiar.abilities.delivers',
   Shares: 'rules.familiar.abilities.shares',
+  SharesNone: 'rules.familiar.abilities.sharesNone',
 } as const;
 
 /** The word for each kind of ability. */
@@ -40,6 +43,35 @@ const TYPE_MESSAGES = {
   [FamiliarAbilityType.Familiar]: 'rules.familiar.abilities.type.familiar',
   [FamiliarAbilityType.Master]: 'rules.familiar.abilities.type.master',
 } as const satisfies Record<FamiliarAbilityType, string>;
+
+/** A message in the active language: a key and the values its placeholders take. */
+type Translate = (key: string, params?: Readonly<Record<string, string | number>>) => string;
+
+/** What the ability does through the familiar, said in the active locale; empty for one that does neither. */
+function throughLines(
+  { through, source }: FamiliarAbilityView,
+  translate: Translate,
+  list: (items: ReadonlyArray<string>) => string,
+): ReadonlyArray<string> {
+  if (through === undefined) {
+    return [];
+  }
+
+  if (through.kind === 'delivery') {
+    return [translate(AbilitiesMessage.Delivers, { name: source ?? '' })];
+  }
+
+  const name = source ?? '';
+
+  return through.senses.length === 0
+    ? [translate(AbilitiesMessage.SharesNone, { name })]
+    : [
+        translate(AbilitiesMessage.Shares, {
+          name,
+          senses: list(through.senses.map((sense) => translate(FAMILIAR_SENSE_MESSAGES[sense]))),
+        }),
+      ];
+}
 
 /**
  * The familiar's abilities of the day, familiar abilities and master abilities together. Each opens in place to its rules
@@ -80,41 +112,27 @@ export class FamiliarAbilities {
   /** The level of the list's heading. */
   public readonly headingLevel = input<HeadingLevel>(HeadingLevel.Four);
 
-  readonly #transloco = inject(TranslocoService);
+  readonly #translate = injectTranslate();
   readonly #format = inject(LocaleFormat);
 
   protected readonly Message = AbilitiesMessage;
   protected readonly typeMessages = TYPE_MESSAGES;
   protected readonly tone = BadgeTone.Neutral;
 
-  /** What the ability does through the familiar, said in the active locale; undefined for one that does neither. */
-  readonly #throughNote = ({ through, source }: FamiliarAbilityView): string | undefined => {
-    if (through === undefined) {
-      return undefined;
-    }
+  /** The lines under each ability's text, by id: what gives it to the sheet and what it does through the familiar. */
+  protected readonly captions = computed((): ReadonlyMap<ContentId, ReadonlyArray<string>> => {
+    const translate = this.#translate();
 
-    if (through.kind === 'delivery') {
-      return this.#transloco.translate(AbilitiesMessage.Delivers, { name: source });
-    }
-
-    const senses = this.#format.list(
-      through.senses.map((sense) => this.#transloco.translate(FAMILIAR_SENSE_MESSAGES[sense])),
+    return new Map(
+      this.abilities().map((ability): [ContentId, ReadonlyArray<string>] => [
+        ability.id,
+        [
+          ...(ability.source === undefined ? [] : [translate(AbilitiesMessage.From, { source: ability.source })]),
+          ...throughLines(ability, translate, (items) => this.#format.list(items)),
+        ],
+      ]),
     );
-
-    return this.#transloco.translate(AbilitiesMessage.Shares, { name: source, senses });
-  };
-
-  /** The line under an ability's text: what gives it to the sheet and what it does through the familiar. */
-  protected readonly caption = (ability: FamiliarAbilityView): string | undefined => {
-    const from =
-      ability.source === undefined
-        ? undefined
-        : this.#transloco.translate(AbilitiesMessage.From, { source: ability.source });
-
-    const lines = [from, this.#throughNote(ability)].filter((line) => line !== undefined);
-
-    return lines.length === 0 ? undefined : lines.join(' ');
-  };
+  });
 
   /** The button that spends one use of an ability. */
   protected readonly useOf =

@@ -467,6 +467,7 @@
         "spent": "Used up.",
         "from": "Familiar: {source}",
         "shares": "Perceiving through {name}: {senses}.",
+        "sharesNone": "Perceiving through {name}.",
         "delivers": "{name} delivers your touch spells.",
         "type": {
           "familiar": "Familiar ability",

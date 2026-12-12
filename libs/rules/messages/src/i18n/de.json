@@ -467,6 +467,7 @@
         "spent": "Aufgebraucht.",
         "from": "Vertrauter: {source}",
         "shares": "Wahrnehmung durch {name}: {senses}.",
+        "sharesNone": "Wahrnehmung durch {name}.",
         "delivers": "{name} überbringt deine Berührungszauber.",
         "type": {
           "familiar": "Fähigkeit des Vertrauten",
