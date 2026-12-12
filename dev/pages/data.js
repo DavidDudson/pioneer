@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797116139503,
+  "lastUpdate": 1797116199843,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14518,6 +14518,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ff62cdf727128f25eee8a0f0f300dc69abda9c17",
+          "message": "feat(character): items for a familiar and a collar pet (#2998)\n\n* feat(character): items for a familiar\n\nA character's inventory line can now belong to a companion (`companion`), set\nwith the new `SetItemCompanion` patch and checked against the live companions.\n\n- Familiar Tattoo works on its master while the familiar lives; derived from\n  play status, so a dead familiar's tattoo is mundane and a restored familiar\n  brings it back, with no cross-document write.\n- Familiar Morsel: a `fed` play-state ability (`SetCompanionFed`) shown among\n  the familiar's day abilities. Its one-hour duration is not modelled; it lasts\n  until cleared.\n- Silvanshee Collar is recognised as the master's own item. The pet it grants\n  is not built yet.\n- The property test no longer draws override edits, whose predicates the fake\n  cannot generate since predicates became node tables.\n\nRefs #2090\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(character): silvanshee collar grants a pet\n\nInvesting a silvanshee collar adds a familiar under the collar's inventory\nline; uninvesting or losing the collar archives it as released. The rows are\nwritten in the same transaction as the character update, with no extra\nversion bump. A character already holding a live familiar is refused (422).\n\nRefs #2090\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:52:15+10:00",
+          "tree_id": "8ad0cfe2854b526bf67a78a3e3df8f5229085447",
+          "url": "https://github.com/DavidDudson/pioneer/commit/ff62cdf727128f25eee8a0f0f300dc69abda9c17"
+        },
+        "date": 1797116193307,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2971,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3076,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
