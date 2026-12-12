@@ -52,6 +52,14 @@ function variants(name: string): ReadonlyArray<string> {
   return [name, withoutParenthetical, withoutParenthetical.replace(/,.*$/u, '')];
 }
 
+/** The `text` of a rich-text node in an entry file's JSON, quoted: the prose, not the keys or ids. */
+const TEXT_NODE = /"text":\s*(?<quoted>"(?:[^"\\]|\\.)*")/gu;
+
+/** The prose of an entry file: the `text` of its rich-text nodes. */
+function proseOf(json: string): ReadonlyArray<string> {
+  return [...json.matchAll(TEXT_NODE)].map(({ groups }) => z.string().parse(JSON.parse(groups?.['quoted'] ?? '""')));
+}
+
 /** What the packs hold: the folded names of their entries, and their folded text for the actions an entry carries. */
 interface PackIndex {
   readonly names: ReadonlySet<string>;
@@ -67,7 +75,7 @@ async function readPacks(): Promise<PackIndex> {
 
   return {
     names: new Set(entries.flatMap(({ name }) => variants(name).map((variant) => foldName(variant)))),
-    text: ` ${foldName(texts.join(' '))} `,
+    text: ` ${foldName(texts.flatMap((text) => proseOf(text)).join(' '))} `,
   };
 }
 

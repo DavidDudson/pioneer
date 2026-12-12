@@ -20,10 +20,7 @@ export interface RemasterCandidate {
 /** Rows of a book's page furniture, not content: a sidebar, a category index, the book's own source row. */
 const NON_ENTRY_TYPES: ReadonlySet<string> = new Set(['Category Page', 'Sidebar', 'Source']);
 
-/**
- * The AoN page types another work item writes by hand because Foundry has none (#1245: remaster archetypes and
- * deities), so their rows are not this audit's gaps.
- */
+/** The AoN page types the packs hold by hand because Foundry has none (remaster archetypes and deities), so their rows are not gaps. */
 const TRACKED_TYPES: ReadonlySet<string> = new Set(['Archetypes', 'Deities']);
 
 /**

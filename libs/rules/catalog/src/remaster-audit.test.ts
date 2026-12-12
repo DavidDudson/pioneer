@@ -121,6 +121,12 @@ describe('classifyRemasterCandidate', () => {
     expect(classify('Equipment', 'Greater Mystery Orb')).toBe('review');
   });
 
+  test('a row sharing only some words with a pack name is not a variant', () => {
+    expect(classify('Equipment', 'Backpack Catapult Stones Deluxe')).toBe('review');
+    expect(classify('Equipment', 'Mystery Medal')).toBe('review');
+    expect(classify('Equipment', 'Catapult')).toBe('review');
+  });
+
   test('an action an entry holds is embedded', () => {
     expect(classify('Action', 'Shred')).toBe('embedded');
     expect(classify('Action', 'Support')).toBe('embedded');
