@@ -203,8 +203,8 @@ const VARIES: ReadonlySet<string> = new Set([
 /** "up to 10 minutes": a time the caster may end sooner. */
 const UP_TO = 'up to ';
 
-/** "1 year or until dismissed": a time the caster may end sooner, as "up to" says. */
-const OR_UNTIL_DISMISSED = ' or until dismissed';
+/** "1 year or until dismissed": a time that may end sooner, as "up to" says. */
+const OR_UNTIL_ENDED = /^(?<time>.+) or until (?:dismissed|discharged|expended|used)$/u;
 
 /** "sustained up to 1 minute", one side of a choice. */
 const SUSTAINED_UP_TO = 'sustained up to ';
@@ -227,9 +227,7 @@ function rolledOf(value: string): object | undefined {
 
 /** A time, up to a time, or sustained up to a time, as the wording says. */
 function timedOf(value: string): object | undefined {
-  const dismissible = value.endsWith(OR_UNTIL_DISMISSED)
-    ? timeOf(value.slice(0, -OR_UNTIL_DISMISSED.length))
-    : undefined;
+  const dismissible = timeOf(OR_UNTIL_ENDED.exec(value)?.groups?.['time'] ?? '');
 
   if (dismissible !== undefined) {
     return { type: SpellDurationType.Time, ...dismissible, upTo: true };
@@ -296,5 +294,9 @@ export function durationOf({ value: text, sustained }: FoundryDurationText): obj
 
   const time = timeOf(value);
 
-  return time && { type: SpellDurationType.Time, ...time, sustained };
+  if (time === undefined) {
+    return value.startsWith(SUSTAINED_UP_TO) ? timedOf(value) : undefined;
+  }
+
+  return { type: SpellDurationType.Time, ...time, sustained };
 }

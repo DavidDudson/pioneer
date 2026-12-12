@@ -39,8 +39,11 @@ const ANY_NUMBER = 'any number of ';
 /** "the triggering creature": the one that triggered a reaction spell. */
 const TRIGGERING = 'the triggering ';
 
-/** "all creatures in range", "enemies in the area": every one of them there. */
-const ALL_WITHIN = /^(?:all )?(?<words>.+) in (?:the )?(?<within>area|range)$/u;
+/** "all creatures in range", "enemies in the area", "all allies within range": every one of them there. */
+const ALL_WITHIN = /^(?:all )?(?<words>.+) (?:in|within) (?:the )?(?<within>area|range)$/u;
+
+/** "1 willing ally within range": every target is within range, so a counted one needs no more. */
+const WITHIN_RANGE = /\s+within range$/u;
 
 const WITHIN: ReadonlyMap<string, TargetWithin> = new Map([
   ['area', TargetWithin.Area],
@@ -191,22 +194,25 @@ function numbered(text: string): Counted {
 
 /** A count in words ("any number of", "the triggering", "all … in range") or a number. */
 function counted(text: string): Counted {
-  const within = ALL_WITHIN.exec(text)?.groups;
+  const bare = text.replace(WITHIN_RANGE, '');
+
+  if (bare.startsWith(ANY_NUMBER)) {
+    return { count: { count: TargetCountWord.Any }, words: bare.slice(ANY_NUMBER.length) };
+  }
+
+  if (bare.startsWith(TRIGGERING)) {
+    return { count: { count: 1, triggering: true }, words: bare.slice(TRIGGERING.length) };
+  }
+
+  const isNumbered = numbered(bare).count !== undefined && !bare.startsWith('all ');
+  const within = isNumbered ? undefined : ALL_WITHIN.exec(text)?.groups;
   const where = within && WITHIN.get(within['within'] ?? '');
 
   if (within !== undefined && where !== undefined) {
     return { count: { count: TargetCountWord.All, within: where }, words: within['words'] ?? '' };
   }
 
-  if (text.startsWith(ANY_NUMBER)) {
-    return { count: { count: TargetCountWord.Any }, words: text.slice(ANY_NUMBER.length) };
-  }
-
-  if (text.startsWith(TRIGGERING)) {
-    return { count: { count: 1, triggering: true }, words: text.slice(TRIGGERING.length) };
-  }
-
-  return numbered(text);
+  return numbered(bare);
 }
 
 /** The words before a kind as its qualifiers and traits; undefined when any word is neither. */

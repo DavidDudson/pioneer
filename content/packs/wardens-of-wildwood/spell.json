@@ -1516,7 +1516,13 @@
         "cost": "two"
       },
       "traditions": ["arcane", "occult", "primal"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "hour",
+        "upTo": true
+      }
     }
   }
 ]

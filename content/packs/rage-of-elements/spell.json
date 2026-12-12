@@ -13441,7 +13441,13 @@
         ]
       },
       "traditions": ["arcane", "divine", "primal"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "upTo": true
+      }
     }
   },
   {
