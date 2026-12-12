@@ -83,7 +83,7 @@ interface FilledData {
   readonly taken: ReadonlyArray<string>;
 }
 
-/** `held` with the import's spell of the ranked gap `field` (`spells.3`) added in rank order, when the list has none of it. */
+/** `held` with the import's spell of the ranked gap `field` (`spells.3`) added in rank order; `held` itself when the list already has that rank, which answers the gap. */
 function withRankedSpell(held: JsonRecord, incoming: JsonRecord, field: string): JsonRecord | undefined {
   const ranked = RANKED_GAP.exec(field)?.groups;
   const base = ranked?.['base'] ?? field;
@@ -91,7 +91,11 @@ function withRankedSpell(held: JsonRecord, incoming: JsonRecord, field: string):
   const have = rankedList(held[base]);
   const fresh = rankedList(incoming[base]).find((each) => each.rank === rank);
 
-  return fresh === undefined || have.some((each) => each.rank === rank)
+  if (have.some((each) => each.rank === rank)) {
+    return held;
+  }
+
+  return fresh === undefined
     ? undefined
     : { ...held, [base]: [...have, fresh].toSorted((left, right) => left.rank - right.rank) };
 }

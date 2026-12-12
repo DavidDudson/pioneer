@@ -130,6 +130,15 @@ describe('a deity spell list', () => {
     ]);
     expect([...merge.filled]).toStrictEqual(['deity:ah-pook|spells.3']);
   });
+
+  test('answers a gap for a rank the entry already holds without changing its spell', () => {
+    const entries = [{ slug: 'deity:ah-pook', data: { spells: [{ rank: 3, spell: 'mine' }] } }];
+    const fresh = new Map<string, unknown>([['deity:ah-pook', { spells: [{ rank: 3, spell: 'other' }] }]]);
+    const merge = withFilledReferences(entries, fresh, wanted);
+
+    expect(merge.entries).toStrictEqual(entries);
+    expect([...merge.filled]).toStrictEqual(['deity:ah-pook|spells.3']);
+  });
 });
 
 describe('withoutFilledGaps', () => {
