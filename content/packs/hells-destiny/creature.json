@@ -22216,14 +22216,20 @@
           "rules": [
             {
               "key": "ItemAlteration",
-              "items": ["item:type:shield", "item:equipped"],
+              "items": {
+                "nodes": ["item:type:shield", "item:equipped"],
+                "roots": [0, 1]
+              },
               "property": "hardness",
               "mode": "add",
               "value": 3
             },
             {
               "key": "ItemAlteration",
-              "items": ["item:type:shield", "item:equipped"],
+              "items": {
+                "nodes": ["item:type:shield", "item:equipped"],
+                "roots": [0, 1]
+              },
               "property": "hp-max",
               "mode": "add",
               "value": 64
@@ -25501,7 +25507,10 @@
               "selectors": ["inline-dc"],
               "mode": "upgrade",
               "value": 20,
-              "predicate": ["item:trait:poison"]
+              "predicate": {
+                "nodes": ["item:trait:poison"],
+                "roots": [0]
+              }
             }
           ]
         },
