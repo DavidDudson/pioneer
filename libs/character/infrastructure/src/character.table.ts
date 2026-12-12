@@ -25,6 +25,7 @@ import type { UserId, Version } from '@pioneer/shared/kernel';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -84,6 +85,26 @@ export const characters = pgTable(
     index('characters_owner_ancestry_idx').on(table.ownerId, table.ancestryId),
   ],
 );
+
+const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType: () => 'bytea',
+});
+
+/**
+ * A character's portrait, one row once it has one: the sheet's WebP image and a list thumbnail, apart from the
+ * document and never bumping its version. `id` is the row's own, for the audit trail; the upsert uses the character.
+ */
+export const characterPortraits = pgTable('character_portraits', {
+  id: uuid().primaryKey().defaultRandom(),
+  characterId: uuid()
+    .$type<CharacterId>()
+    .notNull()
+    .unique()
+    .references(() => characters.id, { onDelete: 'cascade' }),
+  full: bytea().notNull(),
+  thumb: bytea().notNull(),
+  updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
+});
 
 /**
  * The tab each user last had open on each character's sheet (ADR-0052), one row once they first switch tabs. Not part

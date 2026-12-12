@@ -12,6 +12,12 @@ export { PathbuilderImportService, type PathbuilderImportPorts } from './pathbui
 
 export { InMemoryCharacterRepository } from './in-memory-character-repository';
 
+export { CharacterPortraitRepository, type StoredPortrait } from './character-portrait-repository';
+
+export { CharacterPortraitService, type PortraitImage } from './character-portrait-service';
+
+export { InMemoryCharacterPortraitRepository } from './in-memory-character-portrait-repository';
+
 export { InMemorySheetModeRepository } from './in-memory-sheet-mode-repository';
 
 export { type SheetModeKey, SheetModeRepository } from './sheet-mode-repository';
