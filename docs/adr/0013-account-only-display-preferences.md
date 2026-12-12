@@ -45,5 +45,8 @@ the UI locale only; content locale, distance unit and fonts stay account-only.
 - **Content locale follows it:** a visitor has no content locale of their own, so it follows the chosen UI locale.
 - **Relation to the account:** a signed-in account's own UI locale wins. An account with none chosen keeps showing the
   visitor's choice. Choosing a language while signed in, in the menu or at `/account/settings`, saves it to the
-  account (both write `uiLocale`) and forgets the visitor's. Signing out returns to the visitor's choice, or `en`.
-- **`Accept-Language` does not seed it.** The first choice is the visitor's own; until then they see `en`, as before.
+  account (both write `uiLocale`) and forgets the visitor's. Signing out returns to the visitor's choice, or the seed.
+- **`Accept-Language` seeds the first view, not the choice.** Until the visitor chooses, the browser's preferred
+  languages pick the first one Pioneer ships (primary subtag; regional tags are not locales, ADR-0084), else `en`.
+  The seed is read from `navigator.languages` in the browser, never sent to the server and never stored, so nothing
+  but the visitor writes `pioneer.locale.visitor`. It also fills an account field left unchosen.
