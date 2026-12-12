@@ -367,7 +367,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Senses: low-light vision, magic sense (imprecise, 30 feet) (the silt frog can sense the presence of magical auras within 30 feet as an imprecise sense)"
+            "text": "Senses: low-light vision, magic sense (imprecise, 30 feet)"
           }
         ]
       },
@@ -430,10 +430,7 @@
             "traits": ["reach-10"]
           }
         ],
-        "senses": [
-          "low-light vision",
-          "magic sense (imprecise, 30 feet) (the silt frog can sense the presence of magical auras within 30 feet as an imprecise sense)"
-        ],
+        "senses": ["low-light vision", "magic sense (imprecise, 30 feet)"],
         "support": "Your silt frog unleashes an eardrum-rattling croak when you create an opening. Until the start of your next turn, if you hit and deal damage to a creature within your silt frog’s reach, the creature is deafened until the start of your next turn.",
         "maneuver": "Ingest Magic",
         "supportRules": [

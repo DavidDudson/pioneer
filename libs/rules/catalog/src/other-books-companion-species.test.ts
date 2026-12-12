@@ -76,14 +76,32 @@ describe.each(BOOKS)('$book companion species', ({ load, kinds }) => {
   });
 });
 
-describe('undead and mindless kinds', () => {
-  test('a mindless companion has no extra skill', async () => {
+describe('mindless kinds', () => {
+  test('only a mindless companion lacks an extra skill', async () => {
     const entries = contentPackFromContents(await bookOfTheDeadPack()).otherEntries;
-    const zombie = entries.find(({ kind, name }) => kind === ContentKind.CompanionSpecies && String(name) === 'Zombie');
 
-    expect(zombie?.data).toMatchObject({
-      block: { special: ['mindless', 'Size: Small or Medium.'], size: 'small', speed: 20 },
+    const skills = Object.fromEntries(
+      entries
+        .filter(({ kind }) => kind === ContentKind.CompanionSpecies)
+        .map(({ name, data }) => [String(name), 'block' in data ? (data.block.extraSkill ?? 'none') : 'no block']),
+    );
+
+    expect(skills).toEqual({
+      Ghost: 'stealth',
+      'Skeletal Mount': 'none',
+      'Skeletal Servant': 'none',
+      'Vampiric Animal': 'survival',
+      Zombie: 'none',
     });
-    expect(zombie !== undefined && 'block' in zombie.data && zombie.data.block.extraSkill).toBeUndefined();
+  });
+
+  test('the skeletal mount is mindless and a mount as two separate lines', async () => {
+    const entries = contentPackFromContents(await bookOfTheDeadPack()).otherEntries;
+
+    const mount = entries.find(
+      ({ kind, name }) => kind === ContentKind.CompanionSpecies && String(name) === 'Skeletal Mount',
+    );
+
+    expect(mount?.data).toMatchObject({ block: { special: ['mindless', 'mount'] } });
   });
 });
