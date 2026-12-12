@@ -86,7 +86,8 @@ export const CompanionStatBlock = z.strictObject({
   size: SizeSchema,
   attributes: AttributeModifiersWire,
   ancestryHp: HitPoints,
-  extraSkill: CompanionSkillSchema,
+  /** The one extra trained skill; absent for a mindless companion, which has no skills. */
+  extraSkill: CompanionSkillSchema.optional(),
   speed: Feet,
   /** Burrow, climb, fly and swim Speeds, where the species has them. */
   movement: CompanionMovements.optional(),

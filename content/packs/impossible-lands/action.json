@@ -260,6 +260,62 @@
     }
   },
   {
+    "id": "8970054e-7427-5bbc-b2d4-d4ef3290baac",
+    "pack": "impossible-lands",
+    "kind": "action",
+    "slug": "action:gulp-blood",
+    "name": "Gulp Blood",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "impossible-lands",
+        "page": 107,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=54"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Requirements",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The water wraith's last action was a successful jaws attack against a foe."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The water wraith gains 2d8 temporary Hit Points that last for 1 round, and the foe takes 2d6 persistent bleed damage. If the water wraith has a specialization, the water wraith instead gains 3d8 temporary Hit Points, and the target takes 3d6 persistent bleed damage. If the targeted creature has absolutely no vital fluids, this ability might not function, at the GM's discretion."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=54"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "f0ceb0c0-88db-504a-8516-b326ff0d1cb1",
     "pack": "impossible-lands",
     "kind": "action",

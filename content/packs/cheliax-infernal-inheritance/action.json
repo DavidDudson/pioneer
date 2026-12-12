@@ -1,5 +1,107 @@
 [
   {
+    "id": "67d44faa-6a24-55c9-954e-ef7817fb43b2",
+    "pack": "cheliax-infernal-inheritance",
+    "kind": "action",
+    "slug": "action:bellowing-croak",
+    "name": "Bellowing Croak",
+    "rarity": "common",
+    "traits": ["auditory", "sonic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "cheliax-infernal-inheritance",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=134"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per day"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your regal toad lets loose an ear-bleeding croak. All creatures in a 15-foot emanation take 1d6 sonic damage for every 2 levels the toad has (basic Fortitude save). This uses a trained DC using the regal toad’s Constitution modifier or an expert DC if the toad is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=134"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "day"
+      },
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "5aa8ae93-6ffc-56cf-88cf-9f857127368c",
+    "pack": "cheliax-infernal-inheritance",
+    "kind": "action",
+    "slug": "action:bucking-trample",
+    "name": "Bucking Trample",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "cheliax-infernal-inheritance",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=136"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The yzobu Strides up to its Speed. During this movement, it can Strike up to two times. Each of these Strikes can be made at any point during its movement, but they must be made against different targets."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=136"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "ce9dc630-a033-5910-9e32-3f78eca9bcc5",
     "pack": "cheliax-infernal-inheritance",
     "kind": "action",
@@ -608,6 +710,66 @@
     }
   },
   {
+    "id": "b00df2fe-3bab-532b-89ad-37278b0005bc",
+    "pack": "cheliax-infernal-inheritance",
+    "kind": "action",
+    "slug": "action:regurgitate-soil",
+    "name": "Regurgitate Soil",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "cheliax-infernal-inheritance",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=133"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per hour"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your knurled worm violently regurgitates a 30-foot cone of dirt and soil, dealing 1d6 bludgeoning damage for every 2 levels the worm has to all creatures in the area (basic Reflex save). This uses a trained DC using the worm’s Constitution modifier or an expert DC if the worm is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=133"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "frequency": {
+        "max": 1,
+        "per": "hour"
+      },
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "9458953b-f4a0-55ac-b908-1be5c2ff894a",
     "pack": "cheliax-infernal-inheritance",
     "kind": "action",
@@ -753,6 +915,90 @@
     },
     "data": {
       "category": "offensive"
+    }
+  },
+  {
+    "id": "f6238fe4-1bb1-555a-9f68-807c26ca062e",
+    "pack": "cheliax-infernal-inheritance",
+    "kind": "action",
+    "slug": "action:slobbering-bite",
+    "name": "Slobbering Bite",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "cheliax-infernal-inheritance",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=132"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your goblin dog makes a jaws Strike. If the Strike hits, the target is covered in viscous saliva and can't use reactions until it Interacts to wipe away the drool."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=132"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "73bab72c-7ff6-5578-9c78-9539b3df11c8",
+    "pack": "cheliax-infernal-inheritance",
+    "kind": "action",
+    "slug": "action:unsettling-stridulation",
+    "name": "Unsettling Stridulation",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "cheliax-infernal-inheritance",
+        "page": 201,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=135"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The Thorngrip shuffler rubs its legs together, creating a dissonant creak. It attempts to Demoralize a creature within 30 feet; this attempt gains the auditory trait, and the shuffler doesn't take a penalty to the check for not sharing a language with the target. While frightened by this ability, the target is off-guard to your Thorngrip shuffler."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=135"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   }
 ]

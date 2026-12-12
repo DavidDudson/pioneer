@@ -111,6 +111,48 @@
     }
   },
   {
+    "id": "45afaeb0-9d9f-57b1-8974-d800811eae8f",
+    "pack": "tian-xia-character-guide",
+    "kind": "action",
+    "slug": "action:crab-cannon",
+    "name": "Crab Cannon",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=108"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your durian crab curls itself up tightly, taking the shape of a ball. It then launches itself with its powerful claw at a target within 20 feet. When it lands, it makes a claw Strike, except the damage is bludgeoning instead of piercing. On a hit, the target becomes dazzled for 1 round and the Strike deals an additional 1d8 damage, or 2d8 additional damage if your crab is specialized."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=108"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "b81f8067-e4d0-57fb-a1a5-314b3d9c7574",
     "pack": "tian-xia-character-guide",
     "kind": "action",
@@ -374,6 +416,48 @@
     }
   },
   {
+    "id": "4748c968-8e9b-5d33-8552-b3cb341a02c8",
+    "pack": "tian-xia-character-guide",
+    "kind": "action",
+    "slug": "action:defensive-curl",
+    "name": "Defensive Curl",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide",
+        "page": 122,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=109"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The hermit krait pulls its heads into its shell to protect itself. It gains a +2 circumstance bonus to AC and a +4 circumstance bonus to any check to pretend to be a mundane shell. Any creature that hits the hermit krait with a melee unarmed attack while it’s in its Defensive Curl takes 2d6 persistent poison damage as one of the krait’s heads lashes out from within the shell. While in its shell, the hermit krait can’t move or take other actions that require using its limbs, but it can extend out of the shell as a single action, ending the effects of Defensive Curl."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=109"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "1e8a429f-a1c1-5ef5-8a6a-2047566206b1",
     "pack": "tian-xia-character-guide",
     "kind": "action",
@@ -612,6 +696,48 @@
       "familiarAbility": {
         "type": "familiar"
       }
+    }
+  },
+  {
+    "id": "a63d6562-72d9-5ee8-b8af-89b3a5ddb311",
+    "pack": "tian-xia-character-guide",
+    "kind": "action",
+    "slug": "action:flower-dance",
+    "name": "Flower Dance",
+    "rarity": "common",
+    "traits": ["move", "visual"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=110"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The sundaflora stands tall on its hind legs and begins to wave and dance, showing off its dazzling beauty to distract your attackers. It attempts to Feint the target creature, using its Performance skill instead of Deception. If successful (or critically successful), the target is off-guard to you, rather than to your sundaflora."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=110"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
@@ -1434,6 +1560,48 @@
     }
   },
   {
+    "id": "e74063dc-472d-589c-af3d-ae5e152ca7c4",
+    "pack": "tian-xia-character-guide",
+    "kind": "action",
+    "slug": "action:raging-stampede",
+    "name": "Raging Stampede",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=112"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The yzobu Strides and then makes a horn Strike. If the Strike hits, the target is pushed 10 feet."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=112"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "311dad44-c8e9-564f-8389-cb39ab97a972",
     "pack": "tian-xia-character-guide",
     "kind": "action",
@@ -2037,6 +2205,48 @@
         "max": 1,
         "per": "hour"
       }
+    }
+  },
+  {
+    "id": "6cbaa411-a360-5ab9-8292-1ac9370c7c8f",
+    "pack": "tian-xia-character-guide",
+    "kind": "action",
+    "slug": "action:wrapping-tendrils",
+    "name": "Wrapping Tendrils",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "tian-xia-character-guide",
+        "page": 123,
+        "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=111"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The urchinpad makes another tendril Strike against the same target. If this Strike hits, the target is also grabbed, as if the urchinpad had successfully Grappled the target."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/AnimalCompanions.aspx?ID=111"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   }
 ]
