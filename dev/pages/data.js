@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111625711,
+  "lastUpdate": 1797111666811,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13798,6 +13798,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ba0638f67a95c802278ab9e22aa6670ec668e956",
+          "message": "feat(content): add remaining remaster archetypes and deities (#2983)\n\n* feat(content): add remaining remaster archetypes and Season of Ghosts deities\n\nAdd 13 archetypes (War of Immortals, Cheliax Infernal Inheritance, Rage of\nElements) and the Kugaptee, Musagani and Sigek deities from Archives of\nNethys (ADR-0087), link each archetype's dedication and feats, and cite\nAtheism's page. Three listed feats have no pack entry and stay unlinked:\nOne Among The Masses, Deathless Servant, Mystic Life Force.\n\nRefs #2812\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): correct additional-feat levels for two archetypes\n\nFamiliar and Enhanced Familiar sit at levels 4 and 6 on the Elementalist\nand Infernal Pactbreaker pages, not the feats' own levels.\n\nRefs #2812\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:34:52+10:00",
+          "tree_id": "51a3ba531c9a51930786dcd62674e676c4e28a1c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/ba0638f67a95c802278ab9e22aa6670ec668e956"
+        },
+        "date": 1797111662155,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2966,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3070,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 220,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
