@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797116079926,
+  "lastUpdate": 1797116139503,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14440,6 +14440,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters: LCP",
             "value": 219,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3074,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bd9b4e8ec3dea83ce52d052a27dd32f9a5030438",
+          "message": "chore(content): reconcile remaster items with the AoN listing (#2997)\n\n* feat(content): classify remaster audit rows that are naming, not gaps\n\nThe audit left 157 review rows. Most are naming: price-table rows, reordered\nor re-articled pack names, precious-material grades, template text in an\naction name, actions an entry already holds, and archetypes and deities\nanother item writes by hand. Each now has a class and a table-driven test.\n\nRefs #1261\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): Oneiric Crystals of the Slumberer for High Seas\n\nFoundry has the item but flags it as pre-remaster, so the importer skips it\nas legacy; AoN lists it in the book. Written by hand from Foundry's data\n(ADR-0087), with its AoN link and page 108.\n\nRefs #1261\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(content): index only prose for embedded audit actions\n\nThe embedded-action check read the packs' raw JSON, so a phrase matching\nan id or a key could hide a real gap. It now reads rich-text node text\nonly, and the reorder rule gains negative cases.\n\nRefs #1261\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:51:58+10:00",
+          "tree_id": "f316d4e0e3f970faeb44e3e687dd6a43267f08e6",
+          "url": "https://github.com/DavidDudson/pioneer/commit/bd9b4e8ec3dea83ce52d052a27dd32f9a5030438"
+        },
+        "date": 1797116135009,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2970,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           },
