@@ -5,7 +5,7 @@ import type { RankSlots, SpellcastingInPlay } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentEntryFile, ContentKind, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, encodedRule } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 const SPELLCASTING_RULE_KEYS = new Set(['SpellcastingEntry', 'SpellSlots', 'RepertoireCount']);
@@ -23,7 +23,7 @@ async function spellcastingRules(): Promise<ReadonlyArray<RuleJson>> {
     throw new Error('Animist & Apparition Spellcasting is not in the war-of-immortals pack');
   }
 
-  return feature.rules.filter((rule) => SPELLCASTING_RULE_KEYS.has(rule.key));
+  return feature.rules.filter((rule) => SPELLCASTING_RULE_KEYS.has(rule.key)).map((rule) => encodedRule(rule));
 }
 
 /**
