@@ -1,1 +1,4 @@
-<fr-link [to]="[entity().id]">{{ entity().name }}</fr-link>
+<fr-stack direction="horizontal" align="center" gap="xs">
+  <fr-avatar decorative [name]="entity().name" [src]="thumb()" [size]="size" />
+  <fr-link [to]="[entity().id]">{{ entity().name }}</fr-link>
+</fr-stack>

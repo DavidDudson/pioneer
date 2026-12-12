@@ -1,18 +1,27 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { CharacterPatchField, CharacterPortrait, PortraitProblem, portraitProblem } from '@pioneer/character/domain';
 import { Alert, Button, ButtonVariant, FileButton, FileReadAs, Stack } from '@pioneer/frontier';
 
 import { SheetState } from '../sheet-state';
+import { PORTRAIT_ENCODER, UnreadableImageError } from './portrait-encoder';
 
-/** The message each reason a file is not a portrait is told with, spelled out so the key check sees it. */
+/** Why a picture was not taken as the portrait. */
+const PortraitUploadProblem = {
+  /** The browser could not read the file as an image. */
+  Unreadable: 'unreadable',
+  /** The images were made but the server did not store them. */
+  Failed: 'failed',
+} as const;
+
+type PortraitUploadProblem = (typeof PortraitUploadProblem)[keyof typeof PortraitUploadProblem];
+
+/** The message each reason is told with, spelled out so the key check sees it. */
 const PORTRAIT_PROBLEM_MESSAGES = {
-  [PortraitProblem.NotPng]: 'character.sheet.portrait.notPng',
-  [PortraitProblem.NotSquare]: 'character.sheet.portrait.notSquare',
-  [PortraitProblem.TooLarge]: 'character.sheet.portrait.tooLarge',
-} as const satisfies Readonly<Record<PortraitProblem, string>>;
+  [PortraitUploadProblem.Unreadable]: 'character.sheet.portrait.unreadable',
+  [PortraitUploadProblem.Failed]: 'character.sheet.portrait.failed',
+} as const satisfies Readonly<Record<PortraitUploadProblem, string>>;
 
-/** The buttons under the character's portrait: upload a square PNG, or remove it, and why a file was not taken. */
+/** The buttons under the character's portrait: upload a picture, which is cropped square and shrunk, or remove it. */
 @Component({
   selector: 'pio-sheet-portrait-controls',
   imports: [Alert, Button, FileButton, Stack, TranslocoPipe],
@@ -21,11 +30,12 @@ const PORTRAIT_PROBLEM_MESSAGES = {
 })
 export class SheetPortraitControls {
   readonly #sheet = inject(SheetState);
+  readonly #encode = inject(PORTRAIT_ENCODER);
 
   protected readonly base64 = FileReadAs.Base64;
   protected readonly ghost = ButtonVariant.Ghost;
-  /** Why the last file chosen was not taken as the portrait; undefined once one is, or none was chosen. */
-  protected readonly problem = signal<PortraitProblem | undefined>(undefined);
+  /** Why the last picture chosen was not taken; undefined once one is, or none was chosen. */
+  protected readonly problem = signal<PortraitUploadProblem | undefined>(undefined);
   protected readonly problemMessage = computed(() => {
     const problem = this.problem();
 
@@ -33,27 +43,27 @@ export class SheetPortraitControls {
   });
   protected readonly hasPortrait = computed(() => this.#sheet.character()?.document.portrait !== undefined);
 
-  /** Takes the file chosen, as base64, as the portrait when it is a square PNG within the size cap; says why when not. */
+  /** Crops the picture chosen to a square, shrinks it to the two sizes and stores them; says why when it cannot. */
   protected async upload(base64: string): Promise<void> {
-    const problem = portraitProblem(base64);
-    this.problem.set(problem);
+    this.problem.set(undefined);
 
-    if (problem === undefined) {
-      await this.#savePortrait(CharacterPortrait.parse(base64));
+    try {
+      await this.#sheet.store.setPortrait(await this.#encode(base64));
+    } catch (error) {
+      this.problem.set(
+        error instanceof UnreadableImageError ? PortraitUploadProblem.Unreadable : PortraitUploadProblem.Failed,
+      );
     }
   }
 
   /** Back to the empty circle. */
   protected async remove(): Promise<void> {
     this.problem.set(undefined);
-    await this.#savePortrait(undefined);
-  }
 
-  async #savePortrait(value: CharacterPortrait | undefined): Promise<void> {
     try {
-      await this.#sheet.store.patch({ field: CharacterPatchField.SetPortrait, value });
+      await this.#sheet.store.removePortrait();
     } catch {
-      // The header's save status says the edit failed and offers to retry it.
+      this.problem.set(PortraitUploadProblem.Failed);
     }
   }
 }

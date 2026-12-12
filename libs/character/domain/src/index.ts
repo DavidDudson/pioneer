@@ -798,13 +798,20 @@ export { type PrerequisiteClauseStatus, PrerequisiteStatus } from './prerequisit
 
 export { CHARACTER_PROSE_MAX_LENGTH, CharacterProseInput, withProse } from './character-prose';
 
+export { CharacterPortraitContract } from './character-portrait-contract';
+
 export {
-  CharacterPortrait,
-  PORTRAIT_MAX_BYTES,
-  PORTRAIT_MAX_LENGTH,
-  PortraitProblem,
-  portraitProblem,
-} from './character-portrait';
+  isWebp,
+  PORTRAIT_FULL_MAX_BYTES,
+  PORTRAIT_THUMB_MAX_BYTES,
+  PortraitFull,
+  portraitPath,
+  PortraitStamp,
+  RemovePortraitQuery,
+  PortraitThumb,
+  PortraitVariant,
+  SetPortraitBody,
+} from './character-portrait-image';
 
 export {
   needsConditionContent,
