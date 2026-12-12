@@ -153,18 +153,40 @@ function spellSlotFilter(
       });
 }
 
-/** The rows of a prepared slot's picker: the spells it offers, those held in another slot disabled. */
-function slotRows(
-  sources: SpellPickSources,
-  slot: SheetPreparedSlot | undefined,
-  taken: ReadonlySet<ContentId>,
-): ReadonlyArray<SpellPickerRow> {
+/** The rows of a prepared slot's picker: every spell it offers, none disabled. Built once per slot, not per filter or pick. */
+function slotRows(sources: SpellPickSources, slot: SheetPreparedSlot | undefined): ReadonlyArray<SpellPickerRow> {
   return spellRows(slot?.spells ?? [], {
     translate: sources.translate,
     castRank: slot?.castRank,
-    taken,
+    taken: NONE_TAKEN,
     registry: sources.registry(),
   });
+}
+
+/** `rows` with the spells held in another slot disabled; `rows` itself where none is, so nothing is copied. */
+function withTaken(
+  sources: SpellPickSources,
+  rows: ReadonlyArray<SpellPickerRow>,
+  taken: ReadonlySet<ContentId>,
+): ReadonlyArray<SpellPickerRow> {
+  if (taken.size === 0) {
+    return rows;
+  }
+
+  const reason = sources.translate('character.sheet.prepared.alreadyKnown');
+  const ids: ReadonlySet<string> = taken;
+
+  return rows.map((row) => (ids.has(row.id) ? { ...row, disabledReason: reason } : row));
+}
+
+/** The spell a slot holds, with what casting it takes and does; undefined while the slot is empty. */
+function slotDetail(sources: SpellPickSources, slot: SheetPreparedSlot | undefined): SpellDetailLine | undefined {
+  const registry = sources.registry();
+  const spell = slot?.spell;
+
+  return registry === undefined || spell === undefined
+    ? undefined
+    : sheetSpellDetail(registry, spell, sources.translate);
 }
 
 /** One prepared slot as an inline pick, saved by `selectSlot`, cleared by `clearSlot`. */
@@ -199,6 +221,12 @@ function preparedField(
 
   const filter = spellSlotFilter(sources, read, slot);
 
+  const baseRows = computed(() => {
+    sources.messages();
+
+    return slotRows(sources, slot());
+  });
+
   return {
     key,
     label,
@@ -206,20 +234,13 @@ function preparedField(
       sources.messages();
       const taken = takenElsewhere(entries(), sources.character(), key);
 
-      return without(slotRows(sources, slot(), taken), filter?.hidden());
+      return without(withTaken(sources, baseRows(), taken), filter?.hidden());
     }),
     reason: computed(() => slot()?.reason),
     filter,
     grantedSpell: computed(() => (slot()?.granted === true ? slot()?.spell?.name : undefined)),
     use: computed(() => castLine(sources, slot())),
-    detail: computed(() => {
-      const registry = sources.registry();
-      const spell = slot()?.spell;
-
-      return registry === undefined || spell === undefined
-        ? undefined
-        : sheetSpellDetail(registry, spell, sources.translate);
-    }),
+    detail: computed(() => slotDetail(sources, slot())),
     field,
   };
 }
