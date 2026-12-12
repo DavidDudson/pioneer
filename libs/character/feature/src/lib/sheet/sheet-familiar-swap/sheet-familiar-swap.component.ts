@@ -61,7 +61,7 @@ export class SheetFamiliarSwap {
     try {
       await this.#characters.selectSlot(SlotKey.parse(slot), ChoiceValue.parse(selection));
     } catch (error) {
-      await this.#play.send({ field: PlayCommandField.RefundUse, use: key });
+      await this.#play.send({ field: PlayCommandField.RefundUse, use: key }).catch(() => undefined);
       throw error;
     }
   };
