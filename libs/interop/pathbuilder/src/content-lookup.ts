@@ -37,6 +37,7 @@ const MIN_FUZZY_LENGTH = 10;
 /** Pre-remaster names per kind, as match keys: legacy key to remaster key. */
 const LEGACY_KEYS: Partial<Record<ImportKind, ReadonlyMap<string, string>>> = {
   [ImportKind.Item]: new Map(LEGACY_ITEM_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
+  [ImportKind.Formula]: new Map(LEGACY_ITEM_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
   [ImportKind.Spell]: new Map(LEGACY_SPELL_NAMES.map(([legacy, remaster]) => [foldName(legacy), foldName(remaster)])),
 };
 
@@ -191,6 +192,7 @@ export function registryLookup(registry: ContentRegistry): ContentLookup {
     [ImportKind.Spell]: envelopeEntries(registry, ContentKind.Spell),
     [ImportKind.Ritual]: envelopeEntries(registry, ContentKind.Ritual),
     [ImportKind.Item]: envelopeEntries(registry, ...ITEM_KINDS),
+    [ImportKind.Formula]: envelopeEntries(registry, ...ITEM_KINDS),
     [ImportKind.ClassFeature]: envelopeEntries(
       registry,
       ContentKind.ClassFeature,

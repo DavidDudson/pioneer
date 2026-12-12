@@ -1297,6 +1297,7 @@
       "spell": "Zauber",
       "ritual": "Rituale",
       "item": "Gegenstände",
+      "formula": "Formeln",
       "language": "Sprachen"
     },
     "status": {

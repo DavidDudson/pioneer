@@ -1,6 +1,8 @@
 import {
   CLASS_FEATURES_MAX,
   customLanguagesOf,
+  FORMULAS_MAX,
+  FormulaSource,
   RITUALS_MAX,
   UNPLACED_FEATS_MAX,
   UNPLACED_LANGUAGES_MAX,
@@ -22,13 +24,15 @@ function kept(kind: ImportKind, names: ReadonlyArray<PathbuilderName>, lookup: C
   return [...new Set(ids)];
 }
 
-/** What an import found that the build keeps: the feats and spells no slot took, the languages, the rituals, the class features and the deity. */
+/** What an import found that the build keeps: the feats and spells no slot took, the languages, the rituals, the formulas, the class features and the deity. */
 export interface ImportedPicks {
   readonly feats: ReadonlyArray<ImportedFeat>;
   readonly languages: ReadonlyArray<PathbuilderName>;
   /** The languages no loaded content defines, kept by name. */
   readonly customLanguages: ReadonlyArray<PathbuilderName>;
   readonly rituals: ReadonlyArray<PathbuilderName>;
+  /** The crafting formulas the export lists. */
+  readonly formulas: ReadonlyArray<PathbuilderName>;
   readonly classFeatures: ReadonlyArray<PathbuilderName>;
   readonly deity: PathbuilderName | undefined;
   /** The spells no prepared, repertoire or innate slot took. */
@@ -41,7 +45,7 @@ export interface ImportedPicks {
  * spells no slot took, flagged the same way.
  */
 export function keptPicks(imported: ImportedPicks, lookup: ContentLookup): UnplacedPicks {
-  const { feats, languages, customLanguages, rituals, classFeatures, deity, spells } = imported;
+  const { feats, languages, customLanguages, rituals, formulas, classFeatures, deity, spells } = imported;
   const deityIds = deity === undefined ? [] : kept(ImportKind.Deity, [deity], lookup);
 
   return {
@@ -53,6 +57,9 @@ export function keptPicks(imported: ImportedPicks, lookup: ContentLookup): Unpla
     unplacedLanguages: kept(ImportKind.Language, languages, lookup).slice(0, UNPLACED_LANGUAGES_MAX),
     customLanguages: [...customLanguagesOf(customLanguages)],
     rituals: kept(ImportKind.Ritual, rituals, lookup).slice(0, RITUALS_MAX),
+    formulas: kept(ImportKind.Formula, formulas, lookup)
+      .slice(0, FORMULAS_MAX)
+      .map((item) => ({ item, source: FormulaSource.Manual, archived: false })),
     classFeatures: kept(ImportKind.ClassFeature, classFeatures, lookup).slice(0, CLASS_FEATURES_MAX),
     deity: deityIds[0],
     unplacedSpells: kept(ImportKind.Spell, spells, lookup).slice(0, UNPLACED_SPELLS_MAX),
