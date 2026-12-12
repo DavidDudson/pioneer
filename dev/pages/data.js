@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111406821,
+  "lastUpdate": 1797111501881,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13498,6 +13498,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c37d8ae9dd025c975b9a00a5e928493e1d92a760",
+          "message": "feat(importer): resolve the spells deities grant (#2976)\n\n* feat(importer): resolve the spells deities grant\n\nFoundry names a deity's spells by name-form UUIDs\n(Compendium.pf2e.spells-srd.Item.<Name>), and spells-srd was missing\nfrom PACK_KINDS, so all 162 references went unresolved although 85 of\nthe 86 named spells are in committed packs.\n\n- entry-references: resolve spells-srd names to spell entries\n- content-import: --apply-references takes spells, filling the ranks a\n  deity's committed list lacks\n- divine-mysteries: 161 deity spells filled, gaps cleared; Wall of\n  Radiance has no entry in any pack and stays in the backlog\n\nRefs 2562\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): clear a ranked spell gap the deity already fills\n\nA gap for a rank the committed deity already holds is answered, not\nreported again on every --apply-references run.\n\nRefs 2562\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:32:55+10:00",
+          "tree_id": "78596aab5e64b13953fd9d71b7e20325c5840088",
+          "url": "https://github.com/DavidDudson/pioneer/commit/c37d8ae9dd025c975b9a00a5e928493e1d92a760"
+        },
+        "date": 1797111497832,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
