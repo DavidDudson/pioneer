@@ -40,7 +40,30 @@ function castThrough(
 const ARCANE = Slug.parse('arcane');
 const INNATE = Slug.parse('innate');
 
+const SECOND = { ...SCROLL_CASTING, itemCasting: { predicate: { nodes: ['item:category:wand'], roots: [0] } } };
+const LATER = { ...SCROLL_CASTING, slug: 'later' };
+
 describe('specialStatistics', () => {
+  test('a slug counts once, as its first element, and of two statistics that take a spell the later one casts it', () => {
+    const rules = [inPlay(SCROLL_CASTING, 'one', { rule: 0 }), inPlay(SECOND, 'two', { rule: 1 })];
+
+    expect(itemCasting({ rules, facts }, { traditions: [], item: ['category:wand'], spell: [] })).toBeUndefined();
+
+    const both = [...rules, inPlay(LATER, 'three', { rule: 2 })];
+
+    expect(
+      String(itemCasting({ rules: both, facts }, { traditions: [], item: ['category:scroll'], spell: [] })?.check),
+    ).toBe('later-attack-roll');
+  });
+
+  test('an element whose own predicate fails casts nothing', () => {
+    const failing = { ...SCROLL_CASTING, predicate: { nodes: ['self:effect:calm'], roots: [0] } };
+
+    expect(
+      itemCasting({ rules: [inPlay(failing, 'one')], facts }, { traditions: [], item: ['category:scroll'], spell: [] }),
+    ).toBeUndefined();
+  });
+
   test.each([
     {
       name: 'a scroll through a statistic that takes scrolls',

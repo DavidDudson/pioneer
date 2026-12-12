@@ -6,6 +6,7 @@ import { SpellListMessage } from '@pioneer/rules/ui';
 import type { SpellDetailLine, SpellRowLine, StaffLine, StaffSpellLine, Translate, WandLine } from '@pioneer/rules/ui';
 
 import { affordability } from './sheet-actions';
+import { CastCategory } from './sheet-item-casting';
 import type { CastFrom, ItemCastingLookup } from './sheet-item-casting';
 import { sheetSpellDetail } from './sheet-spell-details';
 
@@ -65,7 +66,7 @@ export function wandRows(
   return wands.flatMap((wand): Array<SpellRowLine> => {
     const source = sourceThrough(
       words.translate(SOURCE_MESSAGES.wand, { name: wand.name, ...wand.use }),
-      { spell: wand.id, category: 'wand' },
+      { spell: wand.id, category: CastCategory.Wand },
       words,
     );
 
@@ -99,7 +100,7 @@ export function staffRows(
           ? staff.name
           : words.translate(SOURCE_MESSAGES.staff, { name: staff.name, ...staff.charges });
 
-      const source = sourceThrough(held, { spell: spell.id, category: 'staff' }, words);
+      const source = sourceThrough(held, { spell: spell.id, category: CastCategory.Staff }, words);
 
       const detail =
         rank === undefined
@@ -186,7 +187,7 @@ export function scrollRows(
       {
         translate,
         cantrip: false,
-        source: sourceThrough(scroll.name, { spell: scroll.spell, category: 'scroll' }, words),
+        source: sourceThrough(scroll.name, { spell: scroll.spell, category: CastCategory.Scroll }, words),
       },
     );
 

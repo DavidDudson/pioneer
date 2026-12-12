@@ -1,8 +1,9 @@
 import { rulesInPlay, spellContent } from '@pioneer/character/domain';
-import type { Character } from '@pioneer/character/domain';
+import type { Character, EquippedRules } from '@pioneer/character/domain';
 import { itemCasting } from '@pioneer/rules/engine';
 import type { StatisticResult } from '@pioneer/rules/engine';
 import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { sheetSources } from './sheet-sources';
 import { sheetDerivation } from './sheet-statistics';
@@ -14,10 +15,15 @@ export interface ItemCastingFigures {
   readonly dc: number;
 }
 
+/** The kinds of item a spell is cast from. */
+export const CastCategory = { Scroll: 'scroll', Wand: 'wand', Staff: 'staff' } as const;
+
+export type CastCategory = ValueOf<typeof CastCategory>;
+
 /** The item a spell is cast from, as an `itemCasting` predicate reads it: `category:scroll`. */
 export interface CastFrom {
   readonly spell: ContentId;
-  readonly category: 'scroll' | 'wand' | 'staff';
+  readonly category: CastCategory;
 }
 
 /** Looks up what the character casts item spells through; undefined for a spell no special statistic takes. */
@@ -32,10 +38,11 @@ const totalOf = (result: StatisticResult | undefined): number | undefined =>
  * such statistic costs the rules in play only.
  */
 export function sheetItemCasting(registry: ContentRegistry, character: Character): ItemCastingLookup {
-  const rules = rulesInPlay(character.document, sheetSources(registry, character));
   const spells = spellContent(registry);
+  let rules: EquippedRules | undefined = undefined;
 
   return ({ spell, category }) => {
+    rules ??= rulesInPlay(character.document, sheetSources(registry, character));
     const option = spells.anySpell(spell);
 
     const through =

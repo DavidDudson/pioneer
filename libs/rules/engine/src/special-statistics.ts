@@ -95,20 +95,20 @@ export function specialStatistics(
   { rules, facts }: ModifierInputs,
   entries: ReadonlyArray<Slug> = [],
 ): ReadonlyArray<StatisticDefinition> {
-  const given = rules.filter(
+  return givenIn({ rules, facts }).flatMap((rule) => {
+    const basis = basisOf(rule, entries);
+
+    return basis === undefined ? [] : definitionsOf(rule, basis);
+  });
+}
+
+/** The `SpecialStatistic` elements whose predicate holds, the first of a slug only: what both lookups derive from. */
+function givenIn({ rules, facts }: ModifierInputs): ReadonlyArray<Special> {
+  const holding = rules.filter(
     (rule): rule is Special => isSpecial(rule) && truthOf(rule.element.predicate, facts) === Truth.True,
   );
 
-  const firstOfEach = new Map(given.toReversed().map((rule) => [String(rule.element.slug), rule]));
-
-  return firstOfEach
-    .values()
-    .toArray()
-    .flatMap((rule) => {
-      const basis = basisOf(rule, entries);
-
-      return basis === undefined ? [] : definitionsOf(rule, basis);
-    });
+  return holding.filter((rule, at) => holding.findIndex(({ element }) => element.slug === rule.element.slug) === at);
 }
 
 /** What a spell cast from an item is, as an `itemCasting` reads it: its traditions and the facts of the item and spell. */
@@ -134,21 +134,18 @@ const tails = (options: ReadonlyArray<string>): ReadonlyArray<RollOptionTail> =>
   options.map((option) => RollOptionTail.parse(option));
 
 /**
- * The statistic the character casts `cast` through: the last `SpecialStatistic` in play whose own predicate holds and
- * whose `itemCasting` takes the spell (its tradition is among the spell's, and its predicate holds for the item and the
+ * The statistic the character casts `cast` through: the last of the statistics `specialStatistics` derives whose
+ * `itemCasting` takes the spell (its tradition is among the spell's, and its predicate holds for the item and the
  * spell). None when no statistic does, and the item spell is cast as the entry that holds it is.
  */
 export function itemCasting({ rules, facts }: ModifierInputs, cast: ItemSpell): ItemCasting | undefined {
   const spellFacts = facts.withNamespace(ITEM, tails(cast.item)).withNamespace(SPELL, tails(cast.spell));
 
-  const taken = rules.filter(
-    (rule): rule is Special =>
-      isSpecial(rule) &&
-      rule.element.itemCasting !== undefined &&
-      truthOf(rule.element.predicate, facts) === Truth.True &&
-      (rule.element.itemCasting.tradition === undefined ||
-        cast.traditions.includes(rule.element.itemCasting.tradition)) &&
-      truthOf(rule.element.itemCasting.predicate, spellFacts) === Truth.True,
+  const taken = givenIn({ rules, facts }).filter(
+    ({ element: { itemCasting: casting } }) =>
+      casting !== undefined &&
+      (casting.tradition === undefined || cast.traditions.includes(casting.tradition)) &&
+      truthOf(casting.predicate, spellFacts) === Truth.True,
   );
 
   const rule = taken.at(-1);
