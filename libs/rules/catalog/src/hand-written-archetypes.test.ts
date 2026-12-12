@@ -5,7 +5,7 @@ import type { ContentEntry } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './official-packs';
 
-/** The archetypes and deities written by hand from Archives of Nethys, which Foundry has no page for (#2812). */
+/** The archetypes and deities written by hand from Archives of Nethys, which Foundry has no page for. */
 
 const registry = new ContentRegistry();
 
@@ -58,6 +58,7 @@ describe('Archetypes written from Archives of Nethys', () => {
       (entry) => found?.kind === ContentKind.Archetype && entry.id === found.data.dedication,
     );
 
+    expect(found?.id).toBeDefined();
     expect(dedication?.kind === ContentKind.Feat ? dedication.data.archetype : undefined).toBe(found?.id);
   });
 });
