@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113671078,
+  "lastUpdate": 1797113673897,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14218,6 +14218,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1b308dc2b77ad92684acf2aa9b889d4d520ccf37",
+          "message": "feat(rules): end roll effects after the roll, apply required rolls (#2990)\n\n* feat(rules): end roll effects after the roll and apply required substitutions\n\nRoll effect lines now carry endsAfterRoll, and a roll ends the effects whose\napplied lines ask for it. SubstituteRoll models required and the misfortune\neffectType, so those Foundry elements translate instead of staying in the\nbacklog; the roll words say when a substitution applies with no choice.\n\nRefs #2723\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): apply required substitutions and end only the effect they use\n\nA required SubstituteRoll now stands in for the die on a check, and a roll\nends only the effect behind the substitution it made. Roll effects the sheet\nonly shows, not applies, keep their effect. Removals go one after another so\neach carries the revision the last one saved.\n\nRefs #2723\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(sheet): keep roll spending beside the roll setup\n\nThe rebased sheet-rolls.ts sat at its dependency and line limits, so the\nsubstitution roll and the effect removal live in sheet-roll-setup.ts.\n\nRefs #2723\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:02:52+10:00",
+          "tree_id": "ac219262f36789110de803a567c9d13928f76115",
+          "url": "https://github.com/DavidDudson/pioneer/commit/1b308dc2b77ad92684acf2aa9b889d4d520ccf37"
+        },
+        "date": 1797113666985,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2969,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3073,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
