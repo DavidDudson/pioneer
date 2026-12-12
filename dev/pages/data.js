@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797113592959,
+  "lastUpdate": 1797113671078,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14158,6 +14158,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "156ae4691f97c7d37da68c8cfcaeb263c53c5306",
+          "message": "test(sheet): cover sheet and list with content that is not loaded (#2991)\n\nAdd a sheet spec for an inventory item no loaded pack has, and a list spec\nfor a character whose ancestry is not loaded. The list showed the raw id\nin the ancestry and class cells once content had loaded; it now says the\nancestry or class is not loaded.\n\nNotes links have no sheet or list UI to render yet, so nothing to test.\n\nRefs #741\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T08:03:08+10:00",
+          "tree_id": "a0f1a83c333d57116ced27815c8e2f0583d9a448",
+          "url": "https://github.com/DavidDudson/pioneer/commit/156ae4691f97c7d37da68c8cfcaeb263c53c5306"
+        },
+        "date": 1797113663175,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2969,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3074,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 213,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
