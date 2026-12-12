@@ -1,14 +1,15 @@
 /**
  * Tells why an AoN listing row has no entry of the same name in the packs (Epic 9.7): most are naming, not gaps. A row
- * is a variant the pack models as one entry, an item activation AoN lists on its own, a kind the packs lack, a likely
- * AoN typo, or left for review (a real gap until a person says otherwise). Nothing here guesses a gap away: a row no
- * rule explains stays in `review`.
+ * is a variant the pack models as one entry, an item activation AoN lists on its own, an action the packs hold inside
+ * another entry, a price-table row, a kind the packs lack, a row another item owns, a likely AoN typo, or left for
+ * review (a real gap until a person says otherwise). Nothing here guesses a gap away: a row no rule explains stays in
+ * `review`.
  */
 import { foldName } from '@pioneer/shared/utils';
 
 /** Why a row has no pack entry of its name. */
 export type RemasterClass =
-  'activation' | 'variant' | 'missing-kind' | 'modelled' | 'out-of-scope' | 'non-entry' | 'typo' | 'review';
+  'activation' | 'embedded' | 'variant' | 'missing-kind' | 'modelled' | 'out-of-scope' | 'non-entry' | 'tracked' | 'typo' | 'review';
 
 /** An AoN listing row: the page type it sits under and its name. */
 export interface RemasterCandidate {
@@ -18,6 +19,26 @@ export interface RemasterCandidate {
 
 /** Rows of a book's page furniture, not content: a sidebar, a category index, the book's own source row. */
 const NON_ENTRY_TYPES: ReadonlySet<string> = new Set(['Category Page', 'Sidebar', 'Source']);
+
+/** The AoN page types the packs hold by hand because Foundry has none (remaster archetypes and deities), so their rows are not gaps. */
+const TRACKED_TYPES: ReadonlySet<string> = new Set(['Archetypes', 'Deities']);
+
+/**
+ * Rows of AoN's price and gear tables: a service or a bulk line, not an item. Barding, lodging and transport prices,
+ * the ammunition bundle sizes and the magazine rows belong to the entries they price.
+ */
+const TABLE_ROW =
+  /^(?:barding|beverages?|lodging|meals?|stabling|toll|transportation|firearm ammunition|magazine|wheel chair)\b/iu;
+
+/** The baseline rows of the equipment tables: no armor worn, an unarmed strike, the bomb weapon group. */
+const BASELINE_ROWS: ReadonlySet<string> = new Set(['unarmored', 'fist', 'alchemical bomb']);
+
+/** A row AoN gives for a set of items the pack lists one by one: "Awakened Metal Shot" is its adamantine, cold iron and silver shot. */
+const GROUP_ROWS: ReadonlySet<string> = new Set(['awakened metal shot']);
+
+/** AoN rows whose text is a template left in the name, not a name: an activation's own prose. */
+const TEMPLATE_ACTION = /^(?:cast a spell;|the actions required\b)/iu;
+const PLACEHOLDER = /\{\{[^}]*\}\}/gu;
 
 /**
  * AoN page types that need a `ContentKind` nobody has built yet, so none of their rows can be an entry. Vehicles, siege
@@ -98,9 +119,10 @@ const ACTIVATION_NAME = /^[\d\s(),a-z-]+$/u;
 /** A precious material, alone or as armor, a shield, a weapon or an object, with its grade: "Silver Armor (Low-Grade)". */
 /** A precious material at the start of a name; what follows must be an item word or a grade. */
 const PRECIOUS_MATERIAL =
-  /^(?:abysium|adamantine|cold iron|dawnsilver|djezet|duskwood|inubrix|noqual|orichalcum|peachwood|siccatite|silver|sovereign steel|warpglass)\b/iu;
+  /^(?:abysium|adamantine|bone|cold iron|dawnsilver|djezet|dragonhide|dreamweb|duskwood|inubrix|noqual|orichalcum|peachwood|siccatite|silver|sloughstone|sovereign steel|stone|warpglass)\b/iu;
 
-const MATERIAL_REST = /^(?:armor|buckler|object|shield|tower shield|weapon)?\s*(?:\((?:low|standard|high)-grade\))?$/iu;
+const MATERIAL_REST =
+  /^(?:armor|buckler|chunk|ingot|object|shield|specimen|tower shield|weapon)?\s*(?:\((?:low|standard|high)-grade\))?$/iu;
 
 /** A tier or rune suffix: "(Greater)", "(+2 Greater Striking)". */
 const TIER_SUFFIX = /\s*\((?:lesser|moderate|greater|major|true|\+\d[^)]*)\)$/iu;
@@ -145,18 +167,76 @@ function nearTypo(name: string, packNames: ReadonlySet<string>): boolean {
   );
 }
 
+const STOP_WORDS: ReadonlySet<string> = new Set(['a', 'and', 'of', 'the']);
+
+/** The words of a name that carry its meaning, in no order: AoN and the packs differ in articles and word order. */
+function words(name: string): ReadonlyArray<string> {
+  return foldName(name)
+    .split(' ')
+    .filter((word) => word !== '' && !STOP_WORDS.has(word));
+}
+
+const wordsOfPackNames = new WeakMap<ReadonlySet<string>, ReadonlyArray<ReadonlySet<string>>>();
+
+function packWords(packNames: ReadonlySet<string>): ReadonlyArray<ReadonlySet<string>> {
+  const known = wordsOfPackNames.get(packNames);
+
+  if (known !== undefined) {
+    return known;
+  }
+
+  const built = [...packNames].map((name) => new Set(words(name)));
+  wordsOfPackNames.set(packNames, built);
+
+  return built;
+}
+
+/** Words a row may add to a pack name it extends: a plural or an item noun ("Backpack Catapult Stones"). */
+const EXTRA_ROW_WORDS = 1;
+
+/** Words a pack name may add to a row it extends: a maker, a type ("Dr. Ushernacht's Astonishing Ink (Minor)"). */
+const EXTRA_PACK_WORDS = 3;
+
+const MIN_REORDER_WORDS = 2;
+
+/** Whether the row's words all sit in one pack name, or a pack name's words all sit in the row, in any order. */
+function isReordered(name: string, packNames: ReadonlySet<string>): boolean {
+  const row = new Set(words(name));
+
+  return (
+    row.size >= MIN_REORDER_WORDS &&
+    packWords(packNames).some((pack) => {
+      const shared = [...row].filter((word) => pack.has(word)).length;
+
+      return (
+        (shared === row.size && pack.size <= row.size + EXTRA_PACK_WORDS) ||
+        (shared === pack.size && pack.size >= MIN_REORDER_WORDS && row.size <= pack.size + EXTRA_ROW_WORDS)
+      );
+    })
+  );
+}
+
+/** A group row whose parenthetical is a pack name: "Awakened Metal Shot (Awakened Silver Shot)". */
+function namesAPackEntry(name: string, packNames: ReadonlySet<string>): boolean {
+  const inner = /\((?<inner>[^)]+)\)\s*$/u.exec(name)?.groups?.['inner'];
+
+  return inner !== undefined && packNames.has(foldName(inner));
+}
+
 function isVariant(name: string, packNames: ReadonlySet<string>): boolean {
   if (
     (PRECIOUS_MATERIAL.test(name) && MATERIAL_REST.test(name.replace(PRECIOUS_MATERIAL, '').trim())) ||
     GENERIC_MAGIC.test(name) ||
-    RANKED_SCROLL.test(name)
+    RANKED_SCROLL.test(name) ||
+    GROUP_ROWS.has(foldName(name)) ||
+    namesAPackEntry(name, packNames)
   ) {
     return true;
   }
 
   const base = foldName(name.replace(TIER_SUFFIX, '').replace(TIER_PREFIX, ''));
 
-  return base !== foldName(name) && packNames.has(base);
+  return (base !== foldName(name) && packNames.has(base)) || isReordered(name, packNames);
 }
 
 /** The class an AoN page type gives all its rows, or nothing when its rows are judged by name. */
@@ -176,19 +256,42 @@ function classifyPageType(type: string): RemasterClass | undefined {
   return MISSING_KIND_TYPES.has(type) ? 'missing-kind' : undefined;
 }
 
+/** A name AoN prints wrongly and the packs spell as the book does, with no edit-distance rule able to say so. */
+const AON_TYPOS: ReadonlySet<string> = new Set(['remember thy names', 'shround of provinces']);
+
+/** Names of one word are too common in the packs' text to say an entry holds the action. */
+const MIN_EMBEDDED_WORDS = 2;
+
+/** An action row's name without its trailing trait list: "Stitch Wounds (manipulate)" is "Stitch Wounds". */
+const TRAIT_SUFFIX = /\s*\([^)]*\)\s*$/u;
+
 /**
- * Classifies one row that has no pack entry of its name. `packNames` holds the normalised names of the packs' entries
- * (`normaliseName`). A row is a non-entry when it is page furniture, an activation when it is an action row named only by its traits, a modelled row when its AoN
- * page type lives under another kind, out of scope when it is build guidance, a missing kind when its
- * AoN page type has no `ContentKind` yet, a variant when it is a precious-material grade, a tiered or runed form of a pack
- * entry, or a generic magic item, and a typo when a pack name is one or two edits away.
+ * Whether the packs' text holds the action: an item's activation lives in its entry, and an animal companion's
+ * maneuver and support benefit in its species ("Advanced Maneuver: Shred", "Support Benefit: ...").
  */
-export function classifyRemasterCandidate(
-  { type, name }: RemasterCandidate,
-  packNames: ReadonlySet<string>,
-): RemasterClass {
-  if (type === 'Action' && ACTIVATION_NAME.test(name.trim())) {
-    return 'activation';
+function isEmbedded(name: string, packText: string): boolean {
+  const folded = foldName(name.replace(TRAIT_SUFFIX, ''));
+
+  return (
+    (folded.split(' ').length >= MIN_EMBEDDED_WORDS && packText.includes(` ${folded} `)) ||
+    packText.includes(` advanced maneuver ${folded} `) ||
+    packText.includes(` ${folded} benefit `)
+  );
+}
+
+/** An action row's name once AoN's `{{template}}` placeholders are dropped: what is left is a trait list or a time. */
+function withoutPlaceholders(name: string): string {
+  return name.replaceAll(PLACEHOLDER, '').trim();
+}
+
+/** The class a row's page type and name give without looking at the packs, if they give one. */
+function classifyByName({ type, name }: RemasterCandidate): RemasterClass | undefined {
+  if (NON_ENTRY_TYPES.has(type) || (type === 'Action' && TEMPLATE_ACTION.test(name.trim()))) {
+    return 'non-entry';
+  }
+
+  if (TRACKED_TYPES.has(type)) {
+    return 'tracked';
   }
 
   const typeClass = classifyPageType(type);
@@ -197,9 +300,41 @@ export function classifyRemasterCandidate(
     return typeClass;
   }
 
+  return TABLE_ROW.test(name) || BASELINE_ROWS.has(foldName(name)) ? 'non-entry' : undefined;
+}
+
+/**
+ * Classifies one row that has no pack entry of its name. `packNames` holds the folded names of the packs' entries
+ * (`foldName`), and `packText` the folded text of the packs, padded with one space at each end, for the actions an
+ * entry holds. A row is a non-entry when it is page furniture, a price-table row, a baseline row of the equipment
+ * tables or a template left in a name; modelled when its AoN page type lives under another kind and out of scope when it is
+ * build guidance; an activation when it is an action row named only by its traits or time; a
+ * missing kind when its AoN page type has no `ContentKind`; tracked when another item hand-writes it; a variant when
+ * it is a precious-material grade, a tiered, runed or reordered form of a pack entry, or a generic magic item; embedded
+ * when an entry's text holds the action; and a typo when a pack name is one or two edits away or AoN misprints it.
+ */
+export function classifyRemasterCandidate(
+  { type, name }: RemasterCandidate,
+  packNames: ReadonlySet<string>,
+  packText = '',
+): RemasterClass {
+  if (type === 'Action' && ACTIVATION_NAME.test(withoutPlaceholders(name))) {
+    return 'activation';
+  }
+
+  const byName = classifyByName({ type, name });
+
+  if (byName !== undefined) {
+    return byName;
+  }
+
   if (isVariant(name, packNames)) {
     return 'variant';
   }
 
-  return nearTypo(name, packNames) ? 'typo' : 'review';
+  if (type === 'Action' && isEmbedded(name, packText)) {
+    return 'embedded';
+  }
+
+  return AON_TYPOS.has(foldName(name)) || nearTypo(name, packNames) ? 'typo' : 'review';
 }
