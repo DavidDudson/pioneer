@@ -8,6 +8,7 @@ import { FormulaSource } from './formula-source';
 import { RulesMessage } from './messages';
 import { ModifierType } from './modifier-type';
 import { ModifierTargets, ruleElementBase, RuleElementKey, RuleSlug, RuleValue } from './rule-element-base';
+import { ChoiceSelector } from './rule-element-proficiency';
 import { Selector } from './selector';
 import { Modifier } from './units';
 
@@ -25,7 +26,15 @@ const flatModifierFields = {
   ...ruleElementBase,
 };
 
-const flatModifierKey = { key: z.literal(RuleElementKey.FlatModifier), selectors: ModifierTargets };
+/**
+ * What a `FlatModifier` reaches: fixed targets, or the skill (or other statistic) the player's `ChoiceSet` pick makes
+ * (`{ choice: 'skill-a', prefix: 'skill' }` with Athletics picked is `skill:athletics`), as a `Proficiency` reads its pick.
+ */
+export const FlatModifierTargets = z.union([ModifierTargets, ChoiceSelector]);
+
+export type FlatModifierTargets = z.infer<typeof FlatModifierTargets>;
+
+const flatModifierKey = { key: z.literal(RuleElementKey.FlatModifier), selectors: FlatModifierTargets };
 
 const { Attribute: attributeType, ...otherTypes } = ModifierType;
 
