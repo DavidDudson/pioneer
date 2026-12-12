@@ -14,6 +14,7 @@ import { PlayStore } from '../../data/play-store';
 import { familiarCardView, familiarInputs, liveFamiliar } from '../sheet-familiar';
 import { familiarAbilityViews } from '../sheet-familiar-abilities';
 import { SheetFamiliarControls } from '../sheet-familiar-controls/sheet-familiar-controls.component';
+import { SheetFamiliarSwap } from '../sheet-familiar-swap/sheet-familiar-swap.component';
 import { SheetState } from '../sheet-state';
 
 /** A familiar with the statistics its master gives it. */
@@ -28,7 +29,7 @@ interface DerivedFamiliar {
  */
 @Component({
   selector: 'pio-sheet-familiar-section',
-  imports: [FamiliarAbilities, FamiliarCard, SheetFamiliarControls, Stack],
+  imports: [FamiliarAbilities, FamiliarCard, SheetFamiliarControls, SheetFamiliarSwap, Stack],
   templateUrl: './sheet-familiar-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
