@@ -66,6 +66,7 @@ export async function sporeWarPack() {
     import('@pioneer/content/packs/spore-war/effect.json'),
     import('@pioneer/content/packs/spore-war/equipment.json'),
     import('@pioneer/content/packs/spore-war/feat.json'),
+    import('@pioneer/content/packs/spore-war/ritual.json'),
     import('@pioneer/content/packs/spore-war/spell.json'),
     import('@pioneer/content/packs/spore-war/weapon.json'),
   ]);
