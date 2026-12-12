@@ -8,9 +8,13 @@ export { characters } from './character.table';
 
 export { DrizzleCharacterRepository } from './drizzle-character-repository';
 
-export { characterSheetModes } from './character.table';
+export { characterPortraits, characterSheetModes } from './character.table';
+
+export { DrizzleCharacterPortraitRepository } from './drizzle-character-portrait-repository';
 
 export { DrizzleSheetModeRepository } from './drizzle-sheet-mode-repository';
+
+export { characterPortraitRoutes } from './character-portrait-routes';
 
 export { sheetModeRoutes } from './sheet-mode-routes';
 

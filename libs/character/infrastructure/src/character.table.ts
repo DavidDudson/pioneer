@@ -25,6 +25,7 @@ import type { UserId, Version } from '@pioneer/shared/kernel';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -84,6 +85,25 @@ export const characters = pgTable(
     index('characters_owner_ancestry_idx').on(table.ownerId, table.ancestryId),
   ],
 );
+
+const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({
+  dataType: () => 'bytea',
+});
+
+/**
+ * A character's portrait, one row once it has one: the image at the size the sheet shows and a small thumbnail for
+ * lists, both WebP. Apart from `characters.document`, so a list never reads them. Never part of the character's
+ * version: a new portrait does not bump it. Deleting the character deletes its row too.
+ */
+export const characterPortraits = pgTable('character_portraits', {
+  characterId: uuid()
+    .$type<CharacterId>()
+    .primaryKey()
+    .references(() => characters.id, { onDelete: 'cascade' }),
+  full: bytea().notNull(),
+  thumb: bytea().notNull(),
+  updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
+});
 
 /**
  * The tab each user last had open on each character's sheet (ADR-0052), one row once they first switch tabs. Not part

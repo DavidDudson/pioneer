@@ -806,6 +806,19 @@ export {
   portraitProblem,
 } from './character-portrait';
 
+export { CharacterPortraitContract } from './character-portrait-contract';
+
+export {
+  isWebp,
+  PORTRAIT_FULL_MAX_BYTES,
+  PORTRAIT_THUMB_MAX_BYTES,
+  PortraitFull,
+  PortraitState,
+  PortraitThumb,
+  PortraitVariant,
+  SetPortraitBody,
+} from './character-portrait-image';
+
 export {
   needsConditionContent,
   needsEffectContent,

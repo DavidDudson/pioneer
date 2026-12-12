@@ -1,0 +1,48 @@
+import type { CharacterPortraitService, PortraitImage } from '@pioneer/character/application';
+import { CharacterId, CharacterPortraitContract, PortraitVariant } from '@pioneer/character/domain';
+import { ContractRouter } from '@pioneer/shared/server';
+import type { RequestAuthenticator } from '@pioneer/shared/server';
+import * as z from 'zod';
+
+const NOT_MODIFIED = 304;
+
+const PortraitParams = z.object({ id: CharacterId, variant: z.enum([PortraitVariant.Full, PortraitVariant.Thumb]) });
+
+/** The entity tag of an image: its time of upload, which changes with every new portrait. */
+function etagOf({ updatedAt }: PortraitImage): string {
+  return `"${updatedAt.epochMilliseconds}"`;
+}
+
+/**
+ * HTTP adapter for a character's portrait. The edits are contract endpoints; the images are plain `GET`s of WebP
+ * bytes so an `<img>` can load them, answered `304` while the browser's copy is current. They are `private`: only the
+ * owner reads them.
+ */
+export function characterPortraitRoutes(
+  service: CharacterPortraitService,
+  auth: RequestAuthenticator,
+): ContractRouter['app'] {
+  const router = new ContractRouter('character-portrait-routes')
+    .handleSignedIn(CharacterPortraitContract.setPortrait, auth, async ({ actor, params, body }) =>
+      service.set(actor, params.id, body),
+    )
+    .handleSignedIn(CharacterPortraitContract.removePortrait, auth, async ({ actor, params }) =>
+      service.remove(actor, params.id),
+    );
+
+  router.app.get('/characters/:id/portrait/:variant', async ({ params, request, set }) => {
+    const actor = await auth.actingUser({ request, responseHeaders: set.headers });
+    const { id, variant } = PortraitParams.parse(params);
+    const image = await service.image(actor, id, variant);
+    const etag = etagOf(image);
+    const headers = { 'cache-control': 'private, no-cache', etag, 'content-type': 'image/webp' };
+
+    if (request.headers.get('if-none-match') === etag) {
+      return new Response(undefined, { status: NOT_MODIFIED, headers });
+    }
+
+    return new Response(image.bytes, { headers });
+  });
+
+  return router.app;
+}
