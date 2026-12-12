@@ -625,6 +625,12 @@
       "range": {
         "type": "feet",
         "feet": 60
+      },
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "sustained": true
       }
     }
   },

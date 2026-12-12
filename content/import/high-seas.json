@@ -452,23 +452,6 @@
     {
       "type": "entry",
       "pack": "high-seas",
-      "slug": "spell:whispers-of-a-dead-goddess",
-      "foundry": "Compendium.pf2e.spells-srd.Item.VehkHHGxQH1jGolN",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "sustained up to 1 minute",
-            "sustained": true
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
       "slug": "weapon:bloodstride-blade",
       "foundry": "Compendium.pf2e.equipment-srd.Item.i85kL5rLaZ2KvKuA",
       "gaps": [

@@ -4787,23 +4787,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:temporary-tool",
-      "foundry": "Compendium.pf2e.spells-srd.Item.TPI9fRCAYsDqpAe4",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 minute or until used (see text)",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:tether",
       "foundry": "Compendium.pf2e.spells-srd.Item.MVrxZarUTnJxAUN8",
       "gaps": [

@@ -108,6 +108,11 @@ describe('targetsOf', () => {
       },
     ],
     ['1 enemy', { any: [{ count: 1, of: 'enemy' }] }],
+    ['you or one willing ally within range', { any: [{ count: 1, of: 'ally', qualifiers: ['willing'] }], you: 'or' }],
+    [
+      'you and all willing allies within range',
+      { any: [{ count: 'all', within: 'range', of: 'ally', qualifiers: ['willing'] }], you: 'and' },
+    ],
   ])('the caster instead, or a target as well: %p', (text, expected) => {
     expect(targetsOf(text)).toEqual(expected);
   });

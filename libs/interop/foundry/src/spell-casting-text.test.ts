@@ -109,6 +109,22 @@ describe('durationOf', () => {
       { value: '1 year or until dismissed', sustained: false },
       { type: 'time', count: 1, unit: 'year', upTo: true },
     ],
+    [
+      { value: '1 minute or until discharged', sustained: false },
+      { type: 'time', count: 1, unit: 'minute', upTo: true },
+    ],
+    [
+      { value: '1 minute or until used (see text)', sustained: false },
+      { type: 'time', count: 1, unit: 'minute', upTo: true },
+    ],
+    [
+      { value: '1 hour or until expended', sustained: false },
+      { type: 'time', count: 1, unit: 'hour', upTo: true },
+    ],
+    [
+      { value: 'sustained up to 1 minute', sustained: true },
+      { type: 'time', count: 1, unit: 'minute', sustained: true },
+    ],
     [{ value: 'varies', sustained: false }, { type: 'varies' }],
     [{ value: 'see text', sustained: false }, { type: 'varies' }],
     [{ value: 'see below', sustained: false }, { type: 'varies' }],
@@ -165,7 +181,6 @@ describe('durationOf', () => {
   test.each([
     { value: 'varies', sustained: true },
     { value: '10 minutes or 8 hours', sustained: true },
-    { value: '1 minute or until used (see text)', sustained: false },
     { value: 'until full tribute is paid', sustained: false },
     { value: '4d20 hours', sustained: false },
   ])('%p does not map', (duration) => {

@@ -6663,23 +6663,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "spell:weaponize-secret",
-      "foundry": "Compendium.pf2e.spells-srd.Item.TRpUjBNPQz3Eshaq",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 minute or until discharged",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "spell:wordsmith",
       "foundry": "Compendium.pf2e.spells-srd.Item.mSM659xN2VIAHiF3",
       "gaps": [

@@ -3074,23 +3074,6 @@
     {
       "type": "entry",
       "pack": "wardens-of-wildwood",
-      "slug": "spell:reed-whistle",
-      "foundry": "Compendium.pf2e.spells-srd.Item.7Ahssy0KDLzcQ2Ex",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 hour or until expended",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
       "slug": "weapon:cythbikian-staff",
       "foundry": "Compendium.pf2e.equipment-srd.Item.XnlYH66ZA7RR3QgR",
       "gaps": [

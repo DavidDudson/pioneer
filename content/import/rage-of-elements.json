@@ -7014,23 +7014,6 @@
     {
       "type": "entry",
       "pack": "rage-of-elements",
-      "slug": "spell:shielded-arm",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4k99nOJudmeNnBTF",
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "unmapped-value",
-          "field": "duration",
-          "raw": {
-            "value": "1 minute or until expended",
-            "sustained": false
-          }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rage-of-elements",
       "slug": "spell:shock-to-the-system",
       "foundry": "Compendium.pf2e.spells-srd.Item.M5dp7ILSCKID9fDK",
       "gaps": [

@@ -39,8 +39,11 @@ const ANY_NUMBER = 'any number of ';
 /** "the triggering creature": the one that triggered a reaction spell. */
 const TRIGGERING = 'the triggering ';
 
-/** "all creatures in range", "enemies in the area": every one of them there. */
-const ALL_WITHIN = /^(?:all )?(?<words>.+) in (?:the )?(?<within>area|range)$/u;
+/** "all creatures in range", "enemies in the area", "all allies within range": every one of them there. */
+const ALL_WITHIN = /^(?:all )?(?<words>.+) (?:in|within) (?:the )?(?<within>area|range)$/u;
+
+/** "1 willing ally within range": every target is within range, so a counted one needs no more. */
+const WITHIN_RANGE = /\s+within range$/u;
 
 const WITHIN: ReadonlyMap<string, TargetWithin> = new Map([
   ['area', TargetWithin.Area],
@@ -191,7 +194,8 @@ function numbered(text: string): Counted {
 
 /** A count in words ("any number of", "the triggering", "all … in range") or a number. */
 function counted(text: string): Counted {
-  const within = ALL_WITHIN.exec(text)?.groups;
+  const isCounted = text.startsWith('all ') || numbered(text.replace(WITHIN_RANGE, '')).count === undefined;
+  const within = isCounted ? ALL_WITHIN.exec(text)?.groups : undefined;
   const where = within && WITHIN.get(within['within'] ?? '');
 
   if (within !== undefined && where !== undefined) {
@@ -206,7 +210,7 @@ function counted(text: string): Counted {
     return { count: { count: 1, triggering: true }, words: text.slice(TRIGGERING.length) };
   }
 
-  return numbered(text);
+  return numbered(text.replace(WITHIN_RANGE, ''));
 }
 
 /** The words before a kind as its qualifiers and traits; undefined when any word is neither. */

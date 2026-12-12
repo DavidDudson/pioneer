@@ -9521,7 +9521,13 @@
         "unit": "minute"
       },
       "traditions": ["arcane"],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "upTo": true
+      }
     }
   },
   {

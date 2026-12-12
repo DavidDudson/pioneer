@@ -7473,7 +7473,13 @@
         }
       },
       "traditions": [],
-      "damage": []
+      "damage": [],
+      "duration": {
+        "type": "time",
+        "count": 1,
+        "unit": "minute",
+        "upTo": true
+      }
     },
     "supersedes": ["c0b63c82-5308-55a5-82ad-ab7f5a32c98f"]
   },
