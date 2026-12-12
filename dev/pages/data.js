@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797079823327,
+  "lastUpdate": 1797079898994,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -12898,6 +12898,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "606b9a547091abd742f1fae0a9a784c2e0b38670",
+          "message": "feat(importer): reapply description enrichers to committed packs (#2965)\n\n* feat(importer): reapply description enrichers to the committed packs\n\nAdd --apply-enrichers to content-import. It re-reads each committed\ndescription from the pinned release and replaces the inline runs that now\ncarry more enrichers, in the file's own text, and swaps each entry's\nenricher backlog gaps for the import's. A description that differs from the\nimport in any other way is skipped whole and named. A second run changes\nnothing. The reimport skill documents the mode.\n\nRefs #2675\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): reapply description enrichers to the committed packs\n\nRun content-import --apply-enrichers on every committed pack. Runs that now\ncarry a link, roll or check replace the plain-text ones, and the enricher\ngaps the import now maps or drops on purpose leave the backlogs. Descriptions\nfixed by hand are skipped.\n\nRefs #2675\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(importer): keep enricher gaps of entries the import left untouched\n\nSwap an entry's enricher backlog gaps only when the import returned the\nentry and its description was taken or already read as the import's. A\nhand-fixed description, or an entry of another book in the pack, keeps its\ngaps, since its text still lacks the enrichers. Add tests for the edit order\nacross several runs and for adding gaps to an item that held none.\n\nRefs #2675\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): regenerate the enricher reapply on the committed packs\n\nRerun content-import --apply-enrichers on every committed pack with the\ncorrected gap swap: entries skipped as hand-fixed keep their enricher gaps.\n\nRefs #2675\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:47:21+10:00",
+          "tree_id": "99ce10e6626725061ced5ae33b297849ffdcbb17",
+          "url": "https://github.com/DavidDudson/pioneer/commit/606b9a547091abd742f1fae0a9a784c2e0b38670"
+        },
+        "date": 1797079892880,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 501,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4902,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1371,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7267,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
