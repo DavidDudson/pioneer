@@ -23,6 +23,13 @@ export class AncestryOptions {
   /** The content is still loading, so no ancestry is on offer yet. */
   public readonly loading = computed(() => this.#registry.data() === undefined);
 
+  /** The loaded content has no ancestry with this id: an import kept an id no loaded pack knows. */
+  public isUnknown(id: string): boolean {
+    const ancestry = AncestryId.safeParse(id);
+
+    return this.#registry.data() !== undefined && !(ancestry.success && this.#registry.data()?.ancestry(ancestry.data));
+  }
+
   /** The ancestry's name, its id while content loads, or empty while the ancestry slot is unpicked. */
   public name(id: string | undefined): string {
     if (id === undefined) {

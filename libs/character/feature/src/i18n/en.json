@@ -71,7 +71,9 @@
       "class": "Class",
       "level": "Level",
       "updated": "Updated"
-    }
+    },
+    "unknownAncestry": "Ancestry not loaded",
+    "unknownClass": "Class not loaded"
   },
   "generate": {
     "title": "Generate a character",

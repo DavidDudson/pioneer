@@ -30,6 +30,11 @@ export class CharacterFilterOptions {
           .toSorted((left, right) => this.#format.compareNames(left.label, right.label));
   });
 
+  /** The loaded content has no class with this id: an import kept an id no loaded pack knows. */
+  public isUnknownClass(id: string): boolean {
+    return this.#registry.data() !== undefined && !this.classes().some((option) => option.value === id);
+  }
+
   /** The class's name, its id while the content loads, empty while the class slot is unpicked. */
   public className(id: string | undefined): string {
     if (id === undefined || id === '') {

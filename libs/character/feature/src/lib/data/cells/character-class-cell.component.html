@@ -1,1 +1,5 @@
-{{ name() }}
+@if (value() !== '' && options.isUnknownClass(value())) {
+  {{ 'character.list.unknownClass' | transloco }}
+} @else {
+  {{ name() }}
+}
