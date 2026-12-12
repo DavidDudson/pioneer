@@ -1765,7 +1765,16 @@
           },
           {
             "type": "text",
-            "text": " If you have this tactic prepared, you can use Warfare Lore in place of Athletics for checks you make to Climb."
+            "text": " If you have this tactic prepared, you can use "
+          },
+          {
+            "type": "ref",
+            "id": "61bf6e5e-8e6e-54cb-b6e2-1d09a622d49b",
+            "label": "Warfare Lore"
+          },
+          {
+            "type": "text",
+            "text": " in place of Athletics for checks you make to Climb."
           }
         ]
       }
@@ -1827,7 +1836,16 @@
           },
           {
             "type": "text",
-            "text": " If you have this tactic prepared, you can use Warfare Lore in place of Athletics for checks you make to Swim."
+            "text": " If you have this tactic prepared, you can use "
+          },
+          {
+            "type": "ref",
+            "id": "1e4cbbd0-fa36-5261-9a6f-5543718b4769",
+            "label": "Warfare Lore"
+          },
+          {
+            "type": "text",
+            "text": " in place of Athletics for checks you make to Swim."
           }
         ]
       }

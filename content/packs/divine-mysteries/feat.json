@@ -488,7 +488,16 @@
         "content": [
           {
             "type": "text",
-            "text": "If you successfully counteract the spell, the caster becomes Stupefied 1 until the end of their next turn."
+            "text": "If you successfully counteract the spell, the caster becomes "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " until the end of their next turn."
           }
         ]
       }
@@ -1316,7 +1325,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your life force can fuel the stuff of miracles. You become Drained 1 or increase the value of your drained condition by 1 if you already have the drained condition. Before the end of your next turn, if you Cast a Spell of 4th rank or lower, you don't expend the spell's slot when you cast it, or if you cast a focus spell, it does not cost a Focus Point. The spell loses whatever tradition trait it would normally have and gains the divine trait."
+            "text": "Your life force can fuel the stuff of miracles. You become "
+          },
+          {
+            "type": "ref",
+            "id": "f9f54b58-be85-5727-b8f9-6243cfc7aff0",
+            "label": "Drained 1"
+          },
+          {
+            "type": "text",
+            "text": " or increase the value of your drained condition by 1 if you already have the drained condition. Before the end of your next turn, if you Cast a Spell of 4th rank or lower, you don't expend the spell's slot when you cast it, or if you cast a focus spell, it does not cost a Focus Point. The spell loses whatever tradition trait it would normally have and gains the divine trait."
           }
         ]
       }
@@ -2964,7 +2982,16 @@
           },
           {
             "type": "text",
-            "text": " saving throw against your class DC or spell DC or be Stunned 1."
+            "text": " saving throw against your class DC or spell DC or be "
+          },
+          {
+            "type": "ref",
+            "id": "4aa53545-b550-5306-95f2-e2bc1c0c9198",
+            "label": "Stunned 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }

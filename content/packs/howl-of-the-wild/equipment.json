@@ -4184,7 +4184,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Sickened 1."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -4238,7 +4247,16 @@
           },
           {
             "type": "text",
-            "text": " damage and is Sickened 2."
+            "text": " damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -4429,7 +4447,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your salivary glands are modified to be capable of spraying a deadly venom. You gain a poison spray unarmed ranged attack with a range increment of 10 feet that deals 1d4 poison damage. On a critical hit, the target is also Sickened 1."
+            "text": "Your salivary glands are modified to be capable of spraying a deadly venom. You gain a poison spray unarmed ranged attack with a range increment of 10 feet that deals 1d4 poison damage. On a critical hit, the target is also "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }

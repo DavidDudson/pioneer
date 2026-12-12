@@ -7,22 +7,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "action:lantern-beam",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.ako5zZwC6o26cfCQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "action:stargut-hydra-skymetal-metamorphosis-adamantine",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Bds5RP9grJxhZALW",
       "gaps": [
@@ -2800,18 +2784,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "feat:offensive-odor",
-      "foundry": "Compendium.pf2e.feats-srd.Item.kQLll2MHalNgdh4s",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "feat:ostilli-host-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.RxDq7SB7a97EMJbW",
       "gaps": [
@@ -3169,34 +3141,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:towering-transformation",
-      "foundry": "Compendium.pf2e.feats-srd.Item.4001krxk4fI1cTmV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "feat:trample-mimicry",
-      "foundry": "Compendium.pf2e.feats-srd.Item.1DIuPtx7FEm7F7WE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3775,18 +3719,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "spell:murmuration",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4EmLum6EdvXxbxCj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "spell:primal-chorus",
       "foundry": "Compendium.pf2e.spells-srd.Item.TPN3Z6VGau6Od9rG",
       "gaps": [
@@ -3869,14 +3801,6 @@
           "reason": "unresolved-reference",
           "field": "runes.property",
           "raw": "greaterCrushing"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Lost Omens The Grand Bazaar"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -4020,34 +3944,6 @@
     {
       "type": "entry",
       "pack": "howl-of-the-wild",
-      "slug": "weapon:howler-pistol",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4cOXKB8NcL6JzGeI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
-      "slug": "weapon:hydrocannon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.iaZOReFQgGsKok3Q",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "howl-of-the-wild",
       "slug": "weapon:nightmares-lament",
       "foundry": "Compendium.pf2e.equipment-srd.Item.ASjNBiQfQfWppPJc",
       "gaps": [
@@ -4126,10 +4022,6 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once per day;"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     }

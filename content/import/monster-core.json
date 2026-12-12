@@ -239,15 +239,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -288,10 +280,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -388,18 +376,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Book of the Dead"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:lich-rejuvenation",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.a7A4xY3NeWI2Ya4Z",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[equipment-srd] Pathfinder Bestiary"
         }
       ]
     },

@@ -1009,10 +1009,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -1174,18 +1170,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:ferocious-gust",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Sav50NxWdLnbaDWQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -1536,18 +1520,6 @@
     {
       "type": "entry",
       "pack": "cheliax-infernal-inheritance",
-      "slug": "feat:unfaltering-ranks",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UseAF1tBCb9O2eO7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
       "slug": "feat:unholy-pact",
       "foundry": "Compendium.pf2e.feats-srd.Item.qpdhn8p77bzqw7YU",
       "gaps": [
@@ -1672,18 +1644,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "cheliax-infernal-inheritance",
-      "slug": "spell:glimpse-the-netherworld",
-      "foundry": "Compendium.pf2e.spells-srd.Item.jW2q0dDanQsN3Zin",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

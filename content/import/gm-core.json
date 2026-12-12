@@ -19,246 +19,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-acid-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2JXUER4xY8s36HUv",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-acid-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vPcDIowg3LAqZYAE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-acid-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2VC7FLItVrFWNe4L",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-cold-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.OiQDcUMrlrYXDgEf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-cold-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xRrMmFzpa0WU9uV4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-cold-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WwWssHoEhyh7Yrrw",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-electricity-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ltILKAEnrZ8vKwY0",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-electricity-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xpVHMxLcwgXzL39e",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-electricity-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.zQnidYCmLCBPfdii",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-fire-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.KZbAqbt7qxJPPkii",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-fire-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3fSc2e5xRjJ7w4g3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-fire-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.NqNwLeqto2isVWNL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-sonic-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4vb8fplhdtLDBxxh",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-sonic-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.zAn1SNGYW93kmzdn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:energy-breath-potion-sonic-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jjfxEYViPr4FDeMH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "consumable:explosive-ammunition",
       "foundry": "Compendium.pf2e.equipment-srd.Item.rKknk8odXDBpON5l",
       "gaps": [
@@ -271,14 +31,6 @@
             "text": "PF2E.AmmunitionNotes.ExplosiveAmmunition.Normal.Text",
             "title": "PF2E.AmmunitionNotes.ExplosiveAmmunition.Normal.Title"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -297,14 +49,6 @@
             "text": "PF2E.AmmunitionNotes.ExplosiveAmmunition.Greater.Text",
             "title": "PF2E.AmmunitionNotes.ExplosiveAmmunition.Greater.Title"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -585,18 +329,6 @@
             "text": "PF2E.AmmunitionNotes.ShiningAmmunition.Text",
             "title": "PF2E.AmmunitionNotes.ShiningAmmunition.Title"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "consumable:snake-oil",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.xBZCVHAa1SnR8Xul",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -1376,134 +1108,6 @@
             "type": "item",
             "value": 3
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.aJEXZJYjzoMHc5Pm",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-barrowsiege",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZxsPHkzzn6QwfPEz",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-blackpeak",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.zP7Eo57IYMUKxwPO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-droskars-crag",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.khzffn47ZUG0tHhl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-ka",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.X9ZEqWNgHPQO1SCc",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-mhar-massif",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.YguYZuHT6k1jVBvy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-pale-mountain",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.FB8EAFOz2hS6Jbic",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "equipment:eternal-eruption-of-sakalayo",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.fhOnKVwftnOwayBp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2464,18 +2068,6 @@
     {
       "type": "entry",
       "pack": "gm-core",
-      "slug": "rune:vorpal",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.6xaxxKfvXED6LfIY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
       "slug": "shield:lions-shield",
       "foundry": "Compendium.pf2e.equipment-srd.Item.eMDt5vCQztp7cC6B",
       "gaps": [
@@ -2745,22 +2337,6 @@
             "value": "thundering"
           }
         },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gm-core",
-      "slug": "weapon:icicle",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.NARrXbTyQ2X6hA7e",
-      "gaps": [
         {
           "type": "enricher",
           "enricher": "@Damage[options]"

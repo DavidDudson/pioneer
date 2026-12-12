@@ -226,7 +226,16 @@
           },
           {
             "type": "text",
-            "text": " is mounted, they apply the bow's item bonus to Nature checks to Command their mount."
+            "text": " is mounted, they apply the bow's item bonus to Nature checks to "
+          },
+          {
+            "type": "ref",
+            "id": "d2ee3667-6ce5-5e1c-9ad2-87ef8eb48190",
+            "label": "Command"
+          },
+          {
+            "type": "text",
+            "text": " their mount."
           }
         ]
       },

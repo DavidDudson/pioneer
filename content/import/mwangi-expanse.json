@@ -1227,22 +1227,6 @@
     {
       "type": "entry",
       "pack": "mwangi-expanse",
-      "slug": "feat:quill-spray",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ux6kbsqRMsu9VHtn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "mwangi-expanse",
       "slug": "feat:spine-stabber",
       "foundry": "Compendium.pf2e.feats-srd.Item.Bn9yK3FBndHkbVsu",
       "gaps": [

@@ -12,15 +12,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -653,70 +645,6 @@
             "slug": "deviant",
             "type": "attack-roll"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "consumable:wood-rotted-root-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.1PG9vWx48TWopxpm",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "consumable:wood-rotted-root-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.JQqtNuiMQrU3DW11",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "consumable:wood-rotted-root-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vIMax5wxd9zS1MpW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "wardens-of-wildwood",
-      "slug": "consumable:wood-rotted-root-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.dFHJyZV5Kx6IRbWC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

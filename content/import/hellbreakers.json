@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "hellbreakers",
-      "slug": "consumable:marvelous-miniature-swift-sparrow",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AB9MZTjKQMTBXyi4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellbreakers",
       "slug": "creature:adiutor",
       "foundry": "Compendium.pf2e.hellbreakers-bestiary.Actor.vAL0lOiR0keXNG7T",
       "gaps": [
@@ -2344,23 +2332,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellbreakers",
-      "slug": "weapon:dreamcrusher",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.9QugctA7ZTeCIsx2",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },

@@ -11,18 +11,6 @@
     {
       "type": "entry",
       "pack": "impossible-lands",
-      "slug": "action:envenom",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.s4V7JWSMF9JPJAeX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
       "slug": "action:mana-wastes-mutant-caustic-pustules",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YQmf1Otd4xoxsSGU",
       "gaps": [
@@ -50,10 +38,6 @@
       "slug": "action:mana-wastes-mutant-energy-blast",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Hy7bO4TSNoQNMzA6",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[type:energy]"
@@ -385,22 +369,6 @@
             "replaceAll": true,
             "traits": ["versatile-p", "unarmed", "nonlethal"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "equipment:carrion-cask",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8MclH3pggVkHGYnJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1023,18 +991,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "impossible-lands",
-      "slug": "feat:lesser-enhance-venom",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jxUPlkB2kFuZKXef",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -1671,14 +1627,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1691,14 +1639,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1711,14 +1651,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -1731,14 +1663,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },

@@ -44,14 +44,6 @@
             "property": "other-tags",
             "value": "exemplar-spirit-damage"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -134,18 +126,6 @@
             "selector": "strike-damage",
             "tags": ["exemplar"]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "action:giant-felling-comet",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.tzuYnmYCvA3zrj6w",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -705,22 +685,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "action:topple-the-pillar-of-heaven",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.Ypwa9HIw7uXdt25D",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "action:ultimatum-of-liberation",
       "foundry": "Compendium.pf2e.actionspf2e.Item.cwBsPU24715fUCub",
       "gaps": [
@@ -738,15 +702,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.realmDamage]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3794,10 +3750,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
         }
       ]
     },
@@ -6334,18 +6286,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "equipment:final-scalecloak",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.6EVDEQmvDnaaKQhR",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "equipment:horn-of-plenty",
       "foundry": "Compendium.pf2e.equipment-srd.Item.kF6oa9xUGAz4zF11",
       "gaps": [
@@ -6414,22 +6354,6 @@
           "reason": "unmapped-value",
           "field": "description.frequency",
           "raw": "once per hour; "
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:absolve-sins",
-      "foundry": "Compendium.pf2e.feats-srd.Item.sUMrRRFsHiJf4VXP",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -7170,22 +7094,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:cry-of-rebellion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Qf5aimp36VcZJiYh",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -8131,15 +8039,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.realmDamage]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -8205,18 +8105,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "feat:remember-their-names",
-      "foundry": "Compendium.pf2e.feats-srd.Item.JMIdEsQ0vVKP29bW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "feat:rising-blood-magic",
       "foundry": "Compendium.pf2e.feats-srd.Item.QRqs9NIWeh0ONRSP",
       "gaps": [
@@ -8258,22 +8146,6 @@
             "property": "traits",
             "value": "{item|flags.system.rulesSelections.sanctification}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "feat:scattering-shout",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FvhVk79sEnSDTDtq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -9072,18 +8944,6 @@
     {
       "type": "entry",
       "pack": "war-of-immortals",
-      "slug": "spell:earths-bile",
-      "foundry": "Compendium.pf2e.spells-srd.Item.PrlR2sLWeiuTcPF2",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
       "slug": "spell:seize-identity",
       "foundry": "Compendium.pf2e.spells-srd.Item.DOBs5ALM1titPYxe",
       "gaps": [
@@ -9157,22 +9017,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-srd] Pathfinder Adventure: Night of the Gray Death"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "war-of-immortals",
-      "slug": "weapon:gut-ripper",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.u5VXHAmxYqp0H54F",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

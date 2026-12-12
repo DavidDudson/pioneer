@@ -697,7 +697,25 @@
         "content": [
           {
             "type": "text",
-            "text": "If you hit, your opponent becomes Frightened 1. If your opponent is using Perception for initiative when this ability is used, they become Frightened 2 instead."
+            "text": "If you hit, your opponent becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ". If your opponent is using Perception for initiative when this ability is used, they become "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " instead."
           }
         ]
       }
@@ -1722,7 +1740,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You can move through solid objects. When inside an object, you can't perceive, attack, or Interact with anything outside it, and you're always Slowed 1 on turns you start in an object. Corporeal creatures can pass through you but can't end their movement in your space. You can't attempt Strength-based checks against corporeal creatures or objects, unless those objects have the "
+            "text": "You can move through solid objects. When inside an object, you can't perceive, attack, or Interact with anything outside it, and you're always "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " on turns you start in an object. Corporeal creatures can pass through you but can't end their movement in your space. You can't attempt Strength-based checks against corporeal creatures or objects, unless those objects have the "
           },
           {
             "type": "text",

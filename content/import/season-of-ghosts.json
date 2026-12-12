@@ -2956,36 +2956,12 @@
     {
       "type": "entry",
       "pack": "season-of-ghosts",
-      "slug": "feat:curiosity",
-      "foundry": "Compendium.pf2e.adventure-specific-actions.Item.VMpc8QWEZxSH8Mr4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
       "slug": "feat:go-with-the-flow",
       "foundry": "Compendium.pf2e.feats-srd.Item.u96anl3ACNhBqnbT",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
-      "slug": "feat:lingering-echoes",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZTIM5YyCiNxIO3Mp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -3183,34 +3159,6 @@
             "type": "item",
             "value": "@item.system.runes.potency"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
-      "slug": "weapon:four-tiger-blade",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.05L6c6B8XuU8imfM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -3304,22 +3252,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "season-of-ghosts",
-      "slug": "weapon:spirit-fan",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.SNF8g7u8JYzqvsU1",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },

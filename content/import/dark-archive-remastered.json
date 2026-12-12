@@ -12,19 +12,11 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:damagetype]"
         },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -56,18 +48,6 @@
             "predicate": ["power-surge"],
             "selector": "strike-damage"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:cryptid-mutant-explosive-end",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.cfqRc4clMniqQNsl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -162,34 +142,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "action:dragon-breath",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.oanRfXGLnBm6mMVg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:drink-from-the-chalice",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.D91jQs0wleU5ml4K",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "action:fling-magic",
       "foundry": "Compendium.pf2e.actionspf2e.Item.04VQuQih77pxX06q",
       "gaps": [
@@ -264,36 +216,12 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "action:secret-society-prepared-trap",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.L6EypYQTdK4XPldM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "action:secret-society-shibboleth",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.YELSFD2oTNMFkPJ2",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "action:thermal-eruption",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.cx5tBTy6weK6YSw9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -415,10 +343,6 @@
               "value": "Compendium.pf2e.classfeatures.Item.Paragon Benefit (Mirror)"
             }
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -4266,22 +4190,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "equipment:horn-of-the-aoyin",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.wrTvu4gU5IzDJVbA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "equipment:lantern-implement",
       "foundry": "Compendium.pf2e.equipment-srd.Item.AtiSK2lwEi25f3PT",
       "gaps": [
@@ -4312,18 +4220,6 @@
         {
           "type": "enricher",
           "enricher": "@Embed"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "equipment:ring-of-sneering-charity",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GAffuPaxuhSku90B",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -4394,22 +4290,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:aura-sight",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zdjPTg6vRwg8r2Lm",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:autonomic-psychic-action",
       "foundry": "Compendium.pf2e.feats-srd.Item.21HVwklTxmo8Dwdp",
       "gaps": [
@@ -4444,10 +4324,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.deviantAbilities.dragon.damageType]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4589,15 +4465,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4909,18 +4777,6 @@
     {
       "type": "entry",
       "pack": "dark-archive-remastered",
-      "slug": "feat:infiltrate-dream",
-      "foundry": "Compendium.pf2e.feats-srd.Item.of3G33qoA8oJZ0Le",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
       "slug": "feat:intense-implement",
       "foundry": "Compendium.pf2e.feats-srd.Item.yRRM1dsY6jakEMaC",
       "gaps": [
@@ -5058,22 +4914,6 @@
             ],
             "toggleable": true
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "feat:mind-shards",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xaSlCFYUXlu5f0zw",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6125,15 +5965,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6467,15 +6299,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[against:occult]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6595,18 +6419,6 @@
             "interval": 1,
             "type": "interval"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "spell:awaken-entropy",
-      "foundry": "Compendium.pf2e.spells-srd.Item.ZMvplR106Jxl7B15",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -6785,22 +6597,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "An enemy that critically failed an attack roll, Perception check, or skill check"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "dark-archive-remastered",
-      "slug": "spell:summon-irii",
-      "foundry": "Compendium.pf2e.spells-srd.Item.4ONjK2hoMBmuAAyk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

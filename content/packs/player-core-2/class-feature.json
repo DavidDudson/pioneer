@@ -3861,9 +3861,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Genie",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "3bb5c8d3-cdb0-512b-9d1a-1fbbb090fb41",
+                  "label": "Genie"
                 },
                 {
                   "type": "text",
@@ -3925,9 +3925,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Nymph",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "30531c3a-dd22-59d4-a08b-f5e1438acfa9",
+                  "label": "Nymph"
                 },
                 {
                   "type": "text",
@@ -3957,9 +3957,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Psychopomp",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "ff57d468-aa92-5b14-99b4-c7f20d51f94e",
+                  "label": "Psychopomp"
                 },
                 {
                   "type": "text",
@@ -3973,9 +3973,9 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Shadow",
-                  "marks": ["strong"]
+                  "type": "ref",
+                  "id": "d38666a7-fe76-50a0-865a-c725e8824509",
+                  "label": "Shadow"
                 },
                 {
                   "type": "text",

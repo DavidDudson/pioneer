@@ -527,7 +527,16 @@
         "content": [
           {
             "type": "text",
-            "text": "When activated, this miniature transforms into a seemingly mundane sparrow. The sparrow flies to a destination of your choice within 200 feet that you can see, then Seeks in a "
+            "text": "When activated, this miniature transforms into a seemingly mundane sparrow. The sparrow flies to a destination of your choice within 200 feet that you can see, then "
+          },
+          {
+            "type": "ref",
+            "id": "d51ff12e-69d6-59b3-bed4-848d4ba1f140",
+            "label": "Seeks"
+          },
+          {
+            "type": "text",
+            "text": " in a "
           },
           {
             "type": "template",

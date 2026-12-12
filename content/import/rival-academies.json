@@ -109,70 +109,6 @@
     {
       "type": "entry",
       "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8RcvD4xTCKpsJBLj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-lesser",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.KFCXhqEAEMN7IH6p",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.iVhkA8bpG2phbb0Q",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:quartz-coil-rail-transport-moderate",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2JrQLWnVE4DrOLUE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
-      "slug": "consumable:spark-wafer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.2n6BXtjZ7T6NJtXq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "rival-academies",
       "slug": "effect:effect-drop-of-convergent-waters",
       "foundry": "Compendium.pf2e.equipment-effects.Item.YjcV6eW4u9OpSNC2",
       "gaps": [
@@ -953,10 +889,6 @@
             "traditions": [],
             "value": ["concentrate", "fire", "focus", "wizard"]
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     }

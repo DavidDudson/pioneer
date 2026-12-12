@@ -7,22 +7,6 @@
     {
       "type": "entry",
       "pack": "high-seas",
-      "slug": "action:naval-crew-pistol-salvo",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sZEOZRygAVj6IRMZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
       "slug": "effect:effect-blood-wake",
       "foundry": "Compendium.pf2e.bestiary-effects.Item.oORIapm28xioxPDp",
       "gaps": [
@@ -412,18 +396,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "high-seas",
-      "slug": "feat:swimming-charge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.3QmLx5Xv652PhtLf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },

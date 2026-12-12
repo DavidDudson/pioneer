@@ -453,7 +453,17 @@
           },
           {
             "type": "text",
-            "text": "+2 resilient Greater Ready full plate",
+            "text": "+2 resilient ",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "ref",
+            "id": "28905659-d6ce-5e3c-bc1d-a156008d276c",
+            "label": "Greater Ready"
+          },
+          {
+            "type": "text",
+            "text": " full plate",
             "marks": ["emphasis"]
           },
           {

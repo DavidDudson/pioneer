@@ -7,22 +7,6 @@
     {
       "type": "entry",
       "pack": "draconic-codex",
-      "slug": "action:acrid-barrage",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.NRjBkjYx10MAXp3T",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
       "slug": "action:adamantine-dragon-cratering-smash",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.rraWyBNnO9PepelJ",
       "gaps": [
@@ -152,10 +136,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -165,10 +145,6 @@
       "slug": "action:diabolic-dragon-infernal-rift",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.6F56Okhz5aRzUmZV",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
@@ -295,10 +271,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -327,10 +299,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -10704,14 +10672,6 @@
             "property": "traits",
             "value": "{actor|flags.system.draconicBenefactor.tradition}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -10955,14 +10915,6 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "{actor|flags.system.draconicBenefactor.breathDamage}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -11037,10 +10989,6 @@
             "property": "traits",
             "value": "{actor|flags.system.draconicBenefactor.tradition}"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         },
         {
           "type": "enricher",
@@ -11285,54 +11233,6 @@
             "selectors": ["{item|id}-damage"],
             "value": "fire"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "weapon:dragons-tongue",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.QwRTK0x9L04xKyU5",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "weapon:dragons-tongue-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.sq33MLggeM8D7Zz3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "draconic-codex",
-      "slug": "weapon:dragons-tongue-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.fukrqsWzFeRbiLbi",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

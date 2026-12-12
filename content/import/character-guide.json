@@ -16,15 +16,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.elementalHeartDwarf.damageType]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1101,18 +1093,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "character-guide",
-      "slug": "feat:boasters-challenge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UtUT6JngJbQRHySX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },

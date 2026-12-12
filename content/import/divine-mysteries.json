@@ -43,30 +43,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "action:familiar-of-paired-perplexity",
-      "foundry": "Compendium.pf2e.familiar-abilities.Item.bhpa7DVdMsaNfodz",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "action:familiar-of-swarms-heart",
-      "foundry": "Compendium.pf2e.familiar-abilities.Item.t6nzeTpsTJDwAUFZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "class-feature:ashes",
       "foundry": "Compendium.pf2e.classfeatures.Item.g3HTg0z3doXZZzAV",
       "gaps": [
@@ -3216,18 +3192,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "feat:challenge-insight",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bvyCaOChX3lwKUn8",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "feat:creed-magic",
       "foundry": "Compendium.pf2e.feats-srd.Item.hqasqwjrTzOFkDY3",
       "gaps": [
@@ -3262,34 +3226,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:deific-font",
-      "foundry": "Compendium.pf2e.feats-srd.Item.CjafX7d1XktxeyTa",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:dive-of-the-divine",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Y5fO1ooNuCFPCB0s",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3436,18 +3372,6 @@
           "type": "enricher",
           "enricher": "@UUID[actionspf2e]"
         },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "feat:flash-of-omnipresence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.N9kJPSRz1Ax9eFdD",
-      "gaps": [
         {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
@@ -4157,30 +4081,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:accelerated-decomposition",
-      "foundry": "Compendium.pf2e.spells-srd.Item.rqoWAxQv4RWbwyAr",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "spell:animus-mine",
-      "foundry": "Compendium.pf2e.spells-srd.Item.fWU7Qjp1JiX9g6eg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:arms-of-nature",
       "foundry": "Compendium.pf2e.spells-srd.Item.aHu20NHj7YIqxr80",
       "gaps": [
@@ -4207,18 +4107,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:ashen-wind",
-      "foundry": "Compendium.pf2e.spells-srd.Item.NtzNCW32UlPdY2xS",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:befuddle",
       "foundry": "Compendium.pf2e.spells-srd.Item.pBevG6bSQOiyflev",
       "gaps": [
@@ -4236,19 +4124,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@UUID[spell-effects]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "spell:buzzing-bites",
-      "foundry": "Compendium.pf2e.spells-srd.Item.BItahht2hEHvR9Bt",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
+          "enricher": "@UUID[spell-effects] Pathfinder Lost Omens Gods & Magic"
         }
       ]
     },
@@ -4271,32 +4147,8 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:confront-selves",
-      "foundry": "Compendium.pf2e.spells-srd.Item.VGK9s6LCMMS027zP",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:cup-of-dust",
       "foundry": "Compendium.pf2e.spells-srd.Item.10siFBMF4pIDhVmf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "spell:divine-plagues",
-      "foundry": "Compendium.pf2e.spells-srd.Item.NkeLctXo9FLGnDhi",
       "gaps": [
         {
           "type": "enricher",
@@ -4483,18 +4335,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:lift-natures-caul",
-      "foundry": "Compendium.pf2e.spells-srd.Item.6GjJtLJnwC18Y0aZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:message-rune",
       "foundry": "Compendium.pf2e.spells-srd.Item.Z7N5IxJCwrAdIgSg",
       "gaps": [
@@ -4588,7 +4428,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@UUID[spell-effects]"
+          "enricher": "@UUID[spell-effects] Pathfinder #148: Fires of the Haunted City"
         }
       ]
     },
@@ -4721,18 +4561,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "unattended written materials of up to 1 Bulk or less"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "spell:remember-the-lost",
-      "foundry": "Compendium.pf2e.spells-srd.Item.nrW6lGV4xDMqLS3P",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
         }
       ]
     },
@@ -4941,10 +4769,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature or up to 1 Bulk of objects"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
         }
       ]
     },
@@ -4956,11 +4780,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@UUID[conditionitems]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@UUID[spell-effects]"
+          "enricher": "@UUID[spell-effects] Pathfinder Lost Omens Gods & Magic"
         }
       ]
     },
@@ -5012,18 +4832,6 @@
     {
       "type": "entry",
       "pack": "divine-mysteries",
-      "slug": "spell:ulcerous-canker",
-      "foundry": "Compendium.pf2e.spells-srd.Item.DnVTBGCsai6zqMwL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
       "slug": "spell:wall-of-shadow",
       "foundry": "Compendium.pf2e.spells-srd.Item.DeF63UTmr7rchF60",
       "gaps": [
@@ -5046,22 +4854,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[conditionitems]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "divine-mysteries",
-      "slug": "spell:winter-bolt",
-      "foundry": "Compendium.pf2e.spells-srd.Item.DeNz6eAUlE0IE9U3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },

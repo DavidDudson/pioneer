@@ -1614,10 +1614,6 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[options]"
         }
       ]
@@ -1755,22 +1751,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 piercing or slashing weapon you're wielding"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "prey-for-death",
-      "slug": "weapon:bloody-fang",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jEYl5VuFa2JslZbY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

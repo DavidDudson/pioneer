@@ -36,6 +36,16 @@ cannot be reached: selection skips every entry as `legacy`. Fill its description
 `PF2E.TraitDescription<Bactrian>` lang keys, or flag the book. Review that `git diff` shows
 descriptions and `missing-description` items only.
 
+## Description enrichers
+
+`just content-import --pack <pack> --book <book> --apply-enrichers` re-reads each committed description from the pinned
+release and replaces the inline runs the import now builds with more enrichers (a damage roll, check, template or link
+that used to be dropped) with the import's run, in the file's own text. It swaps each entry's `enricher` backlog gaps for
+the import's, so the ones now mapped or dropped on purpose leave. A run is replaced only when it differs from the
+import's by those enrichers alone; a description fixed by hand any other way is skipped whole and named. Check
+`outcomes` are left to `--apply-outcomes`. Run it per pack after a change to the enricher translators; a second run
+changes nothing.
+
 ## Check outcomes
 
 `just content-import --pack <pack> --book <book> --apply-outcomes` takes the per-degree outcomes the import builds for a

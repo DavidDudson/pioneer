@@ -51,18 +51,6 @@
     {
       "type": "entry",
       "pack": "hells-destiny",
-      "slug": "action:special-forces-dirty-fighting",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.Rew6JSMbOsbx1pY0",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
       "slug": "action:special-forces-mounted-marauders",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.sNRLmAcKLm1lwMRo",
       "gaps": [
@@ -148,22 +136,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[bestiary-ability-glossary-srd] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "action:special-forces-sprinting-charge",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.OHVoUpZUyio2jdKA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2937,18 +2909,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hells-destiny",
-      "slug": "equipment:the-eye-of-the-slumberer",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.L6HpgX8EsBWCRJ3u",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

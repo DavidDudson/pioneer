@@ -62,7 +62,16 @@
           },
           {
             "type": "text",
-            "text": " The guilt of slaughtering a bird of good fortune weighs on the target's mind. The target is Stupefied 1 for 1 round."
+            "text": " The guilt of slaughtering a bird of good fortune weighs on the target's mind. The target is "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       },
@@ -2144,7 +2153,16 @@
           },
           {
             "type": "text",
-            "text": " The target sprouts mushrooms and is Enfeebled 2 for 1 round."
+            "text": " The target sprouts mushrooms and is "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       },
@@ -2217,7 +2235,16 @@
           },
           {
             "type": "text",
-            "text": " enfeebled 2 and Slowed 1 (1 round)"
+            "text": " enfeebled 2 and "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       },
@@ -2231,7 +2258,16 @@
           },
           {
             "type": "text",
-            "text": " enfeebled 2, slowed 1, and Stupefied 2 (1 round)"
+            "text": " enfeebled 2, slowed 1, and "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 2"
+          },
+          {
+            "type": "text",
+            "text": " (1 round)"
           }
         ]
       }
@@ -2741,7 +2777,25 @@
         "content": [
           {
             "type": "text",
-            "text": "With a cruel laugh and a flash of your canines, you make a target understand that death is coming to claim it and that its demise will serve to strengthen another. The target becomes Frightened 1 if it fails a Will save (or Frightened 2 on a critical failure). This condition can't be reduced below 1 while the spell is active and the target can hear you. You can Dismiss the spell as a reaction when an ally critically succeeds at a Strike against the target, restoring "
+            "text": "With a cruel laugh and a flash of your canines, you make a target understand that death is coming to claim it and that its demise will serve to strengthen another. The target becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": " if it fails a Will save (or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure). This condition can't be reduced below 1 while the spell is active and the target can hear you. You can Dismiss the spell as a reaction when an ally critically succeeds at a Strike against the target, restoring "
           },
           {
             "type": "damage",
@@ -4166,7 +4220,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Frightened 1. This condition doesn't decrease at the end of its turn if it damaged you during that turn."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ". This condition doesn't decrease at the end of its turn if it damaged you during that turn."
           }
         ]
       },
@@ -4180,7 +4243,16 @@
           },
           {
             "type": "text",
-            "text": " As success, but Frightened 2."
+            "text": " As success, but "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -4194,7 +4266,16 @@
           },
           {
             "type": "text",
-            "text": " As success, but Frightened 3."
+            "text": " As success, but "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 3"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }

@@ -164,18 +164,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "action:overdrive",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.3D9kGfwg4LUZBR9A",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "action:raconteurs-reload",
       "foundry": "Compendium.pf2e.actionspf2e.Item.RADNqsvAt4gP9FOX",
       "gaps": [
@@ -195,10 +183,6 @@
       "slug": "action:spinning-crush",
       "foundry": "Compendium.pf2e.actionspf2e.Item.6OZfIjiPjWTIe7Pr",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -3407,38 +3391,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "consumable:black-powder-horn",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.sHBk2pY0I6dCW2Mw",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "consumable:black-powder-keg",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.3bZcqRUWQcPe2y8M",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "consumable:blast-boots-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.sK2zEyhxxP6UnhQk",
       "gaps": [
@@ -3639,38 +3591,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "consumable:fire-box",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.gXqU9CInB05jdxh6",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "consumable:flame-drake-snare",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.kaIKYTrvw4qa1khc",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "consumable:flare-beacon-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.9UGxCsNE778Y5rk0",
       "gaps": [
@@ -3710,22 +3630,6 @@
       "slug": "consumable:flare-beacon-moderate",
       "foundry": "Compendium.pf2e.equipment-srd.Item.WAQABCTFGuHvC0yR",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "consumable:frost-worm-snare",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Mqayp3cYaZItkPsj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
         {
           "type": "enricher",
           "enricher": "@Check[options]"
@@ -3790,14 +3694,6 @@
             "text": "PF2E.AmmunitionNotes.MeteorShot.CriticalFailureText",
             "title": "PF2E.AmmunitionNotes.MeteorShot.Normal.Title"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3828,14 +3724,6 @@
             "text": "PF2E.AmmunitionNotes.MeteorShot.CriticalFailureText",
             "title": "PF2E.AmmunitionNotes.MeteorShot.Greater.Title"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3866,14 +3754,6 @@
             "text": "PF2E.AmmunitionNotes.MeteorShot.CriticalFailureText",
             "title": "PF2E.AmmunitionNotes.MeteorShot.Major.Title"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -4435,18 +4315,6 @@
         {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "equipment:storm-chair",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.RBlbAZSGAJOBsmjv",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -5545,18 +5413,6 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:gunpowder-gauntlet",
-      "foundry": "Compendium.pf2e.feats-srd.Item.FbzbZc4LGUTcz9tA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:gunslinger-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.USt0jwK8XI5loG4E",
       "gaps": [
@@ -5575,25 +5431,9 @@
     {
       "type": "entry",
       "pack": "guns-and-gears",
-      "slug": "feat:headshot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Q4NiHmThMtk8razS",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
       "slug": "feat:helpful-tinkering",
       "foundry": "Compendium.pf2e.feats-srd.Item.qUSWPWxYF8gfhfHM",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        },
         {
           "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.inventor.offensiveBoost]"
@@ -6070,14 +5910,6 @@
             "slug": "base",
             "value": 12
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6359,10 +6191,6 @@
             "property": "frequency-per",
             "value": "PT1H"
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -6423,18 +6251,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:shattering-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.7r79fZBr37qBN2EF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6623,22 +6439,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "feat:trick-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ySr510TkpUO3N6Ty",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -6913,42 +6713,6 @@
             "type": "item",
             "value": -1
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:breath-blaster",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.9jn87Bnp2kGnDFPQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:breath-blaster-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.4UHTZGZosYcP28lD",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "guns-and-gears",
-      "slug": "weapon:breath-blaster-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.WnzQy5naKy9Gj4pY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },

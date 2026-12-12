@@ -27,18 +27,6 @@
     {
       "type": "entry",
       "pack": "bastion-of-blasphemies",
-      "slug": "background:blooded-by-the-dead",
-      "foundry": "Compendium.pf2e.backgrounds.Item.kW9aZ5uxAuACeYRL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[bestiary-family-ability-glossary] Pathfinder Monster Core"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
       "slug": "background:curse-marked",
       "foundry": "Compendium.pf2e.backgrounds.Item.rj7GmKFnHbT48hmA",
       "gaps": [
@@ -318,18 +306,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "bastion-of-blasphemies",
-      "slug": "equipment:kindler-cameo",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.RLNM5W7ZtiozXtuf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[traits]"
         }
       ]
     },

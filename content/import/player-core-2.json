@@ -69,18 +69,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "action:destructive-vengeance",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.r5Uth6yvCoE4tr9z",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "action:devise-a-stratagem",
       "foundry": "Compendium.pf2e.actionspf2e.Item.m0f2B7G9eaaTmhFL",
       "gaps": [
@@ -419,14 +407,6 @@
       "slug": "armor:dragonplate",
       "foundry": "Compendium.pf2e.equipment-srd.Item.3xsQ1AA4dyMHLxpw",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
         {
           "type": "markup",
           "markup": "table[class]"
@@ -888,10 +868,6 @@
       "slug": "class-feature:bloodline",
       "foundry": "Compendium.pf2e.classfeatures.Item.2goYo6VNbwC6aKF1",
       "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[classfeatures] Pathfinder Advanced Player's Guide"
-        },
         {
           "type": "enricher",
           "enricher": "@UUID[classfeatures] Pathfinder Stolen Fate Player's Guide"
@@ -5361,14 +5337,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -5445,36 +5413,12 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "consumable:hail-of-arrows-snare",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Odl2SyKw8Zg6ckKb",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "consumable:hobbling-snare",
       "foundry": "Compendium.pf2e.equipment-srd.Item.0lhh2l4kh3QrwYH9",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "[[/act]][show-dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]]"
         }
       ]
     },
@@ -8783,22 +8727,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "equipment:guise-of-the-smirking-devil",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.tr2eOlJMmBKBZtI9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "equipment:guise-of-the-smirking-devil-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.b2shhButUcNimET9",
       "gaps": [
@@ -10055,18 +9983,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:bon-mot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.0GF2j54roPFIDmXf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:bounty-hunter-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.tKaesXO5nlZ2sspx",
       "gaps": [
@@ -10179,18 +10095,6 @@
             "text": "{item|system.description.value}",
             "title": "{item|name}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:call-the-swarm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.8azOq906HL0pFqTc",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -10851,18 +10755,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:distracting-flattery",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jzflcD1XnBp2bSZI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:distracting-performance",
       "foundry": "Compendium.pf2e.feats-srd.Item.4UXyMtXLaOxuH6Js",
       "gaps": [
@@ -11211,15 +11103,7 @@
         },
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Damage[type:@actor.flags.system.barbarian.instinct.dragon.damageType]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -11437,18 +11321,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:enjoy-the-show",
-      "foundry": "Compendium.pf2e.feats-srd.Item.Igt8Ml5YIdxueMlF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -11687,18 +11559,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:fatal-shot",
-      "foundry": "Compendium.pf2e.feats-srd.Item.6iOLxitjqHujH1Tj",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:finishing-precision",
       "foundry": "Compendium.pf2e.feats-srd.Item.X5gNhaYNx1xu6NoH",
       "gaps": [
@@ -11742,22 +11602,6 @@
             "selectors": "strike-attack-roll",
             "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Panache (Ephemeral Note)"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:fleeing-shriek",
-      "foundry": "Compendium.pf2e.feats-srd.Item.oOicdaf3WvT1i5ft",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -12232,18 +12076,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "feat:improvise-admixture",
-      "foundry": "Compendium.pf2e.feats-srd.Item.H6SL2F11nlMfqCQC",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "feat:incredible-familiar-familiar-master",
       "foundry": "Compendium.pf2e.feats-srd.Item.KcNXoSvULnuQjC9a",
       "gaps": [
@@ -12269,10 +12101,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[roller]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
         }
       ]
     },
@@ -14139,22 +13967,6 @@
         {
           "type": "enricher",
           "enricher": "[[/act]]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "feat:scouring-rage",
-      "foundry": "Compendium.pf2e.feats-srd.Item.VqVgcqmG6xmYuDbK",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -16563,18 +16375,6 @@
     {
       "type": "entry",
       "pack": "player-core-2",
-      "slug": "spell:live-wire",
-      "foundry": "Compendium.pf2e.spells-srd.Item.Vbj8bTQ1nwrOBbYF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
       "slug": "spell:primal-herd",
       "foundry": "Compendium.pf2e.spells-srd.Item.pmP8HhXvvEKP3LqU",
       "gaps": [
@@ -16852,18 +16652,6 @@
             "selectors": ["{item|id}-inline-damage"],
             "value": "electricity"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core-2",
-      "slug": "weapon:infiltrators-accessory",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AYdpUABAZeZnSA7s",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },

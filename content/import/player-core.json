@@ -7,18 +7,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "action:administer-first-aid",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.MHLuKy4nQO2Z4Am1",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][variant]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "action:balance",
       "foundry": "Compendium.pf2e.actionspf2e.Item.M76ycLAqHoAgbcej",
       "gaps": [
@@ -37,22 +25,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:create-a-diversion",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.GkmbTGfg8KcgynOA",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][variant]"
         }
       ]
     },
@@ -82,10 +54,6 @@
       "foundry": "Compendium.pf2e.actionspf2e.Item.d9gbpiQjChYDYA2L",
       "gaps": [
         {
-          "type": "enricher",
-          "enricher": "[[/act]][statistic]"
-        },
-        {
           "type": "markup",
           "markup": "table[class]"
         },
@@ -114,18 +82,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "action:dragon-breath-dragon-form",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.yMt7EeLqxzM3WLgn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "action:earn-income",
       "foundry": "Compendium.pf2e.actionspf2e.Item.QyzlsLrqM0EEwd7j",
       "gaps": [
@@ -148,18 +104,6 @@
         {
           "type": "markup",
           "markup": "table[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:escape",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][statistic]"
         }
       ]
     },
@@ -232,32 +176,12 @@
       "foundry": "Compendium.pf2e.actionspf2e.Item.EEDElIyin4z60PXx",
       "gaps": [
         {
-          "type": "enricher",
-          "enricher": "[[/act]][variant]"
-        },
-        {
           "type": "markup",
           "markup": "table[class]"
         },
         {
           "type": "markup",
           "markup": "h2[class]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:primal-howl",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.wnZhAUiYcs2mv8sZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -342,10 +266,6 @@
       "foundry": "Compendium.pf2e.actionspf2e.Item.49y9Ec4bDii8pcD3",
       "gaps": [
         {
-          "type": "enricher",
-          "enricher": "[[/act]][statistic]"
-        },
-        {
           "type": "markup",
           "markup": "section[class]"
         },
@@ -372,18 +292,6 @@
         {
           "type": "markup",
           "markup": "section"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "action:treat-wounds",
-      "foundry": "Compendium.pf2e.actionspf2e.Item.1kGNdIIhuglAjIp9",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
         }
       ]
     },
@@ -2550,18 +2458,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "condition:stupefied",
-      "foundry": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "condition:unconscious",
       "foundry": "Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf",
       "gaps": [
@@ -2577,18 +2473,6 @@
             },
             "uuid": "Compendium.pf2e.conditionitems.Item.Prone"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "condition:undetected",
-      "foundry": "Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -5641,18 +5525,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "effect:spell-effect-vital-beacon",
-      "foundry": "Compendium.pf2e.spell-effects.Item.WWtSEJGwKY4bQpUn",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "effect:spell-effect-vital-luminance",
       "foundry": "Compendium.pf2e.spell-effects.Item.6ArAZeZyYSNLI0X5",
       "gaps": [
@@ -5782,142 +5654,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[equipment-effects] Pathfinder Advanced Player's Guide"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:lock-average",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.q2TYVAMaK6UfenbV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:lock-good",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.byKAxLyN7AXySmw7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:lock-poor",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.PBlxTrEyr3qXFBqq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:lock-simple",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.JZXCTwoIWoGKjMX6",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:lock-superior",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.8xWA0demi2yQsl3C",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:manacles-average",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.lWeADBqMFwFlVIuV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:manacles-good",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5g0rE5yMsTH3E2LJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:manacles-poor",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZPY2dOaMYciIJv1Q",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:manacles-simple",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ckGYDocGEaelHfXF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:manacles-superior",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.5zkoqnp6X5yPCXVy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "equipment:net",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.T8EopYZLT137CsdW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][dc]"
         }
       ]
     },
@@ -6444,18 +6180,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:barreling-charge",
-      "foundry": "Compendium.pf2e.feats-srd.Item.to6s7QanfhHukW5r",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:basic-bard-spellcasting",
       "foundry": "Compendium.pf2e.feats-srd.Item.NSyzjkDdQU2A75mX",
       "gaps": [
@@ -6633,18 +6357,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:battle-medicine",
-      "foundry": "Compendium.pf2e.feats-srd.Item.wYerMk6F1RZb0Fwt",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@UUID[feat-effects] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:bespell-strikes",
       "foundry": "Compendium.pf2e.feats-srd.Item.tWBK7Zbt80JlPryC",
       "gaps": [
@@ -6732,18 +6444,6 @@
         {
           "type": "enricher",
           "enricher": "@Damage[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:bonded-animal",
-      "foundry": "Compendium.pf2e.feats-srd.Item.pLjvgeqwHrYdg411",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -7026,18 +6726,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:convincing-illusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.bSXcyu7ExWq9qUzG",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:cultural-adaptability",
       "foundry": "Compendium.pf2e.feats-srd.Item.Z56DtGBd3AcZOCeG",
       "gaps": [
@@ -7061,18 +6749,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.feat}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:dazing-blow",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2HoDwBAmPIAoKUVF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -7899,18 +7575,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:folksy-patter",
-      "foundry": "Compendium.pf2e.feats-srd.Item.0YXRPqCaOQ3G73hh",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:gang-up",
       "foundry": "Compendium.pf2e.feats-srd.Item.XRahcvEPEAEdGUn8",
       "gaps": [
@@ -7923,18 +7587,6 @@
             "path": "system.attributes.flanking.canGangUp",
             "value": true
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:garland-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.qUoAthRX9cNVHT9s",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -8325,18 +7977,6 @@
             "selectors": "ranged-strike-attack-roll",
             "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Hunter's Aim"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:impressive-performance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.xqAdXRd2gSQcqp5E",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
         }
       ]
     },
@@ -8736,18 +8376,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:master-monster-hunter",
-      "foundry": "Compendium.pf2e.feats-srd.Item.5csEOLLbYUWJDJoS",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:master-spotter-ranger",
       "foundry": "Compendium.pf2e.feats-srd.Item.rW1q7x5CMf9Rh1bi",
       "gaps": [
@@ -9009,18 +8637,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:oddity-identification",
-      "foundry": "Compendium.pf2e.feats-srd.Item.hDGosy2ZTwnyctEP",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:orc-lore",
       "foundry": "Compendium.pf2e.feats-srd.Item.254C4rqrE8APDfCf",
       "gaps": [
@@ -9139,18 +8755,6 @@
             "key": "GrantItem",
             "uuid": "{item|flags.system.rulesSelections.feat}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:plant-evidence",
-      "foundry": "Compendium.pf2e.feats-srd.Item.eww9tuiXPnZFZ3DU",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -9401,18 +9005,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:reverberate",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ecV3Nljvs4FOBS27",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:rogue-dedication",
       "foundry": "Compendium.pf2e.feats-srd.Item.bCWieNDC1CD35tin",
       "gaps": [
@@ -9425,18 +9017,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[journals]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:sabotage",
-      "foundry": "Compendium.pf2e.feats-srd.Item.vDeG0N4kzTBDTC2b",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -9485,18 +9065,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:sapping-symbol",
-      "foundry": "Compendium.pf2e.feats-srd.Item.UPTQ9oIpz0bTJf3M",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:scar-thick-skin",
       "foundry": "Compendium.pf2e.feats-srd.Item.z2z3UTayfUhcGazv",
       "gaps": [
@@ -9511,30 +9079,6 @@
             "property": "pd-recovery-dc",
             "value": 10
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:scare-to-death",
-      "foundry": "Compendium.pf2e.feats-srd.Item.mZttsiWl1ql5NvrH",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:schooled-in-secrets",
-      "foundry": "Compendium.pf2e.feats-srd.Item.lEgYzFHransLkSvI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
         }
       ]
     },
@@ -9770,18 +9314,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:sly-disarm",
-      "foundry": "Compendium.pf2e.feats-srd.Item.C9QVzHuUznMfFQ7C",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:sly-striker",
       "foundry": "Compendium.pf2e.feats-srd.Item.AbgHCPWOKULeXrJ2",
       "gaps": [
@@ -9884,18 +9416,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:sow-spell",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TyWFsX9DliAdAVs8",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:specialty-crafting",
       "foundry": "Compendium.pf2e.feats-srd.Item.QLeMH5mQgh28sa5o",
       "gaps": [
@@ -9917,42 +9437,6 @@
         {
           "type": "markup",
           "markup": "table[style]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:stay-down",
-      "foundry": "Compendium.pf2e.feats-srd.Item.2KBKXkRthBXpw48X",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:streetwise",
-      "foundry": "Compendium.pf2e.feats-srd.Item.X2jGFfLU5qI5XVot",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][skill]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:swift-elusion",
-      "foundry": "Compendium.pf2e.feats-srd.Item.TqODgJL1VS3eokhX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -10183,18 +9667,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:underhanded-assault",
-      "foundry": "Compendium.pf2e.feats-srd.Item.eoDDjIGAA67Z7rQt",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:underwater-marauder",
       "foundry": "Compendium.pf2e.feats-srd.Item.iOY6YfGBaOvMNAor",
       "gaps": [
@@ -10400,18 +9872,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "feat:versatile-performance",
-      "foundry": "Compendium.pf2e.feats-srd.Item.jBp91q4uzwd4FeSX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "[[/act]][statistic]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "feat:virtuosic-performer",
       "foundry": "Compendium.pf2e.feats-srd.Item.lFwfUvH2708rl6i3",
       "gaps": [
@@ -10437,18 +9897,6 @@
             "priority": 41,
             "value": "@actor.system.proficiencies.defenses.medium.rank"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "feat:watch-your-back",
-      "foundry": "Compendium.pf2e.feats-srd.Item.zZCyJhsaugHB6mZW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -10984,18 +10432,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:aqueous-orb",
-      "foundry": "Compendium.pf2e.spells-srd.Item.oUDNCArkQTdhllxD",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:artistic-flourish",
       "foundry": "Compendium.pf2e.spells-srd.Item.eb4FXf62NYArTqek",
       "gaps": [
@@ -11004,18 +10440,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 item or work of art that fits entirely within the range"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:augury",
-      "foundry": "Compendium.pf2e.spells-srd.Item.41TZEjhO6D1nWw2X",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -11064,18 +10488,6 @@
           "reason": "unmapped-value",
           "field": "overlays.hqiwae0wgehycnex.target.value",
           "raw": "2 or more creatures"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:caustic-blast",
-      "foundry": "Compendium.pf2e.spells-srd.Item.thAHF1zxNplLCJPO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -11170,18 +10582,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:curse-of-death",
-      "foundry": "Compendium.pf2e.spells-srd.Item.nQS4vPm5zprqkzFZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:darkvision",
       "foundry": "Compendium.pf2e.spells-srd.Item.pZTqGY1MLRjgKasV",
       "gaps": [
@@ -11262,18 +10662,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:earthquake",
-      "foundry": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:everlight",
       "foundry": "Compendium.pf2e.spells-srd.Item.ynm8JIU3sc3qUMpa",
       "gaps": [
@@ -11344,18 +10732,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:fire-ray",
-      "foundry": "Compendium.pf2e.spells-srd.Item.oJKZi8OQgmVXHOc0",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:flame-barrier",
       "foundry": "Compendium.pf2e.spells-srd.Item.y7Tusv3CieZktkkV",
       "gaps": [
@@ -11378,18 +10754,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature you summoned"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:fortissimo-composition",
-      "foundry": "Compendium.pf2e.spells-srd.Item.kF0rs9mCPvJGfAZE",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -11645,18 +11009,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:ignition",
-      "foundry": "Compendium.pf2e.spells-srd.Item.6DfLZBl8wKIV03Iq",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:insect-form",
       "foundry": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
       "gaps": [
@@ -11725,18 +11077,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 lock, or a door or container with a latch"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:massacre",
-      "foundry": "Compendium.pf2e.spells-srd.Item.10VcmSYNBrvBphu1",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -11876,10 +11216,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature other than you"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -11992,18 +11328,6 @@
           "reason": "unmapped-value",
           "field": "range.value",
           "raw": "varies"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -12032,18 +11356,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "an unworked piece of wood up to 20 cubic feet in volume"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:soothing-mist",
-      "foundry": "Compendium.pf2e.spells-srd.Item.RGBZrVRIEDb2G48h",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },
@@ -12316,30 +11628,6 @@
     {
       "type": "entry",
       "pack": "player-core",
-      "slug": "spell:vibrant-thorns",
-      "foundry": "Compendium.pf2e.spells-srd.Item.nnSipUPNd3sm5vYL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:vital-beacon",
-      "foundry": "Compendium.pf2e.spells-srd.Item.ikSb3LRGnrwXJBVX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
       "slug": "spell:vitality-lash",
       "foundry": "Compendium.pf2e.spells-srd.Item.kcelf6IHl3L9VXXg",
       "gaps": [
@@ -12348,18 +11636,6 @@
           "reason": "unmapped-value",
           "field": "target.value",
           "raw": "1 creature that is undead or otherwise has void healing"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "player-core",
-      "slug": "spell:volcanic-eruption",
-      "foundry": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[formula]"
         }
       ]
     },

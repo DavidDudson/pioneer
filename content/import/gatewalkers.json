@@ -12,15 +12,7 @@
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[dc]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -2480,136 +2472,12 @@
     {
       "type": "entry",
       "pack": "gatewalkers",
-      "slug": "equipment:astrolabe-of-the-falling-stars",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.NZJkdq4AezyeUvGi",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:cloak-of-devouring-thorns",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.jYQy2jFxbQL5y36L",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:cloak-of-gnawing-leaves",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.RxBVbQEd4DArkpKl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:cloak-of-thirsty-fronds",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.TxB1a2DrhRZABRjV",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:pickled-demon-tongue-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.HnOWpyuCHwewPZMu",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:pickled-demon-tongue-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Ug0lQVTJlGKrHQgQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:polished-demon-horn",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.rtfpj9WJHMnMtfuG",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "equipment:polished-demon-horn-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.62oxvKUCReo7Iah7",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
       "slug": "equipment:polished-demon-horn-major",
       "foundry": "Compendium.pf2e.equipment-srd.Item.eRlOMigJjx5jAEKw",
       "gaps": [
         {
           "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "feat:disarming-smile",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ZGgFrQAQWk0keaFW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "gatewalkers",
-      "slug": "feat:feed-the-void",
-      "foundry": "Compendium.pf2e.feats-srd.Item.F8rtjsojGLaRuU5l",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

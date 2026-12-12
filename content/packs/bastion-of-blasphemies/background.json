@@ -198,7 +198,16 @@
                 },
                 {
                   "type": "text",
-                  "text": " You treat your level as 2 higher than it is to determine the effects of mental effects with the incapacitation trait utilized against you, and gain a +2 circumstance bonus to Will saving throws against a vampire's Dominate ability."
+                  "text": " You treat your level as 2 higher than it is to determine the effects of mental effects with the incapacitation trait utilized against you, and gain a +2 circumstance bonus to Will saving throws against a vampire's "
+                },
+                {
+                  "type": "ref",
+                  "id": "f0aa91b2-d742-559f-b0b4-1630fbfb4faf",
+                  "label": "Dominate"
+                },
+                {
+                  "type": "text",
+                  "text": " ability."
                 }
               ]
             }

@@ -986,14 +986,6 @@
             "path": "flags.system.hellknightArchetype.featCount",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -1012,18 +1004,6 @@
             "selectors": ["strike-damage"],
             "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Defy Chains"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
-      "slug": "feat:denounce-tyranny",
-      "foundry": "Compendium.pf2e.feats-srd.Item.ISjnymvdFOPED9um",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
         }
       ]
     },
@@ -1425,18 +1405,6 @@
     {
       "type": "entry",
       "pack": "hellfire-dispatches",
-      "slug": "feat:inked-cache",
-      "foundry": "Compendium.pf2e.feats-srd.Item.WtswAs4isNAQUNey",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[against]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "hellfire-dispatches",
       "slug": "feat:instant-credentials",
       "foundry": "Compendium.pf2e.feats-srd.Item.VaKsW4wjZ9g7UZGh",
       "gaps": [
@@ -1681,10 +1649,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },

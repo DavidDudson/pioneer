@@ -10498,7 +10498,16 @@
           },
           {
             "type": "text",
-            "text": " save or be Frightened 1. This is an emotion, fear, and mental effect, and your allies become immune to it after about a week."
+            "text": " save or be "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": ". This is an emotion, fear, and mental effect, and your allies become immune to it after about a week."
           }
         ]
       },
@@ -13798,7 +13807,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Frightened 2."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -13812,7 +13830,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Frightened 1."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -21585,7 +21612,16 @@
           },
           {
             "type": "text",
-            "text": " shatters, and the fragments ricochet to hit any other enemies within 30 feet, making attack rolls with the same attack bonus. The shattered fragments remain lodged in the creatures they damage; the creatures are Clumsy 2 while the fragments remain in place. A total of 3 Interact actions are required to remove the fragments from yourself or an adjacent creature; alternatively, a single action and a successful "
+            "text": " shatters, and the fragments ricochet to hit any other enemies within 30 feet, making attack rolls with the same attack bonus. The shattered fragments remain lodged in the creatures they damage; the creatures are "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 2"
+          },
+          {
+            "type": "text",
+            "text": " while the fragments remain in place. A total of 3 Interact actions are required to remove the fragments from yourself or an adjacent creature; alternatively, a single action and a successful "
           },
           {
             "type": "check",

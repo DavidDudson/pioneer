@@ -322,7 +322,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your familiar has twice as many of a small feature than a normal creature would have, such a second tail or an extra pair of whiskers. When you Cast or Sustain a hex, your familiar seems to double and be in two places at once. One creature you choose within 20 feet of it is Stupefied 1 until the start of your next turn; this is a visual effect."
+            "text": "Your familiar has twice as many of a small feature than a normal creature would have, such a second tail or an extra pair of whiskers. When you Cast or Sustain a hex, your familiar seems to double and be in two places at once. One creature you choose within 20 feet of it is "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 1"
+          },
+          {
+            "type": "text",
+            "text": " until the start of your next turn; this is a visual effect."
           }
         ]
       }
@@ -364,7 +373,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your familiar is surrounded by a cloud of harmless insects. When you Cast or Sustain a hex, the insects swarm to protect you and your allies. Until the start of your next turn, your familiar grants Concealment to you or any ally while sharing the same space."
+            "text": "Your familiar is surrounded by a cloud of harmless insects. When you Cast or Sustain a hex, the insects swarm to protect you and your allies. Until the start of your next turn, your familiar grants "
+          },
+          {
+            "type": "ref",
+            "id": "894b8479-5ffe-522d-8014-7bf8c90bc0e7",
+            "label": "Concealment"
+          },
+          {
+            "type": "text",
+            "text": " to you or any ally while sharing the same space."
           }
         ]
       }

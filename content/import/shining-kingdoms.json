@@ -671,10 +671,6 @@
           "reason": "unresolved-reference",
           "field": "archetype",
           "raw": []
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
         }
       ]
     },

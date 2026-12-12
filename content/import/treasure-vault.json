@@ -24,14 +24,6 @@
             "type": "custom",
             "value": 10
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -126,168 +118,12 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "armor:linnorms-sankeit",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.XKsPGGbPKLkrqHwM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "armor:ouroboros-buckles",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.o4U9Nt7ac7AlolNQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "consumable:amnemonic-charm",
       "foundry": "Compendium.pf2e.equipment-srd.Item.5jUIOETCI3QG69cS",
       "gaps": [
         {
           "type": "enricher",
           "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:burial-oil-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.UOt1kd4ccF9sX9bt",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-i",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Yp1eRc7NmzSa5KYZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-ii",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.1VZpMEBamUpWADNZ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-iii",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Sg9KRxEaRBCRCUhp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-iv",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nsNFSjNZNVGEGTK4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-v",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.95ki5dSg5Porv04G",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-vi",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.pkb6lKSanfcxvLtQ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:depth-charge-vii",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.nkozt1tueA0Xz6VF",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -920,22 +756,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "consumable:explosive-missive",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.ZtfkPBCvHTmHCTix",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "consumable:freeze-ammunition",
       "foundry": "Compendium.pf2e.equipment-srd.Item.7fS4k3K3p6SFLxKe",
       "gaps": [
@@ -1176,26 +996,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "consumable:mukradi-jar",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.hnBcuuzzrBT0L0CL",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "consumable:ooze-ammunition-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.SEToMRNTXAVVRwyd",
       "gaps": [
@@ -1430,38 +1230,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "consumable:reverberating-stone",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.fTpJc3XoC2gzhuSN",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:reverberating-stone-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.FJw54ZPLuJpChJbe",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "consumable:roaring-potion-greater",
       "foundry": "Compendium.pf2e.equipment-srd.Item.m6oNZUSSWYMnk7ii",
       "gaps": [
@@ -1515,38 +1283,6 @@
           "field": "description.frequency",
           "raw": "once every [[/r 1d4 #rounds]]{1d4 rounds}"
         },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:rovagugs-mud",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.pXV4ov0DJHzIHSEW",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:rovagugs-mud-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.aMbJl8eTV3Ri5O6e",
-      "gaps": [
         {
           "type": "enricher",
           "enricher": "@Damage[options]"
@@ -1690,42 +1426,6 @@
         {
           "type": "enricher",
           "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:thousand-pains-fulu-burl",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.vuJi1kahoCAHHTSX",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:thousand-pains-fulu-icicle",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Pb0WOuCR34FYGmuy",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "consumable:unending-itch",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.px55EOmlMx8xtEgM",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -3332,22 +3032,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:alchemists-flamethrower",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.gdaLHiWRhB1l2Xr3",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:beastmasters-sigil",
       "foundry": "Compendium.pf2e.equipment-srd.Item.JWFR4O5V06UUvx6W",
       "gaps": [
@@ -3382,22 +3066,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[pathfinder-monster-core-2]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:cassisian-helmet",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.YBKhjWqFuvgkArba",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },
@@ -3901,42 +3569,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "equipment:jolt-coil",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.0gxqSZhYdOeJhPrp",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:jolt-coil-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.auEm7vmpG9V8xpAJ",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:jolt-coil-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.TucjFO5NQHvUUc7a",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "equipment:mask-of-uncanny-breath",
       "foundry": "Compendium.pf2e.equipment-srd.Item.D2CGb29g3ZUNZNWk",
       "gaps": [
@@ -4023,18 +3655,6 @@
           "reason": "unmapped-value",
           "field": "bulk.capacity",
           "raw": 0
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:nemesis-name",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.GwkgqHAYRrDXSW2E",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
         }
       ]
     },
@@ -4288,54 +3908,6 @@
         {
           "type": "enricher",
           "enricher": "@UUID[spells-srd] Pathfinder Core Rulebook"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrm-spindle",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.QoVy8KXGBMn0OZaO",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrm-spindle-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.MclG7HTygDNKH9Mk",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "equipment:wyrm-spindle-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.j2IDa7wVQdNrPnDl",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
         }
       ]
     },
@@ -4965,34 +4537,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "shield:starfall-shield",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.puPx1rmbhjNM2lcz",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "shield:warding-escutcheon",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.TxQvgyLziolSVfqY",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:alicorn-lance",
       "foundry": "Compendium.pf2e.equipment-srd.Item.FSIDKg5gYiXlr39j",
       "gaps": [
@@ -5121,18 +4665,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "weapon:dragontooth-leiomano",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Blo642O1qsgsvYEB",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:ghosthands-comet",
       "foundry": "Compendium.pf2e.equipment-srd.Item.xxSpHT2vnCFxTr0q",
       "gaps": [
@@ -5224,34 +4756,6 @@
     {
       "type": "entry",
       "pack": "treasure-vault",
-      "slug": "weapon:polarizing-mace",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.n4p8VFMKYACf200W",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:rime-foil",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.py3PPoO2zMUjOzOI",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[traits]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
       "slug": "weapon:solar-shellflower",
       "foundry": "Compendium.pf2e.equipment-srd.Item.mf5eeIdKjfSZ0K3p",
       "gaps": [
@@ -5279,42 +4783,6 @@
             "selectors": ["{item|id}-damage"],
             "value": "{item|flags.system.rulesSelections.sparkDancer}"
           }
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:spellstriker-staff",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Cb0h1Y2OSrbYXJQ2",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:spellstriker-staff-greater",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.Y2L8NM50BvRfUaat",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "treasure-vault",
-      "slug": "weapon:spellstriker-staff-major",
-      "foundry": "Compendium.pf2e.equipment-srd.Item.AFkybwwQzAArjrF4",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

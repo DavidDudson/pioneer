@@ -1382,7 +1382,16 @@
         "content": [
           {
             "type": "text",
-            "text": "Your companion's mere presence is enough to rattle creatures that fall under its shadow. When a creature adjacent to your animal companion that's smaller than it targets you with an attack, that creature becomes Frightened 1."
+            "text": "Your companion's mere presence is enough to rattle creatures that fall under its shadow. When a creature adjacent to your animal companion that's smaller than it targets you with an attack, that creature becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -1455,7 +1464,25 @@
           },
           {
             "type": "text",
-            "text": " check, and compare it to the Will DC of each enemy adjacent to you. If you have an animal minion, such as an animal companion or summoned animal, you can also compare it to each enemy adjacent to them. For each creature that you succeed at, it's Frightened 1 (or Frightened 2 if it's an animal). Regardless of the result, each target is temporarily immune to your Bestial Snarling for 10 minutes."
+            "text": " check, and compare it to the Will DC of each enemy adjacent to you. If you have an animal minion, such as an animal companion or summoned animal, you can also compare it to each enemy adjacent to them. For each creature that you succeed at, it's "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": " (or "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": " if it's an animal). Regardless of the result, each target is temporarily immune to your Bestial Snarling for 10 minutes."
           }
         ]
       }
@@ -1659,7 +1686,25 @@
         "content": [
           {
             "type": "text",
-            "text": "You've learned how to cloud your foes' minds with the brutal impact of your repeated attacks. Make an unarmed Strike against the same target. If the Strike hits and deals bludgeoning damage, the target is Stupefied 2 for 1 round (Stupefied 3 on a critical hit)."
+            "text": "You've learned how to cloud your foes' minds with the brutal impact of your repeated attacks. Make an unarmed Strike against the same target. If the Strike hits and deals bludgeoning damage, the target is "
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round ("
+          },
+          {
+            "type": "ref",
+            "id": "14aaa098-5656-558e-831d-9755aaaaa01c",
+            "label": "Stupefied 3"
+          },
+          {
+            "type": "text",
+            "text": " on a critical hit)."
           }
         ]
       }
@@ -2688,7 +2733,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You consume the magic of an incoming spell or effect to protect your allies, though you might give yourself indigestion. Attempt a counteract check against the triggering effect; your counteract rank equals half your level (rounded up), and for the roll, use either your class DC – 10 or your spellcasting attribute modifier plus your spellcasting proficiency bonus. If you counteract the triggering effect, you end the effect for all other creatures in the area, but you become Sickened 1 as your body struggles to absorb the influx of magic."
+            "text": "You consume the magic of an incoming spell or effect to protect your allies, though you might give yourself indigestion. Attempt a counteract check against the triggering effect; your counteract rank equals half your level (rounded up), and for the roll, use either your class DC – 10 or your spellcasting attribute modifier plus your spellcasting proficiency bonus. If you counteract the triggering effect, you end the effect for all other creatures in the area, but you become "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " as your body struggles to absorb the influx of magic."
           }
         ]
       }
@@ -4078,7 +4132,16 @@
           },
           {
             "type": "text",
-            "text": " The target takes half damage and is Frightened 1 as it glimpses its demise."
+            "text": " The target takes half damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": " as it glimpses its demise."
           }
         ]
       },
@@ -4106,7 +4169,16 @@
           },
           {
             "type": "text",
-            "text": " As failure, except double damage and Frightened 2."
+            "text": " As failure, except double damage and "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -4323,7 +4395,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Clumsy 1 for 1 round."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       },
@@ -4337,7 +4418,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Clumsy 2 for 1 round."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       },
@@ -4351,7 +4441,16 @@
           },
           {
             "type": "text",
-            "text": " The creature is Clumsy 3 for 1 round."
+            "text": " The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 3"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round."
           }
         ]
       }
@@ -6287,7 +6386,34 @@
         "content": [
           {
             "type": "text",
-            "text": "You challenge a single ally to a physical competition. This competition must involve accomplishing a specific goal for a specific use of the Acrobatics or Athletics skill, such as Climbing to the top of a wall, Tripping a specific foe, or Long Jumping across a chasm. You and your selected ally gain a +2 circumstance bonus to the associated skill check for 1 minute or until one of you wins the challenge, whichever is first. If you win this competition, you gain a +2 status bonus to Intimidation checks for 1 hour."
+            "text": "You challenge a single ally to a physical competition. This competition must involve accomplishing a specific goal for a specific use of the Acrobatics or Athletics skill, such as "
+          },
+          {
+            "type": "ref",
+            "id": "61bf6e5e-8e6e-54cb-b6e2-1d09a622d49b",
+            "label": "Climbing"
+          },
+          {
+            "type": "text",
+            "text": " to the top of a wall, "
+          },
+          {
+            "type": "ref",
+            "id": "fd043120-a158-5d2a-9933-24a28b9ac50f",
+            "label": "Tripping"
+          },
+          {
+            "type": "text",
+            "text": " a specific foe, or "
+          },
+          {
+            "type": "ref",
+            "id": "7e596c91-97a9-5eee-8987-deca029d0736",
+            "label": "Long Jumping"
+          },
+          {
+            "type": "text",
+            "text": " across a chasm. You and your selected ally gain a +2 circumstance bonus to the associated skill check for 1 minute or until one of you wins the challenge, whichever is first. If you win this competition, you gain a +2 status bonus to Intimidation checks for 1 hour."
           }
         ]
       }
@@ -7191,7 +7317,34 @@
         "content": [
           {
             "type": "text",
-            "text": "Some legends claim that the flesh of a merfolk, if consumed, can grant health, longevity, and even immortality. For obvious reasons, merfolk prefer to discourage these rumors (with violence, if necessary), but you're living proof that there's at least a fraction of truth to such claims. When Administering First Aid, Treating Disease, or Treating Wounds, you can take 1 damage to give someone a drop of your blood. When you do so, you don't need healer's tools, and you gain a +1 item bonus to your Medicine check."
+            "text": "Some legends claim that the flesh of a merfolk, if consumed, can grant health, longevity, and even immortality. For obvious reasons, merfolk prefer to discourage these rumors (with violence, if necessary), but you're living proof that there's at least a fraction of truth to such claims. When "
+          },
+          {
+            "type": "ref",
+            "id": "4565aa81-bbb5-51fc-ad20-fe0c455bda0f",
+            "label": "Administering First Aid"
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "ref",
+            "id": "d93d19e6-d23e-5756-883c-7dad772ce377",
+            "label": "Treating Disease"
+          },
+          {
+            "type": "text",
+            "text": ", or "
+          },
+          {
+            "type": "ref",
+            "id": "11d511d0-2c40-5b7a-82ea-4be9aee7fc2c",
+            "label": "Treating Wounds"
+          },
+          {
+            "type": "text",
+            "text": ", you can take 1 damage to give someone a drop of your blood. When you do so, you don't need healer's tools, and you gain a +1 item bonus to your Medicine check."
           }
         ]
       },
@@ -9701,7 +9854,25 @@
         "content": [
           {
             "type": "text",
-            "text": "You have developed your skill with your defensive pheromones and have concentrated them into a noxious form. A creature that fails its save against your Emit Defensive Odor action also becomes Sickened 1 (or Sickened 2 on a critical failure)."
+            "text": "You have developed your skill with your defensive pheromones and have concentrated them into a noxious form. A creature that fails its save against your Emit Defensive Odor action also becomes "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " (or "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": " on a critical failure)."
           }
         ]
       }
@@ -11982,7 +12153,16 @@
           },
           {
             "type": "text",
-            "text": " damage. A creature that critically fails is also Enfeebled 1 for as long as it's taking this persistent poison damage."
+            "text": " damage. A creature that critically fails is also "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 1"
+          },
+          {
+            "type": "text",
+            "text": " for as long as it's taking this persistent poison damage."
           }
         ]
       },
@@ -15253,7 +15433,16 @@
           },
           {
             "type": "text",
-            "text": " The creature takes half damage and is Sickened 1 as it spits out most of the offending sportlebores."
+            "text": " The creature takes half damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 1"
+          },
+          {
+            "type": "text",
+            "text": " as it spits out most of the offending sportlebores."
           }
         ]
       },
@@ -15281,7 +15470,16 @@
           },
           {
             "type": "text",
-            "text": " As failure, but the creature takes double damage and is Sickened 2."
+            "text": " As failure, but the creature takes double damage and is "
+          },
+          {
+            "type": "ref",
+            "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+            "label": "Sickened 2"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -16755,7 +16953,16 @@
           },
           {
             "type": "text",
-            "text": " save against your class DC or be Enfeebled 2 for 1 round; if it critically fails, it's instead enfeebled 2 for 1 minute."
+            "text": " save against your class DC or be "
+          },
+          {
+            "type": "ref",
+            "id": "8f13575c-3508-5be9-8e56-00bb18bd8931",
+            "label": "Enfeebled 2"
+          },
+          {
+            "type": "text",
+            "text": " for 1 round; if it critically fails, it's instead enfeebled 2 for 1 minute."
           }
         ]
       }
@@ -16876,7 +17083,16 @@
           },
           {
             "type": "text",
-            "text": " The target is Slowed 1 until the start of your next turn as it covets the pearls or reaches for them."
+            "text": " The target is "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 1"
+          },
+          {
+            "type": "text",
+            "text": " until the start of your next turn as it covets the pearls or reaches for them."
           }
         ]
       },
@@ -16904,7 +17120,16 @@
           },
           {
             "type": "text",
-            "text": " As failure, but the target is Slowed 2 instead of slowed 1."
+            "text": " As failure, but the target is "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 2"
+          },
+          {
+            "type": "text",
+            "text": " instead of slowed 1."
           }
         ]
       }
@@ -16947,7 +17172,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You encourage your companion to refuse to yield, against even the mightiest of foes. When one of your animal companions is reduced to 0 Hit Points, if it isn't wounded, it can remain standing with 1 Hit Point and become Wounded 1."
+            "text": "You encourage your companion to refuse to yield, against even the mightiest of foes. When one of your animal companions is reduced to 0 Hit Points, if it isn't wounded, it can remain standing with 1 Hit Point and become "
+          },
+          {
+            "type": "ref",
+            "id": "75a13368-4247-5b0b-9fad-e611ec1900fe",
+            "label": "Wounded 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       }
@@ -17774,7 +18008,25 @@
           },
           {
             "type": "text",
-            "text": " save against the higher of your class DC or spell DC, or become Clumsy 2 until the beginning of your next turn as their bones elongate and form warps. On a critical failure, the target is also Clumsy 1 for one minute as the transformation lingers."
+            "text": " save against the higher of your class DC or spell DC, or become "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 2"
+          },
+          {
+            "type": "text",
+            "text": " until the beginning of your next turn as their bones elongate and form warps. On a critical failure, the target is also "
+          },
+          {
+            "type": "ref",
+            "id": "1035effd-dbca-5969-aa8e-446133a84d24",
+            "label": "Clumsy 1"
+          },
+          {
+            "type": "text",
+            "text": " for one minute as the transformation lingers."
           }
         ]
       }
@@ -17882,7 +18134,16 @@
           },
           {
             "type": "text",
-            "text": " The creature becomes Frightened 1."
+            "text": " The creature becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 1"
+          },
+          {
+            "type": "text",
+            "text": "."
           }
         ]
       },
@@ -17896,7 +18157,16 @@
           },
           {
             "type": "text",
-            "text": " The creature becomes Frightened 2, and you can push it up to 10 feet from you. This is forced movement."
+            "text": " The creature becomes "
+          },
+          {
+            "type": "ref",
+            "id": "7fddab1b-1f28-5874-94ce-69b88c1e536e",
+            "label": "Frightened 2"
+          },
+          {
+            "type": "text",
+            "text": ", and you can push it up to 10 feet from you. This is forced movement."
           }
         ]
       }
@@ -18153,7 +18423,16 @@
         "content": [
           {
             "type": "text",
-            "text": "You can more easily navigate underground tunnels by rolling up into a ball. You roll up and move up to four times your Speed in a straight line down an incline. If you reach the bottom of the incline or hit an obstacle during this first turn of movement, you stop rolling. Otherwise, you automatically keep rolling at this Speed during subsequent turns until you hit the bottom of the incline or an obstacle ends this movement (which can happen in the middle of your turn). You're Slowed 2 each turn after the first that you keep rolling; if you hit an obstacle on a turn after the first, you and the obstacle both take "
+            "text": "You can more easily navigate underground tunnels by rolling up into a ball. You roll up and move up to four times your Speed in a straight line down an incline. If you reach the bottom of the incline or hit an obstacle during this first turn of movement, you stop rolling. Otherwise, you automatically keep rolling at this Speed during subsequent turns until you hit the bottom of the incline or an obstacle ends this movement (which can happen in the middle of your turn). You're "
+          },
+          {
+            "type": "ref",
+            "id": "ac636dc8-0c45-5fa0-aa2d-58eb1df7c22e",
+            "label": "Slowed 2"
+          },
+          {
+            "type": "text",
+            "text": " each turn after the first that you keep rolling; if you hit an obstacle on a turn after the first, you and the obstacle both take "
           },
           {
             "type": "damage",
@@ -19784,7 +20063,16 @@
                 },
                 {
                   "type": "text",
-                  "text": " save against the higher of your class DC or spell DC or become Sickened 1."
+                  "text": " save against the higher of your class DC or spell DC or become "
+                },
+                {
+                  "type": "ref",
+                  "id": "998c7f37-4184-5a2d-b0de-d83d4656a80d",
+                  "label": "Sickened 1"
+                },
+                {
+                  "type": "text",
+                  "text": "."
                 }
               ]
             }

@@ -7,22 +7,6 @@
     {
       "type": "entry",
       "pack": "triumph-of-the-tusk",
-      "slug": "action:floodslain-vomit-flotsam",
-      "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.zXpmQxDNYYvxhgye",
-      "gaps": [
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
-        }
-      ]
-    },
-    {
-      "type": "entry",
-      "pack": "triumph-of-the-tusk",
       "slug": "consumable:puppetmaster-extract",
       "foundry": "Compendium.pf2e.equipment-srd.Item.3Byr7YKaNlZl474Y",
       "gaps": [
@@ -1659,14 +1643,6 @@
             "path": "flags.system.tattooedHistorian.archetypeFeatCount",
             "value": 1
           }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Damage[options]"
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[options]"
         }
       ]
     },

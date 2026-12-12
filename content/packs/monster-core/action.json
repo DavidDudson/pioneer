@@ -3434,9 +3434,9 @@
             "text": "When a lich is destroyed, its soul immediately transfers to their "
           },
           {
-            "type": "text",
-            "text": "Soul Cage",
-            "marks": ["emphasis"]
+            "type": "ref",
+            "id": "2e8078ee-7054-5cd0-b1a7-b89cfa36fadc",
+            "label": "Soul Cage"
           },
           {
             "type": "text",
