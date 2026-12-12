@@ -2,6 +2,7 @@ import {
   activeSpellOf,
   effectContent,
   isSpellEffectOffered,
+  itemActivations,
   spellContent,
   SpellSpendKind,
   SpendProblem,
@@ -116,13 +117,24 @@ function listsForm(
   return effects.some((listed) => spellEffectId(listed) === to && isSpellEffectOffered(listed, facts));
 }
 
-/** Whether the spend puts on the character a form that the action's content does not list, or does not offer the character. */
+/** Whether some item or rune in the registry has an activation that puts `effect` on the user. */
+function activationGives(registry: ContentRegistry, effect: ContentId): boolean {
+  return [...itemActivations(registry).values()].some((activations) =>
+    activations.some((activation) => activation.effect === effect),
+  );
+}
+
+/** Whether the spend puts on the character an effect that neither the action's content lists as a form nor an item activation gives. */
 function wrongApply(
   { action, apply }: SpendRequest,
   registry: ContentRegistry,
   facts: PredicateFacts | undefined,
 ): boolean {
-  return apply !== undefined && !listsForm({ action, to: apply.effect }, registry, facts);
+  return (
+    apply !== undefined &&
+    !listsForm({ action, to: apply.effect }, registry, facts) &&
+    !activationGives(registry, apply.effect)
+  );
 }
 
 /** Whether the spend shifts a form that the action's content does not: the effect must be a polymorph one, the spell must shift forms, and list the form it shifts to, offered to the character by its roll options. */

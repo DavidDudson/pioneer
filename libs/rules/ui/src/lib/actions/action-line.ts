@@ -81,6 +81,10 @@ export interface ActionLine {
   readonly payment?: UsePayment | undefined;
   /** When it can be paid for in more than one way (a staff's charges alone, or with a slot), a button for each; empty or absent for one way. */
   readonly payOptions?: ReadonlyArray<UsePayOption> | undefined;
+  /** The effect using it puts on the character, which ends when the effect does; absent when it puts none. */
+  readonly applies?: ContentId | undefined;
+  /** Whether using it has an effect the sheet does not apply, so the player applies it by hand. */
+  readonly unapplied?: true | undefined;
   /** Whether using it is an attack, which moves the multiple attack penalty on: a Strike. */
   readonly attack?: true | undefined;
   /** The best of its skills to roll with its breakdown; absent for an action that rolls nothing. */

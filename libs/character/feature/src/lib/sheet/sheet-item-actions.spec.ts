@@ -231,7 +231,7 @@ describe(sheetItemActions, () => {
 
       const [line] = listed(registry, carrying(sword));
 
-      expect(line).toMatchObject({ name: 'Longsword: Set Free', cost: 'two', status: ActionStatus.Available });
+      expect(line).toMatchObject({ name: 'Longsword: Set Free', cost: 'two', unapplied: true });
       expect(line?.resource).toBeUndefined();
       expect(line?.payment).toBeUndefined();
     });
