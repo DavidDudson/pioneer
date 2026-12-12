@@ -6,6 +6,7 @@ import {
   CharacterBuilder,
   playerCoreClasses,
   playerCoreClassId,
+  spellFixtureId,
   spellFixtures,
 } from '@pioneer/character/domain/testing';
 import { ContentRegistry, SlotKey, SpellFacet } from '@pioneer/rules/sdk';
@@ -135,6 +136,26 @@ describe('spell picker filters', () => {
 
     expect(before.length).toBeGreaterThan(0);
     expect(before.every((row) => after.includes(row))).toBe(true);
+  });
+
+  it('disables a spell a spontaneous entry holds in another slot, but not in its own', () => {
+    const barrage = spellFixtureId('force-barrage');
+
+    const bard = new CharacterBuilder()
+      .named('bard')
+      .picking('class', playerCoreClassId('bard'))
+      .picking('boost:1:class:0', 'cha')
+      .picking('repertoire:bard:1:0', barrage)
+      .atLevel(5)
+      .build();
+
+    const read = picked({}, false, bard);
+
+    const reasonIn = (key: string): string | undefined =>
+      rowsAt(read, key).find((row) => row.id === barrage)?.disabledReason;
+
+    expect(reasonIn('repertoire:bard:1:1')).toBe('character.sheet.prepared.alreadyKnown');
+    expect(reasonIn('repertoire:bard:1:0')).toBeUndefined();
   });
 
   it('lists every spell the slot offers where the pickers do not filter', () => {

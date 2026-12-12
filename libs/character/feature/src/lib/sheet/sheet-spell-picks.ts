@@ -174,6 +174,7 @@ function withTaken(
   }
 
   const reason = sources.translate('character.sheet.prepared.alreadyKnown');
+  // Row ids are plain strings; the taken ids are branded.
   const ids: ReadonlySet<string> = taken;
 
   return rows.map((row) => (ids.has(row.id) ? { ...row, disabledReason: reason } : row));
