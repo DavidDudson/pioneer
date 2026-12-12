@@ -24,7 +24,7 @@ import type { CheckSetup } from './sheet-roll-reasons';
 import { checkContext, checkText, sheetRollSetup } from './sheet-roll-setup';
 import { switched } from './sheet-roll-types';
 import type { Against, CheckRoll, PendingCheck, RolledCheck } from './sheet-roll-types';
-import { endSpentEffects } from './sheet-spent-effects';
+import { endSpentEffects, rollCheck } from './sheet-spent-effects';
 import { SheetState } from './sheet-state';
 
 /** The last check rolled from the sheet, as the roll card shows it. */
@@ -38,9 +38,9 @@ export interface LastRoll {
  * Rolls checks for the sheet (#339, #340): a statistic's total from the engine's breakdown, added to one d20 and rolled
  * with the browser's random source. A check rolls at once with the situations claimed for it on the sheet (#537) and the
  * `RollOption` toggles as they stand; `setUp` instead holds it in `setup` for the player to review, and the total
- * follows what they pick. Keeps the last
- * roll, with the toggles it was made with, for the card in the header. Provided per sheet, and standing in for the
- * `STATISTIC_ROLLER` the statistics rows look for. Fortune and misfortune come with #341.
+ * follows what they pick. Keeps the last roll, with the toggles it was made with, for the card in the header. Provided
+ * per sheet, and standing in for the `STATISTIC_ROLLER` the statistics rows look for. A required substitution stands in
+ * for the die; the rest of fortune and misfortune comes with #341.
  */
 @Injectable()
 export class SheetRolls implements StatisticRoller {
@@ -303,7 +303,7 @@ export class SheetRolls implements StatisticRoller {
     }
 
     this.#count += 1;
-    const roll = rollWithFortune(outcome.expression, NO_FORTUNE, this.#random);
+    const roll = rollCheck(outcome.expression, this.#random, statistic.rollEffects);
     this.#rolled.set({ id: this.#count, name, statistic, expression: outcome.expression, roll, reasons, dc, check });
     const cardDc = this.cardDc();
     this.#history.append({
@@ -322,7 +322,7 @@ export class SheetRolls implements StatisticRoller {
     // oxlint-disable-next-line typescript/no-floating-promises -- endSpentEffects reports its own failure, so it never rejects
     endSpentEffects(
       this.#play,
-      { character: this.#state.character(), rollEffects: statistic.rollEffects },
+      { effects: this.#state.character()?.document.play.effects, rollEffects: statistic.rollEffects },
       this.saveError,
     );
   }

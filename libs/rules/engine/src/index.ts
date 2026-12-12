@@ -221,6 +221,7 @@ export {
   type RollEffects,
   type RollEffectStatus,
   RollEffectStatusKind,
+  requiredSubstitution,
   rollEffectsSpent,
   type RollTwiceLine,
   type SubstituteRollLine,

@@ -5,7 +5,8 @@ import * as z from 'zod';
 import type { DiceExpression } from './expression';
 import { DiceMessage } from './messages';
 import type { RandomSource } from './random';
-import { rollDice, RollResult } from './roll';
+import { rollDice, RollResult, withDieFace } from './roll';
+import type { DieFace } from './units';
 import { RollTotal } from './units';
 
 /**
@@ -53,6 +54,14 @@ export const FortunedRoll = z.object({
 });
 
 export type FortunedRoll = z.infer<typeof FortunedRoll>;
+
+/** The roll with the die that counts showing `face`, as a substitute roll stands in for it; the total follows. */
+export function substituteDie(roll: FortunedRoll, face: DieFace): FortunedRoll {
+  const rolls = roll.rolls.map((entry) => (entry.kept ? { ...entry, result: withDieFace(entry.result, face) } : entry));
+  const total = rolls.find(({ kept }) => kept)?.result.total ?? roll.total;
+
+  return { ...roll, rolls, total };
+}
 
 const EXPLANATION_KEYS: Readonly<Record<RollMode, string>> = {
   [RollMode.Normal]: DiceMessage.FortuneNormal,

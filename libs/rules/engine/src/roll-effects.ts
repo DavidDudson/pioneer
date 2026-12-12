@@ -263,17 +263,33 @@ export function collectRollEffects(
 }
 
 /**
- * The entries whose effect the roll spends: those with an applied `endsAfterRoll` line. A line still conditional was
- * not claimed for the roll, so its effect stays.
+ * The substitution a roll makes with no choice offered: the required lines that apply. Fortune ones count the die as
+ * the highest of their values, misfortune ones as the lowest; with both present they cancel and the die stands.
+ */
+export function requiredSubstitution(effects: RollEffects): SubstituteRollLine | undefined {
+  const applied = effects.substitutions.filter(
+    ({ required, status }) => required && status.kind === RollEffectStatusKind.Applied,
+  );
+
+  const fortune = applied
+    .filter(({ effectType }) => effectType === SubstituteEffect.Fortune)
+    .toSorted((left, right) => right.value - left.value);
+
+  const misfortune = applied
+    .filter(({ effectType }) => effectType === SubstituteEffect.Misfortune)
+    .toSorted((left, right) => left.value - right.value);
+
+  return fortune.length > 0 && misfortune.length > 0 ? undefined : (fortune[0] ?? misfortune[0]);
+}
+
+/**
+ * The entries whose effect the roll spends: the one behind the required substitution the roll made, when its rule
+ * ends after the roll. Roll effects the roll only shows, not applies, keep their effect.
  */
 export function rollEffectsSpent(effects: RollEffects): ReadonlySet<ContentId> {
-  const lines = [...effects.rollTwice, ...effects.degreeAdjustments, ...effects.substitutions];
+  const used = requiredSubstitution(effects);
 
-  return new Set(
-    lines.flatMap(({ endsAfterRoll, status, entry }) =>
-      endsAfterRoll && status.kind === RollEffectStatusKind.Applied ? [entry] : [],
-    ),
-  );
+  return new Set(used?.endsAfterRoll === true ? [used.entry] : []);
 }
 
 /** The result with the roll effects that reach it; a result with none, or that failed, is returned as it is. */

@@ -1112,7 +1112,7 @@
       "rollEffects": {
         "fortune": "Glück: Zweimal würfeln, das höhere Ergebnis behalten ({name})",
         "misfortune": "Pech: Zweimal würfeln, das niedrigere Ergebnis behalten ({name})",
-        "substitute": "{misfortune, select, yes {Ersatzwurf als Unglück} other {Ersatzwurf}}: {required, select, yes {{value} ersetzt den Würfel, ohne Wahl} other {Sie können {value} anstelle des Würfels verwenden}} ({name})",
+        "substitute": "{misfortune, select, yes {Ersatzwurf als Pech} other {Ersatzwurf}}: {required, select, yes {{value} ersetzt den Würfel, ohne Wahl} other {Sie können {value} anstelle des Würfels verwenden}} ({name})",
         "degree": "Erfolgsgrad: {changes} ({name})",
         "change": "{degree} {change}",
         "when": "{text}, wenn {summary}",

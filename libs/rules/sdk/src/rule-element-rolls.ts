@@ -88,7 +88,7 @@ export const SubstituteRollElement = z.strictObject({
    * The substitution applies on its own, with no choice to use it or not (Foundry's `required`).
    */
   required: z.literal(true).optional(),
-  /** A misfortune substitution is a misfortune effect; absent is fortune, Foundry's default. */
+  /** Absent means fortune, Foundry's default; only misfortune is stored. */
   effectType: z.literal(SubstituteEffect.Misfortune).optional(),
   endsAfterRoll,
   ...ruleElementBase,
