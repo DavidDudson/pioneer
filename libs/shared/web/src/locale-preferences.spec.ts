@@ -21,6 +21,11 @@ const ENGLISH_AND_GERMAN: RootLocaleMessages = {
   de: async () => ({ hello: 'Hallo' }),
 };
 
+const ENGLISH_GERMAN_AND_FRENCH: RootLocaleMessages = {
+  ...ENGLISH_AND_GERMAN,
+  fr: async () => ({ hello: 'Bonjour' }),
+};
+
 /** A Transloco whose loads fail once the network drops: the loader seam, since a loaded language never asks again. */
 @Injectable()
 class DroppingTransloco extends TranslocoService {
@@ -119,7 +124,7 @@ describe(LocalePreferences, () => {
     { languages: [], shown: 'en' },
   ])("seeds the language from the browser's $languages without storing it", async ({ languages, shown }) => {
     Object.defineProperty(navigator, 'languages', { value: languages, configurable: true });
-    const preferences = await setup();
+    const preferences = await setup(localStorage, ENGLISH_GERMAN_AND_FRENCH);
 
     expect([preferences.ui(), preferences.content()]).toStrictEqual([shown, shown]);
     expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
@@ -134,7 +139,7 @@ describe(LocalePreferences, () => {
   it('lets a stored visitor choice and an account choice beat the browser seed', async () => {
     Object.defineProperty(navigator, 'languages', { value: ['de'], configurable: true });
     localStorage.setItem(VISITOR_KEY, '"fr"');
-    const preferences = await setup();
+    const preferences = await setup(localStorage, ENGLISH_GERMAN_AND_FRENCH);
 
     expect(preferences.ui()).toBe('fr');
 
