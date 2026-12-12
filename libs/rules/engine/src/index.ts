@@ -20,7 +20,9 @@ export {
 
 export { deriveStatistics, type StatisticContent } from './derive-statistics';
 
-export { specialStatistics } from './special-statistics';
+export { itemCasting, specialStatistics } from './special-statistics';
+
+export type { ItemCasting, ItemSpell } from './special-statistics';
 
 export { damageTargetOf } from './damage-target';
 

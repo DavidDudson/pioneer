@@ -683,7 +683,8 @@
     },
     "spellItems": {
       "wand": "{name} ({left}/{max} Anwendungen)",
-      "staff": "{name} ({left}/{max} Ladungen)"
+      "staff": "{name} ({left}/{max} Ladungen)",
+      "through": "{source}, {name}: Angriff {attack}, SG {dc}"
     },
     "spellTargets": {
       "single": "Einzelnes Ziel",

@@ -148,7 +148,10 @@ export function characterStatistics(
 
   const inPlay = rulesInPlay(document, sources);
 
-  return deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, { ...inPlay, situation });
+  return deriveStatistics(rolledWithSpecial(content, inPlay, sources), sources.inputs, {
+    ...inPlay,
+    situation,
+  });
 }
 
 /** The statistic a roll is for, and the rules whose situation it has claimed. */
@@ -215,7 +218,7 @@ export function rollSetups(
   const rules = rulesInPlay(document, sources);
 
   const rederivation = {
-    content: rolledWithSpecial(content, sources.as, rules),
+    content: rolledWithSpecial(content, rules, sources),
     inputs: sources.inputs,
     rules,
     context,

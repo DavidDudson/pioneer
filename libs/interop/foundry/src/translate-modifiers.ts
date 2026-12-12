@@ -204,7 +204,7 @@ function withDexterityCap<Raw>(raw: Raw): Raw | Fields {
 /** An element's fields in Pioneer's spelling where a modifier-like or creature element differs from Foundry's. */
 export function withModifierFields(raw: unknown): unknown {
   const sized = withFastHealing(withCreatureSize(raw));
-  const capped = withSpecialStatistic(withAgileTrait(withDexterityCap(sized)));
+  const capped = withSpecialStatistic(withAgileTrait(withDexterityCap(sized)), namespacedStatement);
 
   return withBaseSpeed(withModifierSelectors(capped));
 }

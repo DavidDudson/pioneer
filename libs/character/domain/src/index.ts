@@ -594,6 +594,8 @@ export { runeChoices } from './etched-rune-rules';
 
 export { buildRules, equippedRules, type EquippedRules } from './equipped';
 
+export { rulesInPlay } from './character-rules-in-play';
+
 export { type EquippedInputs, equippedInputs } from './equipped-inputs';
 
 export { type HeldShield, heldShields, type ShieldGrant } from './held-shields';
