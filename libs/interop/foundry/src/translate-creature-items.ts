@@ -7,6 +7,7 @@ import { reportUnresolved, resolveEmbedded } from './creature-references';
 import { FOUNDRY_TYPE_KINDS } from './entry-slugs';
 import { isFoundryItemType } from './foundry-document';
 import { slugify } from './foundry-slug';
+import { KindDataGapReason, report } from './kind-data-gaps';
 import type { KindInput } from './kind-data-gaps';
 import { abilitiesOf } from './translate-creature-abilities';
 import { spellcastingOf } from './translate-creature-spellcasting';
@@ -58,6 +59,12 @@ function gearOf(item: Embedded, input: KindInput): GearItem | undefined {
 
   if (found === undefined) {
     reportUnresolved(item, 'items', input);
+
+    return undefined;
+  }
+
+  if (system !== undefined && system.quantity < 1) {
+    report(input.log, { reason: KindDataGapReason.UnmappedValue, field: 'items.quantity', raw: item.name });
 
     return undefined;
   }

@@ -116,6 +116,67 @@ describe('translateCreature: an NPC with gear', () => {
   });
 });
 
+interface ItemPatch {
+  readonly quantity?: number;
+  readonly prepared?: { readonly value: string };
+}
+
+/** The fixture with the `system` of its embedded item `name` (of `type`) merged with `patch`. */
+function withItem(
+  fixture: DocumentFixture,
+  { name, type }: { name: string; type: string },
+  patch: ItemPatch,
+): DocumentFixture {
+  const copy = structuredClone(fixture);
+
+  for (const item of copy.items ?? []) {
+    if (
+      'name' in item &&
+      item.name === name &&
+      'type' in item &&
+      item.type === type &&
+      'system' in item &&
+      typeof item.system === 'object' &&
+      item.system !== null
+    ) {
+      Object.assign(item.system, patch);
+    }
+  }
+
+  return copy;
+}
+
+describe('translateCreature: items Foundry sets oddly', () => {
+  test('gear carried in a quantity of 0 is left out and reported, and the creature imports', () => {
+    const spent = withItem(AZARKETI_CRAB_CATCHER, { name: 'Dagger', type: 'weapon' }, { quantity: 0 });
+    const translation = translate([spent], { known: [...SPELLS, DAGGER] });
+    const entry = entryOf(translation, 'azarketi-crab-catcher');
+
+    expect(dataOf(spent)?.['items']).toBeUndefined();
+    expect(ContentEntry.safeParse(contentEntry(entry)).error).toBeUndefined();
+    expect(
+      translation.kindDataGaps.filter(({ field }) => field === 'items.quantity').map(({ raw }) => raw),
+    ).toStrictEqual(['Dagger']);
+  });
+
+  test('an entry cast from scrolls ("items") has no preparation to keep: reported, and the creature imports', () => {
+    const scrolls = withItem(
+      ARBITER,
+      { name: 'Divine Innate Spells', type: 'spellcastingEntry' },
+      { prepared: { value: 'items' } },
+    );
+
+    const translation = translate([scrolls], { known: [...SPELLS, DAGGER] });
+    const entry = entryOf(translation, 'arbiter');
+
+    expect(dataOf(scrolls)?.['spellcasting']).toBeUndefined();
+    expect(ContentEntry.safeParse(contentEntry(entry)).error).toBeUndefined();
+    expect(
+      translation.kindDataGaps.filter(({ field }) => field === 'spellcasting.preparation').map(({ raw }) => raw),
+    ).toStrictEqual([{ name: 'Divine Innate Spells', preparation: 'items' }]);
+  });
+});
+
 describe('translateCreature: reactions, effects and death notes', () => {
   const translation = translate([ANCHORED_WYRM]);
   const { abilities } = Abilities.parse(entryOf(translation, 'anchored-wyrm')?.kindData?.data);

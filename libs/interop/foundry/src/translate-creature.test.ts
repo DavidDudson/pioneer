@@ -110,6 +110,53 @@ describe('translateCreature: core statistics', () => {
   });
 });
 
+/** The shambler with its Foundry `attributes` changed by `change`: how a real actor's odd values reach the importer. */
+interface AttributesChange {
+  readonly allSaves?: { readonly value: unknown };
+  readonly speed?: { readonly value: number; readonly otherSpeeds: ReadonlyArray<{ type: string; value: number }> };
+}
+
+function shamblerWith(change: AttributesChange): typeof ZOMBIE_SHAMBLER {
+  return {
+    ...ZOMBIE_SHAMBLER,
+    system: {
+      ...ZOMBIE_SHAMBLER.system,
+      attributes: {
+        // SAFETY: the fixture's system holds an attributes object; the fixture is typed as plain JSON.
+        ...(ZOMBIE_SHAMBLER.system as { attributes: object }).attributes,
+        ...change,
+      },
+    },
+  };
+}
+
+describe('translateCreature: values Foundry sets oddly', () => {
+  test('a null all-saves note (a Bestiary 2 triton) is no note, and the creature imports', () => {
+    const translation = translate([shamblerWith({ allSaves: { value: FOUNDRY_NULL } })]);
+    const entry = entryOf(translation, 'zombie-shambler');
+
+    expect(KIND_DATA[ContentKind.Creature].safeParse(entry?.kindData?.data).success).toBe(true);
+    expect(translation.kindDataGaps.map(({ field }) => field)).not.toContain('attributes.allSaves');
+  });
+
+  test('a speed of a kind with no movement (a thanadaemon’s Air Walk) is reported, and the creature imports', () => {
+    const otherSpeeds = [
+      { type: 'air-walk', value: 25 },
+      { type: 'fly', value: 60 },
+    ];
+
+    const translation = translate([shamblerWith({ speed: { value: 25, otherSpeeds } })]);
+    const entry = entryOf(translation, 'zombie-shambler');
+
+    expect(entry?.kindData?.data).toMatchObject({ speeds: [{ movement: 'fly', speed: 60 }] });
+    expect(KIND_DATA[ContentKind.Creature].safeParse(entry?.kindData?.data).success).toBe(true);
+    expect(translation.kindDataGaps.map(({ field, raw }) => [field, raw])).toContainEqual([
+      'attributes.speed.otherSpeeds.type',
+      'air-walk',
+    ]);
+  });
+});
+
 describe('translateCreature: what has no home', () => {
   test('reports values the stat block cannot hold, with the field and the raw value', () => {
     const translation = translate([TOR_LINNORM, ZOMBIE_SHAMBLER]);

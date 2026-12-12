@@ -51281,6 +51281,231 @@
     }
   },
   {
+    "id": "436e2085-e526-5c73-9ed8-e300e9079357",
+    "pack": "bestiary-2",
+    "kind": "creature",
+    "slug": "creature:triton",
+    "name": "Triton",
+    "level": 2,
+    "rarity": "common",
+    "traits": ["amphibious", "holy", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "bestiary-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "While sometimes understandably mistaken for merfolk-both species live underwater and have a blend of features from both humans and fish-tritons have two legs instead of a tail. This gives tritons the ability to operate on land, though they are neither as comfortable nor as skilled above water as below."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The arms and legs of a triton feature fins that assist in swimming, and their entire body is covered in fine scales that range in color from silver to cerulean blue to seaweed green. Their amphibious nature shows in the webbing between the digits of their feet and hands, as well as the fact that they have both gills and a human-shaped nose and mouth. Triton hair grows in wide strands like seagrass, commonly green in shade but in some cases blue or white. Their eyes range in color from sea blue to golden."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Many tritons see themselves as defenders of the deep, dedicating their lives to protecting the inhabitants of the seas from evil creatures and intruders-whether they come from underwater or the surface world. Primary among triton foes are sea devils and alghollthu, both of whom have amphibious forces that tritons have had to fight underwater and on land."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In their quest to fight underwater evil, tritons sometimes ally with dolphins and sea turtles (both of which make excellent mounts), water elemental, and sometimes even sharks and sea serpents. Tritons can summon such allies using a conch shell as a trumpet. When it comes to other intelligent undersea species, however, tritons take pride in their self-sufficiency, rarely trading with other underwater peoples such as merfolk, and even more rarely forming established alliances."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Tritons live in natural-grown villages on the sea floor, forging dwellings out of colorful coral reefs, in rift valleys heated by volcanic activity, and even in underwater canyons- though they avoid settling in extreme depths due to the risk of encountering krakens or worse. They like to decorate their homes with aquatic plants, bioluminescent fish, and attractive trinkets recovered from shipwrecks."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.pathfinder-bestiary-2.Actor.HjmqeJuWdmY5imiz"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 8,
+      "attributes": {
+        "str": 4,
+        "dex": 3,
+        "con": 1,
+        "int": 0,
+        "wis": 2,
+        "cha": 0
+      },
+      "armorClass": 18,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 11,
+        "will": 8
+      },
+      "hitPoints": 30,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 5,
+      "skills": [
+        {
+          "skill": "athletics",
+          "modifier": 8
+        },
+        {
+          "skill": "crafting",
+          "modifier": 4
+        },
+        {
+          "skill": "diplomacy",
+          "modifier": 6
+        },
+        {
+          "skill": "nature",
+          "modifier": 6
+        },
+        {
+          "skill": "stealth",
+          "modifier": 9
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision"
+        }
+      ],
+      "languages": ["common", "thalassic"],
+      "speeds": [
+        {
+          "movement": "swim",
+          "speed": 35
+        }
+      ],
+      "strikes": [
+        {
+          "name": "Trident",
+          "range": "melee",
+          "bonus": 10,
+          "damage": [
+            {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing",
+              "bonus": 6
+            }
+          ],
+          "traits": []
+        },
+        {
+          "name": "Trident",
+          "range": "melee",
+          "bonus": 9,
+          "damage": [
+            {
+              "dice": 1,
+              "die": "d8",
+              "damageType": "piercing",
+              "bonus": 6
+            }
+          ],
+          "traits": ["thrown-20"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Defender of the Seas",
+          "cost": "one",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The triton Interacts to raise their trident, gaining a +1 circumstance bonus to AC until the start of their next turn. During this time, any of their allies also gains the bonus while adjacent to the triton."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Summon Aquatic Ally",
+          "cost": "three",
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          },
+          "traits": ["primal"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " once per day"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The triton blows into a conch shell, casting a 2nd-rank Summon Animal spell. The triton can summon only an aquatic creature, such as a dolphin, octopus, ray, sea snake, or electric eel. This creature remains until it is slain, the triton Dismisses it, or the triton summons another ally."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "items": [
+        {
+          "item": "666f90d9-ff83-5622-aa46-35e5639f09a9"
+        },
+        {
+          "item": "9d13dd79-d080-553b-8daf-3fb37873a3da"
+        }
+      ]
+    }
+  },
+  {
     "id": "6259e8a1-a073-5c1d-80e7-dea684d7010b",
     "pack": "bestiary-2",
     "kind": "creature",

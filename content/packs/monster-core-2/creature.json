@@ -147645,6 +147645,413 @@
     }
   },
   {
+    "id": "a8a60143-a9b1-539c-952e-466d9f174f33",
+    "pack": "monster-core-2",
+    "kind": "creature",
+    "slug": "creature:thanadaemon",
+    "name": "Thanadaemon",
+    "level": 13,
+    "rarity": "common",
+    "traits": ["daemon", "fiend", "unholy"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "monster-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Also known as the deacons of death, thanadaemons represent death via old age. They are among the most patient daemons, and prefer to bide their time to enact far-reaching, decades-long plans rather than fight (though they are still deadly foes). Like the Horseman of Death, they ply the waters of the River Styx in search of wayward souls. Rarely are thanadaemons seen without a trademark oar (which they wield as a bo staff), a tool they use to navigate the river's muck-ridden channels and turbulent rapids."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Daemons form from the most despicable souls and personify forms of death."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.pathfinder-monster-core-2.Actor.YMiDUjk65e52z1mU"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 26,
+      "attributes": {
+        "str": 6,
+        "dex": 6,
+        "con": 4,
+        "int": 3,
+        "wis": 5,
+        "cha": 7
+      },
+      "armorClass": 34,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 23,
+        "will": 26
+      },
+      "hitPoints": 270,
+      "immunities": ["death-effects"],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 25,
+      "skills": [
+        {
+          "skill": "arcana",
+          "modifier": 22
+        },
+        {
+          "skill": "deception",
+          "modifier": 26
+        },
+        {
+          "skill": "intimidation",
+          "modifier": 26
+        },
+        {
+          "skill": "religion",
+          "modifier": 22
+        },
+        {
+          "skill": "styx-lore",
+          "modifier": 24
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision"
+        },
+        {
+          "sense": "truesight",
+          "acuity": "precise",
+          "range": 60
+        }
+      ],
+      "languages": ["common", "daemonic"],
+      "strikes": [
+        {
+          "name": "Bo Staff",
+          "range": "melee",
+          "bonus": 28,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d8",
+              "damageType": "bludgeoning",
+              "bonus": 16
+            },
+            {
+              "dice": 1,
+              "die": "d6",
+              "damageType": "void"
+            }
+          ],
+          "traits": ["magical", "parry", "reach-10", "trip", "unholy"],
+          "reach": 10,
+          "effects": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Draining Strike"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Claw",
+          "range": "melee",
+          "bonus": 27,
+          "damage": [
+            {
+              "dice": 3,
+              "die": "d6",
+              "damageType": "slashing",
+              "bonus": 17
+            }
+          ],
+          "traits": ["agile", "finesse", "magical", "unarmed", "unholy"],
+          "effects": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Draining Strike"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Telepathy 100 feet",
+          "traits": ["aura", "magical", "mental"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A monster with telepathy can communicate mentally with any creatures within the listed radius, as long as they share a language. This doesn't give any special access to their thoughts, and communicates no more information than normal speech would."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Constant Spells",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A constant spell affects the monster without the monster needing to cast it, and its duration is unlimited. If a constant spell gets counteracted, the monster can reactivate it by spending the normal spellcasting actions the spell requires."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "+1 Status to All Saves vs. Magic",
+          "traits": [],
+          "description": [],
+          "rules": [
+            {
+              "key": "FlatModifier",
+              "selectors": ["saving-throw"],
+              "type": "status",
+              "value": 1,
+              "predicate": ["item:magical"]
+            }
+          ]
+        },
+        {
+          "name": "Terrifying Gaze",
+          "traits": ["aura", "divine", "emotion", "fear", "mental", "visual"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "30 feet. When a creature ends its turn in the aura, it must attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 30
+                },
+                {
+                  "type": "text",
+                  "text": " save. If the creature fails, it becomes Frightened 2. The creature is then temporarily immune to terrifying gaze (but not Focus Gaze) for 24 hours."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "Aura",
+              "slug": "terrifying-gaze",
+              "radius": 30,
+              "traits": ["divine", "emotion", "fear", "mental", "visual"]
+            }
+          ]
+        },
+        {
+          "name": "Draining Strike",
+          "traits": ["divine"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "When a thanadaemon damages a living creature with a melee Strike, the creature must succeed at a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:fortitude",
+                  "dc": 33,
+                  "options": ["inflicts:drained"]
+                },
+                {
+                  "type": "text",
+                  "text": " save or become Drained 1. Further damage dealt by the thanadaemon increases the drained condition value by 1 on a failed save, to a maximum of drained 4."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Focus Gaze",
+          "cost": "one",
+          "traits": ["concentrate", "divine", "fear", "visual"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The thanadaemon glares at a single creature they can see within 30 feet. If the target wasn't already Frightened, they must immediately attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 33
+                },
+                {
+                  "type": "text",
+                  "text": " save against the thanadaemon's terrifying gaze. If the target was already frightened, they must attempt a "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:will",
+                  "dc": 33
+                },
+                {
+                  "type": "text",
+                  "text": " save or become Fleeing for 1d4 rounds; this second effect has the incapacitation trait. After attempting its save, the creature is temporarily immune to this ability until the start of the thanadaemon's next turn."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Soul Crush",
+          "cost": "two",
+          "requirements": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The thanadaemon has a soul gem"
+                }
+              ]
+            }
+          ],
+          "traits": ["manipulate"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Requirements",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The thanadaemon has a soul gem"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The thanadaemon crushes the soul gem in one hand and gains fast healing 15 for 1 minute."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect: Soul Crush (Healing)"
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "spellcasting": [
+        {
+          "name": "Divine Innate Spells",
+          "tradition": "divine",
+          "preparation": "innate",
+          "dc": 34,
+          "attack": 24,
+          "spells": [
+            {
+              "spell": "25928db7-ce6e-5e39-b41e-c5227a958fc7",
+              "rank": 7
+            },
+            {
+              "spell": "3e61b605-c274-5409-a4e1-9cb72132821d",
+              "rank": 7
+            },
+            {
+              "spell": "fdafb7f2-fde7-571a-89b5-7c2aba17e259",
+              "rank": 7
+            },
+            {
+              "spell": "ec6df711-1ab8-5f9d-8e01-6827c947eeff",
+              "rank": 7,
+              "constant": true
+            },
+            {
+              "spell": "b346ac8d-e3aa-5131-af4a-9cbae1f72ff8",
+              "rank": 6
+            },
+            {
+              "spell": "e25a3eab-3b7d-56fd-90e2-98d892fdc8fd",
+              "rank": 5
+            },
+            {
+              "spell": "e25a3eab-3b7d-56fd-90e2-98d892fdc8fd",
+              "rank": 4
+            },
+            {
+              "spell": "cfa1a3f3-2450-52eb-95d6-875232fd5219",
+              "rank": 6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "item": "74655870-4c73-537e-8974-e5106dc78b52"
+        }
+      ]
+    }
+  },
+  {
     "id": "dcf41653-b46e-5ca7-9a89-e8f85952c527",
     "pack": "monster-core-2",
     "kind": "creature",

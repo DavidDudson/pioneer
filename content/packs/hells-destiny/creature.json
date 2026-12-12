@@ -10369,6 +10369,214 @@
     }
   },
   {
+    "id": "518b1cd2-c6a5-5887-8387-a552ea565544",
+    "pack": "hells-destiny",
+    "kind": "creature",
+    "slug": "creature:glittercrag-strix",
+    "name": "Glittercrag Strix",
+    "level": 12,
+    "rarity": "common",
+    "traits": ["humanoid", "strix"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "hells-destiny"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.ly9eBN3NVYuQfn8T"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 25,
+      "attributes": {
+        "str": 4,
+        "dex": 5,
+        "con": 3,
+        "int": 1,
+        "wis": 3,
+        "cha": 0
+      },
+      "armorClass": 30,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 25,
+        "will": 18
+      },
+      "hitPoints": 210,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 20,
+      "skills": [
+        {
+          "skill": "acrobatics",
+          "modifier": 25
+        },
+        {
+          "skill": "athletics",
+          "modifier": 22
+        },
+        {
+          "skill": "crafting",
+          "modifier": 21
+        },
+        {
+          "skill": "intimidation",
+          "modifier": 18
+        },
+        {
+          "skill": "nature",
+          "modifier": 21
+        },
+        {
+          "skill": "stealth",
+          "modifier": 21
+        },
+        {
+          "skill": "survival",
+          "modifier": 19
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision"
+        }
+      ],
+      "languages": ["common", "strix"],
+      "speeds": [
+        {
+          "movement": "fly",
+          "speed": 30
+        }
+      ],
+      "strikes": [
+        {
+          "name": "Spear",
+          "range": "melee",
+          "bonus": 26,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d6",
+              "damageType": "piercing",
+              "bonus": 14
+            }
+          ],
+          "traits": ["magical"]
+        },
+        {
+          "name": "Spear",
+          "range": "melee",
+          "bonus": 26,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d8",
+              "damageType": "piercing",
+              "bonus": 14
+            }
+          ],
+          "traits": ["magical", "thrown-20"]
+        },
+        {
+          "name": "Claws",
+          "range": "melee",
+          "bonus": 26,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d4",
+              "damageType": "slashing",
+              "bonus": 14
+            }
+          ],
+          "traits": ["agile", "finesse"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Shield Block",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Heavy Wingbeats",
+          "cost": "two",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The Glittercrag strix uses their powerful muscles to gain altitude through raw power. They can Step twice and Strike once in any order. Instead of Stepping, the strix can instead Fly up to 10 feet, ignoring difficult terrain caused by flying upward."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "items": [
+        {
+          "item": "5fc45239-a3a8-5db4-9c64-44726199f668"
+        },
+        {
+          "item": "9c6b3db9-466d-5f41-94de-a389dd76350f"
+        }
+      ]
+    }
+  },
+  {
     "id": "7beb9890-4598-58a0-afaf-29eb2ed44ffa",
     "pack": "hells-destiny",
     "kind": "creature",
@@ -18154,6 +18362,313 @@
     }
   },
   {
+    "id": "3c410359-5eb8-5248-8736-b7737ea97993",
+    "pack": "hells-destiny",
+    "kind": "creature",
+    "slug": "creature:marala",
+    "name": "Marala",
+    "level": 15,
+    "rarity": "unique",
+    "traits": ["humanoid", "strix"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "hells-destiny"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.xUcXP3LZPFwYQwR1"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 28,
+      "attributes": {
+        "str": 5,
+        "dex": 6,
+        "con": 5,
+        "int": 4,
+        "wis": 3,
+        "cha": 7
+      },
+      "armorClass": 36,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 26,
+        "will": 28
+      },
+      "hitPoints": 317,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 20,
+      "skills": [
+        {
+          "skill": "acrobatics",
+          "modifier": 30
+        },
+        {
+          "skill": "athletics",
+          "modifier": 24
+        },
+        {
+          "skill": "crafting",
+          "modifier": 27
+        },
+        {
+          "skill": "diplomacy",
+          "modifier": 26
+        },
+        {
+          "skill": "nature",
+          "modifier": 24
+        },
+        {
+          "skill": "occultism",
+          "modifier": 30
+        },
+        {
+          "skill": "survival",
+          "modifier": 22
+        }
+      ],
+      "senses": [
+        {
+          "sense": "darkvision"
+        }
+      ],
+      "languages": ["common", "diabolic", "fey", "strix"],
+      "speeds": [
+        {
+          "movement": "fly",
+          "speed": 30
+        }
+      ],
+      "strikes": [
+        {
+          "name": "Flail",
+          "range": "melee",
+          "bonus": 30,
+          "damage": [
+            {
+              "dice": 3,
+              "die": "d8",
+              "damageType": "bludgeoning",
+              "bonus": 17
+            }
+          ],
+          "traits": ["disarm", "magical", "sweep", "trip"]
+        },
+        {
+          "name": "Claws",
+          "range": "melee",
+          "bonus": 30,
+          "damage": [
+            {
+              "dice": 3,
+              "die": "d6",
+              "damageType": "slashing",
+              "bonus": 17
+            }
+          ],
+          "traits": ["agile", "finesse"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Shield Block",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Extol",
+          "cost": "one",
+          "traits": ["visual"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Marala hefts her shield and orders a strix ally to protect themselves as well. Marala Raises a Shield, then causes one other strix ally within 30 feet to also Raise a Shield as a free action."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Glorify",
+          "cost": "one",
+          "traits": ["auditory"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " once per round"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Marala invokes the valor of her strix allies. Up to four strix allies within 30 feet can Step, Stride, or Fly up to their Speed toward an enemy as a free action. If she used 2 actions to activate this ability, up to two of the affected strix of Marala's choice can then Strike an adjacent enemy as a reaction."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "spellcasting": [
+        {
+          "name": "Occult Innate Spells",
+          "tradition": "occult",
+          "preparation": "innate",
+          "dc": 36,
+          "attack": 28,
+          "spells": [
+            {
+              "spell": "09cce8d0-efd8-5ba8-aafb-5461e7f29658",
+              "rank": 8
+            },
+            {
+              "spell": "2044ae9b-f82e-5da7-9208-fef06297ca5a",
+              "rank": 8
+            },
+            {
+              "spell": "35c8fba6-ef32-549e-a849-34d6e599b4d6",
+              "rank": 7
+            },
+            {
+              "spell": "ad19fa16-a5bd-513e-9a73-32f05671fb03",
+              "rank": 7
+            },
+            {
+              "spell": "1748638c-efed-5899-a084-68570d86b128",
+              "rank": 7
+            },
+            {
+              "spell": "5751731f-2552-5eb5-a6ed-b8960bfcbadd",
+              "rank": 6
+            },
+            {
+              "spell": "ef577445-0666-5e29-869e-6783ca9b096a",
+              "rank": 6
+            },
+            {
+              "spell": "b8c1200d-0dd9-594c-8caf-d3550e4a150b",
+              "rank": 6
+            },
+            {
+              "spell": "984dd75a-7104-56aa-87ed-ea0d6bcd51f7",
+              "rank": 1
+            },
+            {
+              "spell": "c91ac947-a9ec-5f07-b5f9-a054617eb571",
+              "rank": 1
+            },
+            {
+              "spell": "687d9a32-c799-5614-881d-b262ab1f3633",
+              "rank": 1
+            },
+            {
+              "spell": "cddbeecc-4905-5b2d-b2a4-cc0bdf597d99",
+              "rank": 1
+            },
+            {
+              "spell": "272d555d-f777-5439-b02b-cc5325c0a648",
+              "rank": 8
+            },
+            {
+              "spell": "272d555d-f777-5439-b02b-cc5325c0a648",
+              "rank": 5,
+              "uses": 3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "item": "424df9b0-3046-5fd9-970a-cc724178185f"
+        },
+        {
+          "item": "9c6b3db9-466d-5f41-94de-a389dd76350f"
+        },
+        {
+          "item": "77eb3be5-6147-5666-b287-28c4634108a9"
+        },
+        {
+          "item": "506e08e6-f764-5e38-bc83-728e7d85b07e"
+        }
+      ]
+    }
+  },
+  {
     "id": "5422b972-3125-5d6e-8fde-770678bfeb2f",
     "pack": "hells-destiny",
     "kind": "creature",
@@ -21399,6 +21914,508 @@
     }
   },
   {
+    "id": "f439c650-267c-5567-bab3-20debd814dc3",
+    "pack": "hells-destiny",
+    "kind": "creature",
+    "slug": "creature:obrimar",
+    "name": "Obrimar",
+    "level": 12,
+    "rarity": "unique",
+    "traits": ["human", "humanoid", "unholy"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "hells-destiny"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.Xd3vwXHxGYrFB43X"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 19,
+      "attributes": {
+        "str": 5,
+        "dex": 2,
+        "con": 2,
+        "int": 0,
+        "wis": 3,
+        "cha": 4
+      },
+      "armorClass": 33,
+      "saves": {
+        "fortitude": 23,
+        "reflex": 19,
+        "will": 22
+      },
+      "hitPoints": 220,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [],
+      "speed": 20,
+      "skills": [
+        {
+          "skill": "athletics",
+          "modifier": 25
+        },
+        {
+          "skill": "deception",
+          "modifier": 22
+        },
+        {
+          "skill": "intimidation",
+          "modifier": 26
+        },
+        {
+          "skill": "religion",
+          "modifier": 23
+        }
+      ],
+      "languages": ["common", "diabolic"],
+      "strikes": [
+        {
+          "name": "Crossbow",
+          "range": "melee",
+          "bonus": 23,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d8",
+              "damageType": "piercing",
+              "bonus": 5
+            }
+          ],
+          "traits": ["magical", "reload-1"]
+        },
+        {
+          "name": "Mace",
+          "range": "melee",
+          "bonus": 26,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d8",
+              "damageType": "bludgeoning",
+              "bonus": 13
+            }
+          ],
+          "traits": ["magical", "shove"]
+        },
+        {
+          "name": "Kick",
+          "range": "melee",
+          "bonus": 25,
+          "damage": [
+            {
+              "dice": 1,
+              "die": "d4",
+              "damageType": "bludgeoning",
+              "bonus": 13
+            }
+          ],
+          "traits": ["agile", "nonlethal", "unarmed"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Unholy Shield",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "In Obrimar's hands, his shield gains the "
+                },
+                {
+                  "type": "text",
+                  "text": "moderate reinforcing",
+                  "marks": ["emphasis"]
+                },
+                {
+                  "type": "text",
+                  "text": " rune, giving it Hardness 8, 84 HP, and BT 42."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "ItemAlteration",
+              "items": ["item:type:shield", "item:equipped"],
+              "property": "hardness",
+              "mode": "add",
+              "value": 3
+            },
+            {
+              "key": "ItemAlteration",
+              "items": ["item:type:shield", "item:equipped"],
+              "property": "hp-max",
+              "mode": "add",
+              "value": 64
+            }
+          ]
+        },
+        {
+          "name": "Champion's Aura",
+          "traits": ["aura", "divine"],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "15 feet."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Any follower of Asmodeus in the aura knows Obrimar is a champion of Asmodeus. At the end of Obrimar's turn, each ally in the aura reduces their frightened value by 1. The aura can be suppressed or resumed with a single action, which has the concentrate trait, and ends if Obrimar falls Unconscious."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "Aura",
+              "radius": 15,
+              "traits": ["divine"]
+            }
+          ]
+        },
+        {
+          "name": "Exalted Iron Command",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "An enemy in Obrimar's champion's aura damages him"
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " An enemy in Obrimar's champion's aura damages him"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The creature that damaged Obrimar can choose to drop Prone as a free action. If it refuses, it takes "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "4d6",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and 4 persistent spirit damage. All other enemies within Obrimar's champion's aura must also drop prone as a free action or else take "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "4",
+                      "damageType": "mental"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage if they refuse."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Infernal Courage",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "When Obrimar becomes frightened, he reduces the condition value by 1 (to a minimum of 0)."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Infernal Reactions",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "At the start of each of his turns, Obrimar gains an additional reaction that he can only use to make a Reactive Strike or Shield Block."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Never Fall",
+          "cost": "free",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Obrimar's Hit Points are reduced to 0 for the first time that day"
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Obrimar's Hit Points are reduced to 0 for the first time that day"
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " Obrimar refuses to give up his soul to Asmodeus just yet. He remains standing with "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "25"
+                    }
+                  ],
+                  "healing": true
+                },
+                {
+                  "type": "text",
+                  "text": " Hit Points."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Reactive Strike",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A creature within the monster's reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using."
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " A creature within the monster's reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using."
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster attempts a melee Strike against the triggering creature. If the attack is a critical hit and the trigger was a manipulate action, the monster disrupts that action. This Strike doesn't count toward the monster's multiple attack penalty, and its multiple attack penalty doesn't apply to this Strike."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Shield Block",
+          "cost": "reaction",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            }
+          ],
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster has its shield raised and takes damage from a physical attack."
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Never Falter",
+          "cost": "two",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Obrimar declares his devotion to Asmodeus and the cause of obedience. He Strides, then makes a melee Strike. If the Strike hits an enemy, all allies within his champion's aura gain a +2 status bonus to attack rolls and saving throws against fear until the start of Obrimar's next turn."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "spellcasting": [
+        {
+          "name": "Champion Devotion Spells",
+          "tradition": "divine",
+          "preparation": "focus",
+          "dc": 30,
+          "attack": 22,
+          "spells": [
+            {
+              "spell": "702615fb-1ae8-56b8-9588-a7ba74728e28",
+              "rank": 6
+            },
+            {
+              "spell": "acc4d6ca-be8c-5a92-a926-3294052c3586",
+              "rank": 1
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "item": "e2d48154-4778-5ebc-90ec-1c0899df90ca"
+        },
+        {
+          "item": "9c6b3db9-466d-5f41-94de-a389dd76350f"
+        },
+        {
+          "item": "49a7dee7-1a6e-5f6f-8922-376ee06bb489"
+        },
+        {
+          "item": "a2ec1040-292b-5a68-864d-41a20653e83e"
+        }
+      ]
+    }
+  },
+  {
     "id": "738a4efd-1420-541d-8587-d36fb5a2bddd",
     "pack": "hells-destiny",
     "kind": "creature",
@@ -24071,6 +25088,508 @@
               "rank": 8
             }
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "92f1adb3-d1e7-5c4e-945b-3a0be066a17a",
+    "pack": "hells-destiny",
+    "kind": "creature",
+    "slug": "creature:racid-illito",
+    "name": "Racid Illito",
+    "level": 11,
+    "rarity": "unique",
+    "traits": ["human", "humanoid"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "hells-destiny"
+      }
+    ],
+    "description": [],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.hells-destiny-bestiary.Actor.uFM9iFdJCHFFlKeg"
+    },
+    "data": {
+      "role": "monster",
+      "size": "medium",
+      "perception": 18,
+      "attributes": {
+        "str": 1,
+        "dex": 4,
+        "con": 2,
+        "int": 5,
+        "wis": 3,
+        "cha": 1
+      },
+      "armorClass": 29,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 23,
+        "will": 19
+      },
+      "hitPoints": 190,
+      "immunities": [],
+      "weaknesses": [],
+      "resistances": [
+        {
+          "type": "poison",
+          "value": 5
+        }
+      ],
+      "speed": 25,
+      "skills": [
+        {
+          "skill": "crafting",
+          "modifier": 26
+        },
+        {
+          "skill": "stealth",
+          "modifier": 23
+        },
+        {
+          "skill": "thievery",
+          "modifier": 23
+        }
+      ],
+      "languages": ["common", "diabolic", "draconic", "dwarven", "halfling"],
+      "strikes": [
+        {
+          "name": "Serpent Dagger",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d4",
+              "damageType": "piercing",
+              "bonus": 1
+            }
+          ],
+          "traits": ["agile", "finesse", "magical", "versatile-s"]
+        },
+        {
+          "name": "Serpent Dagger",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 2,
+              "die": "d4",
+              "damageType": "piercing",
+              "bonus": 1
+            }
+          ],
+          "traits": ["agile", "magical", "thrown-10", "versatile-s"]
+        },
+        {
+          "name": "Bottled Lightning (Greater)",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 3,
+              "die": "d6",
+              "damageType": "electricity",
+              "bonus": 4
+            },
+            {
+              "dice": 0,
+              "damageType": "electricity",
+              "bonus": 5
+            }
+          ],
+          "traits": ["bomb", "splash"]
+        },
+        {
+          "name": "Acid Flask (Moderate)",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 0,
+              "damageType": "acid",
+              "bonus": 3
+            },
+            {
+              "dice": 0,
+              "damageType": "acid",
+              "bonus": 5
+            }
+          ],
+          "traits": ["bomb", "splash"]
+        },
+        {
+          "name": "Alchemist's Fire (Moderate)",
+          "range": "melee",
+          "bonus": 21,
+          "damage": [
+            {
+              "dice": 0,
+              "damageType": "fire",
+              "bonus": 5
+            },
+            {
+              "dice": 3,
+              "die": "d8",
+              "damageType": "fire",
+              "bonus": 4
+            }
+          ],
+          "traits": ["bomb", "splash"]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Potent Poisoner",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Poisons Racid applies use their own saving throw DC or 30, whichever is higher."
+                }
+              ]
+            }
+          ],
+          "rules": [
+            {
+              "key": "AdjustModifier",
+              "selectors": ["inline-dc"],
+              "mode": "upgrade",
+              "value": 20,
+              "predicate": ["item:trait:poison"]
+            }
+          ]
+        },
+        {
+          "name": "Alchemical Formulas",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Acid Flask (Moderate)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Alchemist's Fire (Moderate)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Blightburn Resin"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Bottled Lightning (Greater)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Elixir of Life (Moderate)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Giant Scorpion Venom"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Mistform Elixir (Greater)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Wyvern Poison"
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Drip Poison",
+          "cost": "free",
+          "trigger": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "You damage a creature with the "
+                },
+                {
+                  "type": "text",
+                  "text": "serpent dagger",
+                  "marks": ["emphasis"]
+                }
+              ]
+            }
+          ],
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          },
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Frequency",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " once per day"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Trigger",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " You damage a creature with the "
+                },
+                {
+                  "type": "text",
+                  "text": "serpent dagger",
+                  "marks": ["emphasis"]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Effect",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " You poison the creature you hit with dagger venom."
+                }
+              ]
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Dagger Venom",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " (poison)"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Saving Throw",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "check",
+                  "statistic": "save:fortitude",
+                  "dc": 21
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Maximum Duration",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " 4 rounds"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Stage 1",
+                  "marks": ["strong"]
+                },
+                {
+                  "type": "text",
+                  "text": " "
+                },
+                {
+                  "type": "damage",
+                  "instances": [
+                    {
+                      "formula": "1d8",
+                      "damageType": "poison"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " damage and Enfeebled 1"
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Pinpoint Poisoner",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "When Racid successfully Strikes an Off-Guard creature with a poisoned weapon or exposes an off-guard creature to an inhaled poison, the target takes a –2 circumstance penalty to its initial save against the poison."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Quick Alchemy",
+          "cost": "one",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Racid creates a single alchemical item from her formula book (see Alchemical Formulas) or a versatile vial. This item has the infused trait, but it remains potent only until the start of her next turn. With her typical preparations, she can use this ability 7 times per day."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Quick Poison",
+          "cost": "one",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Racid draws and applies a dose of poison to a weapon she's holding."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        },
+        {
+          "name": "Toxic Splash",
+          "traits": [],
+          "description": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Splash damage dealt by Racid's alchemical bombs is increased to 5."
+                }
+              ]
+            }
+          ],
+          "rules": []
+        }
+      ],
+      "items": [
+        {
+          "item": "a53dc538-6eb6-583a-99df-2d92b056cdcd",
+          "quantity": 2
+        },
+        {
+          "item": "641878de-d924-5c39-9860-2eec2df0bb1d"
+        },
+        {
+          "item": "9d13dd79-d080-553b-8daf-3fb37873a3da"
+        },
+        {
+          "item": "4c41b880-750e-5164-ab35-1666c0f26171"
+        },
+        {
+          "item": "df0f5478-5819-5777-a350-e8140f3dc247"
+        },
+        {
+          "item": "83da195c-29f7-5a40-bc63-45242f71e254"
+        },
+        {
+          "item": "2696ee1d-a578-5cde-9b4d-c89f21347904"
+        },
+        {
+          "item": "66f66f24-458f-5965-8473-075fe1b7fdf4",
+          "quantity": 4
         }
       ]
     }
