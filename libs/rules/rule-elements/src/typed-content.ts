@@ -1,11 +1,18 @@
 import { ContentKind } from '@pioneer/rules/core';
+import {
+  creatureAbilityFields,
+  CreatureDefinitionModel,
+  KIND_DATA_MODEL,
+  LIST_MAX,
+  NPC_ONLY,
+  npcDetailsOnNpc,
+  REACTION_TRIGGER,
+  reactionHasTrigger,
+  VariantRuleDefinitionModel,
+} from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
-import { CreatureDefinitionModel, NPC_ONLY, npcDetailsOnNpc } from './creature';
-import { creatureAbilityFields, LIST_MAX, REACTION_TRIGGER, reactionHasTrigger } from './creature-stat-block';
-import { KIND_DATA_MODEL } from './kind-data';
 import { RuleElements } from './rule-element';
-import { VariantRuleDefinitionModel } from './variant-rule';
 
 /** Schemas that parse a content entry's `rules` into full rule elements; the content model keeps them as references. */
 

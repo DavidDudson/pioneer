@@ -1,6 +1,7 @@
 import type { GrantEntry } from '@pioneer/rules/grants';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { packEntries } from './pack-entries';
 

@@ -21,18 +21,10 @@ import {
 } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, UnmatchedName } from '@pioneer/interop/pathbuilder';
 import { briarRoseExport, mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import {
-  Attribute,
-  ChoiceValue,
-  ContentId,
-  contentId,
-  ContentKind,
-  EntrySlug,
-  Level,
-  PackId,
-} from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { ContentSource } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { Attribute, ContentId, contentId, ContentKind, EntrySlug, Level, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, SortDirection, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

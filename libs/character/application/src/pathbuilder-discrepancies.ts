@@ -24,8 +24,10 @@ import type {
   PioneerValues,
 } from '@pioneer/interop/pathbuilder';
 import type { SpellcastingInPlay, StatisticResult } from '@pioneer/rules/engine';
-import { Proficiency, Selector as SelectorSchema, SPELL_RANK_MAX, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { Proficiency, Selector as SelectorSchema, SPELL_RANK_MAX } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 
 /** The totals the report compares. */
 const TOTALS: ReadonlyArray<Selector> = [ARMOR_CLASS, MAX_HIT_POINTS, LAND_SPEED, ...DERIVED_TOTAL_STATISTICS];

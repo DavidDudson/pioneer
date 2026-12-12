@@ -1,4 +1,5 @@
-import { Modifier as ModifierAmount, ModifierTarget, ModifierType, RuleSlug } from '@pioneer/rules/sdk';
+import { ModifierTarget, RuleSlug } from '@pioneer/rules/rule-elements';
+import { Modifier as ModifierAmount, ModifierType } from '@pioneer/rules/sdk';
 import type { RuneGrade } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 

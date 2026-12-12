@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import { present } from '@pioneer/shared/kernel';
 
 import { isFields } from './translate-choice-reads';

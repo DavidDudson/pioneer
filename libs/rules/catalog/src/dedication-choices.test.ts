@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { ChoiceValue, ContentKind, ContentRegistry, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentKind, EntrySlug, Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './official-packs';

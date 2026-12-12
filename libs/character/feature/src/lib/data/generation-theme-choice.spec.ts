@@ -1,5 +1,6 @@
 import { FAVOURED, UNTHEMED } from '@pioneer/character/domain';
-import { Attribute, BaseWeapon, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { Attribute, BaseWeapon, WeaponGroup } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { NO_THEME_CHOICE, themeOfChoice } from './generation-theme-choice';

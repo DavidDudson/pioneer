@@ -1,7 +1,7 @@
 import { characterStatisticInputs } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { StatisticInputs } from '@pioneer/rules/engine';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 
 import { variantsInForce } from '../data/registry-variants';
 import { sheetSlotContent } from './sheet-slot-content';

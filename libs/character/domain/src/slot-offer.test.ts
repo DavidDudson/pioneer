@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { entry, idOf, lookupOf, slotOf } from '@pioneer/rules/grants/testing';
-import { AncestryId, ChoiceValue, ContentKind, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';

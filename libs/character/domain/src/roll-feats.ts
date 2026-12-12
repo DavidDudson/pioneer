@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind, Level, slugName, Trait } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, EntrySlug, Selector, Slug } from '@pioneer/rules/sdk';
+import type { ContentId, EntrySlug, Selector, Slug } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { prerequisiteReads } from './feat-slots';

@@ -14,7 +14,8 @@ import {
   withWeapon,
 } from '@pioneer/character/domain';
 import type { Character, ItemEntry, WeaponTheme } from '@pioneer/character/domain';
-import { Attribute, ChoiceValue, ContentKind, WeaponGroup } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Attribute, ContentKind, WeaponGroup } from '@pioneer/rules/sdk';
 import { fixedClock } from '@pioneer/shared/kernel';
 
 import { blankIn, contentOf, itemsOf } from './generate-character-testing';

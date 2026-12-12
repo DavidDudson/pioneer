@@ -1,7 +1,8 @@
 import type { ActiveCondition, ConditionInstanceId, PlayState } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { ConditionValue, ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ConditionValue, ContentId } from '@pioneer/rules/sdk';
 
 /** Whether two reads of the conditions hold the same ones, so a play edit that leaves them alone derives nothing again. */
 export function sameConditions(

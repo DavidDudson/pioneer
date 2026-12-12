@@ -1,7 +1,7 @@
 import { deriveStatistics, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { StatisticInputs, StatisticResult } from '@pioneer/rules/engine';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
 import { HitPoints, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { overrideRules } from './character-override';

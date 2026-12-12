@@ -1,6 +1,7 @@
 import { deriveStrikes, EngineMessage, LineStatusKind, NoteRoll } from '@pioneer/rules/engine';
 import type { ExtraDice, RuleId, StatisticValue, Strike, StrikeDamage, WeaponInputs } from '@pioneer/rules/engine';
 import { TextPosition } from '@pioneer/rules/formula';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
 import {
   ContentId,
   contentId,
@@ -17,7 +18,6 @@ import {
   Selector,
   Slug,
   Trait,
-  WeaponCategory,
   WeaponDamage,
 } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';

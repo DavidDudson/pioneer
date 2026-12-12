@@ -1,5 +1,6 @@
-import { contentId, ContentLicense, EntrySlug, packContentsFromFiles, PackId } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { packContentsFromFiles } from '@pioneer/rules/rule-elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { contentId, ContentLicense, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 export interface Language {
   readonly slug: string;

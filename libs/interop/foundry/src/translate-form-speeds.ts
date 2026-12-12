@@ -1,4 +1,5 @@
-import { RuleElementKey, SPELL_RANK_MAX } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { SPELL_RANK_MAX } from '@pioneer/rules/sdk';
 
 import { isFields } from './translate-choice-reads';
 import type { Fields } from './translate-choice-reads';

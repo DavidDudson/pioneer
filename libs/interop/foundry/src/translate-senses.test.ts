@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 import { KindDataGapReason } from './kind-data-gaps';
 import { rulesIn } from './testing/build-helpers';

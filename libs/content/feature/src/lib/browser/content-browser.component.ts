@@ -1,3 +1,4 @@
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,8 +25,9 @@ import { LocaleFormat } from '@pioneer/frontier';
 import type { AsyncQuery, FilterSearch, SelectOption } from '@pioneer/frontier';
 import { TableDensity } from '@pioneer/frontier/data';
 import type { TableColumn, TableViewSort } from '@pioneer/frontier/data';
+import type { ContentEntry, CreatureData } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentLicense, CreatureData, PackId } from '@pioneer/rules/sdk';
+import type { ContentLicense, PackId } from '@pioneer/rules/sdk';
 import { ENTRY_PREVIEWS, entryTarget, RARITY_TONES, RICH_TEXT_LINKS, SIZE_MESSAGES } from '@pioneer/rules/ui';
 import type { Chip, EntryPreview, EntryPreviews, RichTextLinks } from '@pioneer/rules/ui';
 

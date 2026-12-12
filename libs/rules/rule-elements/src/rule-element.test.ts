@@ -3,12 +3,12 @@ import { describe, expect, test } from 'bun:test';
 import type { JsonValue } from '@pioneer/rules/core';
 import { RulesMessage, SOURCE_SLUG_MAX } from '@pioneer/rules/core';
 import { FormulaMessage } from '@pioneer/rules/formula';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import { fieldIssues, message, ValidationMessage } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { RuleElement } from './rule-element';
-import { predicateTable } from './testing/predicate-from-tree';
 import { ruleElementExamples } from './testing/rule-element-examples';
 
 function issues(value: JsonValue): ReadonlyArray<FieldIssue> {

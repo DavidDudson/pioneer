@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Attribute, Slug, SpellPreparation, STAFF_CANTRIP } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { Attribute, Slug, STAFF_CANTRIP } from '@pioneer/rules/sdk';
 
 import { InventoryItemId, InventoryItemSchema, ItemQuantity } from './inventory';
 import type { InventoryItem } from './inventory';

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { fixedClock } from '@pioneer/shared/kernel';
 
 import { Character } from './character';

@@ -2,12 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { knownReference, RulesMessage } from '@pioneer/rules/core';
 import { FormulaMessage, ReferencePath } from '@pioneer/rules/formula';
+import { knownReferencePath, unknownReferencePath, validFormulaText } from '@pioneer/rules/sdk/testing';
 import { fieldIssues } from '@pioneer/shared/kernel';
 import { assert, constantFrom, oneof, property } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
 import { RuleElement } from './rule-element';
-import { knownReferencePath, ruleElementJson, unknownReferencePath, validFormulaText } from './testing';
+import { ruleElementJson } from './testing';
 
 /** Elements whose `value` is a formula field: they take a formula there. */
 const withFormulaValue: Arbitrary<object> = ruleElementJson.filter(

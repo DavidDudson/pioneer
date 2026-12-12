@@ -1,10 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, Level, PackId } from '@pioneer/rules/core';
+import { availableItems, facetsFor, filterEntries } from '@pioneer/rules/sdk';
 
-import { availableItems } from './available-items';
-import { filterEntries } from './facet-filter';
-import { facetsFor } from './kind-facets';
 import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';

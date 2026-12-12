@@ -1,4 +1,5 @@
 import { grantLookup } from '@pioneer/rules/grants';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import {
   AncestryId,
   Attribute,
@@ -10,7 +11,6 @@ import {
   Level,
   SlotKey,
 } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { BoostContentOptions } from './boost-content-options';

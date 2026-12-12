@@ -1,22 +1,20 @@
 import type { ContentLookup, GrantResolution } from '@pioneer/rules/grants';
+import { OWN_TRAIT_SOURCES, RuleElementKey, SlotRank } from '@pioneer/rules/rule-elements';
+import type { ChoiceQuery } from '@pioneer/rules/rule-elements';
 import {
   CommonFacet,
   ContentKind,
   FacetValue,
   isRollOptionStatement,
   Level,
-  OWN_TRAIT_SOURCES,
   PREREQUISITES_MET_FACET,
   PrerequisiteValue,
   RangeBound,
   Rarity,
-  RuleElementKey,
   SelectionKind,
-  SlotRank,
   SpellFacet,
 } from '@pioneer/rules/sdk';
 import type {
-  ChoiceQuery,
   FacetId,
   FacetSelection,
   FilterState,

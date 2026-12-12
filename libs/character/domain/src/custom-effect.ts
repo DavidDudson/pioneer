@@ -1,16 +1,6 @@
 import { RuleInPlay } from '@pioneer/rules/engine';
-import {
-  ChangeMode,
-  ContentId,
-  contentId,
-  ContentText,
-  EntrySlug,
-  ModifierType,
-  OriginHopKind,
-  PackId,
-  RuleElement,
-  RuleElementKey,
-} from '@pioneer/rules/sdk';
+import { ChangeMode, RuleElement, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, ContentText, EntrySlug, ModifierType, OriginHopKind, PackId } from '@pioneer/rules/sdk';
 import type { Temporal, UserId, ValueOf } from '@pioneer/shared/kernel';
 
 import type { CharacterDocument } from './character-document';

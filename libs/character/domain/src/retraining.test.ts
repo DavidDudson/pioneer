@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 import { fixedClock } from '@pioneer/shared/kernel';
 

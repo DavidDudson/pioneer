@@ -1,6 +1,8 @@
-import { ContentLicense, ContentRegistry } from '@pioneer/rules/sdk';
-import type { ContentEntry, PackId } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentLicense } from '@pioneer/rules/sdk';
+import type { PackId } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { isLegacyEntry, packLicenses, replacedBy, replacementsOf, shownEntries } from './browse-legacy';

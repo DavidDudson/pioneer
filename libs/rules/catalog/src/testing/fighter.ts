@@ -3,7 +3,8 @@ import type { RuleInPlay, StatisticInputs } from '@pioneer/rules/engine';
 import { flatModifier, inPlay, wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { ContentRegistry, RollOption } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { RollOption } from '@pioneer/rules/sdk';
 import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { coreRules } from './core-rules';

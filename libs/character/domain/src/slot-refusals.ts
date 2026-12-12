@@ -1,4 +1,5 @@
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 

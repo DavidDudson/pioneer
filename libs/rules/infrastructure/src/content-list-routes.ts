@@ -1,4 +1,4 @@
-import { ContentListContract } from '@pioneer/rules/sdk';
+import { ContentListContract } from '@pioneer/rules/rule-elements';
 import type { ContentPackId } from '@pioneer/rules/sdk';
 import type { UserId } from '@pioneer/shared/kernel';
 import { ContractRouter } from '@pioneer/shared/server';

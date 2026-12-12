@@ -5,8 +5,10 @@ import type { StatisticResult } from '@pioneer/rules/engine';
 import { statistic } from '@pioneer/rules/engine/testing';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ChoiceValue, ContentKind, ContentRegistry, Level, RollOption, Selector, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind, Level, RollOption, Selector, SlotKey } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { ANCESTRY_SLOT, HERITAGE_SLOT } from './character-slots';
 import { grantedRules } from './granted-rules';

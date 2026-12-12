@@ -1,5 +1,6 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { Attribute, ContentId, Level, Proficiency, SkillCount, SlotKey } from '@pioneer/rules/sdk';
-import type { AttributeModifier, ChoiceValue, Selector } from '@pioneer/rules/sdk';
+import type { AttributeModifier, Selector } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { attributeModifiers, boostSets } from './attribute-boosts';

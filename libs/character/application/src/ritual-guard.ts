@@ -1,6 +1,6 @@
 import { CharacterPatchField, RitualProblem, ritualProblem, RITUALS_MAX } from '@pioneer/character/domain';
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 /** Why learning a ritual is refused, by the problem. */

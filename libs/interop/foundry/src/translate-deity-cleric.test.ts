@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 import { rulesIn } from './testing/build-helpers';
 import { DEITY_CLERIC, THIRD_DOCTRINE_WARPRIEST } from './testing/deity-fixtures';

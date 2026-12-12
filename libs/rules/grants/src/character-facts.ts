@@ -1,6 +1,7 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { Attribute, ContentKind, RollOptionNamespace, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { Attribute, ContentKind, RollOptionNamespace } from '@pioneer/rules/sdk';
 import type {
   AttributeModifiers,
   CompanionKind,

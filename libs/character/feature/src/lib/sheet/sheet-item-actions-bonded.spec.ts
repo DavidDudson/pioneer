@@ -15,8 +15,8 @@ import type { Carry } from '@pioneer/character/domain';
 import { CharacterBuilder, ITEM_FIXTURE_FILES, ItemFixture, itemFixtureId } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { ActionStatus } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { Slug } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { ActionLine } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 

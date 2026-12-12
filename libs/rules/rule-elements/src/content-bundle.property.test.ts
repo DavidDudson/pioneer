@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/core';
+import { REGISTERED_KINDS } from '@pioneer/rules/sdk';
+import type { RegisteredKind } from '@pioneer/rules/sdk';
+import { EntryIdentityJson } from '@pioneer/rules/sdk/testing';
 import { assert, property, shuffledSubarray, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
@@ -8,9 +11,7 @@ import type { CanonicalJson } from './content-bundle';
 import { BundleHash } from './content-bundle';
 import { contentBundles } from './content-bundle-write';
 import { packContentsFromFiles } from './content-pack-file';
-import { REGISTERED_KINDS } from './kind-data';
-import type { RegisteredKind } from './kind-data';
-import { contentEntryJson, EntryIdentityJson } from './testing';
+import { contentEntryJson } from './testing';
 
 const PACK = PackId.parse('homebrew');
 const packFile = { id: PACK, title: 'Homebrew', publisher: 'Someone', license: 'homebrew' };

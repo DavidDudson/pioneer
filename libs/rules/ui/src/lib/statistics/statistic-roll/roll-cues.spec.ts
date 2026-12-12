@@ -8,7 +8,8 @@ import type {
   RollTwiceLine,
   StatisticValue,
 } from '@pioneer/rules/engine';
-import { DegreeChange, ModifierType, Predicate, RollKept } from '@pioneer/rules/sdk';
+import { RollKept } from '@pioneer/rules/rule-elements';
+import { DegreeChange, ModifierType, Predicate } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {

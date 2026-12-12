@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { assert, constantFrom, integer, option, property, record } from 'fast-check';
 

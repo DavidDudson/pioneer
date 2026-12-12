@@ -1,6 +1,7 @@
 import type { GrantRoot } from '@pioneer/rules/grants';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { CompanionKind, FamiliarAbilityType, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentId, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 
 import { isFamiliarAbilityKey } from './familiar-ability-content';
 import type { FamiliarAbilityContent } from './familiar-ability-content';

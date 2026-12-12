@@ -10,7 +10,8 @@ import type {
   SubstituteRollLine,
 } from '@pioneer/rules/engine';
 import { formatSummary } from '@pioneer/rules/predicate';
-import { DegreeChange, RollKept, SubstituteEffect } from '@pioneer/rules/sdk';
+import { RollKept, SubstituteEffect } from '@pioneer/rules/rule-elements';
+import { DegreeChange } from '@pioneer/rules/sdk';
 
 import { labelName, summaryFormat } from '../../breakdown/line-words';
 import type { LabelNames } from '../../breakdown/line-words';

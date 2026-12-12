@@ -43,6 +43,8 @@
       "@pioneer/rules/messages": ["./libs/rules/messages/src/index.ts"],
       "@pioneer/rules/core": ["./libs/rules/core/src/index.ts"],
       "@pioneer/rules/core/testing": ["./libs/rules/core/src/testing/index.ts"],
+      "@pioneer/rules/rule-elements": ["./libs/rules/rule-elements/src/index.ts"],
+      "@pioneer/rules/rule-elements/testing": ["./libs/rules/rule-elements/src/testing/index.ts"],
       "@pioneer/rules/sdk": ["./libs/rules/sdk/src/index.ts"],
       "@pioneer/rules/sdk/testing": ["./libs/rules/sdk/src/testing/index.ts"],
       "@pioneer/rules/dice": ["./libs/rules/dice/src/index.ts"],

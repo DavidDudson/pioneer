@@ -28,6 +28,7 @@ import {
   withOptional,
 } from '@pioneer/rules/core/testing';
 import type { JsonObject, JsonValue } from '@pioneer/rules/core/testing';
+import { ArmorGroup, ArmorItemCategory, ConsumableCategory, DamageKind, TreasureCategory } from '@pioneer/rules/sdk';
 import {
   array,
   boolean,
@@ -42,11 +43,7 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { ArmorGroup, ArmorItemCategory } from '../armor';
-import { ConsumableCategory } from '../consumable';
-import { TreasureCategory } from '../equipment';
 import { WeaponCategory } from '../rule-element-proficiency';
-import { DamageKind } from '../spell';
 
 const RUNE_GRADE_MAX = 4;
 const REINFORCING_GRADE_MAX = 6;

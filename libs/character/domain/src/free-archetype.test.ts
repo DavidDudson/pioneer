@@ -1,15 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  ChoiceValue,
-  ContentId,
-  ContentLicense,
-  ContentPack,
-  ContentRegistry,
-  Level,
-  VariantStructure,
-} from '@pioneer/rules/sdk';
-import type { SlotKey, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentPack, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentLicense, Level, VariantStructure } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, predicateTable } from '@pioneer/rules/sdk/testing';
 
 import { SlotStatus } from './character-slot';

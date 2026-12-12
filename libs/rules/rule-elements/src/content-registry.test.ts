@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, ContentKey, ContentText, EntrySlug, PackId, Selector, StatisticId } from '@pioneer/rules/core';
+import { AncestryId } from '@pioneer/rules/sdk';
 import { rejection } from '@pioneer/shared/kernel/testing';
 
-import { AncestryId } from './ancestry';
 import type { ContentPack } from './content-pack';
 import { ContentRegistry } from './content-registry';
 import { ContentPackBuilder } from './testing';

@@ -7,8 +7,9 @@ import {
 } from '@pioneer/character/domain';
 import type { Character, FormulaEntry } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, CopperValue } from '@pioneer/rules/sdk';
+import type { ContentId, CopperValue } from '@pioneer/rules/sdk';
 
 /** Each source's label. */
 export const SOURCE_MESSAGES: Readonly<Record<FormulaSource, string>> = {

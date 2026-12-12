@@ -4,7 +4,8 @@ import { battleFormInPlay } from '@pioneer/rules/engine';
 import type { ModifierInputs } from '@pioneer/rules/engine';
 import { resolveGrants } from '@pioneer/rules/grants';
 import { entry, feat, idOf, lookupOf } from '@pioneer/rules/grants/testing';
-import { Level, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { Level } from '@pioneer/rules/sdk';
 import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { exclusiveEffects } from './effect-exclusivity';

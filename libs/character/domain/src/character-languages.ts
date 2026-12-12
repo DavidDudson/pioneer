@@ -1,4 +1,5 @@
-import { ContentId, ContentText, LanguageCount, Level, SlotKey } from '@pioneer/rules/sdk';
+import { LanguageCount } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentText, Level, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';

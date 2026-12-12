@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { CharacterCommand, CharacterName, CharacterSort, CLASS_SLOT, Seed } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { ChoiceValue } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { FIRST_VERSION, fixedClock, newId, SortDirection, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

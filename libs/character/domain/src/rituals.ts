@@ -1,5 +1,6 @@
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { RITUALS_MAX } from './character-document';

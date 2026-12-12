@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import { capitalise } from '@pioneer/shared/utils';
 
 import { focusEntry, SORCERER } from './focus-plan';

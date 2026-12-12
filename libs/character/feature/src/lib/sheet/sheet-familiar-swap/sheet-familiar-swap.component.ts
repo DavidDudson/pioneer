@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PlayCommandField, UseCountKey } from '@pioneer/character/domain';
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { FamiliarSwap } from '@pioneer/rules/ui';
 import type { SwapFamiliarAbility } from '@pioneer/rules/ui';
 

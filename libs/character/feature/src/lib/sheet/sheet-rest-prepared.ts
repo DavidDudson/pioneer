@@ -1,6 +1,7 @@
 import type { PreparedPick } from '@pioneer/character/domain';
-import { ChoiceValue, SpellPreparation } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
+import { ChoiceValue, SpellPreparation } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId, MagicTradition, SlotKey, Slug } from '@pioneer/rules/sdk';
 import type { SpellPickerRow } from '@pioneer/rules/ui';
 import type { MessageDescriptor, MessageParams } from '@pioneer/shared/kernel';
 

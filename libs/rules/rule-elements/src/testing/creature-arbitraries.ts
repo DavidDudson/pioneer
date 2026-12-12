@@ -20,11 +20,10 @@ import {
   withOptional,
 } from '@pioneer/rules/core/testing';
 import type { JsonObject } from '@pioneer/rules/core/testing';
+import { CreatureRole, MovementType, StrikeRange } from '@pioneer/rules/sdk';
 import { array, constant, constantFrom, integer, oneof, record, stringMatching, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { CreatureRole } from '../creature';
-import { MovementType, StrikeRange } from '../creature-stat-block';
 import { SpellPreparation } from '../rule-element-spellcasting';
 import { ruleElementJson } from './rule-element-arbitraries';
 

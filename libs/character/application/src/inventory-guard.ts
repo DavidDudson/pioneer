@@ -22,7 +22,7 @@ import type {
   InventoryTarget,
   RuleLimits,
 } from '@pioneer/character/domain';
-import type { ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
 import { ValidationError } from '@pioneer/shared/kernel';
 
 import { assertCraftingAllowed } from './crafting-guard';

@@ -1,15 +1,7 @@
 import { DieFace } from '@pioneer/rules/dice';
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import {
-  Attribute,
-  FocusPoints,
-  HitPoints,
-  Origin,
-  SlotCount,
-  Slug,
-  SpellPreparation,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import { FocusPoints, SlotCount, SpellPreparation } from '@pioneer/rules/rule-elements';
+import { Attribute, HitPoints, Origin, Slug, SpellRank } from '@pioneer/rules/sdk';
 import type { MagicTradition } from '@pioneer/rules/sdk';
 
 import { wandMaxima } from '../counted-resources';

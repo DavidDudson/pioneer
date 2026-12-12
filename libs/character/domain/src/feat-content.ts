@@ -1,11 +1,10 @@
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind, DEDICATION_LOCK_DEFAULT } from '@pioneer/rules/sdk';
 import type {
-  ChoiceValue,
   CompanionTier,
   ContentId,
   ContentLevel,
-  ContentRegistry,
   DedicationLock,
   Predicate,
   PrerequisiteClause,

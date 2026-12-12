@@ -1,8 +1,10 @@
 import type { GrantEntry } from '@pioneer/rules/grants';
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, MartialKind, RollOption, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import type { ChoiceValue, Predicate, Trait } from '@pioneer/rules/sdk';
+import { MartialKind, RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, RollOption, Selector } from '@pioneer/rules/sdk';
+import type { Predicate, Trait } from '@pioneer/rules/sdk';
 
 import { FAVOURED, TRAINS_WEAPON, UNTHEMED } from './generation-theme';
 import type { ThemeWeight, WeaponTheme } from './generation-theme';

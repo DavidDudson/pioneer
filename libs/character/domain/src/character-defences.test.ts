@@ -2,9 +2,11 @@ import { describe, expect, test } from 'bun:test';
 
 import { StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticInputs } from '@pioneer/rules/engine';
-import { ContentLicense, ContentPack, ContentRegistry } from '@pioneer/rules/sdk';
-import type { VariantRuleEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentLicense } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { characterDefences } from './character-defences';
 import type { StatisticSources } from './character-statistics';

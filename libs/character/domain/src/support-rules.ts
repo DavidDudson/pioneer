@@ -1,6 +1,8 @@
 import type { RuleInPlay } from '@pioneer/rules/engine';
-import { CompanionKind, ContentKind, OriginHopKind, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { CompanionKind, ContentKind, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import type { Companion } from './companion';
 import { CompanionStatus } from './companion-status';

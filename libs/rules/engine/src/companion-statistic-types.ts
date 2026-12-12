@@ -1,3 +1,4 @@
+import type { RuleSlug } from '@pioneer/rules/rule-elements';
 import type {
   Attribute,
   CompanionMovements,
@@ -13,7 +14,6 @@ import type {
   Level,
   Modifier,
   Proficiency,
-  RuleSlug,
   Size,
   Trait,
 } from '@pioneer/rules/sdk';

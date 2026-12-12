@@ -1,4 +1,5 @@
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterPatch, CharacterPatchField } from './character-patch';

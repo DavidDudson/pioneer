@@ -1,4 +1,4 @@
-import { NumericItemProperty, RuleElementKey } from '@pioneer/rules/sdk';
+import { NumericItemProperty, RuleElementKey } from '@pioneer/rules/rule-elements';
 import { present } from '@pioneer/shared/kernel';
 
 import { htmlToRichText } from './html-rich-text';

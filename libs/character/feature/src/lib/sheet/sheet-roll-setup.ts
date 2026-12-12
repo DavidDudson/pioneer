@@ -5,7 +5,8 @@ import { DiceExpressionText, DieFace, NO_FORTUNE, rollWithFortune, Sign, substit
 import type { DiceExpression, FortunedRoll, RandomSource } from '@pioneer/rules/dice';
 import { requiredSubstitution, rollEffectsSpent } from '@pioneer/rules/engine';
 import type { RollContext, RollEffects } from '@pioneer/rules/engine';
-import type { CheckNode, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { CheckNode } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import type { PlayStore } from '../data/play-store';

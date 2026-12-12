@@ -1,24 +1,22 @@
 import { FormulaValue } from '@pioneer/rules/formula';
+import { FAVORED_WEAPON, RuleSlug, WeaponCategory } from '@pioneer/rules/rule-elements';
 import {
   Attribute,
   AttributeSchema,
   ContentText,
   DamageAmount,
-  FAVORED_WEAPON,
   Feet,
   ItemCount,
   MagicTraditionSchema,
   Origin,
   ReferenceKind,
   RollOptionTail,
-  RuleSlug,
   RuneGrade,
   Selector,
   Slug,
   SOURCE_SLUG_MAX,
   StatisticPer,
   Trait,
-  WeaponCategory,
   WeaponDamage,
   WeaponGroup,
 } from '@pioneer/rules/sdk';

@@ -2,8 +2,9 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { fixtureOwnerId, HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
 import { seedContentPacks } from '@pioneer/rules/infrastructure';
-import { contentPackId, ContentText, packContentsFromFiles, PackId, PackVisibility } from '@pioneer/rules/sdk';
-import type { PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { packContentsFromFiles, PackVisibility } from '@pioneer/rules/rule-elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { contentPackId, ContentText, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';

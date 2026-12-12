@@ -1,6 +1,8 @@
 import type { SlotContent } from '@pioneer/character/domain';
-import { ContentId, SlotRank } from '@pioneer/rules/sdk';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { ContentLookup } from './content-lookup';

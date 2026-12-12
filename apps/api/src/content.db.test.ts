@@ -9,19 +9,14 @@ import {
   seedContentPacks,
 } from '@pioneer/rules/infrastructure';
 import {
-  AncestryId,
   bundleEtag,
   BundleFile,
-  ContentId,
-  contentId,
   ContentManifest,
-  contentPackId,
   descriptionShard,
-  EntrySlug,
   packContentsFromFiles,
-  PackId,
-} from '@pioneer/rules/sdk';
-import type { KindBundles, PackBundles, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { KindBundles, PackBundles, PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId, contentId, contentPackId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { fixedClock, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { actingAs, createTestDatabase, FakeAuthenticator, testDatabaseUrl } from '@pioneer/shared/server/testing';

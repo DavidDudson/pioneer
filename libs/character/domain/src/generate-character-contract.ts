@@ -1,4 +1,5 @@
-import { ChoiceValue, ClassRoleSchema, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ClassRoleSchema, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { Character } from './character';

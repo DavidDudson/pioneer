@@ -122,9 +122,10 @@ tools/
 ```
 
 Dependency rule: `rules/*` depends only on `shared/kernel`, `shared/utils` (small helpers with no domain meaning,
-[ADR-0081](../adr/0081-small-shared-helpers-live-in-shared-utils.md)) and other `rules/*` libraries: `rules/formula` on the kernel
-alone, `rules/sdk` on `rules/formula`, and `dice`, `predicate`, `engine`, `catalog` and `ui` on `rules/sdk`. `rules/ui`
-and `rules/data-access`, the web-only `rules` libraries, also use frontier and `shared/web` respectively;
+[ADR-0081](../adr/0081-small-shared-helpers-live-in-shared-utils.md)) and other `rules/*` libraries: `rules/formula` on
+the kernel alone, `rules/sdk` on `rules/formula`, `rules/rule-elements` on `rules/sdk`, and `dice`, `predicate`, `engine`,
+`catalog` and `ui` on `rules/sdk` and `rules/rule-elements`. `rules/ui` and `rules/data-access`,
+the web-only `rules` libraries, also use frontier and `shared/web` respectively;
 `rules/infrastructure`, the one server-only one, also uses Drizzle and `shared/server` in its tests.
 Feature areas depend on `rules/*`, never the reverse.
 Frontier never depends on `rules/*`. Components that render rules data are presentational (in `ui` libraries, data in

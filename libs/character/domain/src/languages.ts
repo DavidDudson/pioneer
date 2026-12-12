@@ -1,5 +1,6 @@
-import { ContentId, LanguageCount, Level, Rarity, SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, LanguageAccess } from '@pioneer/rules/sdk';
+import { LanguageCount } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, LanguageAccess } from '@pioneer/rules/rule-elements';
+import { ContentId, Level, Rarity, SlotKey } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { BoostContent } from './attribute-boosts';

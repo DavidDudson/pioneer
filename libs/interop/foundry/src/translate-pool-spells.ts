@@ -1,4 +1,5 @@
-import { ContentId, contentId, EntrySlug, PackId, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 
 import { CURRICULA } from './school-curricula';

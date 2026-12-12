@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test';
 
 import { ContentId, contentId, EntrySlug, PackId, RuleReferences, unconditionalGrants } from '@pioneer/rules/core';
 import type { JsonValue } from '@pioneer/rules/core';
+import { ContentEntryModel } from '@pioneer/rules/sdk';
 import { fieldIssues } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
 
-import { ContentEntryModel } from './content-entry';
 import { ContentEntry } from './typed-content-entry';
 
 function issuesOf(schema: z.ZodType, value: JsonValue): ReadonlyArray<FieldIssue> {

@@ -4,8 +4,10 @@ import { spellcastingInPlay } from '@pioneer/rules/engine';
 import type { RankSlots, SpellcastingInPlay } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentEntryFile, ContentKind, RollOption } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES, encodedRule } from '@pioneer/rules/sdk/testing';
+import { ContentEntryFile } from '@pioneer/rules/rule-elements';
+import { encodedRule } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind, RollOption } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 const SPELLCASTING_RULE_KEYS = new Set(['SpellcastingEntry', 'SpellSlots', 'RepertoireCount']);

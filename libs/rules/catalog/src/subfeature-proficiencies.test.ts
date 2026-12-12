@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { ranksInPlay } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
-import { ContentRegistry, EntrySlug, Level, RuleIndex, Selector, SlotKey } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { EntrySlug, Level, RuleIndex, Selector, SlotKey } from '@pioneer/rules/sdk';
 import type { Proficiency } from '@pioneer/rules/sdk';
 
 import { contentCatalog } from './official-packs';

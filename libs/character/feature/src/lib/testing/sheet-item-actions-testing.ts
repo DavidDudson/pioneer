@@ -21,8 +21,8 @@ import {
 } from '@pioneer/character/domain/testing';
 import type { ItemFixture, RuneFixture } from '@pioneer/character/domain/testing';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { FundamentalRune, RuneType } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { ActionLine } from '@pioneer/rules/ui';
 
 import { ACTION_STAFF_CONTENT_KINDS } from '../sheet/sheet-actions';

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { RuleSlug } from '@pioneer/rules/rule-elements';
 import {
   Attribute,
   AttributeModifier,
@@ -14,7 +15,6 @@ import {
   Level,
   Modifier,
   Proficiency,
-  RuleSlug,
   Size,
   Trait,
 } from '@pioneer/rules/sdk';

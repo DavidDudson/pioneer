@@ -1,14 +1,6 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
-import type {
-  ChoiceValue,
-  ConditionValue,
-  GrantItemElement,
-  Origin,
-  OriginHop,
-  RuleElement,
-  RuleSlug,
-  Take,
-} from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, GrantItemElement, RuleElement, RuleSlug } from '@pioneer/rules/rule-elements';
+import type { ConditionValue, Origin, OriginHop, Take } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

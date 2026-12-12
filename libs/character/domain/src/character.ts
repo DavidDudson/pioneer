@@ -1,4 +1,7 @@
-import { AncestryId, ChoiceValue, ContentId } from '@pioneer/rules/sdk';
+// oxlint-disable max-lines -- the rule elements import from their own library, one line more than the limit left
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, InstantCodec, Version } from '@pioneer/shared/kernel';
 import type { Temporal, UserId } from '@pioneer/shared/kernel';

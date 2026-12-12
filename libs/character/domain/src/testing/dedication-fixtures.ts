@@ -1,6 +1,7 @@
+import type { ContentPack } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
 import { ContentId, ContentKind, SlotKey } from '@pioneer/rules/sdk';
-import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, predicateTable } from '@pioneer/rules/sdk/testing';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { JsonObject } from './json-fixture';
 

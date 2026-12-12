@@ -1,6 +1,7 @@
 import { spellAtRank } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SpellData, SpellRank, Trait } from '@pioneer/rules/sdk';
+import type { ContentId, SpellData, SpellRank, Trait } from '@pioneer/rules/sdk';
 import { spellDetailLine } from '@pioneer/rules/ui';
 import type { SpellDetailLine, Translate } from '@pioneer/rules/ui';
 

@@ -15,6 +15,9 @@ const ROOTS = [
 /** Where the content model may not reach: the rule elements, the typed overlay and the pack layer built on it. */
 const FORBIDDEN = /^(?:rule-element|typed-|content-pack|content-registry|content-bundle)/u;
 
+/** The sdk may not import the library that builds on it: that is the cycle this split removed. */
+const BACK_EDGE = /@pioneer\/rules\/rule-elements/u;
+
 const IMPORT = /(?:from|import)[\s(]*['"]\.\/(?<name>[\w-]+)['"]/gu;
 
 async function importsOf(file: string): Promise<ReadonlyArray<string>> {
@@ -61,5 +64,17 @@ describe('the content model', () => {
     const crossed = await crossings();
 
     expect(crossed).toStrictEqual([]);
+  });
+
+  test('imports nothing from rules-rule-elements', async () => {
+    const paths = await Array.fromAsync(new Bun.Glob('**/*.ts').scan(import.meta.dir));
+
+    const sources = await Promise.all(
+      paths.map(async (path) => ({ path, source: await Bun.file(`${import.meta.dir}/${path}`).text() })),
+    );
+
+    const offenders = sources.filter(({ source }) => BACK_EDGE.test(source)).map(({ path }) => path);
+
+    expect(offenders).toStrictEqual([]);
   });
 });

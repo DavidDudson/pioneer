@@ -1,15 +1,7 @@
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type { AdjustStrikeEffect, EffectStatus, StrikeEffect } from '@pioneer/rules/engine';
-import {
-  ContentId,
-  DamageType,
-  DieSize,
-  ModifierType,
-  Slug,
-  Trait,
-  WeaponCategory,
-  WeaponDamage,
-} from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { ContentId, DamageType, DieSize, ModifierType, Slug, Trait, WeaponDamage } from '@pioneer/rules/sdk';
 
 import { line } from '../testing/breakdown-fixtures';
 import type { PreviewEffect } from './entry-preview';

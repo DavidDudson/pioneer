@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { SummaryKind } from '@pioneer/rules/predicate';
-import { ContentText, Origin, OriginHop, Predicate, RuleSlug } from '@pioneer/rules/sdk';
+import { RuleSlug } from '@pioneer/rules/rule-elements';
+import { ContentText, Origin, OriginHop, Predicate } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { GrantEntry, GrantRoot } from './grant-entry';

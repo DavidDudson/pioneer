@@ -16,7 +16,8 @@ import {
 import type { CharacterDocument, SlotContent } from '@pioneer/character/domain';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { GrantResolution } from '@pioneer/rules/grants';
-import { ChoiceValue, ContentId, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, Level, SlotKey } from '@pioneer/rules/sdk';
 
 /** The ancestry the builds take when the packs have it; another is taken if not. */
 const PREFERRED_ANCESTRY = 'Human';

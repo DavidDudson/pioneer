@@ -1,5 +1,6 @@
 import { itemFixtureContent } from '@pioneer/character/domain/testing';
-import { BaseWeapon, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { BaseWeapon, WeaponGroup } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { weaponBases } from './weapon-bases';

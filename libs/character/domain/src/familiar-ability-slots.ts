@@ -1,7 +1,7 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import {
-  ChoiceValue,
   CompanionKind,
   FamiliarFeature,
   FamiliarPrerequisiteType,

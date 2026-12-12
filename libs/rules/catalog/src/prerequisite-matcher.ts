@@ -1,3 +1,4 @@
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import {
   Attribute,
   BlockKind,
@@ -10,14 +11,7 @@ import {
   Proficiency,
   RollOption,
 } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentKey,
-  Predicate,
-  PredicateStatement,
-  PrerequisiteClause,
-  RichText,
-} from '@pioneer/rules/sdk';
+import type { ContentKey, Predicate, PredicateStatement, PrerequisiteClause, RichText } from '@pioneer/rules/sdk';
 
 import { companionClause } from './prerequisite-companions';
 import { NAMED_KINDS, normalise, prerequisiteNames } from './prerequisite-names';

@@ -5,26 +5,24 @@ import type { AlterableItem, ItemNumbers, RuleInPlay, StatisticInputs, Statistic
 import { inPlay, wielded } from '@pioneer/rules/engine/testing';
 import { FormulaValue } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
+import { ChoiceValue, ContentRegistry, NumericItemProperty, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
 import type { Origin } from '@pioneer/rules/sdk';
 import {
-  ChoiceValue,
   ContentId,
   contentId,
   ContentKind,
-  ContentRegistry,
   EntrySlug,
   ModifierType,
-  NumericItemProperty,
   OriginHopKind,
   RollOption,
   RollOptionTail,
-  RuleElementKey,
   Selector,
   SlotKey,
   VariantRuleId,
   VariantStructure,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { core, coreRules } from './testing/core-rules';
 

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ActionCost, ContentId, HitPoints, RuleElement, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/rule-elements';
+import { ActionCost, ContentId, HitPoints, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { Uuid } from '@pioneer/shared/kernel';
 

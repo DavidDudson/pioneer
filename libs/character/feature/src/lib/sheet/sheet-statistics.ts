@@ -1,8 +1,8 @@
 import { characterStatistics, characterVitals, withPlay } from '@pioneer/character/domain';
 import type { ActiveEffect, Character } from '@pioneer/character/domain';
 import type { StatisticResult, StatisticValue, VitalsInPlay } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { Attribute, HitPoints, Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { NamedStatistic } from '@pioneer/rules/ui';
 
 import { withoutForms } from './sheet-effects';

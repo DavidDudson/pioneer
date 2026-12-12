@@ -470,7 +470,7 @@ because that is the dataset we import and the system we export to (see
 | Creature    | `BaseSpeed`, `Sense`, `CreatureSize`, `BattleForm`, `Language`, `ActorTraits`, `SpecialResource`, `SpecialStatistic`, `Aura`                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Actions     | `GrantAction` (an action becomes available, with its own predicate)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
-Each element is a discriminated union member with its own zod schema in `libs/rules/sdk`. Every element has an
+Each element is a discriminated union member with its own zod schema in `libs/rules/rule-elements`. Every element has an
 optional `predicate`, a `priority`, and an optional `display` hint. Unknown keys are a validation error; the
 importer reports Foundry elements it cannot translate rather than dropping them silently.
 

@@ -1,3 +1,4 @@
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import {
   AreaValue,
   castActions,
@@ -12,8 +13,6 @@ import {
 } from '@pioneer/rules/sdk';
 import type {
   CastActions,
-  ChoiceValue,
-  ContentRegistry,
   ContentText,
   DefenseValue,
   DurationValue,

@@ -1,4 +1,11 @@
 import type { LinkTarget } from '@pioneer/frontier';
+import type {
+  ContentEntry,
+  ContentPack,
+  ContentRegistry,
+  PackCreature,
+  PackStatistic,
+} from '@pioneer/rules/rule-elements';
 import {
   ContentId as ContentIdSchema,
   contentId,
@@ -7,15 +14,7 @@ import {
   slugName,
   Trait,
 } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentId,
-  ContentPack,
-  ContentRegistry,
-  ContentText,
-  PackCreature,
-  PackStatistic,
-} from '@pioneer/rules/sdk';
+import type { ContentId, ContentText } from '@pioneer/rules/sdk';
 import { entryTarget, humaniseTrait } from '@pioneer/rules/ui';
 import type { EntryPreview, EntryPreviews, RichTextLinks } from '@pioneer/rules/ui';
 

@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { CHARACTER_LEVEL_MIN, CharacterLevel, CLASS_SLOT, Seed } from '@pioneer/character/domain';
-import { ChoiceValue, ContentKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

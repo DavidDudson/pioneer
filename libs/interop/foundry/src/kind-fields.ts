@@ -1,5 +1,7 @@
-import { AttributeSchema, ContentKind, Proficiency, RuleElementKey, Size } from '@pioneer/rules/sdk';
-import type { Attribute, OwnTrait } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { OwnTrait } from '@pioneer/rules/rule-elements';
+import { AttributeSchema, ContentKind, Proficiency, Size } from '@pioneer/rules/sdk';
+import type { Attribute } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { resolveUuid } from './entry-references';

@@ -1,8 +1,8 @@
 import { InactiveReason, OverridePhase, OverrideStatusKind } from '@pioneer/rules/engine';
 import type { BreakdownLine, ModifierLabel, OverrideLine, OverrideStatus, StatisticValue } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
+import { ChangeMode, RuleNumber } from '@pioneer/rules/rule-elements';
 import {
-  ChangeMode,
   ContentId,
   contentId,
   ContentText,
@@ -10,7 +10,6 @@ import {
   ModifierType,
   Origin,
   PackId,
-  RuleNumber,
   StatisticKind,
 } from '@pioneer/rules/sdk';
 

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { ContentId, contentId, EntrySlug, PackId, ProficiencyBonusTable, RulesMessage } from '@pioneer/rules/core';
 import type { JsonValue } from '@pioneer/rules/core';
 import type { JsonObject } from '@pioneer/rules/core/testing';
+import { VariantRuleId } from '@pioneer/rules/sdk';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import type * as z from 'zod';
@@ -11,7 +12,6 @@ import { ContentPack, ContentPackSchema } from './content-pack';
 import { ContentRegistry } from './content-registry';
 import { RuleElement } from './rule-element';
 import { ContentPackBuilder } from './testing';
-import { VariantRuleId } from './variant-rule';
 
 const PLAYER_CORE = {
   untrained: '0',

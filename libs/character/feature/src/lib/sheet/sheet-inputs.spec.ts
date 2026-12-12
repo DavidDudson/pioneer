@@ -1,6 +1,7 @@
 import { CharacterBuilder, playerCoreClasses, playerCoreClassId } from '@pioneer/character/domain/testing';
-import { AncestryId, ContentRegistry, Feet, HitPoints, Selector } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { AncestryId, Feet, HitPoints, Selector } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { statisticInputsOf } from './sheet-inputs';

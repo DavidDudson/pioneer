@@ -1,18 +1,10 @@
 import { adjustStrike, alterItem } from '@pioneer/rules/engine';
 import type { AlteredItem, ItemNumbers, ModifierInputs } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
-import {
-  ContentKind,
-  Feet,
-  NumericItemProperty,
-  RollOptionTail,
-  RUNE_GRADE_MAX,
-  RuneGrade,
-  slugName,
-  Trait,
-  WeaponCategory,
-} from '@pioneer/rules/sdk';
-import type { DamageType, InventoryItemId, ItemBonus, RuleSlug, Slug } from '@pioneer/rules/sdk';
+import { NumericItemProperty, WeaponCategory } from '@pioneer/rules/rule-elements';
+import type { RuleSlug } from '@pioneer/rules/rule-elements';
+import { ContentKind, Feet, RollOptionTail, RUNE_GRADE_MAX, RuneGrade, slugName, Trait } from '@pioneer/rules/sdk';
+import type { DamageType, InventoryItemId, ItemBonus, Slug } from '@pioneer/rules/sdk';
 
 import type { ItemEntry } from './inventory-content';
 

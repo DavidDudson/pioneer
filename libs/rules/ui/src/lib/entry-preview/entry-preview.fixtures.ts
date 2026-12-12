@@ -1,6 +1,7 @@
 import { EffectChange, EffectStatusKind } from '@pioneer/rules/engine';
 import type { EffectLine, EffectStatus, SenseEffect } from '@pioneer/rules/engine';
 import { FormulaValue } from '@pioneer/rules/formula';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import {
   ConditionValue,
   ContentId,
@@ -14,7 +15,6 @@ import {
   ModifierType,
   PackId,
   RichText,
-  RuleElementKey,
   Selector,
   SourceRef,
   SpellRank,

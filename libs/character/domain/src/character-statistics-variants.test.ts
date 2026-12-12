@@ -2,18 +2,12 @@ import { describe, expect, test } from 'bun:test';
 
 import { BaseTermKind, RuleId, StatisticInputsJson } from '@pioneer/rules/engine';
 import type { StatisticInputs, StatisticResult, StatisticValue } from '@pioneer/rules/engine';
-import {
-  ContentId,
-  ContentLicense,
-  ContentPack,
-  ContentRegistry,
-  OriginHopKind,
-  RollOption,
-  Selector,
-  Trait,
-} from '@pioneer/rules/sdk';
-import type { OriginHop, VariantRuleEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, ContentLicense, OriginHopKind, RollOption, Selector, Trait } from '@pioneer/rules/sdk';
+import type { OriginHop } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 
 import { characterStatistics, rollSetup, rollSetups } from './character-statistics';
 import type { RollSetup, StatisticSources } from './character-statistics';

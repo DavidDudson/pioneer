@@ -9,8 +9,9 @@ import type {
   StrikeRulesInput,
   WeaponInputs,
 } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ActionCost, OriginHopKind, Selector } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { StatisticsMessage } from '@pioneer/rules/ui';
 import type { NamedStrike, StrikeOffer, StrikeSituations, StrikesShield } from '@pioneer/rules/ui';
 

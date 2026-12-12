@@ -1,5 +1,6 @@
 import { Truth } from '@pioneer/rules/predicate';
-import { RuleElementKey, SenseAcuity } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { SenseAcuity } from '@pioneer/rules/sdk';
 import type { ContentId, Feet, Origin } from '@pioneer/rules/sdk';
 
 import { battleFormInPlay } from './battle-form';

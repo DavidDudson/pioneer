@@ -7,8 +7,9 @@ import {
   picksOf,
 } from '@pioneer/character/domain';
 import type { Character, CountedMaxima, ResourcesSpent } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { EntrySlug, FamiliarAbilityType } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import type {
   FamiliarAbilityThrough,
   FamiliarAbilityUses,

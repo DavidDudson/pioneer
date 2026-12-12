@@ -1,15 +1,15 @@
 import type { ResolveReference } from '@pioneer/rules/formula';
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { ModifierTarget, parentOptions, RuleElementKey } from '@pioneer/rules/sdk';
+import { ModifierTarget, RuleElementKey } from '@pioneer/rules/rule-elements';
 import type {
   CriticalHitCheckElement,
-  DamageAdjustmentSubject,
   ImmunityElement,
   PersistentFlatCheckElement,
-  ProficiencyBonusTable,
   ResistanceElement,
   WeaknessElement,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import { parentOptions } from '@pioneer/rules/sdk';
+import type { DamageAdjustmentSubject, ProficiencyBonusTable } from '@pioneer/rules/sdk';
 
 import { battleFormInPlay } from './battle-form';
 import { formDefences } from './battle-form-defences';

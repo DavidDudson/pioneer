@@ -1,6 +1,7 @@
 import { FOUNDRY_IMPORTS } from '@pioneer/rules/catalog';
 import { specPacks } from '@pioneer/rules/catalog/spec-packs';
-import type { ContentKind, PackContents, PackContentsLoader, PackId } from '@pioneer/rules/sdk';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import type { ContentKind, PackId } from '@pioneer/rules/sdk';
 
 import { CHARACTER_CONTENT_KINDS } from '../data/content-registry-query';
 

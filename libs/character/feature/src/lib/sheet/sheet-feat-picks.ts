@@ -2,8 +2,9 @@ import { computed, untracked } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character, CharacterSlot } from '@pioneer/character/domain';
 import type { InlineEdit, LocaleFormat } from '@pioneer/frontier';
-import { ChoiceValue } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import type { FeatPickerRow } from '@pioneer/rules/ui';
 import type { MessageDescriptor, MessageParams } from '@pioneer/shared/kernel';
 

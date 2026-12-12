@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentId } from '@pioneer/rules/sdk';
 
 import { translateRules } from './translate-rules';
 import type { RuleTranslation } from './translate-rules';

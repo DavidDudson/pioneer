@@ -1,8 +1,9 @@
 import { CLASS_SLOT, classPickerContent, rootSlotOptions, skillContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentId, RichText } from '@pioneer/rules/sdk';
-import type { Attribute, AttributeModifiers, ContentRegistry, Selector, SlotKey } from '@pioneer/rules/sdk';
+import type { Attribute, AttributeModifiers, Selector, SlotKey } from '@pioneer/rules/sdk';
 import { ATTRIBUTE_MESSAGES, ClassPickerMessage, PROFICIENCY_NAMES, TRADITION_MESSAGES } from '@pioneer/rules/ui';
 import type { ClassPickerRow, KeyAttributePickerRow, SubclassPickerRow } from '@pioneer/rules/ui';
 import type { MessageParams } from '@pioneer/shared/kernel';

@@ -1,7 +1,9 @@
 import { NO_MODIFIERS, shieldsInPlay } from '@pioneer/rules/engine';
 import type { ModifierInputs, ShieldInPlay } from '@pioneer/rules/engine';
-import { ContentKind, Hardness, HitPoints, NumericItemProperty } from '@pioneer/rules/sdk';
-import type { ContentId, HardnessBonus, ShardDamage } from '@pioneer/rules/sdk';
+import { NumericItemProperty } from '@pioneer/rules/rule-elements';
+import type { HardnessBonus, ShardDamage } from '@pioneer/rules/rule-elements';
+import { ContentKind, Hardness, HitPoints } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { ContentNamespace, derivedId } from '@pioneer/shared/kernel';
 
 import { itemsIn } from './active-items';

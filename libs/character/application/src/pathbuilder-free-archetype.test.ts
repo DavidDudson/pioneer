@@ -5,16 +5,10 @@ import type { JsonObject } from '@pioneer/character/domain/testing';
 import { ImportKind, RuleBreakingCount, UnmatchedReason } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import {
-  Attribute,
-  ChoiceValue,
-  ContentId,
-  ContentKind,
-  SlotKey,
-  VariantRuleId,
-  VariantStructure,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent, predicateTable } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { Attribute, ContentId, ContentKind, SlotKey, VariantRuleId, VariantStructure } from '@pioneer/rules/sdk';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { InMemoryCharacterRepository } from './in-memory-character-repository';

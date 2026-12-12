@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { contentId, EntrySlug, PackId, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { contentId, EntrySlug, PackId } from '@pioneer/rules/sdk';
 
 import { rulesIn } from './testing/build-helpers';
 import { idOf, translate } from './testing/import-fixtures';

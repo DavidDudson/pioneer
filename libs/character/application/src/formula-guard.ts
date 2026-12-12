@@ -16,8 +16,9 @@ import {
   trainedInCrafting,
 } from '@pioneer/character/domain';
 import type { Character, FormulaPatch } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, CopperValue, EntrySlug } from '@pioneer/rules/sdk';
+import type { ContentId, CopperValue, EntrySlug } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

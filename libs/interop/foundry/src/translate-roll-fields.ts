@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 /** The check-shaping elements, which read a `selector` as `selectors` and share `type` and `removeAfterRoll`. */
 const ROLL_KEYS: ReadonlySet<string> = new Set([

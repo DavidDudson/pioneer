@@ -1,24 +1,27 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, ContentKind, entrySlug, PackId, Slug, slugName } from '@pioneer/rules/core';
-
-import { FEAT_FACETS } from './action-facets';
 import {
   COMMON_FACETS,
+  EntryCount,
+  facetCounts,
   FacetId,
+  facetsFor,
   FacetType,
   FacetValue,
   facetValues,
+  FEAT_FACETS,
+  FeatCategory,
+  filterEntries,
   leafFacetValues,
+  onlyValue,
   RangeBound,
+  SelectionKind,
+  SPELL_FACETS,
   UNKNOWN,
-} from './facet';
-import type { FacetDefinition } from './facet';
-import { EntryCount, facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
-import type { FacetCounts, FacetSelection, FilterState } from './facet-filter';
-import { FeatCategory } from './feat';
-import { facetsFor } from './kind-facets';
-import { SPELL_FACETS } from './spell-facets';
+} from '@pioneer/rules/sdk';
+import type { FacetCounts, FacetDefinition, FacetSelection, FilterState } from '@pioneer/rules/sdk';
+
 import { ContentEntry } from './typed-content-entry';
 
 const description = [{ type: 'paragraph', content: [{ type: 'text', text: 'A trait.' }] }];

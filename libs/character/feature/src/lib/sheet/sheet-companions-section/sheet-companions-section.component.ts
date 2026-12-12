@@ -4,7 +4,8 @@ import { CompanionArchiveReason, CompanionName } from '@pioneer/character/domain
 import type { Companion } from '@pioneer/character/domain';
 import { Button, Stack, Surface, Text } from '@pioneer/frontier';
 import { companionTiersFromFeats } from '@pioneer/rules/engine';
-import { ChoiceValue, ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
 import { CompanionPicker } from '@pioneer/rules/ui';
 import type { CompanionPick, CompanionSpeciesOption } from '@pioneer/rules/ui';
 

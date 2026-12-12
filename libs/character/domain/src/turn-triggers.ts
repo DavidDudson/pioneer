@@ -1,8 +1,10 @@
 import { appliesAutomatically, triggeredAbilities } from '@pioneer/rules/engine';
 import type { ActionCandidate, TriggerableAbility } from '@pioneer/rules/engine';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { ActionCost, ContentKind, HitPoints, RuleElementKey, TriggerEventType } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ActionCost, ContentKind, HitPoints, TriggerEventType } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { Uuid } from '@pioneer/shared/kernel';
 

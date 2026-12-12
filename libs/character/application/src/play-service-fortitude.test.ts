@@ -11,8 +11,9 @@ import {
 import type { Character } from '@pioneer/character/domain';
 import { HUMAN_HIT_POINTS, humanAncestryId } from '@pioneer/character/domain/testing';
 import type { StatisticResult } from '@pioneer/rules/engine';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { HitPoints, Selector, StatisticKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId, Uuid } from '@pioneer/shared/kernel';
 
 import { CharacterService } from './character-service';

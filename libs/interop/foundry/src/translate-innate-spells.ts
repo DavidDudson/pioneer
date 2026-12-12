@@ -1,4 +1,5 @@
-import { PackId, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { PackId } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { spellId } from './focus-plan';

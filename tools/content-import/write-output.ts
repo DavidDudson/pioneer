@@ -8,8 +8,10 @@ import path from 'node:path';
 
 import { ImportFile } from '@pioneer/interop/foundry';
 import type { PackOutput } from '@pioneer/interop/foundry';
-import { ContentEntryFile, tabledRule } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentId } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { tabledRule } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { Glob } from 'bun';
 
 import { CREATURE_FILE, creaturesOf, mergeCreatures, slugsOf, withCreatureBacklog } from './append-creatures.ts';

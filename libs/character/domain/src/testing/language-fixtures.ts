@@ -1,6 +1,7 @@
+import type { ContentPack } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
 import { Attribute, ContentId, ContentKind } from '@pioneer/rules/sdk';
-import type { ContentPack } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, predicateTable } from '@pioneer/rules/sdk/testing';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 import type { LanguageContent } from '../language-content';
 

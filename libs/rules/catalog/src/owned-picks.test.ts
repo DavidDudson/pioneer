@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentEntryFile, RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 
 const PACKS = `${import.meta.dir}/../../../../content/packs`;
 const MANIFEST = '/pack.json';

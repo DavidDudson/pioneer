@@ -1,6 +1,7 @@
 import type { ContentLookup, GrantResolution, OwnedItem } from '@pioneer/rules/grants';
-import { ContentKind, ContentText, RollOptionTail, RuleElementKey, Slug, slugName } from '@pioneer/rules/sdk';
-import type { RuleSlug } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RuleSlug } from '@pioneer/rules/rule-elements';
+import { ContentKind, ContentText, RollOptionTail, Slug, slugName } from '@pioneer/rules/sdk';
 
 import type { Inventory, InventoryItemId } from './inventory';
 import { equippedState } from './inventory-content';

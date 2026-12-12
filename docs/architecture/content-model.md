@@ -396,7 +396,7 @@ invested or identified is play state, not content.
 
 ### Creatures
 
-A `creature` entry holds a full stat block in `data` (`CreatureData`, `libs/rules/sdk/src/typed-content.ts`;
+A `creature` entry holds a full stat block in `data` (`CreatureData`, `libs/rules/rule-elements/src/typed-content.ts`;
 `creature.ts` holds the same schema with `rules` as references); its level, rarity and traits are the envelope's.
 The core numbers are required: `role`, `size`, `perception`, `attributes`,
 `armorClass`, `saves`, `hitPoints`, the three IWR lists and the land `speed`. The rest is optional, so an entry
@@ -664,7 +664,7 @@ when idle. Content browser search is server-side through per-locale `tsvector` (
   that locale's. A name or description the locale has no translation of is the `en` one with `untranslated: true`, so
   nothing is blank; the entry page marks a fallback description. The manifest's `ETag` is taken over the pack hashes and
   the locale's texts, so an edited translation is served on the next ask.
-- **Built from the seeded rows.** `contentBundles` (`libs/rules/sdk`) makes, per official pack, `pack.<hash>.json`
+- **Built from the seeded rows.** `contentBundles` (`libs/rules/rule-elements`) makes, per official pack, `pack.<hash>.json`
   (its `pack.json`), and per kind `<kind>.mech.<hash>.json` (entries sorted by id, without `name` or `description`)
   and `<kind>.names.en.<hash>.json` (id to name). The hash is the first 16 hex digits of SHA-256 of the bundle's
   canonical JSON, so equal content gives equal names, and a changed name changes only that kind's names bundle.
@@ -685,7 +685,7 @@ when idle. Content browser search is server-side through per-locale `tsvector` (
   description bundles and keeps it in IndexedDB like any bundle.
 - **Homebrew packs, for signed-in members.** `POST /api/content/homebrew/manifest` takes the pack ids a page uses
   and answers with the manifest of those packs and the packs they extend; `GET /api/content/homebrew/bundles/<pack>/<file>`
-  serves one bundle (`HomebrewContentContract`, `libs/rules/sdk`). `HomebrewBundleService` (`libs/homebrew/application`)
+  serves one bundle (`HomebrewContentContract`, `libs/rules/rule-elements`). `HomebrewBundleService` (`libs/homebrew/application`)
   keeps to the packs the user may read: a pack they may not read is left out of the manifest and its bundle is a 404,
   the same as a missing one. `StoredPackBundles` and `PackSetCache` (`libs/rules/infrastructure`) build the bundles once
   per set of stored `content_hash` values. Responses are `private`, so the edge Worker, which keeps only `public`

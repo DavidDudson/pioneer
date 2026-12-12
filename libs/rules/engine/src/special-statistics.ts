@@ -1,18 +1,17 @@
 import { Truth } from '@pioneer/rules/predicate';
+import { RuleElementKey, SpecialStatisticBase, SpecialStatisticType } from '@pioneer/rules/rule-elements';
+import type { SpecialStatisticElement } from '@pioneer/rules/rule-elements';
 import {
   ContentText,
   Domain,
   FormulaSource,
   RollOptionNamespace,
   RollOptionTail,
-  RuleElementKey,
   Selector,
-  SpecialStatisticBase,
-  SpecialStatisticType,
   StatisticDefinition,
   StatisticKind,
 } from '@pioneer/rules/sdk';
-import type { MagicTradition, Slug, SpecialStatisticElement } from '@pioneer/rules/sdk';
+import type { MagicTradition, Slug } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
 import { truthOf } from './rule-value';

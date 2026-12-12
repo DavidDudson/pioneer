@@ -3,7 +3,7 @@ import { TranslocoService } from '@jsverse/transloco';
 import { LocaleFormat } from '@pioneer/frontier';
 import { RollEffectStatusKind } from '@pioneer/rules/engine';
 import type { SubstituteRollLine } from '@pioneer/rules/engine';
-import { RuleSlug, SubstitutedRoll, SubstituteEffect } from '@pioneer/rules/sdk';
+import { RuleSlug, SubstitutedRoll, SubstituteEffect } from '@pioneer/rules/rule-elements';
 import { describe, expect, it } from 'vitest';
 
 import { ruleId, STEADY_GRIP } from '../../testing/breakdown-fixtures';

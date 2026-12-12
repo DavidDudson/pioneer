@@ -10,7 +10,7 @@ import type {
   NoteEffect,
   RollTwiceEffect,
 } from '@pioneer/rules/engine';
-import { DamageDiceCategory, DamageProperty } from '@pioneer/rules/sdk';
+import { DamageDiceCategory, DamageProperty } from '@pioneer/rules/rule-elements';
 import type { DamageType } from '@pioneer/rules/sdk';
 
 import { DAMAGE_TYPE_MESSAGES } from '../rich-text/rich-text-messages';

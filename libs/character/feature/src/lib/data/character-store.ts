@@ -28,7 +28,8 @@ import { PathbuilderImportContract } from '@pioneer/interop/pathbuilder';
 import type { CharacterImportReport, PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
 import { PioneerExportContract, PioneerImportContract } from '@pioneer/interop/pioneer';
 import type { PioneerCharacterFile, PioneerFileJson, PioneerImportPreview } from '@pioneer/interop/pioneer';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import { ApiClient, ApiError } from '@pioneer/shared/web';
 import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
 

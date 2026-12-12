@@ -1,7 +1,8 @@
 import { characterFocus, characterGrants, characterSpellcasting } from '@pioneer/character/domain';
 import type { CharacterDocument, CharacterFocus, SlotContent } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ContentId, isRollOptionStatement, RuleElementKey, SlotRank } from '@pioneer/rules/sdk';
+import { RuleElementKey, SlotRank } from '@pioneer/rules/rule-elements';
+import { ContentId, isRollOptionStatement } from '@pioneer/rules/sdk';
 import type { Predicate } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 

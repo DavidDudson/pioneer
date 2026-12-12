@@ -1,5 +1,7 @@
 import { kindOption } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantRoot } from '@pioneer/rules/grants';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, RuleElement } from '@pioneer/rules/rule-elements';
 import {
   ContentId,
   ContentKind,
@@ -11,19 +13,10 @@ import {
   MagicTraditionSchema,
   OriginHopKind,
   RollOption,
-  RuleElementKey,
   SpellRank,
   Trait,
 } from '@pioneer/rules/sdk';
-import type {
-  BadgeReevaluation,
-  ContentRegistry,
-  DamageFormula,
-  DurationCount,
-  EffectData,
-  OriginHop,
-  RuleElement,
-} from '@pioneer/rules/sdk';
+import type { BadgeReevaluation, DamageFormula, DurationCount, EffectData, OriginHop } from '@pioneer/rules/sdk';
 import { Pg, Uuid } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';

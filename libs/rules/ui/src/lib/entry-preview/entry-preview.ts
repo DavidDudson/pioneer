@@ -3,12 +3,12 @@ import type { Params } from '@angular/router';
 import { DRAWER_OPEN, DRAWER_PARAM } from '@pioneer/frontier';
 import type { LinkTarget } from '@pioneer/frontier';
 import type { EffectLine, SpellAtRank } from '@pioneer/rules/engine';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import { slugName } from '@pioneer/rules/sdk';
 import type {
   ConditionEnding,
   ConditionValue,
   ConditionValues,
-  ContentEntry,
   ContentId,
   ContentLevel,
   ContentText,
