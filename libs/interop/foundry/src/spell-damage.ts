@@ -102,7 +102,7 @@ function damagePart(
     key: partKey(key),
     formula: part.applyMod === true ? `${formula}${SPELLCASTING_MODIFIER}` : formula,
     ...damageType,
-    ...present({ category: part.category ?? undefined }),
+    ...present({ category: part.category === '' ? undefined : (part.category ?? undefined) }),
     kinds: part.kinds ?? DEFAULT_KINDS,
     ...present({ materials: materials.length > 0 ? materials : undefined }),
   };

@@ -105,6 +105,11 @@ const RANKED = [
   { skill: 'skill:religion', proficiency: 'expert' },
 ];
 
+/** Consecrate with a primary check of exactly `skills`. */
+function withSkills(skills: ReadonlyArray<string>): KindedEntry {
+  return { ...consecrate, data: { ...consecrate.data, primary: { skills } } };
+}
+
 /** Consecrate with a primary check of Arcana and Religion, as `check` says. */
 function withRanks(check: JsonObject): KindedEntry {
   return {
@@ -142,6 +147,15 @@ describe('ritual, tradition and effect kinds', () => {
     expect(found(ritual)).toStrictEqual([`data.primary.skills.1 ${RulesMessage.SkillSelector}`]);
     expect(found({ ...arcane, data: { skill: 'perception' } })).toStrictEqual([
       `data.skill ${RulesMessage.SkillSelector}`,
+    ]);
+  });
+
+  test('a check lists up to five skills (Purify Tanglebriar), and no more', () => {
+    const skills = ['arcana', 'nature', 'religion', 'survival', 'lore:tanglebriar'].map((each) => `skill:${each}`);
+
+    expect(issues(withSkills(skills))).toStrictEqual([]);
+    expect(found(withSkills([...skills, 'skill:occultism'])).map((each) => each.split(' ')[0])).toStrictEqual([
+      'data.primary',
     ]);
   });
 

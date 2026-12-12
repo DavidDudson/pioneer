@@ -10,7 +10,7 @@ import { castingFields } from './spell-casting';
 import { uniqueItems } from './unique-items';
 import { Dc } from './units';
 
-const CHECK_SKILLS_MAX = 4;
+const CHECK_SKILLS_MAX = 5;
 const SECONDARY_CHECKS_MAX = 8;
 
 /** How many secondary casters a ritual needs. */

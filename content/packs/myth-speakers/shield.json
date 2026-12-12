@@ -170,5 +170,141 @@
       "hitPoints": 90,
       "acBonus": 2
     }
+  },
+  {
+    "id": "38b0c642-96fd-5ac4-ae01-f4d2c088fa2d",
+    "pack": "myth-speakers",
+    "kind": "shield",
+    "slug": "shield:worldscale-shield",
+    "name": "Worldscale Shield",
+    "level": 8,
+    "rarity": "rare",
+    "traits": ["magical", "mythic"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "myth-speakers"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "It's believed that four "
+          },
+          {
+            "type": "text",
+            "text": "worldscale shields",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " (Hardness 9, HP 60, BT 30) exist, each made from the scale of one of the four worldscale serpents rumored to burrow through the heart of the world. When a hero-god went to slay one of these serpents, they found that they first needed to tear a scale from the beast's body to reveal the vulnerable flesh beneath. These four scales removed became the four "
+          },
+          {
+            "type": "text",
+            "text": "worldscale shields",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate—Absorb Blow",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "free"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " You would take physical damage (bludgeoning, piercing, or slashing) from an attack and you have your "
+          },
+          {
+            "type": "text",
+            "text": "worldscale shield",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " Raised"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Spend 1 Mythic Point. The "
+          },
+          {
+            "type": "text",
+            "text": "worldscale shield",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " completely absorbs the blow, preventing all damage that you would have taken from the attack. The "
+          },
+          {
+            "type": "text",
+            "text": "worldscale shield",
+            "marks": ["emphasis"]
+          },
+          {
+            "type": "text",
+            "text": " breaks. If it was already broken, it is destroyed."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.EwZS3HoywMMJwnBZ"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 500
+        }
+      },
+      "bulk": "light",
+      "hardness": 0,
+      "hitPoints": 0,
+      "acBonus": 2
+    }
   }
 ]
