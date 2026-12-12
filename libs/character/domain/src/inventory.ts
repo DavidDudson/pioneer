@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { CharacterId } from './character-fields';
 import { LedgerEntrySchema } from './coin-ledger';
 import { CoinsSchema } from './coins';
+import { CompanionId } from './companion';
 import { byId, containersOf } from './inventory-containers';
 import { movedOut, withContainer, withName } from './inventory-line-edits';
 import { CarrySchema, CarryState, handsInUse, investedCount, STOWED } from './item-carry';
@@ -41,7 +42,7 @@ export type InventoryItemName = z.infer<typeof InventoryItemName>;
 
 /**
  * An item the character has: the content it is, how many, the item it is stowed in (none when carried loose), the
- * player's name for it, how it is carried, whether it is invested or broken, its etched runes and their `state`.
+ * player's name for it, how it is carried, whether it is invested or broken, its etched runes, their `state`, `companion`.
  * An invested item stays invested while it is off, but only works while it is worn or held as it is used
  * (`activeState`). A broken item stays broken, through daily preparations too, until the player marks it repaired.
  * A line with no `origin` is the player's; an `import` line is kept as imported, however far it is past the limits.
@@ -63,6 +64,7 @@ export const InventoryItemSchema = z.strictObject({
   keyItem: KeyItemId.optional(),
   /** The character a bonded item (usage `bonded`) is bonded to, who uses its activations wherever it is. */
   bondedTo: CharacterId.optional(),
+  companion: CompanionId.optional(),
 });
 
 export type InventoryItem = z.infer<typeof InventoryItemSchema>;

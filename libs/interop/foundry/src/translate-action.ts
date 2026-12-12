@@ -14,6 +14,8 @@ import * as z from 'zod';
 import type { FoundryLinks } from './enricher-context';
 import { resolveUuid } from './entry-references';
 import type { EntryReferences } from './entry-references';
+import { expandLocalize } from './foundry-lang';
+import type { FoundryLang } from './foundry-release';
 import { htmlToRichText } from './html-rich-text';
 import { ENVELOPE_FIELDS, KindDataGapReason, report } from './kind-data-gaps';
 import type { GapLog, KindInput } from './kind-data-gaps';
@@ -189,6 +191,13 @@ const USAGE_PARAGRAPHS = {
 
 type UsageField = keyof typeof USAGE_PARAGRAPHS;
 
+/** What a usage paragraph is read with: the links it resolves against, and the lang its `@Localize` glossary lines expand from. */
+interface UsageContext {
+  readonly links: FoundryLinks | undefined;
+  readonly lang: FoundryLang;
+  readonly name: string;
+}
+
 /** Anything beyond words: tags, entities, `@UUID[…]` and other enrichers, inline rolls. */
 const MARKUP = /[<>&@[\]{}]/u;
 
@@ -217,12 +226,10 @@ export function plainWords(field: string, text: string, log: GapLog): RichText |
  * are, so its links and inline checks stay; blank text is none. Markup and enrichers it cannot map are reported with
  * the description, which holds the same paragraph.
  */
-function usageOf(
-  field: UsageField,
-  { description }: FoundryActionSystem,
-  links: FoundryLinks | undefined,
-): RichText | undefined {
-  const text = USAGE_PARAGRAPHS[field].exec(description?.value ?? '')?.groups?.['text']?.trim() ?? '';
+function usageOf(field: UsageField, { description }: FoundryActionSystem, context: UsageContext): RichText | undefined {
+  const { links, lang, name } = context;
+  const expanded = expandLocalize(description?.value ?? '', lang, { item: name }).text;
+  const text = USAGE_PARAGRAPHS[field].exec(expanded)?.groups?.['text']?.trim() ?? '';
   const { richText } = htmlToRichText(text, links);
 
   return richText.length === 0 ? undefined : richText;
@@ -234,14 +241,15 @@ function familiarAbilityIn(category: ActionCategory | undefined, slug: EntrySlug
 }
 
 /** Every field but the cost, the ones that are set. */
-function usage(fields: FoundryActionSystem, { references, links, log, envelope }: KindInput): object {
+function usage(fields: FoundryActionSystem, { references, links, lang, log, envelope, document }: KindInput): object {
   const category = categoryOf(fields, log);
+  const context = { links, lang: lang ?? {}, name: document.name };
 
   const set = {
     category,
     familiarAbility: familiarAbilityIn(category, envelope.slug),
-    requirementsText: usageOf('requirements', fields, links),
-    trigger: usageOf('trigger', fields, links),
+    requirementsText: usageOf('requirements', fields, context),
+    trigger: usageOf('trigger', fields, context),
     frequency: frequencyOf(fields, log, envelope.slug),
     selfEffect: selfEffectOf(fields, references, log),
   };

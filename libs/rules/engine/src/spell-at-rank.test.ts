@@ -115,6 +115,13 @@ describe('spellAtRank', () => {
     expect(Number(atFive.targets?.any[0]?.count)).toBe(2);
   });
 
+  test('a damage that reads the rank rolls the rank it is cast at (Purging Toxins)', () => {
+    const toxins = { rank: 3, damage: [{ key: '0', formula: '@item.rank', damageType: 'poison', kinds: ['damage'] }] };
+
+    expect(formulasAt(toxins, 3)).toEqual(['3']);
+    expect(formulasAt(toxins, 5)).toEqual(['5']);
+  });
+
   test('a variant has the spell’s fields with its own laid over, heightened the same way', () => {
     const withVariant = {
       ...FIREBALL,

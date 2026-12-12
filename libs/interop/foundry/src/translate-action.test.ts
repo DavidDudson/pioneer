@@ -221,6 +221,26 @@ describe('translateKindData: action values', () => {
     ]);
   });
 
+  test('a reaction whose trigger is a glossary line takes it from the lang table', () => {
+    const description = { value: '<p>@Localize[PF2E.NPC.Abilities.Glossary.Buck]</p>' };
+
+    const glossary = {
+      PF2E: {
+        NPC: { Abilities: { Glossary: { Buck: '<p><strong>Trigger</strong> A rider uses Command an Animal.</p>' } } },
+      },
+    };
+
+    const translation = translate([action({ actionType: { value: 'reaction' }, description })], { lang: glossary });
+
+    const data: unknown = entryOf(translation, 'test-action')?.kindData?.data;
+
+    expect(data).toEqual({
+      cost: ActionCost.Reaction,
+      trigger: [{ type: 'paragraph', content: [{ type: 'text', text: 'A rider uses Command an Animal.' }] }],
+    });
+    expect(gapsOf(translation)).toEqual([]);
+  });
+
   test('selfEffect resolves to the effect entry by compendium UUID, or is reported', () => {
     const effect = idOf('effect:effect-raise-a-shield');
 

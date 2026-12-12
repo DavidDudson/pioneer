@@ -89,6 +89,18 @@ describe('translateKindData: spell variants', () => {
     ]);
   });
 
+  test('an overlay that sets an empty rules list reports nothing', () => {
+    const blade = spell('sUnBlAdE00000001', 'Sun Blade', {
+      level: { value: 2 },
+      time: { value: '2' },
+      overlays: {
+        o1: { overlayType: 'override', sort: 1, system: { range: { value: '30 feet' }, rules: [] } },
+      },
+    });
+
+    expect(gapsOf(translate([blade]))).toEqual([]);
+  });
+
   test('damage type variants set the type of a part, and the rest of the part stays', () => {
     const breath = spell('bReAtH0000000001', 'Breathe Fire', {
       level: { value: 1 },

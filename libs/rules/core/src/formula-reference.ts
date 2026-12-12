@@ -36,6 +36,7 @@ export const ReferenceKind = {
   ItemLevel: 'item-level',
   ItemValue: 'item-value',
   ItemOriginLevel: 'item-origin-level',
+  ItemRank: 'item-rank',
   Flag: 'flag',
   WeaponAttributeModifier: 'weapon-attribute-modifier',
   WeaponDamageModifier: 'weapon-damage-modifier',
@@ -61,6 +62,7 @@ export type KnownReference =
   | { readonly kind: typeof ReferenceKind.ItemLevel }
   | { readonly kind: typeof ReferenceKind.ItemValue }
   | { readonly kind: typeof ReferenceKind.ItemOriginLevel }
+  | { readonly kind: typeof ReferenceKind.ItemRank }
   | { readonly kind: typeof ReferenceKind.Flag; readonly flag: FlagName }
   | SourceReference;
 
@@ -133,6 +135,7 @@ export const REFERENCE_CATALOGUE: Readonly<Record<ReferenceKind, ReferenceDefini
   [ReferenceKind.ItemLevel]: reference('item.level', ITEM, RulesMessage.ReferenceItemLevel),
   [ReferenceKind.ItemValue]: reference('item.value', ITEM, RulesMessage.ReferenceItemValue),
   [ReferenceKind.ItemOriginLevel]: reference('item.origin.level', ITEM, RulesMessage.ReferenceItemOriginLevel),
+  [ReferenceKind.ItemRank]: reference('item.rank', ITEM, RulesMessage.ReferenceItemRank),
   [ReferenceKind.Flag]: reference('flag.<flag>', ACTOR, RulesMessage.ReferenceFlag),
   [ReferenceKind.WeaponAttributeModifier]: reference(
     'weapon.attr',
@@ -255,6 +258,7 @@ const PLAIN_KINDS = [
   ReferenceKind.ItemLevel,
   ReferenceKind.ItemValue,
   ReferenceKind.ItemOriginLevel,
+  ReferenceKind.ItemRank,
   ReferenceKind.WeaponAttributeModifier,
   ReferenceKind.WeaponDamageModifier,
   ReferenceKind.WeaponProficiencyBonus,

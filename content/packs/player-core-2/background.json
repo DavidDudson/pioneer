@@ -1,5 +1,51 @@
 [
   {
+    "id": "30ba8fba-d952-5adc-8a03-c77b805c1d30",
+    "pack": "player-core-2",
+    "kind": "background",
+    "slug": "background:amnesiac",
+    "name": "Amnesiac",
+    "rarity": "rare",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "player-core-2"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Your background is... well... honestly, you can't remember! You might have inklings deep within your mind, undercurrents of unusual emotions or unexpected responses to certain people or situations, but ultimately you don't know who you once were. You might be adventuring specifically to help discover yourself. It's up to you and the GM how to handle the truth of your character's backstory. You could leave it to the GM so it's a secret, work together with the GM, or even choose to leave it undecided until later. In any case, you and your GM should determine a few noteworthy details about your character or their belongings to get the first clues to your past."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "You gain three free attribute boosts. You choose two, and the GM chooses the third based on their first inklings of your character's possible history."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.backgrounds.Item.0ZfBP7Tp2P3WN7Dp"
+    },
+    "data": {
+      "boosts": [
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["cha", "con", "dex", "int", "str", "wis"],
+        ["cha", "con", "dex", "int", "str", "wis"]
+      ]
+    }
+  },
+  {
     "id": "bf7a46b9-fc5a-550a-a7b9-28d098a6eaff",
     "pack": "player-core-2",
     "kind": "background",

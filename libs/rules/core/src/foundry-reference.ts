@@ -47,6 +47,7 @@ const FOUNDRY_SPELLINGS = [
   ['item.system.badge.value', 'item.value'],
   ['item.system.value.value', 'item.value'],
   ['item.origin.level', 'item.origin.level'],
+  ['item.rank', 'item.rank'],
 ] as const;
 
 /** Foundry spelling, then Pioneer path, of the actor flags a rolled badge reads (`@actor.flags.system.consumeFear`). */

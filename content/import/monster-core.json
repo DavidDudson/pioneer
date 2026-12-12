@@ -25,58 +25,6 @@
     {
       "type": "entry",
       "pack": "monster-core",
-      "slug": "action:buck",
-      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.nZMQh4AaBr291TUf",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "trigger",
-          "raw": {
-            "cost": "reaction",
-            "category": "defensive"
-          }
-        },
-        {
-          "type": "enricher",
-          "enricher": "@Check[dc]"
-        }
-      ],
-      "document": {
-        "_id": "nZMQh4AaBr291TUf",
-        "name": "Buck",
-        "type": "action",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Monster Core",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>@Check[reflex|dc:]</p>\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Buck]</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "reaction"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "defensive"
-        }
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
       "slug": "action:bulwark-serpentstone-breath",
       "foundry": "Compendium.pf2e.bestiary-family-ability-glossary.Item.qrdDLvBJMrLYtFQ8",
       "gaps": [
@@ -125,55 +73,6 @@
           "enricher": "[[/act]]"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:ferocity",
-      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.N1kstYbHScxgUQtN",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "trigger",
-          "raw": {
-            "cost": "reaction",
-            "category": "defensive"
-          }
-        }
-      ],
-      "document": {
-        "_id": "N1kstYbHScxgUQtN",
-        "name": "Ferocity",
-        "type": "action",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Monster Core",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Ferocity]</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "reaction"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "defensive",
-          "deathNote": true
-        }
-      }
     },
     {
       "type": "entry",
@@ -479,102 +378,6 @@
           "enricher": "[[/act]]"
         }
       ]
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:reactive-strike",
-      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.W7SbTykXrNwxDzJc",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "trigger",
-          "raw": {
-            "cost": "reaction",
-            "category": "defensive"
-          }
-        }
-      ],
-      "document": {
-        "_id": "W7SbTykXrNwxDzJc",
-        "name": "Reactive Strike",
-        "type": "action",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Monster Core",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "reaction"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "defensive"
-        }
-      }
-    },
-    {
-      "type": "entry",
-      "pack": "monster-core",
-      "slug": "action:shield-block",
-      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.m4HQ2o5aPxjXf2kY",
-      "leftOut": {
-        "reason": "no-kind-data",
-        "detail": ""
-      },
-      "gaps": [
-        {
-          "type": "field",
-          "reason": "invalid-data",
-          "field": "trigger",
-          "raw": {
-            "cost": "reaction",
-            "category": "defensive"
-          }
-        }
-      ],
-      "document": {
-        "_id": "m4HQ2o5aPxjXf2kY",
-        "name": "Shield Block",
-        "type": "action",
-        "system": {
-          "publication": {
-            "title": "Pathfinder Monster Core",
-            "license": "ORC",
-            "remaster": true
-          },
-          "traits": {
-            "value": [],
-            "rarity": "common"
-          },
-          "description": {
-            "value": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ShieldBlock]</p>"
-          },
-          "rules": [],
-          "actionType": {
-            "value": "reaction"
-          },
-          "actions": {
-            "value": null
-          },
-          "category": "defensive"
-        }
-      }
     },
     {
       "type": "entry",
@@ -15438,6 +15241,18 @@
       "slug": "locathah",
       "reason": "missing-description",
       "detail": "PF2E.TraitDescriptionLocathah"
+    },
+    {
+      "type": "entry",
+      "pack": "monster-core",
+      "slug": "action:buck",
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.nZMQh4AaBr291TUf",
+      "gaps": [
+        {
+          "type": "enricher",
+          "enricher": "@Check[dc]"
+        }
+      ]
     }
   ]
 }

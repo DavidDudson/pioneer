@@ -285,26 +285,27 @@ is one Foundry's JavaScript met too.
 Statistic base formulas and rule element values share one vocabulary of references (ADR-0016), catalogued in
 `libs/rules/sdk` (`formula-reference.ts`). Stored formulas use these paths only:
 
-| Reference            | Scope        | Value                                                                                       |
-| -------------------- | ------------ | ------------------------------------------------------------------------------------------- |
-| `@level`             | actor        | The character's level                                                                       |
-| `@attr.<attribute>`  | actor        | The attribute modifier, `@attr.str` to `@attr.cha`                                          |
-| `@attr.dex.capped`   | actor        | The Dexterity modifier after the armor's Dexterity cap (`DexterityCap`)                     |
-| `@attr.key`          | actor        | The modifier of the key attribute chosen for the character's class                          |
-| `@ancestry.hp`       | actor        | The Hit Points the character's ancestry gives                                               |
-| `@ancestry.speed`    | actor        | The land Speed the character's ancestry gives                                               |
-| `@class.hp`          | actor        | The Hit Points the character's class gives each level, before Constitution                  |
-| `@prof.<selector>`   | actor        | The proficiency bonus for a statistic: its rank's formula in the proficiency bonus table    |
-| `@rank.<selector>`   | actor        | The proficiency rank for a statistic, 0 (untrained) to 4 (legendary)                        |
-| `@stat.<selector>`   | actor        | Another statistic's base, before its modifiers, such as the spell attack in a spell DC      |
-| `@item.level`        | item         | The level of the item the rule element is on                                                |
-| `@item.value`        | item         | The value of the condition the rule element is on: 2 on Frightened 2                        |
-| `@item.origin.level` | item         | The level of the spell or feat that applied the effect the element is on                    |
-| `@flag.<flag>`       | actor        | An actor flag a rule element sets: `@flag.consumeFear`, `@flag.corrosiveBody.rank`          |
-| `@weapon.attr`       | weapon       | The modifier the weapon attacks with: Strength, Dexterity at range, the higher with finesse |
-| `@weapon.prof`       | weapon       | The proficiency bonus for the weapon's category, `attack:<category>`                        |
-| `@spellcasting.attr` | spellcasting | The modifier for the spellcasting entry's attribute                                         |
-| `@spellcasting.prof` | spellcasting | The proficiency bonus for spellcasting, `spellcasting`, one rank for every entry            |
+| Reference            | Scope        | Value                                                                                        |
+| -------------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| `@level`             | actor        | The character's level                                                                        |
+| `@attr.<attribute>`  | actor        | The attribute modifier, `@attr.str` to `@attr.cha`                                           |
+| `@attr.dex.capped`   | actor        | The Dexterity modifier after the armor's Dexterity cap (`DexterityCap`)                      |
+| `@attr.key`          | actor        | The modifier of the key attribute chosen for the character's class                           |
+| `@ancestry.hp`       | actor        | The Hit Points the character's ancestry gives                                                |
+| `@ancestry.speed`    | actor        | The land Speed the character's ancestry gives                                                |
+| `@class.hp`          | actor        | The Hit Points the character's class gives each level, before Constitution                   |
+| `@prof.<selector>`   | actor        | The proficiency bonus for a statistic: its rank's formula in the proficiency bonus table     |
+| `@rank.<selector>`   | actor        | The proficiency rank for a statistic, 0 (untrained) to 4 (legendary)                         |
+| `@stat.<selector>`   | actor        | Another statistic's base, before its modifiers, such as the spell attack in a spell DC       |
+| `@item.level`        | item         | The level of the item the rule element is on                                                 |
+| `@item.value`        | item         | The value of the condition the rule element is on: 2 on Frightened 2                         |
+| `@item.origin.level` | item         | The level of the spell or feat that applied the effect the element is on                     |
+| `@item.rank`         | item         | The rank a spell is cast at, in a spell's damage formula (written in when the spell is cast) |
+| `@flag.<flag>`       | actor        | An actor flag a rule element sets: `@flag.consumeFear`, `@flag.corrosiveBody.rank`           |
+| `@weapon.attr`       | weapon       | The modifier the weapon attacks with: Strength, Dexterity at range, the higher with finesse  |
+| `@weapon.prof`       | weapon       | The proficiency bonus for the weapon's category, `attack:<category>`                         |
+| `@spellcasting.attr` | spellcasting | The modifier for the spellcasting entry's attribute                                          |
+| `@spellcasting.prof` | spellcasting | The proficiency bonus for spellcasting, `spellcasting`, one rank for every entry             |
 
 - A selector's colons are written as dots, since references have none: `@prof.save.fortitude` is the bonus for
   `save:fortitude`, `@rank.attack.martial` the rank for `attack:martial`.
@@ -343,6 +344,7 @@ The catalogue also holds the Foundry spellings the importer translates (`FOUNDRY
 | `@item.level`, `@item.system.level.value`                                     | `@item.level`              |
 | `@item.badge.value`, `@item.system.value.value`                               | `@item.value`              |
 | `@item.origin.level`                                                          | `@item.origin.level`       |
+| `@item.rank`                                                                  | `@item.rank`               |
 | `@actor.flags.system.<flag>`                                                  | `@flag.<flag>`             |
 
 The importer reports any other Foundry path as untranslatable. The exporter writes the first spelling listed. Paths

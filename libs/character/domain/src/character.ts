@@ -223,6 +223,7 @@ export class Character {
       case CharacterPatchField.InvestItem:
       case CharacterPatchField.SetItemBroken:
       case CharacterPatchField.SetItemState:
+      case CharacterPatchField.SetItemCompanion:
       case CharacterPatchField.EtchRune:
       case CharacterPatchField.EraseRune:
       case CharacterPatchField.TransferRune: {
