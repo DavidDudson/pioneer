@@ -470,6 +470,13 @@
           "master": "Master ability"
         }
       },
+      "swap": {
+        "heading": "Versatile Form",
+        "hint": "Once a day, spend 10 minutes to change one of the familiar's abilities.",
+        "change": "Change {name}",
+        "label": "Ability to take the place of {name}",
+        "spent": "Already changed an ability today. It comes back at daily preparations."
+      },
       "status": {
         "active": "Active",
         "absent": "Absent",

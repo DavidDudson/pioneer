@@ -1,4 +1,4 @@
-import { CompanionKind, ContentId, SlotKey } from '@pioneer/rules/sdk';
+import { CompanionKind, ContentId, FamiliarKind, SlotKey } from '@pioneer/rules/sdk';
 import { InstantCodec, Uuid, Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
@@ -25,9 +25,10 @@ export type CompanionArchiveReason = ValueOf<typeof CompanionArchiveReason>;
 
 /**
  * What a familiar looks like and is made of. Its shape settles with the familiar rules; until then it is an open object
- * that `schema_version` can tighten later (ADR-0079).
+ * that `schema_version` can tighten later (ADR-0079). `kind` is what it is made of, for the abilities only some kinds
+ * take (Versatile Form needs a construct); a familiar that records none is of no known kind.
  */
-export const FamiliarForm = z.looseObject({});
+export const FamiliarForm = z.looseObject({ kind: z.enum(FamiliarKind).optional() });
 
 export type FamiliarForm = z.output<typeof FamiliarForm>;
 

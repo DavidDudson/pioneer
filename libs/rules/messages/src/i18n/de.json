@@ -470,6 +470,13 @@
           "master": "Fähigkeit des Meisters"
         }
       },
+      "swap": {
+        "heading": "Vielseitige Gestalt",
+        "hint": "Einmal täglich: 10 Minuten aufwenden, um eine Fähigkeit des Vertrauten zu ändern.",
+        "change": "{name} ändern",
+        "label": "Fähigkeit als Ersatz für {name}",
+        "spent": "Heute schon eine Fähigkeit geändert. Sie ist nach den täglichen Vorbereitungen wieder verfügbar."
+      },
       "status": {
         "active": "Aktiv",
         "absent": "Abwesend",
