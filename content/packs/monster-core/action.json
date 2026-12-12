@@ -238,6 +238,132 @@
     }
   },
   {
+    "id": "d191dc26-1c54-5e33-8bd9-a6a1a87197c1",
+    "pack": "monster-core",
+    "kind": "action",
+    "slug": "action:buck",
+    "name": "Buck",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "monster-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "check",
+            "statistic": "save:reflex"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts will not use this reaction against a trusted creature unless the mounts are spooked or mistreated."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature "
+          },
+          {
+            "type": "ref",
+            "id": "32917880-2e62-5d41-a358-be034f09f473",
+            "label": "Mounts"
+          },
+          {
+            "type": "text",
+            "text": " or uses the "
+          },
+          {
+            "type": "ref",
+            "id": "d2ee3667-6ce5-5e1c-9ad2-87ef8eb48190"
+          },
+          {
+            "type": "text",
+            "text": " action while riding the monster."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land "
+          },
+          {
+            "type": "ref",
+            "id": "efb345ac-5a42-5803-8f39-4b6cc1beb364"
+          },
+          {
+            "type": "text",
+            "text": ". If the save is a critical failure, the triggering creature also takes "
+          },
+          {
+            "type": "damage",
+            "instances": [
+              {
+                "formula": "1d6",
+                "damageType": "bludgeoning"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " damage in addition to the normal damage for the fall."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.nZMQh4AaBr291TUf"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A creature Mounts or uses the Command an Animal action while riding the monster."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "e5c13bdf-b06a-5057-aaed-e125aff9f955",
     "pack": "monster-core",
     "kind": "action",
@@ -954,6 +1080,81 @@
     },
     "data": {
       "category": "defensive"
+    }
+  },
+  {
+    "id": "7a77beed-1b48-51b4-ad77-e4c907ed9780",
+    "pack": "monster-core",
+    "kind": "action",
+    "slug": "action:ferocity",
+    "name": "Ferocity",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "monster-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The monster is reduced to 0 HP."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The monster avoids being knocked out and remains at 1 HP, but its "
+          },
+          {
+            "type": "ref",
+            "id": "75a13368-4247-5b0b-9fad-e611ec1900fe"
+          },
+          {
+            "type": "text",
+            "text": " value increases by 1. When it is Wounded 3, it can no longer use this ability"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.N1kstYbHScxgUQtN"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The monster is reduced to 0 HP."
+            }
+          ]
+        }
+      ]
     }
   },
   {
@@ -4545,6 +4746,73 @@
     }
   },
   {
+    "id": "99df72c6-b368-5f36-8fad-ab3611a8780c",
+    "pack": "monster-core",
+    "kind": "action",
+    "slug": "action:reactive-strike",
+    "name": "Reactive Strike",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "monster-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " A creature within the monster's reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The monster attempts a melee Strike against the triggering creature. If the attack is a critical hit and the trigger was a manipulate action, the monster disrupts that action. This Strike doesn't count toward the monster's multiple attack penalty, and its multiple attack penalty doesn't apply to this Strike."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.W7SbTykXrNwxDzJc"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "A creature within the monster's reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "id": "2cd164bb-f325-580d-a2c4-b8f9a514ba9e",
     "pack": "monster-core",
     "kind": "action",
@@ -4702,6 +4970,73 @@
     },
     "data": {
       "category": "interaction"
+    }
+  },
+  {
+    "id": "83ab0908-bbb1-5fea-8f91-0c9704cdf468",
+    "pack": "monster-core",
+    "kind": "action",
+    "slug": "action:shield-block",
+    "name": "Shield Block",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "monster-core"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Trigger",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The monster has its shield raised and takes damage from a physical attack."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.bestiary-ability-glossary-srd.Item.m4HQ2o5aPxjXf2kY"
+    },
+    "data": {
+      "cost": "reaction",
+      "category": "defensive",
+      "trigger": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "The monster has its shield raised and takes damage from a physical attack."
+            }
+          ]
+        }
+      ]
     }
   },
   {

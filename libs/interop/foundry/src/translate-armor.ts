@@ -108,6 +108,8 @@ export function shieldData(input: KindInput): object | undefined {
   return {
     ...physical,
     acBonus: system.acBonus,
+    hardness: system.hardness ?? 0,
+    hitPoints: system.hp?.max ?? 0,
     ...setFields({
       baseItem: system.baseItem ?? undefined,
       speedPenalty: penalty(system.speedPenalty),

@@ -81,7 +81,8 @@ export class SheetFamiliarSection {
       return [];
     }
 
-    const active = companionPlay(play.companions, familiar.id).status === CompanionStatus.Active;
+    const { status, fed } = companionPlay(play.companions, familiar.id);
+    const active = status === CompanionStatus.Active;
 
     return familiarAbilityViews(
       { registry, character, spent: play.resources },
@@ -89,6 +90,7 @@ export class SheetFamiliarSection {
         name: familiar.name,
         active,
         senses: familiarSenses(derived.statistics),
+        fed,
       },
     );
   });

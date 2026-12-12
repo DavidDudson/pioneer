@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { CharacterLevel, CharacterName } from './character-fields';
 import { PortraitStamp } from './character-portrait-image';
 import { CoinGrantFields } from './coin-grant';
+import { CompanionId } from './companion';
 import { CustomEffectId, CustomEffectInput } from './custom-effect-schema';
 import { LanguageName } from './custom-language';
 import { LoreName } from './custom-lore';
@@ -58,6 +59,8 @@ export const CharacterPatchField = {
   /** An item is marked broken, or repaired (a broken wand can't be cast); or its state is set (empty clears it). */
   SetItemBroken: 'setItemBroken',
   SetItemState: 'setItemState',
+  /** An item is given to a companion, or taken back (no companion): a familiar's gear, its tattoo, a morsel it holds. */
+  SetItemCompanion: 'setItemCompanion',
   /** A rune etched onto a weapon, armour or a shield: a fundamental one at a grade, or a property one. */
   EtchRune: 'etchRune',
   /** An etched rune erased from an item. */
@@ -159,6 +162,11 @@ export const CharacterPatchSchema = z.discriminatedUnion('field', [
   z.object({ field: z.literal(CharacterPatchField.InvestItem), id: InventoryItemId, invested: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.SetItemBroken), id: InventoryItemId, broken: z.boolean() }),
   z.object({ field: z.literal(CharacterPatchField.SetItemState), id: InventoryItemId, state: ItemStateSchema }),
+  z.object({
+    field: z.literal(CharacterPatchField.SetItemCompanion),
+    id: InventoryItemId,
+    companion: CompanionId.optional(),
+  }),
   z.object({ field: z.literal(CharacterPatchField.EtchRune), id: InventoryItemId, rune: RuneEtchingSchema }),
   z.object({ field: z.literal(CharacterPatchField.EraseRune), id: InventoryItemId, rune: RuneRefSchema }),
   z.object({
@@ -221,6 +229,7 @@ export type InventoryPatch = Exclude<
         | typeof CharacterPatchField.InvestItem
         | typeof CharacterPatchField.SetItemBroken
         | typeof CharacterPatchField.SetItemState
+        | typeof CharacterPatchField.SetItemCompanion
         | typeof CharacterPatchField.EtchRune
         | typeof CharacterPatchField.EraseRune
         | typeof CharacterPatchField.TransferRune;

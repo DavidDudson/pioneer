@@ -17,6 +17,16 @@ export interface CompanionArchival {
 }
 
 /**
+ * Companion rows an edit to the character adds and archives with it, in the one write: a collar's pet appears and goes
+ * with the collar, so the item and its pet never disagree.
+ */
+export interface CompanionChange {
+  readonly add: ReadonlyArray<Companion>;
+  readonly archive: ReadonlyArray<CompanionArchival>;
+  readonly at: Temporal.Instant;
+}
+
+/**
  * Port for the companions a character owns (ADR-0079). A write shares the character's transaction and bumps its
  * `version`, so one optimistic lock guards the whole build. A companion is archived, never deleted (ADR-0062).
  * Adapters live in `character-infrastructure`; the in-memory one is for tests.

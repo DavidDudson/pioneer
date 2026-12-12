@@ -88,6 +88,7 @@ export const RulesMessage = {
   ReferenceItemLevel: 'rules.reference.itemLevel',
   ReferenceItemValue: 'rules.reference.itemValue',
   ReferenceItemOriginLevel: 'rules.reference.itemOriginLevel',
+  ReferenceItemRank: 'rules.reference.itemRank',
   ReferenceFlag: 'rules.reference.flag',
   ReferenceWeaponAttributeModifier: 'rules.reference.weaponAttributeModifier',
   ReferenceWeaponDamageModifier: 'rules.reference.weaponDamageModifier',

@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-import { KindDataGapReason, report } from './kind-data-gaps';
+import { isSet, KindDataGapReason, report } from './kind-data-gaps';
 import type { GapLog } from './kind-data-gaps';
 import { boundedRecord, setFields } from './kind-fields';
 import { FoundryDamageOverrides, FoundryHeightening, heightenedDamage, heighteningOf, partKeys } from './spell-damage';
@@ -135,7 +135,7 @@ function isBlanked(overlay: unknown, text: z.infer<typeof FoundryText> | null | 
 
 /** What an overlay sets that a variant can't hold: other fields, and a range or target it removes (Heal's 3 actions). */
 function reportUnmapped({ spell, system, field, log }: OverlayAt): void {
-  for (const key of Object.keys(system).filter((each) => !OVERLAY_FIELDS.has(each))) {
+  for (const key of Object.keys(system).filter((each) => !OVERLAY_FIELDS.has(each) && isSet(system[each]))) {
     report(log, { reason: KindDataGapReason.UnmappedField, field: `${field}.${key}`, raw: system[key] });
   }
 

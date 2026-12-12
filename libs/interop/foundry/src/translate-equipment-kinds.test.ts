@@ -164,16 +164,16 @@ describe('translateKindData: armour and shields', () => {
     expect(dataIn(translate([sturdy]), 'sturdy-shield-minor')).toMatchObject({ runes: { reinforcing: 1 } });
   });
 
-  test('a shield with no Hit Points has no data', () => {
-    const broken = physical(
-      { id: 'bRoKeNsHiElD0001', name: 'Broken Shield', type: 'shield' },
-      { ...STEEL_SHIELD.system, hp: { max: 0 } },
+  test('a shield Foundry gives no hardness or Hit Points keeps both at 0', () => {
+    const unstated = physical(
+      { id: 'uNsTaTeDsHiEld01', name: 'Unstated Shield', type: 'shield' },
+      { ...STEEL_SHIELD.system, hardness: 0, hp: { max: 0, value: 0 } },
     );
 
-    const lone = translate([broken]);
+    const lone = translate([unstated]);
 
-    expect(dataIn(lone, 'broken-shield')).toBeUndefined();
-    expect(gapKeys(lone)).toEqual([`${KindDataGapReason.InvalidData} hitPoints`]);
+    expect(dataIn(lone, 'unstated-shield')).toMatchObject({ acBonus: 2, hardness: 0, hitPoints: 0 });
+    expect(gapKeys(lone)).toEqual([]);
   });
 });
 

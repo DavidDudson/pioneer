@@ -2898,6 +2898,229 @@
     }
   },
   {
+    "id": "84d773fd-96f6-5601-8c85-f9b268c8cdd9",
+    "pack": "high-seas",
+    "kind": "equipment",
+    "slug": "equipment:oneiric-crystals-of-the-slumberer",
+    "name": "Oneiric Crystals of the Slumberer",
+    "level": 15,
+    "rarity": "uncommon",
+    "traits": ["mental", "occult"],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "high-seas",
+        "aon": "https://2e.aonprd.com/Equipment.aspx?ID=4975",
+        "page": 108
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "These trapezoidal crystals were created by a powerful alghollthu master from long-forgotten deep sea stones. They were used to steal the dreams and memories of the master's victims, trapping them inside so they could be consulted when needed. When broken, the creatures whose memories were stolen retrieve them but are "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f"
+          },
+          {
+            "type": "text",
+            "text": " 1 for 1 round."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Activate—Steal Remembrance",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "action-cost",
+            "cost": "two"
+          },
+          {
+            "type": "text",
+            "text": " (concentrate, manipulate)"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "once per day"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "Choose a creature you can see, trapping its memories in the crystal. The creature must attempt a DC 31 Will saving throw. If the creature is asleep, it uses the outcome one degree of success worse than the result of its roll."
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "The creature is unaffected and realizes you tried to steal its memories."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Success",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f"
+          },
+          {
+            "type": "text",
+            "text": " 1 for 1 round but doesn't lose any memory, and believes you did something harmless to its mind"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f"
+          },
+          {
+            "type": "text",
+            "text": " 2 for 1 hour and loses all memory of a particular topic that can be detailed in 50 words or fewer."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Critical Failure",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "text",
+            "text": "The creature is "
+          },
+          {
+            "type": "ref",
+            "id": "9e1dad43-36fe-5629-923f-2df63c12d90f"
+          },
+          {
+            "type": "text",
+            "text": " 4 for 1 day and loses all memory of two particular topics, each of which can be detailed in 50 words or fewer."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "foundry": "Compendium.pf2e.equipment-srd.Item.V2IIQlLvYdarBh5N"
+    },
+    "data": {
+      "price": {
+        "coins": {
+          "gp": 5500
+        }
+      },
+      "bulk": "light",
+      "activations": [
+        {
+          "slug": "steal-remembrance",
+          "name": "Steal Remembrance",
+          "frequency": {
+            "max": 1,
+            "per": "day"
+          }
+        }
+      ],
+      "usage": {
+        "type": "held",
+        "hands": "one"
+      }
+    }
+  },
+  {
     "id": "e70d842c-8fd0-5199-841c-f00f024b1239",
     "pack": "high-seas",
     "kind": "equipment",

@@ -1,4 +1,4 @@
-import { HitPoints } from '@pioneer/rules/sdk';
+import { ContentId, HitPoints } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
@@ -40,6 +40,8 @@ export const CompanionPlaySchema = z.strictObject({
   commanded: z.boolean().default(false),
   /** Its master spent an action on Support: the benefit lasts until the start of its master's next turn. */
   supporting: z.boolean().default(false),
+  /** The familiar ability a familiar morsel gave it, until the player clears it: the 1 hour has no clock in play state. */
+  fed: ContentId.optional(),
 });
 
 export type CompanionPlay = z.infer<typeof CompanionPlaySchema>;
@@ -59,6 +61,8 @@ export const CompanionCommandField = {
   CompanionCondition: 'companionCondition',
   SetCompanionCommanded: 'setCompanionCommanded',
   SetCompanionSupporting: 'setCompanionSupporting',
+  /** A familiar morsel was fed to the companion, or its effect cleared (no ability). */
+  SetCompanionFed: 'setCompanionFed',
 } as const;
 
 export type CompanionCommandField = ValueOf<typeof CompanionCommandField>;
@@ -85,6 +89,11 @@ export const CompanionCommandSchema = z.discriminatedUnion('field', [
     field: z.literal(CompanionCommandField.SetCompanionSupporting),
     companion: CompanionId,
     supporting: z.boolean(),
+  }),
+  z.object({
+    field: z.literal(CompanionCommandField.SetCompanionFed),
+    companion: CompanionId,
+    ability: ContentId.optional(),
   }),
 ]);
 
@@ -230,6 +239,12 @@ function changed(entry: CompanionPlay, command: CompanionCommand): CompanionPlay
 
     case CompanionCommandField.SetCompanionSupporting: {
       return { ...entry, supporting: command.supporting };
+    }
+
+    case CompanionCommandField.SetCompanionFed: {
+      const { fed: _gone, ...rest } = entry;
+
+      return command.ability === undefined ? rest : { ...rest, fed: command.ability };
     }
 
     default: {

@@ -1,5 +1,6 @@
 import { CharacterPatchField } from './character-patch';
 import type { CharacterPatch } from './character-patch';
+import { setItemCompanion } from './companion-items';
 import { carryItem, investItem } from './inventory';
 import type { Inventory } from './inventory';
 import { breakItem } from './inventory-broken';
@@ -15,6 +16,7 @@ export type EquipmentPatch = Extract<
       | typeof CharacterPatchField.InvestItem
       | typeof CharacterPatchField.SetItemBroken
       | typeof CharacterPatchField.SetItemState
+      | typeof CharacterPatchField.SetItemCompanion
       | typeof CharacterPatchField.EtchRune
       | typeof CharacterPatchField.EraseRune
       | typeof CharacterPatchField.TransferRune;
@@ -38,6 +40,10 @@ export function equipmentChange(inventory: Inventory, patch: EquipmentPatch): In
 
     case CharacterPatchField.SetItemState: {
       return setItemState(inventory, patch.id, patch.state);
+    }
+
+    case CharacterPatchField.SetItemCompanion: {
+      return setItemCompanion(inventory, patch.id, patch.companion);
     }
 
     case CharacterPatchField.EtchRune: {

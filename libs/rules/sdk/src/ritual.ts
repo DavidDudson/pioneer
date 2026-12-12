@@ -5,7 +5,7 @@ import * as z from 'zod';
 
 import { castingFields } from './spell-casting';
 
-const CHECK_SKILLS_MAX = 4;
+const CHECK_SKILLS_MAX = 5;
 const SECONDARY_CHECKS_MAX = 8;
 
 /** How many secondary casters a ritual needs. */
