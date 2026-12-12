@@ -461,6 +461,10 @@ export type { AuthorizedDamage } from './authorized-weapon';
 
 export { COATING_CAPACITY, coatingBulk, CoatingProblem, coatingRefusal, hasCoatingRune } from './coating';
 
+export { collarChange, collarSlot } from './companion-items';
+
+export type { CollarChange } from './companion-items';
+
 export { setItemState } from './inventory-state';
 
 export { hasReservoirRune, RESERVOIR_RANK_MAX, ReservoirProblem, reservoirRefusal } from './spell-reservoir';

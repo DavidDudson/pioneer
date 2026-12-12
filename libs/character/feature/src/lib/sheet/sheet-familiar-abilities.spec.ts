@@ -5,7 +5,7 @@ import {
   playerCoreClassId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
-import { ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
 import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { FamiliarAbilityView } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
@@ -60,6 +60,21 @@ describe(familiarAbilityViews, () => {
     const names = familiarAbilityViews(reads, PIP).map(({ name }) => name);
 
     expect(names).toStrictEqual(['Amphibious', 'Recall']);
+  });
+
+  it('adds the ability a fed morsel gave, once', () => {
+    const fed = ContentId.parse(registryId('Amphibious'));
+    const given = { registry, character, spent: ResourcesSpentSchema.parse({}) };
+    const bare = new CharacterBuilder().picking('class', playerCoreClassId('fighter')).build();
+
+    expect(familiarAbilityViews({ ...given, character: bare }, { ...PIP, fed }).map(({ name }) => name)).toStrictEqual([
+      'Amphibious',
+    ]);
+
+    expect(familiarAbilityViews(given, { ...PIP, fed }).map(({ name }) => name)).toStrictEqual([
+      'Amphibious',
+      'Recall',
+    ]);
   });
 
   it('labels a master ability with the familiar it comes from', () => {

@@ -1,4 +1,4 @@
-export { type CharacterAudit, CharacterRepository, type PlayWrite } from './character-repository';
+export { type CharacterAudit, type CharacterEdit, CharacterRepository, type PlayWrite } from './character-repository';
 
 export { CharacterService, type PatchedCharacter } from './character-service';
 
@@ -92,7 +92,7 @@ export {
 
 export { CharacterCompanionRepository } from './character-companion-repository';
 
-export type { CompanionArchival, CompanionWriteContext } from './character-companion-repository';
+export type { CompanionArchival, CompanionChange, CompanionWriteContext } from './character-companion-repository';
 
 export { InMemoryCharacterCompanionRepository } from './in-memory-character-companion-repository';
 
