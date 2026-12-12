@@ -50,7 +50,7 @@ export function rulesInPlay(document: CharacterDocument, sources: RulesSources):
 
     return content === undefined
       ? undefined
-      : maxHitPoints(deriveStatistics(rolledWithSpecial(content, sources.as, inPlay), sources.inputs, inPlay));
+      : maxHitPoints(deriveStatistics(rolledWithSpecial(content, inPlay, sources), sources.inputs, inPlay));
   });
 }
 

@@ -26,6 +26,7 @@ import { injectContentRegistry } from '../data/content-registry-query';
 import { PlayStore } from '../data/play-store';
 import { spendCostOf } from './sheet-actions';
 import { describeSaveError } from './sheet-field';
+import { sheetItemCasting } from './sheet-item-casting';
 import { SPELL_CONTENT_KINDS } from './sheet-prepared-spells';
 import { scrollRows, scrollSources, staffRows, wandRows } from './sheet-spell-items';
 import type { ItemWords } from './sheet-spell-items';
@@ -82,7 +83,10 @@ export class SpellItemCasting {
       return [];
     }
 
-    const words: ItemWords = { translate: (key, params) => this.#i18n.translate(key, params) };
+    const words: ItemWords = {
+      translate: (key, params) => this.#i18n.translate(key, params),
+      through: sheetItemCasting(registry, character),
+    };
 
     return [
       ...wandRows(

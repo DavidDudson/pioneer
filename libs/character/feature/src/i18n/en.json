@@ -683,7 +683,8 @@
     },
     "spellItems": {
       "wand": "{name} ({left}/{max} casts)",
-      "staff": "{name} ({left}/{max} charges)"
+      "staff": "{name} ({left}/{max} charges)",
+      "through": "{source}, {name}: attack {attack}, DC {dc}"
     },
     "spellTargets": {
       "single": "Single target",

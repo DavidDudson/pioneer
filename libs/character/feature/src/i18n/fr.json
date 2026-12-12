@@ -683,7 +683,8 @@
     },
     "spellItems": {
       "wand": "{name} ({left}/{max} lancers)",
-      "staff": "{name} ({left}/{max} charges)"
+      "staff": "{name} ({left}/{max} charges)",
+      "through": "{source}, {name} : attaque {attack}, DD {dc}"
     },
     "spellTargets": {
       "single": "Cible unique",

@@ -6,26 +6,45 @@ import { SpellListMessage } from '@pioneer/rules/ui';
 import type { SpellDetailLine, SpellRowLine, StaffLine, StaffSpellLine, Translate, WandLine } from '@pioneer/rules/ui';
 
 import { affordability } from './sheet-actions';
+import { CastCategory } from './sheet-item-casting';
+import type { CastFrom, ItemCastingLookup } from './sheet-item-casting';
 import { sheetSpellDetail } from './sheet-spell-details';
 
 /** The message each kind of item words its row's source with. */
 const SOURCE_MESSAGES = {
   wand: 'character.sheet.spellItems.wand',
   staff: 'character.sheet.spellItems.staff',
+  through: 'character.sheet.spellItems.through',
 } as const;
 
 /** What the rows of items are worded with. */
 export interface ItemWords {
   readonly translate: Translate;
+  /** What the character casts item spells through; absent when it casts them as the entry that holds them is. */
+  readonly through?: ItemCastingLookup | undefined;
 }
 
-/** A spell as a row details it, worded for the item it is cast from; undefined for a spell the registry doesn't hold. */
 /** How a spell is worded as a row: whether it is a cantrip, where it comes from and in what words. */
 interface RowWords extends ItemWords {
   readonly cantrip: boolean;
   readonly source: string;
 }
 
+/** `source` with the statistic the character casts the item's spell through and what it comes to, when there is one. */
+function sourceThrough(source: string, from: CastFrom, { translate, through }: ItemWords): string {
+  const figures = through?.(from);
+
+  return figures === undefined
+    ? source
+    : translate(SOURCE_MESSAGES.through, {
+        source,
+        name: figures.name,
+        attack: figures.attack < 0 ? String(figures.attack) : `+${figures.attack}`,
+        dc: figures.dc,
+      });
+}
+
+/** A spell as a row details it, worded for the item it is cast from; undefined for a spell the registry doesn't hold. */
 function detailOf(
   registry: ContentRegistry,
   spell: { readonly id: ContentId; readonly name: string; readonly rank: SpellRank },
@@ -45,7 +64,11 @@ export function wandRows(
   words: ItemWords,
 ): Array<SpellRowLine> {
   return wands.flatMap((wand): Array<SpellRowLine> => {
-    const source = words.translate(SOURCE_MESSAGES.wand, { name: wand.name, ...wand.use });
+    const source = sourceThrough(
+      words.translate(SOURCE_MESSAGES.wand, { name: wand.name, ...wand.use }),
+      { spell: wand.id, category: CastCategory.Wand },
+      words,
+    );
 
     const detail = detailOf(
       registry,
@@ -72,10 +95,12 @@ export function staffRows(
     staff.spells.flatMap((spell): Array<SpellRowLine> => {
       const rank = castRank(spell);
 
-      const source =
+      const held =
         staff.charges === undefined
           ? staff.name
           : words.translate(SOURCE_MESSAGES.staff, { name: staff.name, ...staff.charges });
+
+      const source = sourceThrough(held, { spell: spell.id, category: CastCategory.Staff }, words);
 
       const detail =
         rank === undefined
@@ -146,8 +171,9 @@ export interface ScrollWords extends ItemWords {
 export function scrollRows(
   registry: ContentRegistry,
   scrolls: ReadonlyArray<ScrollSource>,
-  { turn, translate }: ScrollWords,
+  words: ScrollWords,
 ): Array<SpellRowLine> {
+  const { turn, translate } = words;
   const spells = spellContent(registry);
 
   return scrolls.flatMap((scroll): Array<SpellRowLine> => {
@@ -158,7 +184,11 @@ export function scrollRows(
     const detail = detailOf(
       registry,
       { id: scroll.spell, name: option?.name ?? scroll.name, rank: scroll.rank },
-      { translate, cantrip: false, source: scroll.name },
+      {
+        translate,
+        cantrip: false,
+        source: sourceThrough(scroll.name, { spell: scroll.spell, category: CastCategory.Scroll }, words),
+      },
     );
 
     return detail === undefined

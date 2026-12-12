@@ -157,7 +157,11 @@ A `SpecialStatistic` element that extends the class DC gives the character a che
 rest (`specialStatistics`, appended to the statistic content in `rolledWithSpecial`): `<slug>-attack-roll` (or
 `<slug>-check` for a `check`) is `@stat.class-dc - 10` and `<slug>-dc` is `@stat.class-dc`, so a modifier or note that
 selects them reaches something (a kineticist's `impulse-attack-roll`). One whose predicate fails gives nothing, and a
-slug is given once. `class-spell`, `itemCasting` and statistics that extend nothing are not carried (ADR-0008).
+slug is given once. One that extends `class-spell` takes the best of the character's spellcasting entries
+(`max(@stat.spell-attack.<entry>, ...)`), and gives nothing without an entry. `itemCasting` (`tradition`, `predicate`)
+marks the item spells cast through the statistic: `itemCasting` in the engine picks the last statistic in play that
+takes a spell, reading the predicate against `item:` and `spell:` roll options, and the sheet words its attack and DC
+on the row of the wand, staff or scroll. Statistics that extend nothing are not carried (ADR-0008).
 
 ### Strike damage and the multiple attack penalty
 

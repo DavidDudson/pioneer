@@ -32,19 +32,36 @@ describe('SpecialStatistic translation', () => {
     ]);
   });
 
+  test('a statistic extending the spell statistics stays as it is', () => {
+    const deviant = { key: 'SpecialStatistic', slug: 'deviant', type: 'attack-roll', extends: 'class-spell' };
+
+    const { rules, untranslated } = translateRules(ENTRY, [deviant], CONTEXT);
+
+    expect(untranslated).toEqual([]);
+    // SAFETY: widening only, so toEqual takes the partial expected literal.
+    expect(rules as ReadonlyArray<unknown>).toEqual([deviant]);
+  });
+
+  test('a statistic that casts items needs no type, and its predicate is namespaced', () => {
+    const scroll = {
+      key: 'SpecialStatistic',
+      slug: 'scroll-thaumaturgy',
+      extends: 'thaumaturge',
+      itemCasting: { tradition: 'occult', predicate: ['item:category:scroll'] },
+    };
+
+    const { rules, untranslated } = translateRules(ENTRY, [scroll], CONTEXT);
+
+    expect(untranslated).toEqual([]);
+    expect(rules).toMatchObject([
+      { key: 'SpecialStatistic', extends: 'class-dc', itemCasting: { tradition: 'occult' } },
+    ]);
+  });
+
   test.each([
     [
-      'one extending a spell statistic',
-      { key: 'SpecialStatistic', slug: 'deviant', type: 'attack-roll', extends: 'class-spell' },
-    ],
-    [
-      'one that casts items',
-      {
-        key: 'SpecialStatistic',
-        slug: 'scroll',
-        extends: 'thaumaturge',
-        itemCasting: { predicate: ['item:category:scroll'] },
-      },
+      'one that casts items with a predicate it cannot read',
+      { key: 'SpecialStatistic', slug: 'scroll', extends: 'thaumaturge', itemCasting: { predicate: [{ nope: 1 }] } },
     ],
     ['one extending a skill', { key: 'SpecialStatistic', slug: 'grip', type: 'check', extends: 'athletics' }],
     ['one with no type', { key: 'SpecialStatistic', slug: 'impulse', extends: 'kineticist' }],
