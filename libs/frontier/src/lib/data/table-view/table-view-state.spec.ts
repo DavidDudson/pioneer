@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { NavigationStart, provideRouter, Router } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { FilterOperator } from '../../controls/filter-bar/filter-bar.types';
@@ -29,6 +29,22 @@ async function open(url: string): Promise<Opened> {
   const state = TestBed.runInInjectionContext(() => injectTableView({ schema: SCHEMA, facets: FACETS }));
 
   return { state, router };
+}
+
+interface Navigation {
+  readonly replaced: boolean;
+}
+
+/** Notes each navigation the router makes from now on, and whether it replaced the history entry. */
+function recordNavigations(router: Router): Array<Navigation> {
+  const visited: Array<Navigation> = [];
+  router.events.subscribe((event) => {
+    if (event instanceof NavigationStart) {
+      visited.push({ replaced: router.currentNavigation()?.extras.replaceUrl === true });
+    }
+  });
+
+  return visited;
 }
 
 describe('table view state', () => {
@@ -90,18 +106,18 @@ describe('table view state', () => {
 
   it('writes several parts and the page params in one navigation', async () => {
     const { state, router } = await open('/list?kind=feat');
-    const navigate = vi.spyOn(router, 'navigate');
+    const visited = recordNavigations(router);
     await state.apply({ search: 'fire', facets: 'traits:fire' }, { params: { kind: 'spell' } });
-    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(visited).toHaveLength(1);
     expect(decodeURIComponent(router.url)).toBe('/list?kind=spell&f=traits:fire&q=fire');
   });
 
   it('replaces the history entry while typing a search, and pushes for everything else', async () => {
     const { state, router } = await open('/list');
-    const navigate = vi.spyOn(router, 'navigate');
+    const visited = recordNavigations(router);
     await state.setSearch('fi');
     await state.setSorting([{ column: 'name', descending: false }]);
-    expect(navigate.mock.calls.map(([, extras]) => extras?.replaceUrl)).toStrictEqual([true, false]);
+    expect(visited.map(({ replaced }) => replaced)).toStrictEqual([true, false]);
   });
 });
 

@@ -15,8 +15,18 @@ import {
   render,
   type,
 } from './filter-bar-testing';
+import type { Rendered } from './filter-bar-testing';
 import { FilterBar } from './filter-bar.component';
 import { FilterOperator } from './filter-bar.types';
+import type { FilterCondition } from './filter-bar.types';
+
+/** Renders the bar and starts a draft chip on `field`, as the Add filter menu does. */
+async function drafted(field: string, value?: ReadonlyArray<FilterCondition>): Promise<Rendered> {
+  const rendered = await render(value);
+  await add(rendered, field);
+
+  return rendered;
+}
 
 describe(FilterBar, () => {
   it('shows each filter as a chip reading field, operator and values', async () => {
@@ -51,16 +61,14 @@ describe(FilterBar, () => {
   });
 
   it('adds a set filter as its value is picked, with no Apply', async () => {
-    const rendered = await render();
-    await add(rendered, 'Rarity');
+    const rendered = await drafted('Rarity');
     await press(rendered, 'Rare (3)');
     expect(rendered.value()).toStrictEqual([RARE]);
     expect(() => button('Apply')).toThrow('Expected a button named Apply');
   });
 
   it('adds is empty with no value, as a finished chip with no editor to fill', async () => {
-    const rendered = await render();
-    await add(rendered, 'Holder');
+    const rendered = await drafted('Holder');
     expect(rendered.value()).toStrictEqual([]);
     await operator(rendered, 'Holder', 'is empty');
 
@@ -77,8 +85,7 @@ describe(FilterBar, () => {
   });
 
   it('keeps the editor open on the filter just added, and closes it on Done', async () => {
-    const rendered = await render();
-    await add(rendered, 'Rarity');
+    const rendered = await drafted('Rarity');
     await press(rendered, 'Common (12)');
     expect(panel(rendered.host)).not.toBeNull();
     await operator(rendered, 'Rarity', 'is any of');
@@ -90,8 +97,7 @@ describe(FilterBar, () => {
   });
 
   it('changes the operator of a draft before it has a value', async () => {
-    const rendered = await render();
-    await add(rendered, 'Rarity');
+    const rendered = await drafted('Rarity');
     await operator(rendered, 'Rarity', 'is not');
     await press(rendered, 'Rare (3)');
     expect(rendered.value()).toStrictEqual([{ field: 'rarity', operator: 'isNot', values: ['rare'] }]);
@@ -104,8 +110,7 @@ describe(FilterBar, () => {
   });
 
   it('adds a range filter with an open end', async () => {
-    const rendered = await render();
-    await add(rendered, 'Level');
+    const rendered = await drafted('Level');
     await operator(rendered, 'Level', 'is between');
     await type(rendered, 'Minimum', '3');
     expect(rendered.value()).toStrictEqual([{ field: 'level', operator: 'between', values: ['3', ''] }]);
@@ -113,15 +118,13 @@ describe(FilterBar, () => {
   });
 
   it('adds a flag filter from a segmented yes or no', async () => {
-    const rendered = await render();
-    await add(rendered, 'Consumable');
+    const rendered = await drafted('Consumable');
     await press(rendered, 'Yes');
     expect(rendered.value()).toStrictEqual([{ field: 'consumable', operator: 'is', values: ['yes'] }]);
   });
 
   it('adds a date filter from date boxes', async () => {
-    const rendered = await render();
-    await add(rendered, 'Released');
+    const rendered = await drafted('Released');
     await operator(rendered, 'Released', 'is between');
     await type(rendered, 'Minimum', '2026-01-02');
     await type(rendered, 'Maximum', '2026-03-04');
@@ -131,8 +134,7 @@ describe(FilterBar, () => {
   });
 
   it('adds a text filter once the typing settles', async () => {
-    const rendered = await render();
-    await add(rendered, 'Name');
+    const rendered = await drafted('Name');
     await type(rendered, 'Name', 'kyra');
     await vi.waitFor(() => {
       expect(rendered.value()).toStrictEqual([{ field: 'name', operator: 'is', values: ['kyra'] }]);
@@ -140,8 +142,7 @@ describe(FilterBar, () => {
   });
 
   it('shows up to 8 options as a toggle group and more as a searchable list', async () => {
-    const rendered = await render();
-    await add(rendered, 'Rarity');
+    const rendered = await drafted('Rarity');
     expect(rendered.host.querySelector('fr-toggle-group')).not.toBeNull();
     expect(rendered.host.querySelector('fr-combobox')).toBeNull();
     await press(rendered, 'Done');
@@ -176,8 +177,7 @@ describe(FilterBar, () => {
   });
 
   it('drops a draft chip that is removed', async () => {
-    const rendered = await render();
-    await add(rendered, 'Rarity');
+    const rendered = await drafted('Rarity');
     await press(rendered, 'Remove filter: Rarity is');
     expect(chips(rendered.host)).toStrictEqual([]);
     expect(panel(rendered.host)).toBeNull();

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { HoverCardContent } from './hover-card-content.directive';
 import { HoverCard } from './hover-card.component';
@@ -261,12 +261,10 @@ describe('a hover card nested in another card', () => {
     cards()[1]?.dispatchEvent(new MouseEvent('mouseenter'));
     // Two hover delays pass: a card that was going to close would have by now.
     vi.useFakeTimers();
-
-    try {
-      await vi.advanceTimersByTimeAsync(400);
-    } finally {
+    onTestFinished(() => {
       vi.useRealTimers();
-    }
+    });
+    await vi.advanceTimersByTimeAsync(400);
 
     fixture.detectChanges();
 

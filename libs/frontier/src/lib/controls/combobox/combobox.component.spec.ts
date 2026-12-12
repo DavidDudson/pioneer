@@ -12,7 +12,17 @@ import {
   stubLayout,
   type,
 } from './combobox-testing';
+import type { Rendered } from './combobox-testing';
 import { Combobox } from './combobox.component';
+import type { ComboboxOption } from './combobox.component';
+
+/** Renders a combobox and opens its list with the arrow key, as a user does. */
+async function opened(options?: ReadonlyArray<ComboboxOption<string>>, value?: string): Promise<Rendered> {
+  const rendered = render(options, value);
+  await press(rendered, 'ArrowDown');
+
+  return rendered;
+}
 
 describe(Combobox, () => {
   beforeEach(() => {
@@ -40,8 +50,7 @@ describe(Combobox, () => {
   });
 
   it('names each option by its label and gives its place in the whole list', async () => {
-    const rendered = render();
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened();
     expect(optionElements(rendered).map((option) => option.textContent.trim())).toStrictEqual([
       'Power Attack',
       'Sudden Charge',
@@ -56,8 +65,7 @@ describe(Combobox, () => {
   });
 
   it('picks the highlighted option on Enter, shows its label and commits', async () => {
-    const rendered = render();
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened();
     await press(rendered, 'ArrowDown');
     await vi.waitFor(() => {
       expect(highlighted(rendered)?.textContent.trim()).toBe('Sudden Charge');
@@ -74,8 +82,7 @@ describe(Combobox, () => {
   });
 
   it('picks an option on click', async () => {
-    const rendered = render();
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened();
     optionElements(rendered)[2]?.click();
     await settle(rendered);
     expect(rendered.fixture.componentInstance.value()).toBe('reactive-shield');
@@ -84,12 +91,11 @@ describe(Combobox, () => {
   });
 
   it('shows a description under an option, and keeps a disabled one from being picked', async () => {
-    const rendered = render([
+    const rendered = await opened([
       { value: 'power-attack', label: 'Power Attack' },
       { value: 'sudden-charge', label: 'Sudden Charge', description: 'Needs expert in Athletics', disabled: true },
     ]);
 
-    await press(rendered, 'ArrowDown');
     const [, blocked] = optionElements(rendered);
     expect(blocked?.textContent).toContain('Needs expert in Athletics');
     expect(blocked?.getAttribute('aria-disabled')).toBe('true');
@@ -100,12 +106,11 @@ describe(Combobox, () => {
   });
 
   it('reaches a disabled option with the arrow keys, so its description is read, but Enter does not pick it', async () => {
-    const rendered = render([
+    const rendered = await opened([
       { value: 'power-attack', label: 'Power Attack' },
       { value: 'sudden-charge', label: 'Sudden Charge', description: 'Needs expert in Athletics', disabled: true },
     ]);
 
-    await press(rendered, 'ArrowDown');
     await press(rendered, 'ArrowDown');
     await vi.waitFor(() => {
       expect(highlighted(rendered)?.textContent).toContain('Needs expert in Athletics');
@@ -117,8 +122,7 @@ describe(Combobox, () => {
   });
 
   it('clears its text when a form resets the value to the empty string', async () => {
-    const rendered = render();
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened();
     optionElements(rendered)[2]?.click();
     await settle(rendered);
     rendered.fixture.componentRef.setInput('value', '');
@@ -127,8 +131,7 @@ describe(Combobox, () => {
   });
 
   it('shows the picked option as selected when the list opens again', async () => {
-    const rendered = render(FEATS, 'sudden-charge');
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened(FEATS, 'sudden-charge');
     await vi.waitFor(() => {
       expect(optionElements(rendered).map((option) => option.getAttribute('aria-selected'))).toStrictEqual([
         'false',
@@ -202,8 +205,7 @@ describe(Combobox, () => {
   });
 
   it('commits and closes when the picked option is picked again', async () => {
-    const rendered = render(FEATS, 'sudden-charge');
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened(FEATS, 'sudden-charge');
     await vi.waitFor(() => {
       expect(highlighted(rendered)?.textContent.trim()).toBe('Sudden Charge');
     });
@@ -224,8 +226,7 @@ describe(Combobox, () => {
   });
 
   it('replaces the last options with skeleton rows while the next ones load', async () => {
-    const rendered = render();
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened();
     rendered.fixture.componentRef.setInput('loading', true);
     await settle(rendered);
     expect(optionElements(rendered)).toStrictEqual([]);
@@ -243,8 +244,7 @@ describe(Combobox, () => {
   });
 
   it('says so when nothing matches', async () => {
-    const rendered = render([]);
-    await press(rendered, 'ArrowDown');
+    const rendered = await opened([]);
     expect(listbox(rendered)?.hasAttribute('aria-busy')).toBe(false);
     await vi.waitFor(() => {
       // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.

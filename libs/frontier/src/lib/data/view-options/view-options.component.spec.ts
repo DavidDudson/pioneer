@@ -96,11 +96,32 @@ function nameInput(panel: HTMLElement): HTMLInputElement {
   return input;
 }
 
-async function typeName({ fixture }: Rendered, panel: HTMLElement, name: string): Promise<void> {
-  const input = nameInput(panel);
-  input.value = name;
+async function fill({ fixture }: Rendered, input: HTMLInputElement, text: string): Promise<void> {
+  input.value = text;
   input.dispatchEvent(new Event('input'));
   await fixture.whenStable();
+}
+
+async function typeName(rendered: Rendered, panel: HTMLElement, name: string): Promise<void> {
+  await fill(rendered, nameInput(panel), name);
+}
+
+/** Presses a button and lets the component settle. */
+async function press({ fixture }: Rendered, target: HTMLButtonElement): Promise<void> {
+  target.click();
+  await fixture.whenStable();
+}
+
+interface Opened {
+  readonly rendered: Rendered;
+  readonly panel: HTMLElement;
+}
+
+/** Renders the component and opens its panel. */
+async function opened(inputs?: ComponentInputs<ViewOptions<Row>>, count?: number): Promise<Opened> {
+  const rendered = await render(inputs, count);
+
+  return { rendered, panel: await openPanel(rendered) };
 }
 
 function toggles(panel: HTMLElement): Array<HTMLButtonElement> {
@@ -115,7 +136,7 @@ describe(ViewOptions, () => {
   });
 
   it('lists every column as a toggle, pressed when shown', async () => {
-    const panel = await openPanel(await render({ visible: ['name', 'c1'] }));
+    const { panel } = await opened({ visible: ['name', 'c1'] });
 
     expect(
       toggles(panel).map((toggle) => [toggle.textContent.trim(), toggle.getAttribute('aria-pressed')]),
@@ -128,13 +149,13 @@ describe(ViewOptions, () => {
   });
 
   it('locks a column that cannot be hidden', async () => {
-    const panel = await openPanel(await render());
+    const { panel } = await opened();
     expect(button(panel, 'Name').disabled).toBe(true);
     expect(button(panel, 'Column 1').disabled).toBe(false);
   });
 
   it('heads the toggles by group when columns name more than one', async () => {
-    const panel = await openPanel(await render());
+    const { panel } = await opened();
 
     expect([...panel.querySelectorAll('h3')].map((heading) => heading.textContent.trim())).toStrictEqual([
       'Core',
@@ -144,73 +165,61 @@ describe(ViewOptions, () => {
   });
 
   it('hides a column, keeping the order of the rest', async () => {
-    const rendered = await render({ visible: ['c2', 'name', 'c1'] });
-    const panel = await openPanel(rendered);
-    button(panel, 'Column 1').click();
-    await rendered.fixture.whenStable();
+    const { rendered, panel } = await opened({ visible: ['c2', 'name', 'c1'] });
+    await press(rendered, button(panel, 'Column 1'));
     expect(rendered.shown()).toStrictEqual(['c2', 'name']);
   });
 
   it('moves a column up and down in the order list', async () => {
-    const rendered = await render({ visible: ['name', 'c1', 'c2'] });
-    const panel = await openPanel(rendered);
-    button(panel, 'Move Column 2 up').click();
-    await rendered.fixture.whenStable();
+    const { rendered, panel } = await opened({ visible: ['name', 'c1', 'c2'] });
+    await press(rendered, button(panel, 'Move Column 2 up'));
     expect(rendered.shown()).toStrictEqual(['name', 'c2', 'c1']);
-    button(panel, 'Move Name down').click();
-    await rendered.fixture.whenStable();
+    await press(rendered, button(panel, 'Move Name down'));
     expect(rendered.shown()).toStrictEqual(['c2', 'name', 'c1']);
   });
 
   it('disables Move up on the first column and Move down on the last', async () => {
-    const panel = await openPanel(await render({ visible: ['name', 'c1'] }));
+    const { panel } = await opened({ visible: ['name', 'c1'] });
     expect(button(panel, 'Move Name up').disabled).toBe(true);
     expect(button(panel, 'Move Column 1 down').disabled).toBe(true);
   });
 
   it('shows every column with Show all, then returns to the default with Reset', async () => {
-    const rendered = await render({ visible: ['c1', 'name'] });
-    const panel = await openPanel(rendered);
+    const { rendered, panel } = await opened({ visible: ['c1', 'name'] });
     expect(button(panel, 'Reset').disabled).toBe(false);
-    button(panel, 'Show all').click();
-    await rendered.fixture.whenStable();
+    await press(rendered, button(panel, 'Show all'));
     expect(rendered.shown()).toStrictEqual(['c1', 'name', 'c2', 'c3']);
     expect(button(panel, 'Show all').disabled).toBe(true);
-    button(panel, 'Reset').click();
-    await rendered.fixture.whenStable();
+    await press(rendered, button(panel, 'Reset'));
     expect(rendered.shown()).toBeUndefined();
   });
 
   it('enables Reset when the default columns only change order', async () => {
-    const panel = await openPanel(await render({ visible: ['c1', 'name', 'c2', 'c3'] }));
+    const { panel } = await opened({ visible: ['c1', 'name', 'c2', 'c3'] });
     expect(button(panel, 'Reset').disabled).toBe(false);
   });
 
   it('has Reset and Show all off when every column shows by default', async () => {
-    const panel = await openPanel(await render());
+    const { panel } = await opened();
     expect(button(panel, 'Reset').disabled).toBe(true);
     expect(button(panel, 'Show all').disabled).toBe(true);
   });
 
   it('shows no density switch or presets unless asked', async () => {
-    const panel = await openPanel(await render());
+    const { panel } = await opened();
     expect(panel.querySelector('fr-table-density')).toBeNull();
     expect(panel.textContent).not.toContain('Presets');
   });
 
   it('sets the density from the switch', async () => {
-    const rendered = await render({ showDensity: true });
-    const panel = await openPanel(rendered);
-    button(panel, 'Compact').click();
-    await rendered.fixture.whenStable();
+    const { rendered, panel } = await opened({ showDensity: true });
+    await press(rendered, button(panel, 'Compact'));
     expect(rendered.fixture.componentInstance.density()).toBe('compact');
   });
 
   it('applies a preset in one press', async () => {
-    const rendered = await render({ presets: [{ name: 'Brief', columns: ['c2', 'name'] }] });
-    const panel = await openPanel(rendered);
-    button(panel, 'Brief').click();
-    await rendered.fixture.whenStable();
+    const { rendered, panel } = await opened({ presets: [{ name: 'Brief', columns: ['c2', 'name'] }] });
+    await press(rendered, button(panel, 'Brief'));
     expect(rendered.shown()).toStrictEqual(['c2', 'name']);
     expect(button(panel, 'Brief').getAttribute('aria-pressed')).toBe('true');
   });
@@ -233,10 +242,7 @@ describe(ViewOptions, () => {
     const panel = await openPanel(rendered);
     expect(button(panel, 'Save columns as preset').disabled).toBe(true);
 
-    const input = nameInput(panel);
-    input.value = 'Mine';
-    input.dispatchEvent(new Event('input'));
-    await rendered.fixture.whenStable();
+    await typeName(rendered, panel, 'Mine');
 
     button(panel, 'Save columns as preset').click();
     button(panel, 'Remove preset Brief').click();
@@ -245,8 +251,7 @@ describe(ViewOptions, () => {
   });
 
   it('keeps Save off for an empty name, a name over the limit and a full list', async () => {
-    const rendered = await render({ presetsEditable: true, maxPresetNameLength: 5, maxPresets: 1 });
-    const panel = await openPanel(rendered);
+    const { rendered, panel } = await opened({ presetsEditable: true, maxPresetNameLength: 5, maxPresets: 1 });
     const save = (): HTMLButtonElement => button(panel, 'Save columns as preset');
 
     await typeName(rendered, panel, '');
@@ -267,8 +272,11 @@ describe(ViewOptions, () => {
   });
 
   it('counts the saved views toward the limit through savedNames, and still allows replacing one', async () => {
-    const rendered = await render({ presetsEditable: true, maxPresets: 2, savedNames: ['Casters', 'Newest'] });
-    const panel = await openPanel(rendered);
+    const { rendered, panel } = await opened({
+      presetsEditable: true,
+      maxPresets: 2,
+      savedNames: ['Casters', 'Newest'],
+    });
 
     await typeName(rendered, panel, 'Mine');
     expect(button(panel, 'Save columns as preset').disabled).toBe(true);
@@ -286,12 +294,8 @@ describe(ViewOptions, () => {
   });
 
   it('narrows the toggles to the columns the search matches', async () => {
-    const rendered = await render({}, 11);
-    const panel = await openPanel(rendered);
-    const input = searchInput(panel);
-    input.value = 'Column 10';
-    input.dispatchEvent(new Event('input'));
-    await rendered.fixture.whenStable();
+    const { rendered, panel } = await opened({}, 11);
+    await fill(rendered, searchInput(panel), 'Column 10');
     expect(toggles(panel).map((toggle) => toggle.textContent.trim())).toStrictEqual(['Column 10']);
   });
 });

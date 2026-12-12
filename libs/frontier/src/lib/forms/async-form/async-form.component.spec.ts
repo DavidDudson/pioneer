@@ -47,6 +47,16 @@ async function render(
   return fixture;
 }
 
+/** One entry for every time the form said it succeeded. */
+function succeededOf(fixture: ComponentFixture<AsyncForm<Model, undefined>>): Array<true> {
+  const succeeded: Array<true> = [];
+  fixture.componentInstance.succeeded.subscribe(() => {
+    succeeded.push(true);
+  });
+
+  return succeeded;
+}
+
 async function settle(): Promise<void> {
   await vi.advanceTimersByTimeAsync(0);
   TestBed.tick();
@@ -63,22 +73,26 @@ describe(AsyncForm, () => {
   it('does not run the action for an invalid form, and shows no success', async () => {
     const action = new FakeAction();
     const fixture = await render('', action.run);
+    const succeeded = succeededOf(fixture);
 
     fixture.componentInstance.submission.run();
     await settle();
 
     expect(action.runs).toStrictEqual([]);
+    expect(succeeded).toHaveLength(0);
     expect(fixture.componentInstance.submission.status()).toBe(AsyncStatus.Idle);
   });
 
   it('runs the action with the model value when valid, then succeeds', async () => {
     const action = new FakeAction();
     const fixture = await render('Valeros', action.run);
+    const succeeded = succeededOf(fixture);
 
     fixture.componentInstance.submission.run();
     await settle();
 
     expect(action.runs).toStrictEqual([{ name: 'Valeros' }]);
+    expect(succeeded).toHaveLength(1);
     expect(fixture.componentInstance.submission.status()).toBe(AsyncStatus.Success);
   });
 

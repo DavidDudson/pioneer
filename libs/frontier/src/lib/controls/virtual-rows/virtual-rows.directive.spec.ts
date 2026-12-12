@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { stubElementLayout } from '../../testing/stub-layout';
 import { VirtualRow } from './virtual-row.directive';
 import { VirtualRows } from './virtual-rows.directive';
 
@@ -69,14 +70,7 @@ async function settle(fixture: ComponentFixture<Host>): Promise<void> {
 describe(VirtualRows, () => {
   beforeEach(() => {
     // Nothing is laid out in jsdom: give the container a height and every row a touch-target height.
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(VIEWPORT_PX);
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-      DOMRect.fromRect({ width: VIEWPORT_PX, height: ROW_PX }),
-    );
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
+    stubElementLayout({ offsetHeight: VIEWPORT_PX, width: VIEWPORT_PX, height: ROW_PX });
   });
 
   it('renders a window of the rows, plus the first and last', async () => {
@@ -99,36 +93,43 @@ describe(VirtualRows, () => {
     expect(second?.style.transform).toMatch(/^translateY\([1-9]\d*px\)$/v);
   });
 
-  it('keeps the highlight, its neighbours and the picked row rendered far from the window', async () => {
+  it('keeps the picked row, then the highlight and its neighbours, rendered far from the window', async () => {
     const fixture = render();
-    fixture.componentInstance.activeIndex.set(250);
+    await settle(fixture);
+    expect(indexes(fixture)).not.toContain(400);
+
     fixture.componentInstance.pickedIndex.set(400);
     await settle(fixture);
+    expect(indexes(fixture)).toContain(400);
 
-    await vi.waitFor(() => {
-      expect(indexes(fixture)).toStrictEqual(expect.arrayContaining([249, 250, 251, 400]));
-    });
+    fixture.componentInstance.activeIndex.set(250);
+    await settle(fixture);
+    expect(indexes(fixture)).toStrictEqual(expect.arrayContaining([249, 250, 251, 400]));
   });
 
   it('scrolls back to the top when resetOn changes, and not otherwise', async () => {
     const fixture = render();
     const container = containerOf(fixture);
     // Jsdom does not scroll: watch what the virtualizer asks for.
-    const scrollTo = vi.fn<(options: ScrollToOptions) => void>();
-    Object.defineProperty(container, 'scrollTo', { value: scrollTo });
+    let scrolls: Array<ScrollToOptions> = [];
+    Object.defineProperty(container, 'scrollTo', {
+      value: (options: ScrollToOptions): void => {
+        scrolls.push(options);
+      },
+    });
     await settle(fixture);
-    scrollTo.mockClear();
+    scrolls = [];
 
     container.dispatchEvent(new Event('scroll'));
     await settle(fixture);
 
-    expect(scrollTo).not.toHaveBeenCalled();
+    expect(scrolls).toStrictEqual([]);
 
     fixture.componentInstance.resetOn.set(1);
     await settle(fixture);
 
     await vi.waitFor(() => {
-      expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ top: 0 }));
+      expect(scrolls.map(({ top }) => top)).toContain(0);
     });
   });
 

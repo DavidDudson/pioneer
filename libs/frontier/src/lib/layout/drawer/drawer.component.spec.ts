@@ -1,7 +1,7 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
 import { dialog, fakeBrowser, observed } from '../../testing/fake-drawer-browser';
@@ -255,17 +255,24 @@ describe(Drawer, () => {
       const panel = part(root, 'aside');
       const edge = 1000;
       Object.assign(panel, { getBoundingClientRect: (): DOMRect => new DOMRect(0, 0, edge, 0) });
+      let holding = false;
       Object.assign(handle(root), {
-        setPointerCapture: vi.fn<() => void>(),
-        releasePointerCapture: vi.fn<() => void>(),
-        hasPointerCapture: vi.fn<() => boolean>(() => true),
+        setPointerCapture: (): void => {
+          holding = true;
+        },
+        releasePointerCapture: (): void => {
+          holding = false;
+        },
+        hasPointerCapture: (): boolean => holding,
       });
       await pointer(handle(root), 'pointerdown', edge - 448);
       await pointer(handle(root), 'pointermove', edge - 600);
       expect(handle(root).getAttribute('aria-valuetext')).toBe('Wide');
       await pointer(handle(root), 'pointermove', edge - 330);
       expect(handle(root).getAttribute('aria-valuetext')).toBe('Narrow');
+      expect(holding).toBe(true);
       await pointer(handle(root), 'pointerup', edge - 330);
+      expect(holding).toBe(false);
     });
 
     it('is a vertical separator that reports the width step', async () => {
