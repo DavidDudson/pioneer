@@ -190,6 +190,48 @@
     }
   },
   {
+    "id": "e8f05466-cbf5-5378-84ba-a56c00eed9c4",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:circling-flyby",
+    "name": "Circling Flyby",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2130"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your air elemental flies in a circle, blowing gusts at your foes before returning back to its starting position. The air elemental Flies up to half its Speed, makes two gust Strikes, then Flies up to half its Speed again to return to its original location. Both attacks count toward the air elemental's multiple attack penalty, but the penalty doesn't increase until after it makes both attacks."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2130"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "8e92f5c7-4f66-5741-a50c-37cf4940d8f9",
     "pack": "rage-of-elements",
     "kind": "action",
@@ -283,6 +325,48 @@
         "max": 1,
         "per": "day"
       }
+    }
+  },
+  {
+    "id": "d6765f67-bf4b-5953-bdb2-6132cf8b820b",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:drench",
+    "name": "Drench",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2134"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your water elemental drenches nearby fires to extinguish them. Your elemental puts out all fires in a 5-foot emanation. It extinguishes all non-magical fires automatically and attempts to counteract magical fires (its counteract modifier is equal to its attack modifier with its wave Strike, unmodified by any bonuses or effects that apply to attack rolls)."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2134"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
@@ -1241,6 +1325,111 @@
     }
   },
   {
+    "id": "2a3bfe3e-5649-55ad-b85e-66e34c05dd95",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:flamethrower",
+    "name": "Flamethrower",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2132"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Frequency",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " once per 10 minutes"
+          }
+        ]
+      },
+      {
+        "type": "rule"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " The fire elemental makes a tendril Strike against all creatures in a 60-foot line, even those that aren't in the tendril Strike's reach. All these Strikes count toward the fire elemental's multiple attack penalty, but it doesn't increase until all the Strikes."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2132"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"],
+      "frequency": {
+        "max": 1,
+        "per": "ten-minutes"
+      }
+    }
+  },
+  {
+    "id": "b6b68500-269c-5cc5-94b5-ed5a0f0f18c1",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:grabbing-branches",
+    "name": "Grabbing Branches",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 42,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2135"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your wood elemental surrounds a foe with branches, grabbing it in place. Your wood elemental makes a branch Strike; on a success, the target is also grabbed by the wood elemental until the end of your next turn unless your wood elemental moves or the target Escapes."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2135"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
     "id": "b663036a-fe8b-584d-8d9a-6d058c55203a",
     "pack": "rage-of-elements",
     "kind": "action",
@@ -1354,6 +1543,90 @@
     "data": {
       "cost": "one",
       "category": "offensive"
+    }
+  },
+  {
+    "id": "59ec304f-87d8-5d2a-97aa-1e61a4aae97d",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:rolling-knockdown",
+    "name": "Rolling Knockdown",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 40,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2131"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your earth elemental rolls along the ground like a bowling ball and knocks a foe over. It Strides up to 10 feet then makes a fist Strike. If it hits, the target is also knocked prone."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2131"
+    },
+    "data": {
+      "cost": "two",
+      "category": "offensive",
+      "modes": ["encounter"]
+    }
+  },
+  {
+    "id": "37cdb71b-1b1f-5d88-a672-521b9b97fc0d",
+    "pack": "rage-of-elements",
+    "kind": "action",
+    "slug": "action:spiked-bunker",
+    "name": "Spiked Bunker",
+    "rarity": "common",
+    "traits": [],
+    "sources": [
+      {
+        "kind": "book",
+        "book": "rage-of-elements",
+        "page": 41,
+        "aon": "https://2e.aonprd.com/Actions.aspx?ID=2133"
+      }
+    ],
+    "description": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Effect",
+            "marks": ["strong"]
+          },
+          {
+            "type": "text",
+            "text": " Your metal elemental surrounds itself with protective metal spikes, hunkering down defensively. It gains a +2 circumstance bonus to AC. Any creature that hits the metal elemental with a melee unarmed attack while it's in its Spiked Bunker takes 2d6 piercing damage (or 3d6 piercing damage if your metal elemental has a specialization). The metal elemental can't move, Strike, or take other actions that require it to use its body while in its Spiked Bunker, but it can retract the bunker as a single action, ending the effects."
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "externalIds": {
+      "aon": "https://2e.aonprd.com/Actions.aspx?ID=2133"
+    },
+    "data": {
+      "cost": "one",
+      "category": "offensive",
+      "modes": ["encounter"]
     }
   },
   {
