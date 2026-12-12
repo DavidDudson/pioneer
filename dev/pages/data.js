@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797080010374,
+  "lastUpdate": 1797080397804,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13138,6 +13138,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "64030065f69481480a7f45eba737f5e3e6c38ec9",
+          "message": "feat(content): apply ABP skill bonus to chosen skills (#2968)\n\n* feat(content): apply Automatic Bonus Progression skill bonus to chosen skills\n\nThe variant gave its skill item bonus to every skill. GM Core's Skill\nPotency goes to up to six skills the player picks, each with its own\nschedule (+1 at 3, 6, 13, 15, 17, 20; +2 and +3 as the table raises them).\n\n- the variant asks for six skill picks, opened at the level each starts\n- FlatModifier selectors can follow a ChoiceSet pick; variantRulesInPlay\n  resolves it from the character's picks\n- a variant declaring choiceSlots offers its ChoiceSets as slots\n- the Pathbuilder import fills the picks with the skills that list a\n  Potency Bonus, largest first, and no other skill choice takes them\n- briar-rose and mordred skill totals no longer read high\n\nRefs #2813\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): ignore a skill modifier whose pick flag no ChoiceSet declares\n\nA FlatModifier following a flag with no matching ChoiceSet in its variant\nmade variantRulesInPlay build a slot key from index -1 and throw, which\nbroke every statistic for a character with that variant on.\n\nRefs #2813\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): write skill potency items and picks as predicate tables\n\nMain now stores predicates as node tables; the skill potency rules and the\nimport spec's pick predicate used the nested spelling.\n\nRefs #2813\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T22:54:47+10:00",
+          "tree_id": "8e67b4e459449ba2df9c2c17a4d4d6f0067499a6",
+          "url": "https://github.com/DavidDudson/pioneer/commit/64030065f69481480a7f45eba737f5e3e6c38ec9"
+        },
+        "date": 1797080391556,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2957,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3061,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 222,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
