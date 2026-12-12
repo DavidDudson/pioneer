@@ -125,4 +125,4 @@ Measured and left alone:
 - The other `.find` calls on short lists (a character's slots, a class's levels): not rewritten.
 
 Not a scan: `apps/api/src/level-20-builds.bench.ts` (24 to 48 ms) spends about 40 % of its time in zod parsing
-(`RollOption.parse`, `libs/rules/sdk/src/roll-option.ts`). That is a separate piece of work.
+(`RollOption.parse`, `libs/rules/core/src/roll-option.ts`). That is a separate piece of work.

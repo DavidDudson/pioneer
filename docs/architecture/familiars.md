@@ -136,7 +136,7 @@ name and species; the engine reads only the base and the chosen abilities.
 
 Delivered by [#2054 feat(content): familiar and master abilities are marked in content](https://github.com/DavidDudson/pioneer/issues/2054):
 `action.familiarAbility.type` is `familiar` or `master` on all 104 familiar-category actions in the committed packs
-(90 familiar, 14 master). The 14 are a curated list in `libs/rules/sdk/src/familiar-ability.ts`.
+(90 familiar, 14 master). The 14 are a curated list in `libs/rules/core/src/familiar-ability.ts`.
 
 Recorded reasons for the judgement calls: Item Delivery, Extra Alchemy, Extra Vial and Innate Surge benefit the master
 (items, a batch, a vial, a spell) rather than the familiar's own body, so they are master abilities. Valet, Accompanist,
@@ -152,7 +152,7 @@ is not needed: the field lives on `action`, as the spike decided.
 Delivered by [#2181 feat(content): structured prerequisites on familiar abilities](https://github.com/DavidDudson/pioneer/issues/2181):
 `familiarAbility.prerequisites` on 39 abilities (the 16 hex ones need `hex-cantrips`). No imported ability states a
 tradition or class, so those two variants are in the schema for homebrew and later books and are unused today.
-`UNMAPPED_PREREQUISITES` in `libs/rules/sdk/src/familiar-ability.ts` records the abilities whose wording the data
+`UNMAPPED_PREREQUISITES` in `libs/rules/core/src/familiar-ability.ts` records the abilities whose wording the data
 cannot hold, each with a reason: the Tian Xia and dust bunny abilities that belong to one unique familiar, Darkeater's
 either-or, and three abilities (Construct, Grasping Tendrils, Purify Air) and part of Verdant Burst whose prerequisite
 link the import dropped. Lab Assistant (manual dexterity), Extra Vial (versatile vials) and Extra Alchemy
