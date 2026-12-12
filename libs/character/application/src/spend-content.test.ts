@@ -242,6 +242,14 @@ describe('contentRefusal for sustained spells', () => {
     expect(contentRefusal(apply(BEAR), registry, NO_SPELLS)).toBe(SpendProblem.ShiftNotAllowed);
   });
 
+  test.each([
+    ['a spell', idOf(ContentKind.Spell, 'fireball')],
+    ['a feat', idOf(ContentKind.Feat, 'hide')],
+  ])('an effect an item activation gives is refused on %s, which does not give it', (_name, action) => {
+    const spend = request(action, { apply: { id: EFFECT, effect: SKIES } });
+    expect(contentRefusal(spend, registry, NO_SPELLS)).toBe(SpendProblem.ShiftNotAllowed);
+  });
+
   test('an action puts on the forms it lists, offered by its predicates, as a spell does', () => {
     const action = idOf(ContentKind.Action, 'change-shape');
     const apply = (effect: ContentId): SpendRequest => request(action, { apply: { id: EFFECT, effect } });

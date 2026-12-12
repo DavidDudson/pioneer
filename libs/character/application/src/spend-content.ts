@@ -3,6 +3,7 @@ import {
   effectContent,
   isSpellEffectOffered,
   itemActivations,
+  itemContent,
   spellContent,
   SpellSpendKind,
   SpendProblem,
@@ -117,10 +118,18 @@ function listsForm(
   return effects.some((listed) => spellEffectId(listed) === to && isSpellEffectOffered(listed, facts));
 }
 
-/** Whether some item or rune in the registry has an activation that puts `effect` on the user. */
-function activationGives(registry: ContentRegistry, effect: ContentId): boolean {
-  return [...itemActivations(registry).values()].some((activations) =>
-    activations.some((activation) => activation.effect === effect),
+/**
+ * Whether using `action` can put `effect` on the user: one of its own activations gives it, or it is an item and a
+ * property rune, which works on the item it is etched on, has an activation that gives it.
+ */
+function activationGives(registry: ContentRegistry, action: ContentId, effect: ContentId): boolean {
+  const all = itemActivations(registry);
+  const gives = (id: ContentId): boolean => all.get(id)?.some((activation) => activation.effect === effect) === true;
+
+  return (
+    gives(action) ||
+    (itemContent(registry).has(action) &&
+      [...all.keys()].some((id) => entryOf(registry, id)?.kind === ContentKind.Rune && gives(id)))
   );
 }
 
@@ -133,7 +142,7 @@ function wrongApply(
   return (
     apply !== undefined &&
     !listsForm({ action, to: apply.effect }, registry, facts) &&
-    !activationGives(registry, apply.effect)
+    !activationGives(registry, action, apply.effect)
   );
 }
 
