@@ -33,8 +33,8 @@ export async function answerItemApprovalsRead(approvals: JsonObject = NO_ITEM_AP
 const NO_COMPANIONS = { companions: [] };
 
 /**
- * Answers the read of the character's companions (none, unless `companions` says so), which the Encounter tab makes to
- * know whether to list its Familiar section. An unanswered request fails the spec at teardown.
+ * Answers the read of the character's companions (none, unless `companions` says so), which every sheet makes: the content registry follows
+ * which companions are live, present and supporting. An unanswered request fails the spec at teardown.
  */
 export async function answerCompanionsRead(companions: JsonObject = NO_COMPANIONS): Promise<void> {
   await vi.waitFor(
