@@ -10,6 +10,7 @@ import {
   ChoiceValue,
   ContentId,
   contentId,
+  ContentKind,
   ContentRegistry,
   EntrySlug,
   ModifierType,
@@ -23,7 +24,7 @@ import {
   VariantRuleId,
   VariantStructure,
 } from '@pioneer/rules/sdk';
-import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { core, coreRules } from './testing/core-rules';
 
@@ -249,6 +250,25 @@ describe('Automatic Bonus Progression and item runes', () => {
 
   test("armour's own item bonus is left alone", () => {
     expect(altered('armor', 5, held([AcBonus, 2], [Potency, 1])).get(AcBonus)).toBe(2);
+  });
+});
+
+describe('Automatic Bonus Progression picks the variant does not ask for', () => {
+  test('a modifier that follows a flag no ChoiceSet declares applies to nothing', () => {
+    const stray = {
+      key: 'FlatModifier',
+      selectors: { choice: 'no-such-flag', prefix: 'skill' },
+      type: 'item',
+      value: 1,
+    };
+
+    const pack = new ContentPackBuilder().withId('stray').withVariantRuleElements('stray-variant', [], [stray]);
+    const registry = new ContentRegistry();
+    registry.register(pack.build());
+
+    const variant = registry.variantRule(VariantRuleId.parse(pack.idOf(ContentKind.VariantRule, 'stray-variant')));
+
+    expect(variant === undefined ? undefined : variantRulesInPlay([variant], {})).toStrictEqual([]);
   });
 });
 

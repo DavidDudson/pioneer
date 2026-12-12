@@ -39,7 +39,8 @@ function pickedElement(
 
   const { choice, prefix } = element.selectors;
   const set = rules.findIndex((rule) => rule.key === RuleElementKey.ChoiceSet && rule.flag === choice);
-  const pick = picks[SlotKey.parse(`${variant}:${set}`)];
+  const slot = SlotKey.safeParse(`${variant}:${set}`);
+  const pick = slot.success ? picks[slot.data] : undefined;
   const selector = pick === undefined ? undefined : Selector.safeParse(`${prefix}:${pick}`);
 
   return selector?.success === true ? { ...element, selectors: [selector.data] } : undefined;
