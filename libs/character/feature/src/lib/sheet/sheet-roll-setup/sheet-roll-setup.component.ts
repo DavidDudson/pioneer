@@ -11,10 +11,10 @@ import {
   Text,
   ToggleButton,
 } from '@pioneer/frontier';
-import { RollToggles } from '@pioneer/play/ui';
+import { RollFeatChoice, RollToggles } from '@pioneer/play/ui';
 import type { RollToggleChange, RollToggleView } from '@pioneer/play/ui';
 import { RuleId } from '@pioneer/rules/engine';
-import { StatisticKind, Trait } from '@pioneer/rules/sdk';
+import { Slug, StatisticKind, Trait } from '@pioneer/rules/sdk';
 import { BreakdownView, conditionalLineText, numberStyle } from '@pioneer/rules/ui';
 import type { ConditionWords } from '@pioneer/rules/ui';
 
@@ -29,6 +29,10 @@ interface SetupDisplay {
   readonly remembered: ReadonlyArray<RollToggleView>;
   /** The traits a source may carry that a line reads, each on while the roll is made against it. */
   readonly against: ReadonlyArray<RollToggleView>;
+  /** The spellshape feats the character holds, each on while applied to the cast. */
+  readonly castFeats: ReadonlyArray<RollToggleView>;
+  /** The finisher feats the character holds, the one the Strike is made as on. */
+  readonly finishers: ReadonlyArray<RollToggleView>;
 }
 
 /**
@@ -39,7 +43,18 @@ interface SetupDisplay {
  */
 @Component({
   selector: 'pio-sheet-roll-setup',
-  imports: [Alert, BreakdownView, Button, Disclosure, RollToggles, Stack, Text, ToggleButton, TranslocoPipe],
+  imports: [
+    Alert,
+    BreakdownView,
+    Button,
+    Disclosure,
+    RollFeatChoice,
+    RollToggles,
+    Stack,
+    Text,
+    ToggleButton,
+    TranslocoPipe,
+  ],
   templateUrl: './sheet-roll-setup.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -80,6 +95,16 @@ export class SheetRollSetup {
         text: trait,
         on: setup.against.has(trait),
       })),
+      castFeats: setup.castFeats.map(({ slug, id }): RollToggleView => ({
+        id: slug,
+        text: words.names.entries.get(id) ?? slug,
+        on: setup.applied.has(slug),
+      })),
+      finishers: setup.finishers.map(({ slug, id }): RollToggleView => ({
+        id: slug,
+        text: words.names.entries.get(id) ?? slug,
+        on: setup.finisher === slug,
+      })),
       remembered: setup.toggles.map(({ key, origin, on }): RollToggleView => ({
         id: key,
         text: words.names.entries.get(origin.entry) ?? origin.entry,
@@ -94,6 +119,14 @@ export class SheetRollSetup {
 
   protected chooseTrait({ id, on }: RollToggleChange): void {
     this.rolls.against(Trait.parse(id), on);
+  }
+
+  protected chooseCastFeat({ id, on }: RollToggleChange): void {
+    this.rolls.applyCastFeat(Slug.parse(id), on);
+  }
+
+  protected chooseFinisher({ id, on }: RollToggleChange): void {
+    this.rolls.finishWith(on ? Slug.parse(id) : undefined);
   }
 
   protected async flipToggle({ id, on }: RollToggleChange): Promise<void> {

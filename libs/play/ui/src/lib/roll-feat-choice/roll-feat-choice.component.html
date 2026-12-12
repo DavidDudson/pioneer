@@ -1,0 +1,10 @@
+@if (options().length > 0) {
+  <fr-stack gap="xs">
+    <fr-text variant="caption" tone="muted">{{ heading() }}</fr-text>
+    @for (option of options(); track option.id) {
+      <fr-toggle-button [size]="small" [value]="option.on" (valueChange)="chosen.emit({ id: option.id, on: $event })">{{
+        option.text
+      }}</fr-toggle-button>
+    }
+  </fr-stack>
+}
