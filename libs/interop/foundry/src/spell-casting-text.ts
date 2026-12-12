@@ -203,7 +203,7 @@ const VARIES: ReadonlySet<string> = new Set([
 /** "up to 10 minutes": a time the caster may end sooner. */
 const UP_TO = 'up to ';
 
-/** "1 year or until dismissed", "1 hour or until expended": a time the caster or the effect may end sooner, as "up to" says. */
+/** "1 year or until dismissed": a time that may end sooner, as "up to" says. */
 const OR_UNTIL_ENDED = /^(?<time>.+) or until (?:dismissed|discharged|expended|used)$/u;
 
 /** "sustained up to 1 minute", one side of a choice. */

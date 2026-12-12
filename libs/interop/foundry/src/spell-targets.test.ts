@@ -109,6 +109,9 @@ describe('targetsOf', () => {
     ],
     ['1 enemy', { any: [{ count: 1, of: 'enemy' }] }],
     ['you or one willing ally within range', { any: [{ count: 1, of: 'ally', qualifiers: ['willing'] }], you: 'or' }],
+    ['2 willing allies within range', { any: [{ count: 2, of: 'ally', qualifiers: ['willing'] }] }],
+    ['any number of creatures within range', { any: [{ count: 'any', of: 'creature' }] }],
+    ['the triggering creature within range', { any: [{ count: 1, triggering: true, of: 'creature' }] }],
     [
       'you and all willing allies within range',
       { any: [{ count: 'all', within: 'range', of: 'ally', qualifiers: ['willing'] }], you: 'and' },

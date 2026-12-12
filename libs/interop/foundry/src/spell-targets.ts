@@ -194,23 +194,25 @@ function numbered(text: string): Counted {
 
 /** A count in words ("any number of", "the triggering", "all … in range") or a number. */
 function counted(text: string): Counted {
-  const isCounted = text.startsWith('all ') || numbered(text.replace(WITHIN_RANGE, '')).count === undefined;
-  const within = isCounted ? ALL_WITHIN.exec(text)?.groups : undefined;
+  const bare = text.replace(WITHIN_RANGE, '');
+
+  if (bare.startsWith(ANY_NUMBER)) {
+    return { count: { count: TargetCountWord.Any }, words: bare.slice(ANY_NUMBER.length) };
+  }
+
+  if (bare.startsWith(TRIGGERING)) {
+    return { count: { count: 1, triggering: true }, words: bare.slice(TRIGGERING.length) };
+  }
+
+  const isNumbered = numbered(bare).count !== undefined && !bare.startsWith('all ');
+  const within = isNumbered ? undefined : ALL_WITHIN.exec(text)?.groups;
   const where = within && WITHIN.get(within['within'] ?? '');
 
   if (within !== undefined && where !== undefined) {
     return { count: { count: TargetCountWord.All, within: where }, words: within['words'] ?? '' };
   }
 
-  if (text.startsWith(ANY_NUMBER)) {
-    return { count: { count: TargetCountWord.Any }, words: text.slice(ANY_NUMBER.length) };
-  }
-
-  if (text.startsWith(TRIGGERING)) {
-    return { count: { count: 1, triggering: true }, words: text.slice(TRIGGERING.length) };
-  }
-
-  return numbered(text.replace(WITHIN_RANGE, ''));
+  return numbered(bare);
 }
 
 /** The words before a kind as its qualifiers and traits; undefined when any word is neither. */
