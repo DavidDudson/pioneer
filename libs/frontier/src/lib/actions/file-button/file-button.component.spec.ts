@@ -50,11 +50,15 @@ describe(FileButton, () => {
   it('opens the file picker when the button is pressed', async () => {
     const { root } = await render();
     const picker = present(root.querySelector('input'));
-    const open = vi.spyOn(picker, 'click').mockReturnValue(undefined);
+    let opened = 0;
+    picker.addEventListener('click', (event) => {
+      event.preventDefault();
+      opened += 1;
+    });
 
     present(root.querySelector('button')).click();
 
-    expect(open).toHaveBeenCalledTimes(1);
+    expect(opened).toBe(1);
   });
 
   it('passes the accepted types to the picker', async () => {

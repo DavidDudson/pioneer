@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 
 import type { ComponentInputs } from '../../testing/component-inputs';
+import { stubElementLayout, stubPageScroll } from '../../testing/stub-layout';
 import { VirtualListHost } from '../../testing/virtual-list-host';
 import { Space } from '../../tokens';
 import { VirtualEstimate, VirtualList } from './virtual-list.component';
@@ -89,13 +90,14 @@ function offsetOf(row: HTMLElement): number {
   return Number(/translateY\((?<px>[\d.]+)px\)/u.exec(row.style.transform)?.groups?.['px']);
 }
 
-async function scrollPage(rendered: Rendered, top: number): Promise<void> {
-  vi.spyOn(globalThis, 'scrollY', 'get').mockReturnValue(top);
-  globalThis.dispatchEvent(new Event('scroll'));
-  await rendered.stable();
-}
-
 describe(VirtualList, () => {
+  let moveTo: (top: number) => void;
+
+  async function scrollPage(rendered: Rendered, top: number): Promise<void> {
+    moveTo(top);
+    await rendered.stable();
+  }
+
   beforeEach(() => {
     // Nothing is laid out in jsdom: every row is ROW_PX tall and the list starts at the top of the page.
     // A browser lays rows out and measures them for real, so they are ROW_PX tall there too and agree with the stubs.
@@ -105,17 +107,9 @@ describe(VirtualList, () => {
     onTestFinished(() => {
       rowSize.remove();
     });
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(ROW_PX);
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
-      DOMRect.fromRect({ width: ROW_PX, height: ROW_PX }),
-    );
-    vi.spyOn(globalThis, 'scrollY', 'get').mockReturnValue(0);
+    stubElementLayout({ offsetHeight: ROW_PX, width: ROW_PX, height: ROW_PX });
     // The virtualizer scrolls to keep rows still as earlier ones are measured; jsdom can't scroll.
-    vi.spyOn(globalThis, 'scrollTo').mockReturnValue(undefined);
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
+    moveTo = stubPageScroll();
   });
 
   it('is a list of list items, each rendered from the item template', async () => {

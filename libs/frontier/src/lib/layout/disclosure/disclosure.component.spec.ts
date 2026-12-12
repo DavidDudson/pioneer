@@ -31,12 +31,23 @@ function chevronPath(fixture: ComponentFixture<Disclosure>): string | undefined 
   return (fixture.nativeElement as HTMLElement).querySelector('summary svg path')?.getAttribute('d') ?? undefined;
 }
 
-/** Presses the summary like a user; the browser queues `toggle` as a task, so wait for it. */
+/** Presses the summary like a user; the browser queues `toggle` as a task, so wait for that event, then for the app. */
 async function press(fixture: ComponentFixture<Disclosure>): Promise<void> {
-  details(fixture).querySelector('summary')?.click();
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, 0);
+  const element = details(fixture);
+
+  const toggled = new Promise<void>((resolve) => {
+    element.addEventListener(
+      'toggle',
+      () => {
+        resolve();
+      },
+      { once: true },
+    );
   });
+
+  element.querySelector('summary')?.click();
+  await toggled;
+  await fixture.whenStable();
   fixture.detectChanges();
 }
 

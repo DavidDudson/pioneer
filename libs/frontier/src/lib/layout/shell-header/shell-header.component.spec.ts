@@ -1,7 +1,7 @@
 import { ApplicationRef, createComponent, EnvironmentInjector, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
 
 import { projectBySelector } from '../../testing/project-by-selector';
 import { provideFrontierI18nTesting } from '../../testing/provide-frontier-i18n-testing';
@@ -98,8 +98,11 @@ describe(ShellHeader, () => {
   });
 
   it('reports its height once rendered', async () => {
-    const onHeight = vi.fn<(height: number) => void>();
-    await render({}, onHeight);
-    expect(onHeight).toHaveBeenCalledWith(expect.any(Number));
+    const heights: Array<number> = [];
+    await render({}, (height) => {
+      heights.push(height);
+    });
+    expect(heights).toHaveLength(1);
+    expect(heights[0]).toBeGreaterThanOrEqual(0);
   });
 });

@@ -1,5 +1,5 @@
-import type { AxeResults } from 'axe-core';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AxeResults, ContextObject, RunOptions } from 'axe-core';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { ColorMode, THEMES } from '../theme/theme';
 import { allCombos, combosToSweep, isSwept, themeContrastSweep } from './theme-contrast-sweep';
@@ -74,11 +74,41 @@ function results(violations: ReadonlyArray<string>): AxeResults {
   } as AxeResults;
 }
 
-/** Where the stubbed axe finds a violation, by `theme/mode`. */
-const FAILING = new Map([['veil/light', ['.badge']]]);
+interface AxeCall {
+  readonly target: ContextObject | string;
+  readonly options: RunOptions;
+  readonly combo: string;
+}
 
-function violationsIn({ theme, mode }: { readonly theme: string; readonly mode: string }): ReadonlyArray<string> {
-  return FAILING.get(`${theme}/${mode}`) ?? [];
+interface FakeAxe {
+  readonly run: ContrastRunner;
+  readonly calls: Array<AxeCall>;
+}
+
+interface FakeAxeOptions {
+  readonly failing?: Failing;
+  readonly crash?: Error;
+}
+
+/** Where the stubbed axe finds a violation, by `theme/mode`. */
+type Failing = ReadonlyMap<string, ReadonlyArray<string>>;
+
+/** A runner that notes where the sweep had put the page when it ran, then finds the violations `failing` names or crashes. */
+function fakeAxe({ failing = new Map(), crash }: FakeAxeOptions = {}): FakeAxe {
+  const calls: Array<AxeCall> = [];
+
+  const run: ContrastRunner = async (target, options) => {
+    const combo = `${document.documentElement.dataset['theme']}/${document.documentElement.dataset['mode']}`;
+    calls.push({ target, options, combo });
+
+    if (crash !== undefined) {
+      throw crash;
+    }
+
+    return results(failing.get(combo) ?? []);
+  };
+
+  return { run, calls };
 }
 
 describe(themeContrastSweep, () => {
@@ -100,30 +130,33 @@ describe(themeContrastSweep, () => {
 
   it('checks every other combo once, with only the contrast rule', async () => {
     render();
-    const run = vi.fn<ContrastRunner>().mockResolvedValue(results([]));
+    const { run, calls } = fakeAxe();
 
     await themeContrastSweep(story({ test: 'error' }), run);
 
-    expect(run).toHaveBeenCalledTimes(THEMES.length * modeCount - 1);
-    expect(run).toHaveBeenCalledWith('body', { runOnly: ['color-contrast'] });
+    const combos = calls.map(({ combo }) => combo);
+    expect(new Set(combos).size).toBe(THEMES.length * modeCount - 1);
+    expect(combos).toHaveLength(THEMES.length * modeCount - 1);
+    expect(combos).not.toContain(`frontier/${ColorMode.Dark}`);
+    expect(calls.map(({ target, options }) => ({ target, options }))).toStrictEqual(
+      combos.map(() => ({ target: 'body', options: { runOnly: ['color-contrast'] } })),
+    );
   });
 
   it('names the theme, mode and element that fail', async () => {
     render();
-    const run = vi.fn<ContrastRunner>().mockResolvedValue(results([]));
 
-    for (const combo of combosToSweep({ theme: 'frontier', mode: ColorMode.Dark })) {
-      run.mockResolvedValueOnce(results(violationsIn(combo)));
-    }
+    const failing = new Map([['veil/light', ['.badge']]]);
 
-    await expect(themeContrastSweep(story({ test: 'error' }), run)).rejects.toThrow('veil/light .badge');
+    await expect(themeContrastSweep(story({ test: 'error' }), fakeAxe({ failing }).run)).rejects.toThrow(
+      'veil/light .badge',
+    );
   });
 
   it('puts the theme, mode and motion back after a pass', async () => {
     render();
-    const run = vi.fn<ContrastRunner>().mockResolvedValue(results([]));
 
-    await themeContrastSweep(story({ test: 'error' }), run);
+    await themeContrastSweep(story({ test: 'error' }), fakeAxe().run);
 
     expect(root.dataset['theme']).toBe('frontier');
     expect(root.dataset['mode']).toBe(ColorMode.Dark);
@@ -132,9 +165,10 @@ describe(themeContrastSweep, () => {
 
   it('puts them back when axe throws', async () => {
     render();
-    const run = vi.fn<ContrastRunner>().mockRejectedValue(new Error('axe crashed'));
 
-    await expect(themeContrastSweep(story({ test: 'error' }), run)).rejects.toThrow('axe crashed');
+    const crashing = fakeAxe({ crash: new Error('axe crashed') });
+
+    await expect(themeContrastSweep(story({ test: 'error' }), crashing.run)).rejects.toThrow('axe crashed');
 
     expect(root.dataset['theme']).toBe('frontier');
     expect(root.dataset['mode']).toBe(ColorMode.Dark);
@@ -142,9 +176,7 @@ describe(themeContrastSweep, () => {
   });
 
   it('leaves the attributes absent when the story had none', async () => {
-    const run = vi.fn<ContrastRunner>().mockResolvedValue(results([]));
-
-    await themeContrastSweep(story({ test: 'error' }), run);
+    await themeContrastSweep(story({ test: 'error' }), fakeAxe().run);
 
     expect(root.dataset['theme']).toBeUndefined();
     expect(root.dataset['mode']).toBeUndefined();
@@ -152,10 +184,10 @@ describe(themeContrastSweep, () => {
 
   it('does not run axe for a story that is not swept', async () => {
     render();
-    const run = vi.fn<ContrastRunner>().mockResolvedValue(results([]));
+    const { run, calls } = fakeAxe();
 
     await themeContrastSweep(story({ test: 'off' }), run);
 
-    expect(run).not.toHaveBeenCalled();
+    expect(calls).toStrictEqual([]);
   });
 });
