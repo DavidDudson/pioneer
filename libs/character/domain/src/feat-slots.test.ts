@@ -281,6 +281,8 @@ describe('prerequisiteReads feat slot levels', () => {
     ['a first feat', fighter(8).picking(LEVEL_1, idOf('power-attack'))],
     ['two feats', fighter(8).picking(LEVEL_1, idOf('power-attack')).picking(LEVEL_2, idOf('lunge'))],
     ['a pick for a slot nothing has', fighter(8).picking(SlotKey.parse('nothing-has-this'), idOf('lunge'))],
+    ['a boost pick', fighter(8).picking(SlotKey.parse('boost:5:free:0'), ChoiceValue.parse('str'))],
+    ['another level', fighter(12)],
   ] as const;
 
   test.each(picks)('equal to a fresh read of the same document after %s', (_name, character) => {

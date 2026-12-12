@@ -156,14 +156,14 @@ function featSlotLevelsOf(document: CharacterDocument, content: SlotContent): Re
   }
 
   const tracked = trackedChoices(document);
-  const levels = slotLevelsRead(tracked.document, content);
+  const levels = computedSlotLevels(tracked.document, content);
   shareResolutions(tracked.document, document, content);
   SLOT_LEVELS.set(content, [{ document, reads: tracked.reads, levels }, ...kept].slice(0, SLOT_LEVELS_KEPT));
 
   return levels;
 }
 
-function slotLevelsRead(document: CharacterDocument, content: SlotContent): ReadonlyMap<SlotKey, Level> {
+function computedSlotLevels(document: CharacterDocument, content: SlotContent): ReadonlyMap<SlotKey, Level> {
   const slotsAt = featSlotsAt(document, content);
   const levels = new Map<SlotKey, Level>();
 

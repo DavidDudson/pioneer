@@ -26,9 +26,10 @@ type Choices = CharacterDocument['build']['choices'];
 
 type Held = Readonly<Record<string, ChoiceValue | undefined>>;
 
-const RAW = new WeakMap<Choices, { readonly choices: Choices; readonly reads: ChoiceReads }>();
+/** The picks and reads behind each watched proxy, so `pickMap` and `summarizedPicks` can unwrap it. */
+const WATCHED = new WeakMap<Choices, { readonly choices: Choices; readonly reads: ChoiceReads }>();
 
-function held(choices: Choices): Held {
+function asHeld(choices: Choices): Held {
   return choices;
 }
 
@@ -117,15 +118,21 @@ export function trackedChoices(document: CharacterDocument): TrackedChoices {
   const handler: ProxyHandler<Choices> = {
     get: (target, key): ChoiceValue | undefined => {
       const name = String(key);
-      reads.seen.set(name, held(target)[name]);
+      reads.seen.set(name, asHeld(target)[name]);
 
-      return held(target)[name];
+      return asHeld(target)[name];
     },
     has: (target, key): boolean => {
       const name = String(key);
-      reads.seen.set(name, held(target)[name]);
+      reads.seen.set(name, asHeld(target)[name]);
 
       return name in target;
+    },
+    getOwnPropertyDescriptor: (target, key): PropertyDescriptor | undefined => {
+      const name = String(key);
+      reads.seen.set(name, asHeld(target)[name]);
+
+      return Reflect.getOwnPropertyDescriptor(target, key);
     },
     ownKeys: (target): Array<string | symbol> => {
       markAll(reads);
@@ -135,14 +142,14 @@ export function trackedChoices(document: CharacterDocument): TrackedChoices {
   };
 
   const watched = new Proxy(choices, handler);
-  RAW.set(watched, { choices, reads });
+  WATCHED.set(watched, { choices, reads });
 
   return { document: { ...document, build: { ...document.build, choices: watched } }, reads };
 }
 
 /** The picks of `choices` as a map, one that notes what it is asked when `choices` are watched. */
 export function pickMap(choices: Choices): Map<SlotKey, ChoiceValue> {
-  const watched = RAW.get(choices);
+  const watched = WATCHED.get(choices);
 
   const entries = Object.entries(watched?.choices ?? choices).map(([key, value]): [SlotKey, ChoiceValue] => [
     SlotKey.parse(key),
@@ -182,7 +189,7 @@ export function summarizedPicks<TResult>(
   choices: Choices,
   summarize: (picks: ReadonlyArray<ChoiceValue>) => TResult,
 ): TResult {
-  const watched = RAW.get(choices);
+  const watched = WATCHED.get(choices);
   const result = summarize(Object.values(watched?.choices ?? choices));
   watched?.reads.summaries.push(summaryOf(summarize, result));
 
@@ -210,11 +217,11 @@ export function readsHold(reads: ChoiceReads, before: CharacterDocument, now: Ch
     return false;
   }
 
-  const holds = held(now.build.choices);
+  const current = asHeld(now.build.choices);
   const picks = Object.values(now.build.choices);
 
   return (
-    [...reads.seen].every(([key, value]) => Object.is(holds[key], value)) &&
+    [...reads.seen].every(([key, value]) => Object.is(current[key], value)) &&
     reads.summaries.every(({ digest, result }) => digest(picks) === result)
   );
 }
