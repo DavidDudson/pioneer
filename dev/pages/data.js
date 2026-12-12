@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111260478,
+  "lastUpdate": 1797111358709,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13378,6 +13378,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 206,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4e7bd0370e5f313eaa7072bc8d9983295af4c447",
+          "message": "feat(importer): read page styling and wrappers as plain markup (#2975)\n\n* feat(importer): read page styling and wrappers as plain markup\n\nClass, style, a table's border and a cell's data-colwidth only style the Foundry\npage, and div, section and span only wrap: none is reported as markup kept as\ntext any more. A ChoiceSet's adjustName is dropped before its lang key is\nresolved, and a key only play can fill is no text gap for a rule element left in\nthe backlog, which keeps it as Foundry wrote it. --apply-gaps markup,text clears\nthe gaps the import no longer reports from a committed pack's backlog.\n\nRefs #2569\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* feat(content): clear resolved markup and text backlog gaps\n\nRan --apply-gaps markup,text over the 27 packs that listed either. Markup gaps\ngo from 144 to 3 (td[rowspan], ol[start], p[title]: they carry meaning and stay\nreported). Text gaps go from 59 to 20, all missing-key: Foundry's own lang table\nlacks them. No entry file changes.\n\nRefs #2569\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(importer): tidy the gap clearing after review\n\nCount cleared gaps from the answered ones instead of a counter mutated inside a\nfilter, spell out which unresolved keys an element reports, and pin that\n--apply-gaps markup leaves a text gap alone.\n\nRefs #2569\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:31:50+10:00",
+          "tree_id": "c49f8788add2f4be0ed00f2d93b3fd43eb78dbcf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/4e7bd0370e5f313eaa7072bc8d9983295af4c447"
+        },
+        "date": 1797111353964,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 209,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
