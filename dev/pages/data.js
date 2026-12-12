@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111501881,
+  "lastUpdate": 1797111511620,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13558,6 +13558,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 215,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "cbc154b65580880e6a60f39690b39a75848c0c46",
+          "message": "feat(content): companion species of the other registered books (#2980)\n\n* feat(content): companion species of the other registered books\n\nAuthor the 32 animal companion kinds of Shining Kingdoms, Book of the\nDead, Cheliax Infernal Inheritance, Tian Xia Character Guide, High Seas,\nTreasure Vault, Draconic Codex, Impossible Lands, Secrets of Magic,\nHellbreakers and Hell's Destiny from the Archives of Nethys, with the\nadvanced maneuver action of each. A mindless kind has no extra skill, so\nextraSkill is optional. Support Benefits are Note rule elements for now.\nUnregistered books are recorded in companion-kinds.md.\n\nRefs #2524\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): split skeletal mount specials and pin mindless skills\n\nRefs #2524\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:33:41+10:00",
+          "tree_id": "17ae954235c4b7bf044fe1910085f8769fe794d9",
+          "url": "https://github.com/DavidDudson/pioneer/commit/cbc154b65580880e6a60f39690b39a75848c0c46"
+        },
+        "date": 1797111507564,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2959,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3063,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
