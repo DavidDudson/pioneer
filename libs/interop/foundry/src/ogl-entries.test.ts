@@ -2,8 +2,10 @@ import { describe, expect, test } from 'bun:test';
 
 import { BookId } from '@pioneer/rules/sdk';
 
+import type { FoundryPublication } from './foundry-document';
 import { readFoundryRelease } from './foundry-release';
 import type { FoundryRelease } from './foundry-release';
+import { isOglEntry } from './ogl-entries';
 import { selectEntries, SkipReason } from './select-entries';
 import { LEGACY } from './testing/legacy';
 import type { Fields } from './translate-choice-reads';
@@ -76,5 +78,23 @@ describe('a registered OGL book the registry does not flag legacy', () => {
 
     expect(selected).toEqual([]);
     expect(skipped.map(({ reason }) => reason)).toEqual([SkipReason.Legacy]);
+  });
+});
+
+describe('Beastmaster Trance, a pre-remaster spell printed again in Player Core 2', () => {
+  const publication: FoundryPublication = {
+    title: "Pathfinder Advanced Player's Guide",
+    license: 'OGL',
+    remaster: false,
+  };
+
+  const playerCore2 = BookId.parse('player-core-2');
+
+  test.each([
+    { label: 'Player Core 2', book: playerCore2, slug: 'beastmaster-trance', expected: true },
+    { label: 'another book', book: guide, slug: 'beastmaster-trance', expected: false },
+    { label: 'another spell', book: playerCore2, slug: 'heal', expected: false },
+  ])('is marked OGL only for $label', ({ book, slug, expected }) => {
+    expect(isOglEntry(publication, book, slug)).toBe(expected);
   });
 });

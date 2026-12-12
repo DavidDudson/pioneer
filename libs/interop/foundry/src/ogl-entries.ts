@@ -82,6 +82,7 @@ const OGL_ENTRIES: ReadonlyMap<string, BookId> = new Map([
     'unbelievable-luck',
     'unexpected-sharpshooter-dedication',
   ].map((slug): [string, BookId] => [slug, BookId.parse('guns-and-gears')]),
+  ['beastmaster-trance', BookId.parse('player-core-2')],
   ...['vital-luminance', 'brawling-focus'].map((slug): [string, BookId] => [slug, BookId.parse('core-rulebook')]),
   ...[
     'eye-for-numbers',
