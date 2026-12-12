@@ -73,3 +73,10 @@ prerequisites name, looked up among the committed archetypes of every pack (a re
 run lists the feats whose dedication or archetype is in no pack. Fields the entry already holds, and
 everything else, stay as committed. A second run changes nothing. Review that `git diff` shows added
 `archetype`/`ancestry` fields, new archetype entries and cleared gaps only.
+
+## Gaps the import no longer reports
+
+`just content-import --pack <pack> --book <book> --apply-gaps markup,text` drops the `markup` and `text` gaps of a
+committed pack's backlog that the import no longer reports for the same entry. Both are text the import kept or left
+out, never text missing from an entry, so no entry file changes: only `content/import/<pack>.json`. Run it per pack
+after a converter or lang change, and review that `git diff` shows removed gaps only. A second run changes nothing.
