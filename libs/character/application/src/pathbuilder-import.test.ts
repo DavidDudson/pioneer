@@ -145,8 +145,7 @@ describe('PathbuilderImportService.importPathbuilder', () => {
     const withFormulas = { ...mordredExport, build: { ...mordredExport.build, formula: formulas } };
     const { character, report } = await importerOver(gear, repository).importPathbuilder(amiri, withFormulas);
 
-    const slug = contentId(PackId.parse('gm-core'), EntrySlug.parse('equipment:torch'));
-    const torch = ContentId.parse(slug);
+    const torch = ContentId.parse(contentId(PackId.parse('gm-core'), EntrySlug.parse('equipment:torch')));
 
     expect(character.document.build.formulas).toStrictEqual([
       {
