@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
   AsyncButton,
   Badge,
@@ -11,12 +11,14 @@ import {
   HeadingLevel,
   List,
   ListItem,
+  LocaleFormat,
   Stack,
   Text,
 } from '@pioneer/frontier';
 import { FamiliarAbilityType } from '@pioneer/rules/sdk';
 
 import { ActionRecharge } from '../actions/action-recharge.component';
+import { FAMILIAR_SENSE_MESSAGES } from '../familiar-card/familiar-card';
 import { RichTextView } from '../rich-text/rich-text.component';
 import { SourceLineView } from '../source-line/source-line.component';
 import type { FamiliarAbilityView } from './familiar-abilities';
@@ -29,6 +31,8 @@ const AbilitiesMessage = {
   Uses: 'rules.familiar.abilities.uses',
   Spent: 'rules.familiar.abilities.spent',
   From: 'rules.familiar.abilities.from',
+  Delivers: 'rules.familiar.abilities.delivers',
+  Shares: 'rules.familiar.abilities.shares',
 } as const;
 
 /** The word for each kind of ability. */
@@ -76,9 +80,41 @@ export class FamiliarAbilities {
   /** The level of the list's heading. */
   public readonly headingLevel = input<HeadingLevel>(HeadingLevel.Four);
 
+  readonly #transloco = inject(TranslocoService);
+  readonly #format = inject(LocaleFormat);
+
   protected readonly Message = AbilitiesMessage;
   protected readonly typeMessages = TYPE_MESSAGES;
   protected readonly tone = BadgeTone.Neutral;
+
+  /** What the ability does through the familiar, said in the active locale; undefined for one that does neither. */
+  readonly #throughNote = ({ through, source }: FamiliarAbilityView): string | undefined => {
+    if (through === undefined) {
+      return undefined;
+    }
+
+    if (through.kind === 'delivery') {
+      return this.#transloco.translate(AbilitiesMessage.Delivers, { name: source });
+    }
+
+    const senses = this.#format.list(
+      through.senses.map((sense) => this.#transloco.translate(FAMILIAR_SENSE_MESSAGES[sense])),
+    );
+
+    return this.#transloco.translate(AbilitiesMessage.Shares, { name: source, senses });
+  };
+
+  /** The line under an ability's text: what gives it to the sheet and what it does through the familiar. */
+  protected readonly caption = (ability: FamiliarAbilityView): string | undefined => {
+    const from =
+      ability.source === undefined
+        ? undefined
+        : this.#transloco.translate(AbilitiesMessage.From, { source: ability.source });
+
+    const lines = [from, this.#throughNote(ability)].filter((line) => line !== undefined);
+
+    return lines.length === 0 ? undefined : lines.join(' ');
+  };
 
   /** The button that spends one use of an ability. */
   protected readonly useOf =

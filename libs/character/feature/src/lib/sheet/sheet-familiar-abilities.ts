@@ -7,9 +7,14 @@ import {
   picksOf,
 } from '@pioneer/character/domain';
 import type { Character, CountedMaxima, ResourcesSpent } from '@pioneer/character/domain';
-import { FamiliarAbilityType } from '@pioneer/rules/sdk';
+import { EntrySlug, FamiliarAbilityType } from '@pioneer/rules/sdk';
 import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
-import type { FamiliarAbilityUses, FamiliarAbilityView } from '@pioneer/rules/ui';
+import type {
+  FamiliarAbilityThrough,
+  FamiliarAbilityUses,
+  FamiliarAbilityView,
+  FamiliarCardSense,
+} from '@pioneer/rules/ui';
 
 import { sheetCounted } from './sheet-counted';
 
@@ -47,6 +52,20 @@ interface AbilityReads {
 interface PresentFamiliar {
   readonly name: string;
   readonly active: boolean;
+  /** What the familiar senses with, which Share Senses lends its master. */
+  readonly senses: ReadonlyArray<FamiliarCardSense>;
+}
+
+const SHARE_SENSES = EntrySlug.parse('action:share-senses');
+const SPELL_DELIVERY = EntrySlug.parse('action:spell-delivery');
+
+/** What an ability does through the familiar: Share Senses lends its senses, Spell Delivery carries a touch spell. */
+function throughOf(slug: EntrySlug, familiar: PresentFamiliar): FamiliarAbilityThrough | undefined {
+  if (slug === SHARE_SENSES) {
+    return { kind: 'senses', senses: familiar.senses };
+  }
+
+  return slug === SPELL_DELIVERY ? { kind: 'delivery' } : undefined;
 }
 
 /** Familiar abilities before master abilities, each kept in its slot order. */
@@ -81,6 +100,7 @@ export function familiarAbilityViews(
               text: entry.description,
               sources: entry.sources,
               source: master ? familiar.name : undefined,
+              through: master ? throughOf(entry.slug, familiar) : undefined,
               uses: usesOf(source, id),
             },
           ];

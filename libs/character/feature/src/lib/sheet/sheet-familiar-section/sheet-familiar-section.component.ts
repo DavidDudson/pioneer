@@ -11,7 +11,7 @@ import type { FamiliarAbilityView, FamiliarCardView } from '@pioneer/rules/ui';
 
 import { CharacterCompanionStore } from '../../data/character-companion-store';
 import { PlayStore } from '../../data/play-store';
-import { familiarCardView, familiarInputs, liveFamiliar } from '../sheet-familiar';
+import { familiarCardView, familiarInputs, familiarSenses, liveFamiliar } from '../sheet-familiar';
 import { familiarAbilityViews } from '../sheet-familiar-abilities';
 import { SheetFamiliarControls } from '../sheet-familiar-controls/sheet-familiar-controls.component';
 import { SheetFamiliarSwap } from '../sheet-familiar-swap/sheet-familiar-swap.component';
@@ -68,15 +68,29 @@ export class SheetFamiliarSection {
     const registry = this.#state.engine();
     const character = this.#state.character();
     const play = this.#play.play.data()?.play;
-    const familiar = this.#derived()?.companion;
+    const derived = this.#derived();
+    const familiar = derived?.companion;
 
-    if (registry === undefined || character === undefined || play === undefined || familiar === undefined) {
+    if (
+      registry === undefined ||
+      character === undefined ||
+      play === undefined ||
+      derived === undefined ||
+      familiar === undefined
+    ) {
       return [];
     }
 
     const active = companionPlay(play.companions, familiar.id).status === CompanionStatus.Active;
 
-    return familiarAbilityViews({ registry, character, spent: play.resources }, { name: familiar.name, active });
+    return familiarAbilityViews(
+      { registry, character, spent: play.resources },
+      {
+        name: familiar.name,
+        active,
+        senses: familiarSenses(derived.statistics),
+      },
+    );
   });
 
   /** Spends one use of an ability; the sheet keeps one edit in flight, since they share a revision. */

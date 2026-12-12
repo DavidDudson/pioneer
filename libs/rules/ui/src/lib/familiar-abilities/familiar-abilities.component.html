@@ -15,8 +15,8 @@
           </fr-text>
           <fr-stack gap="sm">
             <pio-rich-text [text]="ability.text" [headingLevel]="headingLevel()" />
-            @if (ability.source; as source) {
-              <fr-text variant="caption" tone="subtle">{{ Message.From | transloco: { source } }}</fr-text>
+            @if (caption(ability); as text) {
+              <fr-text variant="caption" tone="subtle">{{ text }}</fr-text>
             }
             <pio-source-line [sources]="ability.sources" />
             @if (ability.uses; as uses) {

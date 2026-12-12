@@ -32,6 +32,14 @@ export const FamiliarCardSense = {
 
 export type FamiliarCardSense = ValueOf<typeof FamiliarCardSense>;
 
+/** The word for each sense. */
+export const FAMILIAR_SENSE_MESSAGES = {
+  [FamiliarCardSense.LowLightVision]: 'rules.familiar.sense.lowLightVision',
+  [FamiliarCardSense.Darkvision]: 'rules.familiar.sense.darkvision',
+  [FamiliarCardSense.Echolocation]: 'rules.familiar.sense.echolocation',
+  [FamiliarCardSense.Scent]: 'rules.familiar.sense.scent',
+} as const satisfies Record<FamiliarCardSense, string>;
+
 /** The Hit Points the card shows: what is left, the most there are, and any temporary ones. */
 export interface FamiliarCardHitPoints {
   readonly current: number;

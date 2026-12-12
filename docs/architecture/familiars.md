@@ -288,6 +288,16 @@ familiar's own derivation.
   while something is in play, so it stays a gap.
 - Cantrip Connection (an extra cantrip), Extra Reagents, Extra Vial and Extra Alchemy (more daily alchemy) need counted
   resources a rule element can raise, which `CountedResources` does not offer yet.
+- Share Senses, Spell Delivery and Spirit Touch (#2183): the sheet's abilities list says what each does through the
+  familiar: Share Senses names the familiar's senses, Spell Delivery says the familiar carries touch spells. Spirit
+  Touch is offered only while another slot holds Spell Delivery (an `ability` prerequisite). Foundry gives all three no
+  rule elements and the engine has no model for what they do, so these stay gaps: the master's own perception does not
+  switch to the familiar's senses while Share Senses lasts (no timed "sensing through" play state), a delivered spell
+  is not tracked (the familiar's 2 actions, touching the target, the spell fizzling), and Spirit Touch's property rune
+  on a delivered spell has no spell-rune model to land in. See
+  [#2977 feat(engine): the master perceives through the familiar while Share Senses lasts](https://github.com/DavidDudson/pioneer/issues/2977)
+  and
+  [#2978 feat(engine): Spell Delivery tracks a delivered touch spell and Spirit Touch's property rune](https://github.com/DavidDudson/pioneer/issues/2978).
 - Play state is not read where the character service builds its slot content, so the builder treats every live
   familiar as present; the sheet container passes `presentCompanions` (#2064).
 

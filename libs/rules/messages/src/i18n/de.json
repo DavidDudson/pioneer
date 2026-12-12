@@ -466,6 +466,8 @@
         "uses": "{current}/{max} Anwendungen",
         "spent": "Aufgebraucht.",
         "from": "Vertrauter: {source}",
+        "shares": "Wahrnehmung durch {name}: {senses}.",
+        "delivers": "{name} überbringt deine Berührungszauber.",
         "type": {
           "familiar": "Fähigkeit des Vertrauten",
           "master": "Fähigkeit des Meisters"

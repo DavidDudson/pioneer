@@ -27,6 +27,10 @@ registry.register(
       familiarAbility: { type: 'master', prerequisites: [{ type: 'spell-slot-rank', rank: 3 }] },
     })
     .withAction('veteran', { familiarAbility: { type: 'familiar', prerequisites: [{ type: 'level', level: 9 }] } })
+    .withAction('spell-delivery', { familiarAbility: { type: 'master' } })
+    .withAction('spirit-touch', {
+      familiarAbility: { type: 'familiar', prerequisites: [{ type: 'ability', ability: 'action:spell-delivery' }] },
+    })
     .withAction('stride')
     .build(),
 );
@@ -82,6 +86,22 @@ describe('the day’s familiar and master abilities', () => {
 
     expect(names(slots, 0)).toContain('Lifelink');
     expect(names(slots, 1)).not.toContain('Lifelink');
+  });
+
+  test('offer Spirit Touch only while another slot holds Spell Delivery', () => {
+    const [first] = familiarAbilitySlots(fighter(1), withFamiliar);
+    const delivery = first?.options.find(({ name }) => String(name) === 'Spell-delivery');
+
+    const { document } = new CharacterBuilder()
+      .picking('class', playerCoreClassId('fighter'))
+      .picking('familiar-ability:0', String(delivery?.id))
+      .build();
+
+    const without = familiarAbilitySlots(fighter(1), withFamiliar);
+    const holding = familiarAbilitySlots(document, withFamiliar);
+
+    expect(names(without, 0)).not.toContain('Spirit-touch');
+    expect(names(holding, 1)).toContain('Spirit-touch');
   });
 
   test('refuse an ability the slot does not offer, and a slot the character has not', () => {
