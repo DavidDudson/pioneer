@@ -1,14 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { ChoiceValue, ContentRegistry, Level, Predicate, RollOption } from '@pioneer/rules/sdk';
-import type { SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry, Level, Predicate, RollOption, SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 
 import { SlotInvalidMessage, SlotStatus } from './character-slot';
 import type { CharacterSlot } from './character-slot';
 import { characterSlots } from './character-slot-status';
-import { featSlots, withoutPick } from './feat-slots';
+import { featSlots, prerequisiteReads, withoutPick } from './feat-slots';
 import { PrerequisiteStatus } from './prerequisite-status';
 import type { PrerequisiteClauseStatus } from './prerequisite-status';
 import { skillReads, slotContent, slotRefusal } from './slot-offer';
@@ -267,5 +266,39 @@ describe('withoutPick', () => {
     expect(LEVEL_2 in choices).toBe(false);
     expect(choices[LEVEL_1]).toBe(document.build.choices[LEVEL_1]);
     expect(LEVEL_2 in document.build.choices).toBe(true);
+  });
+});
+
+function levelsOf(character: CharacterBuilder, read = content): string {
+  const { featSlotLevels } = prerequisiteReads(character.build().document, read);
+
+  return [...featSlotLevels].map(([key, level]) => `${key}:${level}`).join(',');
+}
+
+describe('prerequisiteReads feat slot levels', () => {
+  const picks = [
+    ['no pick', fighter(8)],
+    ['a first feat', fighter(8).picking(LEVEL_1, idOf('power-attack'))],
+    ['two feats', fighter(8).picking(LEVEL_1, idOf('power-attack')).picking(LEVEL_2, idOf('lunge'))],
+    ['a pick for a slot nothing has', fighter(8).picking(SlotKey.parse('nothing-has-this'), idOf('lunge'))],
+    ['a boost pick', fighter(8).picking(SlotKey.parse('boost:5:free:0'), ChoiceValue.parse('str'))],
+    ['another level', fighter(12)],
+  ] as const;
+
+  test.each(picks)('equal to a fresh read of the same document after %s', (_name, character) => {
+    prerequisiteReads(fighter(8).build().document, content);
+    expect(levelsOf(character)).toBe(levelsOf(character, { ...content }));
+  });
+
+  test('is reused for a document that differs only in a pick no read asked about', () => {
+    const before = prerequisiteReads(fighter(8).build().document, content).featSlotLevels;
+    const unrelated = fighter(8).picking(SlotKey.parse('nothing-has-this'), idOf('lunge'));
+    expect(prerequisiteReads(unrelated.build().document, content).featSlotLevels).toBe(before);
+  });
+
+  test('is read again for a document that differs in a pick a read asked about', () => {
+    const before = prerequisiteReads(fighter(8).build().document, content).featSlotLevels;
+    const picked = fighter(8).picking(LEVEL_1, idOf('power-attack'));
+    expect(prerequisiteReads(picked.build().document, content).featSlotLevels).not.toBe(before);
   });
 });

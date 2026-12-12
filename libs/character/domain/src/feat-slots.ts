@@ -16,8 +16,10 @@ import { prerequisiteClauseStatuses, PrerequisiteStatus, prerequisiteStatus } fr
 import type { PrerequisiteClauseStatus } from './prerequisite-status';
 import { grantedSkillRanks } from './skill-raises';
 import { skillSlots, slotSkillRanks, withSkillPicks } from './skill-training';
-import { skillReads } from './slot-reads';
+import { shareResolutions, skillReads } from './slot-reads';
 import type { SlotContent } from './slot-reads';
+import { readsHold, trackedChoices } from './tracked-choices';
+import type { ChoiceReads } from './tracked-choices';
 
 /**
  * What a character's prerequisites read: the feats, the facts at each level, and the lowest level each of its feat
@@ -128,8 +130,40 @@ function featSlotsAt(document: CharacterDocument, content: SlotContent): (level:
   );
 }
 
-/** Each feat slot the character has up to 20th level, by the lowest level it opens at. */
+/** Feat slot levels worked out for a document and what the work read of its picks, newest first, by content. */
+const SLOT_LEVELS = new WeakMap<SlotContent, Array<SlotLevelsRead>>();
+
+/** Reads kept per content: a search backs out to a document a few picks back. */
+const SLOT_LEVELS_KEPT = 8;
+
+interface SlotLevelsRead {
+  readonly document: CharacterDocument;
+  readonly reads: ChoiceReads;
+  readonly levels: ReadonlyMap<SlotKey, Level>;
+}
+
+/**
+ * Each feat slot the character has up to 20th level, by the lowest level it opens at. A document that differs from
+ * one already read only in picks that read never consulted has the same levels, so a pick for a slot nothing in the
+ * grants asked about (a skill increase, a spell) does not read them again.
+ */
 function featSlotLevelsOf(document: CharacterDocument, content: SlotContent): ReadonlyMap<SlotKey, Level> {
+  const kept = SLOT_LEVELS.get(content) ?? [];
+  const known = kept.find(({ document: before, reads }) => readsHold(reads, before, document));
+
+  if (known !== undefined) {
+    return known.levels;
+  }
+
+  const tracked = trackedChoices(document);
+  const levels = computedSlotLevels(tracked.document, content);
+  shareResolutions(tracked.document, document, content);
+  SLOT_LEVELS.set(content, [{ document, reads: tracked.reads, levels }, ...kept].slice(0, SLOT_LEVELS_KEPT));
+
+  return levels;
+}
+
+function computedSlotLevels(document: CharacterDocument, content: SlotContent): ReadonlyMap<SlotKey, Level> {
   const slotsAt = featSlotsAt(document, content);
   const levels = new Map<SlotKey, Level>();
 

@@ -1,7 +1,7 @@
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { LEGACY_CONTENT_VARIANT, Level, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
+import { LEGACY_CONTENT_VARIANT, Level, VariantStructure } from '@pioneer/rules/sdk';
 import type {
   AttributeModifiers,
   ChoiceValue,
@@ -9,6 +9,7 @@ import type {
   ContentId,
   ContentRegistry,
   RollOption,
+  SlotKey,
   VariantRuleEntry,
 } from '@pioneer/rules/sdk';
 
@@ -37,6 +38,8 @@ import type { GrantsAt } from './skill-grants';
 import type { SkillReads } from './skill-training';
 import { spellContent } from './spell-content';
 import type { SpellContent } from './spell-content';
+// oxlint-disable-next-line import/max-dependencies -- the picks a slot read watches are its own, read here with the rest of the slot reads
+import { pickMap } from './tracked-choices';
 
 /**
  * The content a slot's offer is read from: entries by id and kind, how roll option namespaces read, and the boosts
@@ -154,7 +157,7 @@ export function resolveSlotsAt(
 
 /** The character's picks, by slot. */
 export function picksOf(document: CharacterDocument): ReadonlyMap<SlotKey, ChoiceValue> {
-  return new Map(Object.entries(document.build.choices).map(([key, value]) => [SlotKey.parse(key), value]));
+  return pickMap(document.build.choices);
 }
 
 /**
@@ -162,11 +165,12 @@ export function picksOf(document: CharacterDocument): ReadonlyMap<SlotKey, Choic
  * modifiers change only at the levels a set of boosts comes in.
  */
 export function attributesAt(document: CharacterDocument, content: SlotContent): (level: Level) => AttributeModifiers {
-  const setLevels = boostSets(document, content.boosts).map((set) => set.level);
+  let sets: ReadonlyArray<Level> | undefined = undefined;
   const bySetCount = new Map<number, AttributeModifiers>();
 
   return (level) => {
-    const setCount = setLevels.filter((each) => each <= level).length;
+    sets ??= boostSets(document, content.boosts).map((set) => set.level);
+    const setCount = sets.filter((each) => each <= level).length;
     const known = bySetCount.get(setCount) ?? attributeModifiers({ ...document, level }, content.boosts);
     bySetCount.set(setCount, known);
 
@@ -224,6 +228,15 @@ function resolvedFor(document: CharacterDocument, content: SlotContent): Map<Lev
   byDocument.set(document, resolved);
 
   return resolved;
+}
+
+/** Hands the grants resolved for `from` to `to`, a document with the same picks, so they are not resolved again. */
+export function shareResolutions(from: CharacterDocument, to: CharacterDocument, content: SlotContent): void {
+  const shared = resolvedFor(to, content);
+
+  for (const [level, resolution] of resolvedFor(from, content)) {
+    shared.set(level, resolution);
+  }
 }
 
 /**
