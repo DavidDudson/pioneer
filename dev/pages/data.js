@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797111666811,
+  "lastUpdate": 1797111754888,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -13858,6 +13858,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 220,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f99d9e5e7baceb41cdd4d1da3ab150e73b952b2a",
+          "message": "feat(play): apply the effects of rune activations (#2984)\n\n* feat(play): apply the effects of rune activations\n\nRune activations carry an optional effect that using them puts on the\ncharacter in the same spend, so undoing the spend removes it. Go Invisible\n(invisibility runes) grants the invisible condition for a minute; Take to\nthe Skies (winged runes) upgrades the fly Speed to 25 feet or the land\nSpeed, whichever is slower. Every other rune activation is marked\nunapplied and the sheet notes it is not applied.\n\nRefs #2449\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(play): tie an activation's effect to the item that gives it\n\nThe server accepted any activation effect on any spent action. It now\naccepts one only on an item whose own activation gives it, or on an item\nwith a property rune etched that does. The sheet specs gain per-frequency\nchecks that an activation's effect reaches its line, using fixtures moved\ninto a shared testing helper.\n\nRefs #2449\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(play): keep rune activation effects building on the latest main\n\nExport the item activation reader the spend check needs, mark the new\nGrand Bazaar rune activations as unapplied, and add the German and French\ntext of the unapplied note.\n\nRefs #2449\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T07:35:08+10:00",
+          "tree_id": "48deb2c5e57c219f8d9692f7896828569e4ef059",
+          "url": "https://github.com/DavidDudson/pioneer/commit/f99d9e5e7baceb41cdd4d1da3ab150e73b952b2a"
+        },
+        "date": 1797111750531,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 72,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 2966,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 80,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 3071,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 215,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
