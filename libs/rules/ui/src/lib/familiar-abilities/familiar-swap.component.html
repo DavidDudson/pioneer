@@ -1,7 +1,7 @@
 @if (swaps().length > 0) {
   <fr-stack gap="xs">
     <fr-heading [level]="headingLevel()">{{ Message.Heading | transloco }}</fr-heading>
-    @if (spent()) {
+    @if (spent() && changing() === undefined) {
       <fr-text>{{ Message.Spent | transloco }}</fr-text>
     } @else {
       <fr-text variant="caption" tone="subtle">{{ Message.Hint | transloco }}</fr-text>
@@ -16,16 +16,20 @@
             (valueChange)="pick(view.slot, $event)"
             (cancelled)="cancel()"
           />
-          <fr-async-indicator showLabel [status]="saving.status()" />
-          @if (saving.errorMessage(); as error) {
-            <fr-alert>{{ error }}</fr-alert>
-          }
         } @else {
           <fr-stack direction="horizontal">
-            <fr-button (pressed)="start(view.slot)">{{ Message.Change | transloco: { name: view.name } }}</fr-button>
+            <fr-button [disabled]="saving.isPending()" (pressed)="start(view.slot)">{{
+              Message.Change | transloco: { name: view.name }
+            }}</fr-button>
           </fr-stack>
         }
       }
     }
+    <fr-async-indicator showLabel [status]="saving.status()" />
+    <fr-alert>
+      @if (saving.errorMessage(); as error) {
+        {{ error }}
+      }
+    </fr-alert>
   </fr-stack>
 }

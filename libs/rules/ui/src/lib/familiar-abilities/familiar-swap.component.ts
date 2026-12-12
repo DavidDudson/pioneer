@@ -62,8 +62,14 @@ export class FamiliarSwap {
 
   protected readonly saving = injectAsyncAction(
     (): SaveFamiliarSwap =>
-      async ({ slot, selection }) =>
-        this.swap()(slot, selection),
+      async ({ slot, selection }) => {
+        try {
+          await this.swap()(slot, selection);
+        } catch (error) {
+          this.changing.set(undefined);
+          throw error;
+        }
+      },
     {
       onSuccess: () => {
         this.changing.set(undefined);
