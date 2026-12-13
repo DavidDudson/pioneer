@@ -83,7 +83,7 @@ describe('RulesPlaygroundPage grants', () => {
     const harness = await openTool('Grants');
     await typeJson(
       harness,
-      '[{ "slug": "fighter", "name": "Fighter", "rules": [{ "key": "ChoiceSet", "flag": "feat", "choices": { "kind": "feat", "filter": ["item:trait:wizard"] } }] }]',
+      '[{ "slug": "fighter", "name": "Fighter", "rules": [{ "key": "ChoiceSet", "flag": "feat", "choices": { "kind": "feat", "filter": { "nodes": ["item:trait:wizard"], "roots": [0] } } }] }]',
     );
 
     expect(pageText(harness)).toContain('Nothing can be picked for this choice yet.');
