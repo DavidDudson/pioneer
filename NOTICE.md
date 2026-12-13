@@ -59,7 +59,9 @@ Chain Reaction, Unbelievable Luck, Unexpected Sharpshooter Dedication (with the 
 page built from it), Repeating Crossbow, Repeating Heavy Crossbow and their magazines, which Foundry marks `OGL`.
 Player Core 2's Beastmaster Trance is one too: its text is the pre-remaster Advanced Player's Guide wording (the Player
 Core 2 printing, page 189, words it differently), kept as Open Game Content under that book's Section 15 notice and
-carrying `license: OGL` on its entry.
+carrying `license: OGL` on its entry. It is listed in `OGL_REPRINTS`
+(`libs/interop/foundry/src/ogl-entries.ts`), so an import reads the one Foundry document into both the Advanced
+Player's Guide pack and Player Core 2.
 They stay in the book's ORC pack, each entry carrying `license: OGL`, and are listed in `OGL_ENTRIES`
 (`libs/interop/foundry/src/ogl-entries.ts`). The same holds for the rest of those two books' pre-remaster printings that
 the remaster did not reprint: 22 more Treasure Vault entries and 25 more Guns & Gears entries, read from the legacy
