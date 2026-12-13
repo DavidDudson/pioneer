@@ -1,7 +1,17 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ActionData, ActionMode, ContentId, Origin, Proficiency, RollOption, Selector } from '@pioneer/rules/sdk';
+import {
+  ActionData,
+  ActionMode,
+  AnathemaTag,
+  ContentId,
+  EntrySlug,
+  Origin,
+  Proficiency,
+  RollOption,
+  Selector,
+} from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
@@ -198,6 +208,23 @@ describe('availableActions frequency', () => {
       EngineMessage.ActionUntrained,
       EngineMessage.ActionFrequencySpent,
     ]);
+  });
+});
+
+describe('availableActions anathema', () => {
+  const lie: ActionCandidate = { ...candidate({ cost: 'one' }), slug: EntrySlug.parse('action:lie') };
+
+  test('an action that breaks an anathema of the deity says which and stays available', () => {
+    const result = weigh(lie, { anathema: [AnathemaTag.Lie] });
+
+    expect(result.anathema).toStrictEqual([AnathemaTag.Lie]);
+    expect(result.status).toBe(ActionStatus.Available);
+    expect(result.reasons).toStrictEqual([]);
+  });
+
+  test('another anathema, or none, leaves it unflagged', () => {
+    expect(weigh(lie, { anathema: [AnathemaTag.CreateUndead] }).anathema).toStrictEqual([]);
+    expect(weigh(lie).anathema).toStrictEqual([]);
   });
 });
 

@@ -38,6 +38,7 @@ export {
 } from './attribute';
 
 export {
+  AnathemaTag,
   DeityCategory,
   DeityData,
   DeityDomain,

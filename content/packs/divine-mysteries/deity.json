@@ -6335,7 +6335,8 @@
           "rank": 5,
           "spell": "d69f061f-e2dc-54c4-a456-bda7e37f313c"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -10571,7 +10572,8 @@
           "rank": 3,
           "spell": "8f135631-36c3-5312-b93d-1b39f24f5283"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -14326,7 +14328,8 @@
       "attributes": ["con", "wis"],
       "skills": ["skill:medicine"],
       "weapons": ["shortsword"],
-      "spells": []
+      "spells": [],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -16938,7 +16941,8 @@
           "rank": 5,
           "spell": "5ef525c7-aa38-50e5-be37-fd89dd22be19"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -17252,7 +17256,8 @@
           "rank": 3,
           "spell": "ed8ad89d-b5e6-5f93-9e80-1368a1e0b8dc"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -17853,7 +17858,8 @@
           "rank": 5,
           "spell": "8fb24cd8-447a-5448-81fa-ed49647a5e07"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -20175,7 +20181,8 @@
           "rank": 5,
           "spell": "07ae3cd7-dcbd-519c-a9f0-6c9c385a5139"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -28901,7 +28908,8 @@
           "rank": 8,
           "spell": "5cd8e86f-9a06-59b4-a2fd-7a1cc14b4c3e"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -32922,7 +32930,8 @@
           "rank": 5,
           "spell": "8f96da2d-86f2-5d01-880b-1a2466bb279a"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -33077,7 +33086,8 @@
           "rank": 6,
           "spell": "d86cf275-4547-59c7-87b4-41d84f69e524"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -33245,7 +33255,8 @@
           "rank": 8,
           "spell": "1001faa9-fabc-5445-b281-5716b5ccab6d"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -35455,7 +35466,8 @@
           "rank": 6,
           "spell": "9a703ca8-ffd2-5cfd-82c2-b323c835ac03"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -35619,7 +35631,8 @@
           "rank": 5,
           "spell": "be299a7f-cbd1-5497-a88b-1a90cc2cdcfc"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -41523,7 +41536,8 @@
           "rank": 4,
           "spell": "50de9888-d8e7-5733-b97c-4f360205e33f"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -42244,7 +42258,8 @@
           "rank": 8,
           "spell": "e63be8c2-c9cf-5e4f-94f2-2012eeb04ef7"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -45856,7 +45871,8 @@
           "rank": 4,
           "spell": "12b87fec-1e48-544a-8e02-78d8f5b1e78b"
         }
-      ]
+      ],
+      "anathema": ["lie", "create-undead"]
     }
   },
   {
@@ -53360,7 +53376,8 @@
           "rank": 6,
           "spell": "949d3db5-c68c-5628-b1c4-8d232d2d546f"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -54906,7 +54923,8 @@
           "rank": 4,
           "spell": "04ad7d29-a93e-5d13-9563-5e013d6ca611"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {
@@ -57737,7 +57755,8 @@
           "rank": 7,
           "spell": "5cb487bf-febc-5828-94ae-8a9ae99bfc6e"
         }
-      ]
+      ],
+      "anathema": ["create-undead"]
     }
   },
   {
@@ -59186,7 +59205,8 @@
           "rank": 7,
           "spell": "0e5984dc-6b02-5ee0-81df-9b1749de8f65"
         }
-      ]
+      ],
+      "anathema": ["lie"]
     }
   },
   {

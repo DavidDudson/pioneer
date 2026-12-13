@@ -1,5 +1,5 @@
 import { ActionOriginKind, ActionStatus } from '@pioneer/rules/engine';
-import { ActionCost, ActionMode, FrequencyPeriod } from '@pioneer/rules/sdk';
+import { ActionCost, ActionMode, AnathemaTag, FrequencyPeriod } from '@pioneer/rules/sdk';
 
 import { ActionCategory, ActionResourceKind } from './action-line';
 
@@ -42,6 +42,12 @@ export const ActionsMessage = {
   /** Says the effect of an item activation is not applied, so the player applies it by hand. */
   SummaryUnapplied: 'rules.actions.summary.unapplied',
 } as const;
+
+/** The warning an action's row shows when it breaks an anathema of the character's deity, by the anathema. */
+export const ANATHEMA_MESSAGES: Readonly<Record<AnathemaTag, string>> = {
+  [AnathemaTag.Lie]: 'rules.actions.anathema.lie',
+  [AnathemaTag.CreateUndead]: 'rules.actions.anathema.createUndead',
+};
 
 /** When a spent action can be used again, by the period its frequency refreshes over. */
 export const RechargeMessage: Readonly<Record<FrequencyPeriod, string>> = {

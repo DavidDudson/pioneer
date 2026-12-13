@@ -12,7 +12,7 @@ import {
 import type { Arbitrary } from 'fast-check';
 
 import { Attribute } from '../attribute';
-import { DeityCategory, DeityDomain, DivineFont, Sanctification, SanctificationModal } from '../deity';
+import { AnathemaTag, DeityCategory, DeityDomain, DivineFont, Sanctification, SanctificationModal } from '../deity';
 import { SPELL_RANK_MAX } from '../spell-rank';
 import { skillSelectorText } from './arbitraries';
 import { contentIdJson, LIST_MAX, size, slugText, smallint, withOptional } from './json-arbitraries';
@@ -76,6 +76,7 @@ const deitySpells: Arbitrary<Array<JsonObject>> = shuffledSubarray(SPELL_RANKS, 
   (ranks) => tuple(...ranks.map((rank) => deitySpell(rank))),
 );
 
+const anathema: Arbitrary<Array<string>> = shuffledSubarray(Object.values(AnathemaTag));
 const sanctificationModal: Arbitrary<string> = constantFrom(...Object.values(SanctificationModal));
 const sanctified: Arbitrary<Array<string>> = shuffledSubarray(Object.values(Sanctification), { minLength: 1 });
 
@@ -88,6 +89,7 @@ const deityData: Arbitrary<JsonObject> = withOptional(
     skills,
     weapons: slugs,
     spells: deitySpells,
+    anathema,
   }),
   { sanctification: record({ modal: sanctificationModal, what: sanctified }) },
 );
@@ -102,6 +104,7 @@ const philosophyData: Arbitrary<JsonObject> = withOptional(
     skills,
     weapons: slugs,
     spells: constant([]),
+    anathema,
   }),
   { sanctification: record({ modal: sanctificationModal, what: sanctified }) },
 );

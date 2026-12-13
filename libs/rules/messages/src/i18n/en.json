@@ -402,6 +402,10 @@
         "recharge": "Usable again",
         "unapplied": "Not applied: apply its effect by hand."
       },
+      "anathema": {
+        "lie": "Anathema: lying",
+        "createUndead": "Anathema: creating undead"
+      },
       "recharge": {
         "turn": "Next turn.",
         "round": "Next round.",

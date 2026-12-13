@@ -172,6 +172,7 @@ export const SHIELD_BLOCK_SUMMARY: ShownAction = {
   },
   detail: 'Granted by Shield Block',
   costIcon: { cost: ActionCost.Reaction, label: 'Reaction' },
+  anathema: [],
   reasons: [],
   conditions: [],
 };

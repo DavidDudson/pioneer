@@ -1,5 +1,5 @@
 import type { ActionOrigin, ActionStatus, StatisticValue } from '@pioneer/rules/engine';
-import type { ActionCost, ActionMode, ContentId, FrequencyPeriod, RichText } from '@pioneer/rules/sdk';
+import type { ActionCost, ActionMode, AnathemaTag, ContentId, FrequencyPeriod, RichText } from '@pioneer/rules/sdk';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 
 import type { Chip } from '../picker-cells/chip-list/chip-list.component';
@@ -67,6 +67,8 @@ export interface ActionLine {
   readonly status: ActionStatus;
   /** Why it is not plainly available. */
   readonly reasons: ReadonlyArray<MessageDescriptor>;
+  /** The anathema of the character's deity that using it breaks; absent or empty when it breaks none. */
+  readonly anathema?: ReadonlyArray<AnathemaTag> | undefined;
   /** The period it comes back over once its uses are spent; absent when it can be used again now. */
   readonly recharge?: FrequencyPeriod | undefined;
   /** When it can be used (a reaction's trigger), as the content words it; absent when it has none. */
