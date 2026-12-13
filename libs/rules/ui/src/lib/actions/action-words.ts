@@ -102,7 +102,7 @@ export class ActionWords {
           : this.source(line),
       costIcon,
       resource: this.resource(line),
-      anathema: (line.anathema ?? []).map((tag) => this.#i18n.translate(ANATHEMA_MESSAGES[tag])),
+      anathemaWarnings: (line.anathema ?? []).map((tag) => this.#i18n.translate(ANATHEMA_MESSAGES[tag])),
       reasons: line.reasons.map(({ key, params }) => this.#i18n.translate(key, params)),
       conditions:
         line.roll === undefined ? [] : conditionalLines(line.roll, { i18n: this.#i18n, format: this.#format, names }),

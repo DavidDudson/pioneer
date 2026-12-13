@@ -164,8 +164,6 @@ export { levelPotency } from './level-potency';
 
 export { type AlteredAction, alterAction } from './altered-action';
 
-export { brokenAnathema } from './anathema';
-
 export {
   type ActionCandidate,
   type ActionOrigin,

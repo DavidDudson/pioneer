@@ -177,7 +177,7 @@ const DeitySpells = z
 
 /**
  * A deity's `data` on the `ContentEntry` envelope: what the builder offers a follower. Edicts and anathema are its
- * description; `anathema` tags the ones an action can break. A philosophy has no font, domains or spells, as in Foundry pf2e.
+ * description. A philosophy has no font, domains or spells, as in Foundry pf2e.
  */
 export const DeityData = z
   .strictObject({
@@ -192,7 +192,7 @@ export const DeityData = z
     /** Its favoured weapons. */
     weapons: z.array(BaseWeapon).max(WEAPONS_MAX).readonly().check(uniqueItems),
     spells: DeitySpells,
-    /** The anathema an action on the list can break (`AnathemaTag`), curated by hand into the committed pack. */
+    /** Tags for the anathema an action can break, curated by hand into the committed pack. */
     anathema: z.array(z.enum(AnathemaTag)).max(ANATHEMA_TAGS).readonly().check(uniqueItems).default([]),
   })
   .check((context) => {

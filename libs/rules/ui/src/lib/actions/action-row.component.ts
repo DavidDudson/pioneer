@@ -30,7 +30,7 @@ export interface ShownAction {
   /** What an item action spends and has left ("2/3 uses"); absent for any other action. */
   readonly resource?: string | undefined;
   /** "Anathema: lying": what it breaks of the character's deity's anathema, worded; empty when it breaks none. */
-  readonly anathema: ReadonlyArray<string>;
+  readonly anathemaWarnings: ReadonlyArray<string>;
   /** Why it is not plainly available, worded. */
   readonly reasons: ReadonlyArray<string>;
   /** "+2 circumstance when your shield is raised (Steel Shield)": the roll's lines that apply only in some situations. */
@@ -85,11 +85,11 @@ export class ActionRow {
   protected readonly panel = computed((): PanelLink | undefined => this.#previews.panel?.(this.action().line.id));
   /** The resource an item action spends, then a warning for each anathema it breaks. */
   protected readonly badges = computed((): ReadonlyArray<ActionBadge> => {
-    const { resource, anathema } = this.action();
+    const { resource, anathemaWarnings } = this.action();
 
     return [
       ...(resource === undefined ? [] : [{ label: resource, tone: BadgeTone.Neutral }]),
-      ...anathema.map((label) => ({ label, tone: BadgeTone.Warning })),
+      ...anathemaWarnings.map((label) => ({ label, tone: BadgeTone.Warning })),
     ];
   });
   protected readonly statusKey = computed(() => ACTION_STATUS_MESSAGES[this.action().line.status]);

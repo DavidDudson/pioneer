@@ -1,11 +1,6 @@
 import { AnathemaTag, EntrySlug } from '@pioneer/rules/sdk';
 
-/**
- * The actions that break each anathema, by entry slug, so the same action printed in several packs matches in each. A
- * short allowlist on purpose: a wrong match would mark a legal action as a violation, so an anathema no action plainly
- * breaks has no entry and stays prose (Kill, which every deity qualifies, has none). Create undead is what the
- * thrall-making necromancer feats do; spells are not on the action list.
- */
+/** By entry slug, so an action printed in several packs matches in each. A short allowlist on purpose: a wrong match would flag a legal action. */
 const BREAKS: Readonly<Record<AnathemaTag, ReadonlySet<EntrySlug>>> = {
   [AnathemaTag.Lie]: new Set([EntrySlug.parse('action:lie')]),
   [AnathemaTag.CreateUndead]: new Set([
