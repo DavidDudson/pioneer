@@ -91,14 +91,17 @@ function phrasingText(node: InlineNode, names: RefNames): string {
 
 /**
  * A trigger's wording normalised for grouping in the coverage report: lowercase, single spaces, no closing full stop,
- * and `<…>` for anything that isn't words (an unnamed link, a check, a glyph). Paragraphs are joined by ` / `.
+ * and `<…>` for anything that isn't words (an unnamed link, a check, a glyph). Paragraphs are joined by ` / `, a blank one left out.
  */
 export function triggerPhrasing(trigger: RichText, names: RefNames): string {
   const paragraphs = trigger.map((block) =>
     block.type === BlockKind.Paragraph ? block.content.map((node) => phrasingText(node, names)).join('') : NOT_WORDS,
   );
 
-  return paragraphs.map((words) => normalise(words)).join(' / ');
+  return paragraphs
+    .map((words) => normalise(words))
+    .filter((words) => words !== '')
+    .join(' / ');
 }
 
 /**

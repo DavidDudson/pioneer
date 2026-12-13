@@ -183,4 +183,10 @@ describe('trigger phrasing', () => {
     expect(triggerPhrasing(unnamed, NAMES)).toBe('you use <…>');
     expect(triggerPhrasing(TWO_PARAGRAPHS, NAMES)).toBe('your turn begins / your turn ends');
   });
+
+  test('leaves a blank paragraph out of the joined wording', () => {
+    const blankFirst = trigger(paragraph(text('  ')), paragraph(text('Your turn begins')));
+
+    expect(triggerPhrasing(blankFirst, NAMES)).toBe('your turn begins');
+  });
 });
