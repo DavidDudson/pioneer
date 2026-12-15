@@ -1,11 +1,22 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { ActionMode, Proficiency } from '@pioneer/rules/sdk';
-import type { ActionCost, ActionData, ContentId, FrequencyPeriod, Origin, Selector, Trait } from '@pioneer/rules/sdk';
+import type {
+  ActionCost,
+  ActionData,
+  AnathemaTag,
+  ContentId,
+  EntrySlug,
+  FrequencyPeriod,
+  Origin,
+  Selector,
+  Trait,
+} from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
+import { brokenAnathema } from './anathema';
 import type { FormInPlay } from './battle-form';
 import { formBlockers } from './battle-form-actions';
 import { EngineMessage } from './messages';
@@ -46,6 +57,8 @@ export interface ActionCandidate {
   readonly id: ContentId;
   readonly action: ActionData;
   readonly origin: ActionOrigin;
+  /** The slug of the entry the action is (`action:lie`), which names it across the packs that print it. */
+  readonly slug?: EntrySlug | undefined;
   /** The traits of the entry the action is: `manipulate`, `auditory`. None when absent. */
   readonly traits?: ReadonlyArray<Trait>;
   /** Whether using it casts a spell: the Cast a Spell action, or a spell. */
@@ -65,6 +78,8 @@ export interface AvailableActionsInput {
   readonly statistics: ReadonlyMap<Selector, StatisticResult>;
   /** The battle form in force, which can forbid casting, speaking and using hands; none when there is none. */
   readonly form?: FormInPlay | undefined;
+  /** The anathema of the character's deity that an action can break; none when it has no deity or none are tagged. */
+  readonly anathema?: ReadonlyArray<AnathemaTag> | undefined;
 }
 
 /** One action on a character's list and whether it can be used now. */
@@ -76,6 +91,8 @@ export interface AvailableAction {
   readonly status: ActionStatus;
   /** Why it is not plainly available; never empty for a conditional or unavailable action. */
   readonly reasons: ReadonlyArray<MessageDescriptor>;
+  /** The anathema of the character's deity that using it breaks. It does not change the status: the action can still be used. */
+  readonly anathema: ReadonlyArray<AnathemaTag>;
   /** The period its frequency refreshes over, when it has no uses left; absent when it can be used again now. */
   readonly recharge?: FrequencyPeriod | undefined;
   /** The best of its skills to roll, with its breakdown; absent for an action that rolls nothing. */
@@ -188,6 +205,7 @@ function availableAction(candidate: ActionCandidate, input: AvailableActionsInpu
     modes: action.modes ?? DEFAULT_MODES,
     status,
     reasons: [...blocked, ...doubtful],
+    anathema: brokenAnathema(candidate.slug, input.anathema ?? []),
     recharge: action.frequency !== undefined && input.spent.has(id) ? action.frequency.per : undefined,
     roll: bestRoll(action, input.statistics),
   };

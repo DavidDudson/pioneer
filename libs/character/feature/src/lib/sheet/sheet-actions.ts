@@ -122,6 +122,7 @@ export function sheetActions(
         action.origin.kind === ActionOriginKind.Granted ? entries.get(action.origin.source.entry)?.name : undefined,
       status: fit.affordable === false || blocked !== undefined ? ActionStatus.Unavailable : action.status,
       recharge: action.recharge,
+      anathema: action.anathema,
       reasons: [
         ...action.reasons,
         ...fit.reasons,

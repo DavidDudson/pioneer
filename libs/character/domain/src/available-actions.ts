@@ -3,14 +3,24 @@ import type { ActionCandidate, AvailableAction, FormInPlay } from '@pioneer/rule
 import type { GrantEntry } from '@pioneer/rules/grants';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ActionData, ContentEntry, ContentId, ContentRegistry, Origin, Trait } from '@pioneer/rules/sdk';
+import type {
+  ActionData,
+  ContentEntry,
+  ContentId,
+  ContentRegistry,
+  EntrySlug,
+  Origin,
+  Trait,
+} from '@pioneer/rules/sdk';
 
 import { abilityFrequencies } from './ability-frequency';
 import type { CharacterDocument } from './character-document';
+import { DEITY_SLOT } from './character-slots';
 import { characterStatistics } from './character-statistics';
 import type { StatisticSources } from './character-statistics';
 import { characterGrants, characterRanks } from './class-build';
 import { abilityUseKey, heldCount, useMaxima } from './counted-resources';
+import { deityContent } from './deity-content';
 import { equippedGrants } from './equipped';
 import { itemContent } from './inventory-content';
 import { ResourceCount } from './resources';
@@ -67,6 +77,7 @@ const CAST_A_SPELL = 'action:cast-a-spell';
 
 /** What an ability is, for what a battle form forbids (`ActionCandidate.traits`, `ActionCandidate.casts`). */
 interface AbilityNature {
+  readonly slug: EntrySlug;
   readonly traits: ReadonlyArray<Trait>;
   readonly casts: boolean;
 }
@@ -86,7 +97,11 @@ function abilityNatures(registry: ContentRegistry): ReadonlyMap<ContentId, Abili
       .flatMap((pack) => pack.otherEntries)
       .map((entry): [ContentId, AbilityNature] => [
         entry.id,
-        { traits: entry.traits, casts: entry.kind === ContentKind.Spell || entry.slug === CAST_A_SPELL },
+        {
+          slug: entry.slug,
+          traits: entry.traits,
+          casts: entry.kind === ContentKind.Spell || entry.slug === CAST_A_SPELL,
+        },
       ]),
   );
 
@@ -197,6 +212,8 @@ export function characterActions(
   const equipped = equippedGrants(document, itemContent(registry), slots);
   const actions = abilityActions(registry);
   const natures = abilityNatures(registry);
+  const deityPick = grants.rootSlots.find((slot) => slot.key === DEITY_SLOT)?.pick;
+  const deity = deityPick === undefined ? undefined : deityContent(registry).deity(deityPick);
 
   const candidates = [
     ...universalCandidates(actions, natures),
@@ -212,6 +229,7 @@ export function characterActions(
     spent: spentActions(candidates, registry, spent),
     statistics: characterStatistics(document, sources),
     form: equipped.form,
+    anathema: deity?.data.anathema,
   });
 }
 

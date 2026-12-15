@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ActionStatus } from '@pioneer/rules/engine';
-import { RichText } from '@pioneer/rules/sdk';
+import { AnathemaTag, RichText } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -88,6 +88,20 @@ describe('ActionRow summary', () => {
     await focusName(fixture);
     expect(card()?.querySelectorAll('pio-trait-chip')).toHaveLength(STRIDE.traits.length);
     expect(card()?.querySelectorAll('fr-badge, pio-trait-chip').length).toBeGreaterThan(STRIDE.traits.length);
+  });
+});
+
+describe('ActionRow anathema', () => {
+  it('says in text which anathema the action breaks', () => {
+    const fixture = render(undefined, { ...STRIDE, anathema: [AnathemaTag.Lie] });
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Anathema: lying');
+  });
+
+  it('shows no warning for an action that breaks none', () => {
+    const fixture = render(undefined);
+    // SAFETY: a rendered component's host element is always an HTMLElement under the DOM test environment; nativeElement is typed any.
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Anathema');
   });
 });
 

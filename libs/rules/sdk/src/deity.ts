@@ -37,6 +37,14 @@ export const DivineFont = { Harm: 'harm', Heal: 'heal' } as const;
 export type DivineFont = ValueOf<typeof DivineFont>;
 
 /**
+ * An anathema a deity has that an action on the list can break. A tag is only given where the action list can say
+ * whether an action breaks it; the rest of a deity's anathema stays in its description.
+ */
+export const AnathemaTag = { Lie: 'lie', CreateUndead: 'create-undead' } as const;
+
+export type AnathemaTag = ValueOf<typeof AnathemaTag>;
+
+/**
  * A cleric domain, as Foundry pf2e's config keys them (`CONFIG.PF2E.deityDomains`), apocryphal variants included.
  * The remaster renamed three without changing the key: `delirium` is Disorientation, `void` Nothingness and
  * `wyrmkin` Dragon.
@@ -124,6 +132,7 @@ const DeityDomainSchema = z.enum(DeityDomain);
 
 const SANCTIFICATIONS = Object.keys(Sanctification).length;
 const FONTS = Object.keys(DivineFont).length;
+const ANATHEMA_TAGS = Object.keys(AnathemaTag).length;
 const DOMAINS_MAX = 16;
 const SKILLS_MAX = 4;
 const WEAPONS_MAX = 8;
@@ -183,6 +192,8 @@ export const DeityData = z
     /** Its favoured weapons. */
     weapons: z.array(BaseWeapon).max(WEAPONS_MAX).readonly().check(uniqueItems),
     spells: DeitySpells,
+    /** Tags for the anathema an action can break, curated by hand into the committed pack. */
+    anathema: z.array(z.enum(AnathemaTag)).max(ANATHEMA_TAGS).readonly().check(uniqueItems).default([]),
   })
   .check((context) => {
     const { category, domains, font, spells } = context.value;

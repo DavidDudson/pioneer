@@ -402,6 +402,10 @@
         "recharge": "Wieder einsetzbar",
         "unapplied": "Nicht angewendet: Wende die Wirkung von Hand an."
       },
+      "anathema": {
+        "lie": "Anathema: Lügen",
+        "createUndead": "Anathema: Untote erschaffen"
+      },
       "recharge": {
         "turn": "Im nächsten Zug.",
         "round": "In der nächsten Runde.",

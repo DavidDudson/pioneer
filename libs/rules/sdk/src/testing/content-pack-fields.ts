@@ -5,7 +5,7 @@ import type { JsonObject, JsonValue } from './json-value';
 
 /** A deity's `data` as tests give it: any field left out is empty, and the category is `deity`. */
 export type DeityFields = Partial<
-  Record<'domains' | 'font' | 'attributes' | 'skills' | 'weapons' | 'spells', JsonValue>
+  Record<'domains' | 'font' | 'attributes' | 'skills' | 'weapons' | 'spells' | 'anathema', JsonValue>
 > & {
   readonly category?: string;
   readonly sanctification?: JsonObject;
