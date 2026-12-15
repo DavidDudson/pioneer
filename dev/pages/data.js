@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797368970731,
+  "lastUpdate": 1797369028496,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14758,6 +14758,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 216,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "c58f04cb7193f262844d1f9e17a0e0ef2fe9018a",
+          "message": "chore(content): mark Beastmaster Trance as Open Game Content (#3000)\n\n* chore(content): mark Beastmaster Trance as Open Game Content\n\nThe player-core-2 entry carries the pre-remaster Advanced Player's Guide text\n(Foundry marks it OGL, remaster: false), not the Player Core 2 wording on AoN\npage ID 1962. Keep the text, mark the entry `license: OGL` and say so in\nNOTICE.md; the APG Section 15 notice is already on the Legal page.\n\nRefs #992\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): list Beastmaster Trance in OGL_ENTRIES\n\nThe importer sets license: OGL only for slugs in OGL_ENTRIES, so the pack\nedit alone would be lost on the next import.\n\nRefs #992\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): read Beastmaster Trance into Player Core 2 as OGL\n\nThe OGL_ENTRIES row never matched: Foundry's document names the Advanced\nPlayer's Guide, so selection filed it there only. Add OGL_REPRINTS, which\nalso reads such a document into the ORC book that reprints it, marked OGL.\n\nRefs #992\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T07:06:19+10:00",
+          "tree_id": "014f8465c7c36973233113efda8b1f913ea896fa",
+          "url": "https://github.com/DavidDudson/pioneer/commit/c58f04cb7193f262844d1f9e17a0e0ef2fe9018a"
+        },
+        "date": 1797369022995,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 503,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4930,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1377,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7307,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
