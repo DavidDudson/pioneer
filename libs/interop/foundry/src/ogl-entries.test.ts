@@ -12,7 +12,10 @@ const ROOT = 'pf2e-pf2e-8.6.0';
 const guide = BookId.parse('advanced-players-guide');
 
 const manifest = {
-  packs: [{ name: 'feats-srd', path: 'packs/feats', type: 'Item' }],
+  packs: [
+    { name: 'feats-srd', path: 'packs/feats', type: 'Item' },
+    { name: 'spells-srd', path: 'packs/spells', type: 'Item' },
+  ],
   languages: [{ lang: 'en', name: 'Main (English)', path: 'lang/en.json' }],
 };
 
@@ -76,5 +79,43 @@ describe('a registered OGL book the registry does not flag legacy', () => {
 
     expect(selected).toEqual([]);
     expect(skipped.map(({ reason }) => reason)).toEqual([SkipReason.Legacy]);
+  });
+});
+
+const trance = (license: string): Fields => ({
+  _id: 'trance',
+  name: 'Beastmaster Trance',
+  type: 'spell',
+  img: 'icon.webp',
+  system: {
+    slug: 'beastmaster-trance',
+    publication: { title: "Pathfinder Advanced Player's Guide", license, remaster: false },
+    rules: [],
+  },
+});
+
+function readTrance(license: string): FoundryRelease {
+  const files = {
+    'system.pf2e.json': manifest,
+    'static/lang/en.json': { PF2E: {} },
+    'packs/pf2e/spells/focus/beastmaster-trance.json': trance(license),
+  };
+
+  return readFoundryRelease(
+    new Map(Object.entries(files).map(([file, json]) => [`${ROOT}/${file}`, JSON.stringify(json)] as const)),
+  );
+}
+
+describe("Beastmaster Trance, an Advanced Player's Guide spell Player Core 2 reprints", () => {
+  const playerCore2 = BookId.parse('player-core-2');
+
+  test.each([
+    { label: 'Player Core 2 targeted', license: 'OGL', targets: [playerCore2], books: ['player-core-2:OGL'] },
+    { label: 'only the Advanced Player Guide targeted', license: 'OGL', targets: [guide], books: [] },
+    { label: 'Foundry no longer marking it OGL', license: 'ORC', targets: [playerCore2], books: [] },
+  ])('is read into Player Core 2 as OGL only with $label', ({ license, targets, books }) => {
+    const { selected } = selectEntries(readTrance(license), new Set(targets), LEGACY);
+
+    expect(selected.map(({ book, license: entryLicense }) => `${book}:${entryLicense}`)).toEqual([...books]);
   });
 });

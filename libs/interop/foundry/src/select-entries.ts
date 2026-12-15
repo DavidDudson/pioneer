@@ -9,7 +9,7 @@ import type { ActorDocument, FoundryPack, FoundryRelease, PackDocument } from '.
 import { foundrySlug } from './foundry-slug';
 import { legacyBooks } from './legacy-books';
 import type { LegacyBooks } from './legacy-books';
-import { isOglEntry } from './ogl-entries';
+import { isOglEntry, oglReprint } from './ogl-entries';
 import type { LicenseField } from './ogl-entries';
 import { isReplacedLegacy, NO_REPLACED } from './replaced-legacy';
 import type { ReplacedLegacy } from './replaced-legacy';
@@ -269,9 +269,30 @@ function selectIn(release: FoundryRelease, scope: Scope): Selection {
     } else {
       selected.push(selection);
     }
+
+    const reprinted = reprint(entry, scope);
+
+    if (reprinted !== undefined) {
+      selected.push(reprinted);
+    }
   }
 
   return { selected, skipped };
+}
+
+/** The same document read into the ORC book that reprints it as Open Game Content, when that book is a target. */
+function reprint({ pack, path, document }: PackDocument, { targets }: Scope): SelectedEntry | undefined {
+  const { type } = document;
+
+  if (!isFoundryItemType(type)) {
+    return undefined;
+  }
+
+  const book = oglReprint(document.system.publication, foundrySlug(document));
+
+  return book !== undefined && targets.has(book)
+    ? { pack, path, document, type, book, license: ContentLicense.Ogl }
+    : undefined;
 }
 
 /** The actor packs that hold NPCs rather than monsters; every other bestiary pack holds monsters. */

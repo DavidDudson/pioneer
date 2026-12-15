@@ -1,5 +1,6 @@
 import { BookId, ContentLicense } from '@pioneer/rules/sdk';
 
+import { FOUNDRY_BOOK_TITLES } from './foundry-book-titles';
 import type { FoundryPublication } from './foundry-document';
 
 /**
@@ -95,6 +96,26 @@ const OGL_ENTRIES: ReadonlyMap<string, BookId> = new Map([
   ].map((slug): [string, BookId] => [slug, BookId.parse('advanced-players-guide')]),
   ['verdant-sprout', BookId.parse('the-show-must-go-on')],
 ]);
+
+/**
+ * Open Game Content printed in a pre-remaster book that an ORC book reprints in its own words, by Foundry slug: the
+ * pre-remaster document is also the text of the ORC book's entry, which keeps it as OGL. Selection reads one document
+ * into its own book and again into the reprinting book, so each pack holds an entry.
+ */
+const OGL_REPRINTS: ReadonlyMap<string, { readonly printed: BookId; readonly reprinted: BookId }> = new Map([
+  ['beastmaster-trance', { printed: BookId.parse('advanced-players-guide'), reprinted: BookId.parse('player-core-2') }],
+]);
+
+/** The ORC book that reprints the OGL document of this slug, when its publication is the printing `OGL_REPRINTS` names. */
+export function oglReprint(publication: FoundryPublication | undefined, slug: string): BookId | undefined {
+  const reprint = OGL_REPRINTS.get(slug);
+
+  return reprint !== undefined &&
+    publication?.license === ContentLicense.Ogl &&
+    FOUNDRY_BOOK_TITLES.get(publication.title) === reprint.printed
+    ? reprint.reprinted
+    : undefined;
+}
 
 /** The licence field an entry carries when it is not its pack's. */
 export interface LicenseField {
