@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797116199843,
+  "lastUpdate": 1797368873684,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14572,6 +14572,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: transfer",
             "value": 3076,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "80f7bb33ebe07a89796a77bf1c89699451c1bc17",
+          "message": "fix(ci): repair the red checks on main after the familiar items change (#3002)\n\n* fix(ci): repair the red checks on main after the familiar items change\n\nMain has been red since the familiar and collar pet merge, from four stale expectations:\n\n- de and fr lack the two new character validation messages (ADR-0084).\n- the Animal Companion specs expect 17 species; the catalog offers 64 since Howl of the Wild.\n- the import result spec expects the wording before attribute boosts were added.\n- the rules playground wording specs type nested predicates; the page reads node tables (ADR-0094).\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(ci): format the remaster audit and move the predicate specs to node tables\n\n- remaster-audit.ts failed the format check.\n- the predicate verdict, rules check and grants playground specs typed nested predicates; the page reads node tables.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): leave a blank paragraph out of a trigger's phrasing\n\nA paragraph that is only whitespace normalised to an empty string, so the joined phrasing began with \" / \" and was not trimmed. The property test found it with a ref labelled \" \" followed by an unnamed ref.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(sheet): do not wait on the application after the sheet is destroyed\n\nThe late-panel spec called settle(), which waits for the application to be stable, after destroying the sheet's fixture. It timed out at 60 s in CI and locally. Yielding one macrotask is all the host's late load needs.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): store entries in the content table as the pack files hold them\n\nSince the predicate node tables, a content entry parses from a table but its parsed form holds trees. The seed and the homebrew writes stored the parsed entry, so every read through the table (loadOfficial, the list, the manifest bundles) saw tree-shaped predicates and failed with a 422. Every database suite that seeds the official packs was red on main.\n\ncontentEntryRow now stores z.encode(ContentEntry, entry), the column is typed ContentEntryJson, and the readers that wanted an entry (the list, the facet backfill, the homebrew entry repository, dependency usage and the embedded homebrew import) parse it.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(homebrew): scan stored entries for references without parsing them\n\nThe dependency usage lookup only searches an entry's JSON for ids, so it reads the stored form as it is; parsing each entry rejected the partial rows its spec stores.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* test(homebrew): drop a cast the content column type made unnecessary\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T07:03:54+10:00",
+          "tree_id": "ee93000fd12accc19458772aa316f92c16381d38",
+          "url": "https://github.com/DavidDudson/pioneer/commit/80f7bb33ebe07a89796a77bf1c89699451c1bc17"
+        },
+        "date": 1797368869382,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 503,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4929,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 214,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1377,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7305,
             "unit": "KB",
             "extra": "transfer size of all resources"
           },
