@@ -1,4 +1,5 @@
-import { ContentKind, SpellPreparation, Uses } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { ContentKind, Uses } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';

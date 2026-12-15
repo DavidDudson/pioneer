@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { Proficiency, Selector, SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { Proficiency, Selector } from '@pioneer/rules/sdk';
 
 import { DERIVED_TOTAL_STATISTICS } from './derived-totals';
 import {

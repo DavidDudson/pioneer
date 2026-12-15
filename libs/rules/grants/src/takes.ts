@@ -1,5 +1,6 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { OriginHopKind, SlotKey, Take, UNLIMITED } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentId, OriginHop, RuleIndex } from '@pioneer/rules/sdk';
+import type { ContentId, OriginHop, RuleIndex } from '@pioneer/rules/sdk';
 
 import type { ChoicePicks } from './choices';
 import type { GrantEntry } from './grant-entry';

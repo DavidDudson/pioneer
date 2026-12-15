@@ -1,10 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/core';
+import { facetsFor, facetValues } from '@pioneer/rules/sdk';
+import type { FacetDefinition } from '@pioneer/rules/sdk';
 
-import { facetValues } from './facet';
-import type { FacetDefinition } from './facet';
-import { facetsFor } from './kind-facets';
 import { ContentEntry } from './typed-content-entry';
 
 const prose = [{ type: 'paragraph', content: [{ type: 'text', text: 'A creature.' }] }];

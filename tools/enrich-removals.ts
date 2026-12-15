@@ -5,7 +5,7 @@
  */
 import path from 'node:path';
 
-import { ContentEntryFile } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/rule-elements';
 import { Glob } from 'bun';
 import * as z from 'zod';
 

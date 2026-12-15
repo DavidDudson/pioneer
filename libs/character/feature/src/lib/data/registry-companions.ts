@@ -2,7 +2,8 @@ import { signal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 import { liveCompanionKinds, presentCompanionKinds, supportingSpecies } from '@pioneer/character/domain';
 import type { Companion, CompanionsPlay } from '@pioneer/character/domain';
-import type { CompanionKind, ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { CompanionKind, ContentId } from '@pioneer/rules/sdk';
 
 /** What the sheet's slot content reads of the character's companions (ADR-0079). */
 export interface CompanionReads {

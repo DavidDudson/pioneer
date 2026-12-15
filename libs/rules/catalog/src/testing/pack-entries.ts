@@ -1,5 +1,5 @@
-import { ContentEntryFile } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentEntryFile } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import * as z from 'zod';
 
 const JsonModule = z.object({ default: z.unknown() });

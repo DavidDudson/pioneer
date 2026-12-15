@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, ContentKind, ContentRegistry, RuleElementKey, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentRegistry, RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, Trait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { contentCatalog } from './official-packs';

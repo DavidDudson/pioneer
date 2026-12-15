@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';
 
 import { CompanionId } from './companion';

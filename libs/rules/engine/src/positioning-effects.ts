@@ -1,5 +1,6 @@
+import type { CriticalDuration } from '@pioneer/rules/rule-elements';
 import { Feet } from '@pioneer/rules/sdk';
-import type { CriticalDuration, Level, Origin, Size } from '@pioneer/rules/sdk';
+import type { Level, Origin, Size } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor, ValueOf } from '@pioneer/shared/kernel';
 

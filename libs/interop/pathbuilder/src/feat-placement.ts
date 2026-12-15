@@ -1,6 +1,7 @@
 import { characterGrants, featSlots } from '@pioneer/character/domain';
 import type { CharacterDocument, FeatSlot, SlotContent } from '@pioneer/character/domain';
-import { ChoiceValue, ContentId } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 

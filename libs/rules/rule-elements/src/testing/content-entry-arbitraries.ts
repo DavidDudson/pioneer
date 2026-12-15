@@ -33,6 +33,20 @@ import {
   withTrigger,
 } from '@pioneer/rules/core/testing';
 import type { JsonObject } from '@pioneer/rules/core/testing';
+import { FeatCategory, UNLIMITED } from '@pioneer/rules/sdk';
+import type { RegisteredKind } from '@pioneer/rules/sdk';
+import {
+  ancestryData,
+  archetypeData,
+  backgroundData,
+  classData,
+  deityOrPhilosophyData,
+  effectData,
+  heritageData,
+  ritualData,
+  spellcastingTraditionData,
+  spellData,
+} from '@pioneer/rules/sdk/testing';
 import {
   array,
   boolean,
@@ -49,19 +63,8 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { FeatCategory, UNLIMITED } from '../feat';
-import type { RegisteredKind } from '../kind-data';
-import {
-  ancestryData,
-  archetypeData,
-  backgroundData,
-  classData,
-  deityOrPhilosophyData,
-  heritageData,
-} from './build-kind-arbitraries';
 import { creatureData } from './creature-arbitraries';
 import { EQUIPMENT_KIND_ARBITRARIES } from './equipment-kind-arbitraries';
-import { effectData, ritualData, spellcastingTraditionData, spellData } from './magic-kind-arbitraries';
 import { ruleElementJson } from './rule-element-arbitraries';
 
 const AON_ID_MAX = 99_999;

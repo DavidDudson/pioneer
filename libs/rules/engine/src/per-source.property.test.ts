@@ -1,14 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  ModifierType,
-  Proficiency,
-  Selector,
-  StatisticDefinition,
-  StatisticKind,
-  WeaponCategory,
-} from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { ModifierType, Proficiency, Selector, StatisticDefinition, StatisticKind } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { array, assert, boolean, constantFrom, integer, option, property, record, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';

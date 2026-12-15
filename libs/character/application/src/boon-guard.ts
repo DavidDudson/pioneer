@@ -1,6 +1,6 @@
 import { BoonProblem, boonProblem, BOONS_MAX, CharacterPatchField } from '@pioneer/character/domain';
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 
 /** Why adding a boon is refused, by the problem. */

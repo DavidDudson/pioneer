@@ -1,8 +1,10 @@
 import { LoreName, loreTopicOf } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ContentId, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, Selector } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 
 import { openPicks, picking } from './choice-search';
 import type { ChoicePick } from './choice-search';

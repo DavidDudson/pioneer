@@ -2,8 +2,9 @@ import { computed, inject, Injectable } from '@angular/core';
 import { itemContent } from '@pioneer/character/domain';
 import type { ItemContent } from '@pioneer/character/domain';
 import { ContentLoader } from '@pioneer/rules/data-access';
+import type { WeaponCategory } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { BaseWeapon, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import type { BaseWeapon, WeaponGroup } from '@pioneer/rules/sdk';
 import { injectQuery } from '@tanstack/angular-query-experimental';
 
 import { contentRegistryQuery } from './content-registry-query';

@@ -1,4 +1,4 @@
-import { SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
+import { SlotRank, SpellPreparation } from '@pioneer/rules/rule-elements';
 
 import { PathbuilderName } from './import-kind';
 import type { PathbuilderBuild } from './pathbuilder-export';

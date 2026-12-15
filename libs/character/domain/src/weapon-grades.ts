@@ -1,6 +1,7 @@
 import { NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { ModifierInputs } from '@pioneer/rules/engine';
-import { ContentKind, NumericItemProperty } from '@pioneer/rules/sdk';
+import { NumericItemProperty } from '@pioneer/rules/rule-elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 import type { RuneGrade } from '@pioneer/rules/sdk';
 
 import type { InventoryItem } from './inventory';

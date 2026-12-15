@@ -1,6 +1,7 @@
 import { Truth } from '@pioneer/rules/predicate';
-import { RuleElementKey } from '@pioneer/rules/sdk';
-import type { CriticalDuration, Feet, Origin } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { CriticalDuration } from '@pioneer/rules/rule-elements';
+import type { Feet, Origin } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs } from './rule-in-play';
 import { truthOf } from './rule-value';

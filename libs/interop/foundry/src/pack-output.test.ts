@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, InlineKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentKind, InlineKind } from '@pioneer/rules/sdk';
 
 import { BacklogGapType, BacklogItemType, LeftOutReason, stripArt } from './import-backlog';
 import type { BacklogGap, BacklogItem } from './import-backlog';

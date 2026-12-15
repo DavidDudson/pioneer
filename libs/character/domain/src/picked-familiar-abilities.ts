@@ -1,4 +1,5 @@
-import type { ChoiceValue, ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { familiarAbilityContent, isFamiliarAbilityKey } from './familiar-ability-content';

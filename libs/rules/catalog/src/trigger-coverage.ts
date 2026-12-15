@@ -1,5 +1,6 @@
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import { contentKey } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentKey } from '@pioneer/rules/sdk';
+import type { ContentKey } from '@pioneer/rules/sdk';
 
 import { entryAction, triggerPhrasing } from './trigger-matcher';
 import type { RefNames } from './trigger-matcher';

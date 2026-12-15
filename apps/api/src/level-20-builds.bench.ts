@@ -1,6 +1,6 @@
 import { buildRanks, characterSlots, slotContent } from '@pioneer/character/domain';
 import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
-import { ContentRegistry } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { benchmark } from '@pioneer/shared/bench';
 
 import { level20Builds } from './level-20-build';

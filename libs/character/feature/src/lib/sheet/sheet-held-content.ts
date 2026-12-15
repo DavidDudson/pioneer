@@ -1,5 +1,6 @@
 import type { SelectOption } from '@pioneer/frontier';
-import type { ContentId, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId, ContentKind } from '@pioneer/rules/sdk';
 
 /** A piece of content a build lists: its id and its name. */
 export interface NamedContent {

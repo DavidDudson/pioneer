@@ -2,11 +2,11 @@ import { SlotStatus, SlotSubjectKind } from '@pioneer/character/domain';
 import type { CharacterSlot, Companion } from '@pioneer/character/domain';
 import { companionProficiencyBonus, deriveCompanionStatistics } from '@pioneer/rules/engine';
 import type { CompanionStatistics } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { CompanionKind, ContentId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type {
   CompanionStatBlock,
   CompanionTier,
-  ContentRegistry,
   ContentText,
   Level,
   ProficiencyBonusTable,

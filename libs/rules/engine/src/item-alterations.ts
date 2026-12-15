@@ -6,24 +6,12 @@ import {
   ItemProperty,
   NumericAlterationMode,
   NumericItemProperty,
-  RollOptionNamespace,
-  RollOptionTail,
   RuleElementKey,
   TraitAlterationMode,
-} from '@pioneer/rules/sdk';
-import type {
-  DamageType,
-  InventoryItemId,
-  ItemAlterationElement,
-  ItemTag,
-  Level,
-  Origin,
-  RichText,
-  RuleNumber,
-  RuleValue,
-  Slug,
-  Trait,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { ItemAlterationElement, ItemTag, RuleNumber, RuleValue } from '@pioneer/rules/rule-elements';
+import { RollOptionNamespace, RollOptionTail } from '@pioneer/rules/sdk';
+import type { DamageType, InventoryItemId, Level, Origin, RichText, Slug, Trait } from '@pioneer/rules/sdk';
 
 import { inventoryItemOf } from './rule-in-play';
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';

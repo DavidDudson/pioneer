@@ -1,3 +1,4 @@
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import {
   Character,
   CharacterCommand,
@@ -34,7 +35,8 @@ import type {
   RuleLimits,
   SlotContent,
 } from '@pioneer/character/domain';
-import type { AncestryId, ContentRegistry, ContentSource } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
+import type { AncestryId } from '@pioneer/rules/sdk';
 import { message, newId, NotFoundError, ValidationError, VersionConflictError } from '@pioneer/shared/kernel';
 import type { Clock, FacetPage, UserId, Version } from '@pioneer/shared/kernel';
 

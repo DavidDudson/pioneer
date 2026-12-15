@@ -9,6 +9,7 @@ import type {
 } from '@pioneer/rules/grants';
 import { kindOf } from '@pioneer/rules/predicate';
 import type { NamespaceTable, PredicateSummary } from '@pioneer/rules/predicate';
+import { RuleElement, RuleElementKey } from '@pioneer/rules/rule-elements';
 import {
   ContentId,
   contentId,
@@ -21,8 +22,6 @@ import {
   OriginHopKind,
   PackId,
   RollOption,
-  RuleElement,
-  RuleElementKey,
   Slug,
   SourceRef,
 } from '@pioneer/rules/sdk';

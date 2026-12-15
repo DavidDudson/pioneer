@@ -2,7 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import type { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { EffectStatusKind } from '@pioneer/rules/engine';
-import { RuleNumber, Slug, Trait } from '@pioneer/rules/sdk';
+import { RuleNumber } from '@pioneer/rules/rule-elements';
+import { Slug, Trait } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { provideRichTextTesting } from '../testing/provide-rich-text-testing';

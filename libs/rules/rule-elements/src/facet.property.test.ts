@@ -1,13 +1,21 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, ContentKind, EntrySlug, PackId, Rarity } from '@pioneer/rules/core';
+import {
+  COMMON_FACETS,
+  facetCounts,
+  FacetType,
+  FacetValue,
+  facetValues,
+  filterEntries,
+  onlyValue,
+  RangeBound,
+  SelectionKind,
+} from '@pioneer/rules/sdk';
+import type { FacetDefinition, FacetId, FacetSelection, FilterState } from '@pioneer/rules/sdk';
 import { array, assert, constantFrom, integer, option, property, record, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { COMMON_FACETS, FacetType, FacetValue, facetValues, RangeBound } from './facet';
-import type { FacetDefinition, FacetId } from './facet';
-import { facetCounts, filterEntries, onlyValue, SelectionKind } from './facet-filter';
-import type { FacetSelection, FilterState } from './facet-filter';
 import { ContentEntry } from './typed-content-entry';
 
 /** Small pools, so generated lists share values and filters have something to do. */

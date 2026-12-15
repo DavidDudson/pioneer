@@ -1,5 +1,6 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { contentIdOf, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentId, ContentKind, OriginHop, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentId, ContentKind, OriginHop, SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { ChoicePicks } from './choices';

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentKind, ContentRegistry, Level, RuleElementKey, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue, ContentRegistry, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind, Level, SlotKey } from '@pioneer/rules/sdk';
 
 import { ANCESTRY_SLOT, BACKGROUND_SLOT, HERITAGE_SLOT } from './character-slots';
 import { resolveSlotsAt, slotContent } from './slot-offer';

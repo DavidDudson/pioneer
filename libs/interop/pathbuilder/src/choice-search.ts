@@ -1,7 +1,7 @@
 import { characterGrants } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import type { SlotKey } from '@pioneer/rules/sdk';
 
 import type { SpellPlacementContent } from './spell-listing';

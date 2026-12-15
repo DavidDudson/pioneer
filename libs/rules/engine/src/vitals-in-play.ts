@@ -1,18 +1,18 @@
 // oxlint-disable max-lines -- every vitals element is read here against one shared reading, and the amount reader is exported for the effect summary
 import { Truth } from '@pioneer/rules/predicate';
-import { FastHealingType, Feet, HitPoints, RuleElementKey, Size, SizeSchema, SizeSteps } from '@pioneer/rules/sdk';
+import { FastHealingType, RuleElementKey, SizeSteps } from '@pioneer/rules/rule-elements';
 import type {
   CreatureSizeElement,
-  DamageType,
   FastHealingElement,
   HealingBonusElement,
   LoseHitPointsElement,
   ModifierValue,
-  Origin,
   RuleValue,
   TempHPElement,
   TurnStartSaveElement,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import { Feet, HitPoints, Size, SizeSchema } from '@pioneer/rules/sdk';
+import type { DamageType, Origin } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { battleFormInPlay } from './battle-form';

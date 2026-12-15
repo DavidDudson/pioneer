@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { contentId, ContentKind, entrySlug, PackId, Slug } from '@pioneer/rules/core';
+import { CommonFacet, entryFacets } from '@pioneer/rules/sdk';
 
-import { entryFacets } from './entry-facets';
-import { CommonFacet } from './facet';
 import { ContentEntry } from './typed-content-entry';
 
 const description = [{ type: 'paragraph', content: [{ type: 'text', text: 'A trait.' }] }];

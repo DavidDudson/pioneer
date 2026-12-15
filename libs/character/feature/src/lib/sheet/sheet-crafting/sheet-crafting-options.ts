@@ -14,8 +14,9 @@ import {
 import type { Character } from '@pioneer/character/domain';
 import type { SelectOption } from '@pioneer/frontier';
 import type { StatisticValue } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { DegreeOfSuccess, EntrySlug, Proficiency } from '@pioneer/rules/sdk';
-import type { ContentRegistry, CopperValue, Dc } from '@pioneer/rules/sdk';
+import type { CopperValue, Dc } from '@pioneer/rules/sdk';
 import type { NamedStatistic } from '@pioneer/rules/ui';
 
 import { formulaRows } from '../sheet-formula-book/sheet-formula-book-rows';

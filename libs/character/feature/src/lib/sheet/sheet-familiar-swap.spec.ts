@@ -5,8 +5,10 @@ import {
   playerCoreClassId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
-import { CompanionKind, ContentRegistry, FamiliarKind } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { CompanionKind, FamiliarKind } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
 import { familiarSwapRead } from './sheet-familiar-swap';

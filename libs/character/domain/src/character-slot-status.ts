@@ -1,7 +1,8 @@
 import { FIRST_TAKE } from '@pioneer/rules/grants';
 import type { AnsweredSlot, ChoiceSlot, ContentLookup, GrantResolution, RootSlot } from '@pioneer/rules/grants';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { ContentId, contentIdOf, Level, SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentText, RollOption } from '@pioneer/rules/sdk';
+import type { ContentText, RollOption } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 import { BEASTMASTERS_TRANCE } from './testing/archetype-focus-fixtures';
 import { rulesIn } from './testing/build-helpers';

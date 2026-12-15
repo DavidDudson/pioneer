@@ -1,4 +1,5 @@
-import { ContentKind, Proficiency, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentKind, Proficiency } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { resolveSlug } from './entry-references';

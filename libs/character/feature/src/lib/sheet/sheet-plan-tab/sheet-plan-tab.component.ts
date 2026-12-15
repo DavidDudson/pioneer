@@ -38,7 +38,8 @@ import {
   Stack,
   TextInput,
 } from '@pioneer/frontier';
-import { AncestryId, ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { AncestryId } from '@pioneer/rules/sdk';
 import {
   ANCESTRY_PICKER_COLUMNS,
   ANCESTRY_PROPERTIES,

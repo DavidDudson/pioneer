@@ -1,4 +1,5 @@
-import { Attribute, BaseWeapon, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { Attribute, BaseWeapon, WeaponGroup } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { PickWeight } from './picks';

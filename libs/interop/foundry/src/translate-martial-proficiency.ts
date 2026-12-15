@@ -1,4 +1,5 @@
-import { Proficiency, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { Proficiency } from '@pioneer/rules/sdk';
 
 import { slugify } from './foundry-slug';
 import { isFields } from './translate-choice-reads';

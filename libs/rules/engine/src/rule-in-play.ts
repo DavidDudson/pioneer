@@ -1,5 +1,6 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ConditionValue, Level, Origin, OriginHopKind, RollOption, RuleElement, RuleIndex } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/rule-elements';
+import { ConditionValue, Level, Origin, OriginHopKind, RollOption, RuleIndex } from '@pioneer/rules/sdk';
 import type { InventoryItemId, Slug, Trait } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

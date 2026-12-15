@@ -1,5 +1,6 @@
 import { ETCHED_DAMAGE, RuleInPlay } from '@pioneer/rules/engine';
 import type { ContentLookup } from '@pioneer/rules/grants';
+import { RuleElement, RuleElementKey } from '@pioneer/rules/rule-elements';
 import {
   ContentKind,
   DamageAmount,
@@ -7,8 +8,6 @@ import {
   DieSize,
   flattenPredicate,
   Origin,
-  RuleElement,
-  RuleElementKey,
   RuleIndex,
   Slug,
   slugName,

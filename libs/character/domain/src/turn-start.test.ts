@@ -2,13 +2,13 @@ import { describe, expect, test } from 'bun:test';
 
 import { RandomSeed, seededRandom } from '@pioneer/rules/dice/testing';
 import type { RecoveryInPlay } from '@pioneer/rules/engine';
+import { FastHealingType } from '@pioneer/rules/rule-elements';
 import {
   BadgeReevaluation,
   ContentId,
   DamageFormula,
   EffectBadgeType,
   EffectExpiry,
-  FastHealingType,
   HitPoints,
 } from '@pioneer/rules/sdk';
 import { newId } from '@pioneer/shared/kernel';

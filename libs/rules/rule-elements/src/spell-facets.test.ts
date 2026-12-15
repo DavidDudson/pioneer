@@ -2,9 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { contentId, EntrySlug, PackId } from '@pioneer/rules/core';
 import type { JsonObject } from '@pioneer/rules/core/testing';
+import { facetValues, SPELL_FACETS } from '@pioneer/rules/sdk';
 
-import { facetValues } from './facet';
-import { SPELL_FACETS } from './spell-facets';
 import { ContentEntry } from './typed-content-entry';
 
 const PACK = 'player-core';

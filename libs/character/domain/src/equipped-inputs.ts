@@ -1,16 +1,17 @@
 import { martialSelectorsOf, NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { AlteredItem, ArmorInputs, ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
+import { NumericItemProperty } from '@pioneer/rules/rule-elements';
+import type { RuleSlug } from '@pioneer/rules/rule-elements';
 import {
   AttributeModifier,
   CheckPenalty,
   ContentKind,
   ItemCount,
   Modifier,
-  NumericItemProperty,
   RollOptionTail,
   Trait,
 } from '@pioneer/rules/sdk';
-import type { BaseWeapon, RuleSlug, Slug } from '@pioneer/rules/sdk';
+import type { BaseWeapon, Slug } from '@pioneer/rules/sdk';
 
 import { itemsIn, originOf } from './active-items';
 import type { ActiveItem } from './active-items';

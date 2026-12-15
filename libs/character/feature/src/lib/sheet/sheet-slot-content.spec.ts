@@ -1,8 +1,9 @@
 import { computed } from '@angular/core';
 import { CompanionId, CompanionName, CompanionStatus } from '@pioneer/character/domain';
 import type { Companion, CompanionsPlay } from '@pioneer/character/domain';
-import { CompanionKind, ContentId, ContentKind, ContentRegistry, HitPoints, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { CompanionKind, ContentId, ContentKind, HitPoints, SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 

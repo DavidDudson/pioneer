@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import {
   AncestryId,
   BlockKind,
-  ChoiceValue,
   contentId,
   CopperValue,
   EntrySlug,

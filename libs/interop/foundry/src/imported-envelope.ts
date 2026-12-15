@@ -1,3 +1,4 @@
+import type { RuleElement } from '@pioneer/rules/rule-elements';
 import type {
   ContentId,
   ContentLevel,
@@ -9,7 +10,6 @@ import type {
   PackId,
   Rarity,
   RichText,
-  RuleElement,
   SourceRef,
   Trait,
 } from '@pioneer/rules/sdk';

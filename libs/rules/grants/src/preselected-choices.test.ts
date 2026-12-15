@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import type { SlotKey } from '@pioneer/rules/sdk';
 
 import type { GrantEntry } from './grant-entry';

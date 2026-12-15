@@ -1,5 +1,6 @@
 import type { GrantResolution } from '@pioneer/rules/grants';
-import { SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { SpellRank } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { slotCountKey } from './counted-resources';

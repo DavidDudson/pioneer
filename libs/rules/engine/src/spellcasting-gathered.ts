@@ -1,6 +1,5 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type {
-  ContentId,
   FocusPoolElement,
   FocusSpellsElement,
   GrantedSpell,
@@ -8,8 +7,8 @@ import type {
   PoolSpellsElement,
   RuleElement,
   RuleSlug,
-  Slug,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { ContentId, Slug } from '@pioneer/rules/sdk';
 
 import { addDeityRepertoire, addGrantedSpells, addRepertoireCount, freshSpells } from './spellcasting-granted-spells';
 import type { DeityRepertoire } from './spellcasting-granted-spells';

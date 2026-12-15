@@ -1,5 +1,8 @@
-import { ContentId, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import type { Temporal } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

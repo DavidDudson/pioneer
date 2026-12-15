@@ -1,14 +1,14 @@
-import { ContentId, ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, RuleElement } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, Selector } from '@pioneer/rules/sdk';
 import type {
   Attribute,
   ClassRole,
-  ContentRegistry,
   ContentText,
   HitPoints,
   MagicTradition,
   Proficiency,
   RichText,
-  RuleElement,
   SkillCount,
   SourceRef,
 } from '@pioneer/rules/sdk';

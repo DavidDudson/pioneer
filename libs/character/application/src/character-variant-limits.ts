@@ -1,7 +1,7 @@
 import { RuleLimitOverridesSchema } from '@pioneer/character/domain';
 import type { Character, RuleLimitOverrides } from '@pioneer/character/domain';
-import { variantLimitsInForce } from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
+import { variantLimitsInForce } from '@pioneer/rules/rule-elements';
+import type { ContentSource } from '@pioneer/rules/rule-elements';
 
 import type { EffectivePacks } from './effective-packs';
 import type { EffectiveVariants } from './effective-variants';

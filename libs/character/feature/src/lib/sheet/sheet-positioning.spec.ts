@@ -1,7 +1,8 @@
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { PositioningEffect } from '@pioneer/rules/engine';
-import { ContentId, ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import { putCompanionsInForce } from '../data/registry-companions';

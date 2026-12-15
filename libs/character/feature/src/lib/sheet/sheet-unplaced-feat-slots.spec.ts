@@ -1,15 +1,7 @@
 import { PrerequisiteStatus, SlotStatus, SlotSubjectKind } from '@pioneer/character/domain';
 import type { CharacterSlot } from '@pioneer/character/domain';
-import {
-  ChoiceValue,
-  ContentId,
-  contentId,
-  EntrySlug,
-  FeatCategory,
-  PackId,
-  Rarity,
-  SlotKey,
-} from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, EntrySlug, FeatCategory, PackId, Rarity, SlotKey } from '@pioneer/rules/sdk';
 import { ActionKind } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

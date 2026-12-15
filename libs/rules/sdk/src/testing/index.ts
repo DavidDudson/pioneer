@@ -2,7 +2,6 @@
  * Test-only builders and fakes. Import from `@pioneer/rules/sdk/testing` in
  * tests; never from production code (kept out of the main barrel).
  */
-export { ContentPackBuilder } from './content-pack-builder';
 
 export type { MagicItemFields, RuleJson, Plain, JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 
@@ -27,14 +26,21 @@ export {
   plain,
 } from '@pioneer/rules/core/testing';
 
-export { fixedContent } from './fixed-content';
-
 export { installRulesFakes } from './fakes';
 
-export { encodedEntries, encodedRule, predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
-
-export { ruleElementJson } from './rule-element-strike-arbitraries';
-
-export { contentEntryJson } from './content-entry-arbitraries';
+export { predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
 
 export type { PredicateTableJson } from '@pioneer/rules/core';
+
+export {
+  ancestryData,
+  archetypeData,
+  backgroundData,
+  classData,
+  deityOrPhilosophyData,
+  heritageData,
+} from './build-kind-arbitraries';
+
+export { effectData, ritualData, spellcastingTraditionData, spellData } from './magic-kind-arbitraries';
+
+export { filterStateOf } from '../facet-state-testing';

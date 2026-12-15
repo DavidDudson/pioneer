@@ -6,7 +6,8 @@ import {
   CLASS_SLOT,
   HERITAGE_SLOT,
 } from '@pioneer/character/domain';
-import { AncestryId, ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { AncestryId } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import { UserId } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';

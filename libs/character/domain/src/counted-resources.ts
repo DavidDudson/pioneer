@@ -1,6 +1,7 @@
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
+import type { RuleSlug } from '@pioneer/rules/rule-elements';
 import { FrequencyPeriod } from '@pioneer/rules/sdk';
-import type { Activation, ContentId, Frequency, RuleSlug, Slug, SpellRank } from '@pioneer/rules/sdk';
+import type { Activation, ContentId, Frequency, Slug, SpellRank } from '@pioneer/rules/sdk';
 import { Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { clamp } from '@pioneer/shared/utils';

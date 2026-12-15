@@ -1,14 +1,15 @@
 import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { contentIdOf, OWN_TRAIT_SOURCES, RollOptionNamespace } from '@pioneer/rules/sdk';
+import { OWN_TRAIT_SOURCES } from '@pioneer/rules/rule-elements';
 import type {
   ChoiceOption,
   ChoiceQuery,
   ChoiceSetElement,
   ChoiceValue,
-  ContentText,
   OwnedQuery,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import { contentIdOf, RollOptionNamespace } from '@pioneer/rules/sdk';
+import type { ContentText } from '@pioneer/rules/sdk';
 
 import { candidateOptions } from './candidate-options';
 import type { ChoiceContext } from './choices';

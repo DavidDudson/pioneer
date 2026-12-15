@@ -1,6 +1,8 @@
 import { Truth } from '@pioneer/rules/predicate';
-import { HitPoints, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentId, GrantedShield, Hardness, HardnessBonus, Level, ShardDamage } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { GrantedShield, HardnessBonus, ShardDamage } from '@pioneer/rules/rule-elements';
+import { HitPoints } from '@pioneer/rules/sdk';
+import type { ContentId, Hardness, Level } from '@pioneer/rules/sdk';
 
 import { battleFormInPlay } from './battle-form';
 import { ruleIdOf } from './rule-in-play';

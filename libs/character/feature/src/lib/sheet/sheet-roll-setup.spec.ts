@@ -6,7 +6,8 @@ import { DiceExpressionText, DieFace, parseDiceExpression } from '@pioneer/rules
 import { scriptedRandom } from '@pioneer/rules/dice/testing';
 import { RollEffectStatusKind, RuleId } from '@pioneer/rules/engine';
 import type { RollEffects, SubstituteRollLine } from '@pioneer/rules/engine';
-import { ContentId, RuleSlug, SubstitutedRoll, SubstituteEffect } from '@pioneer/rules/sdk';
+import { RuleSlug, SubstitutedRoll, SubstituteEffect } from '@pioneer/rules/rule-elements';
+import { ContentId } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

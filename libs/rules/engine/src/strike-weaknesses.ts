@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { DamageAmount, DamageType, Origin } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';

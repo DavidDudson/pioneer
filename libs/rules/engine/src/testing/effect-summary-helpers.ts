@@ -1,6 +1,6 @@
 import { PredicateFacts } from '@pioneer/rules/predicate';
+import type { RuleElements } from '@pioneer/rules/rule-elements';
 import { ContentId, contentId, ContentKind, entrySlug, PackId, RollOption, Slug } from '@pioneer/rules/sdk';
-import type { RuleElements } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 

@@ -24,8 +24,9 @@ import {
   TaskLevel,
 } from '@pioneer/character/domain';
 import type { Character, CraftedItem, CraftingPatch, RuleLimits } from '@pioneer/character/domain';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, CopperValue } from '@pioneer/rules/sdk';
+import type { ContentId, CopperValue } from '@pioneer/rules/sdk';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

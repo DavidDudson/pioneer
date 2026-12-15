@@ -1,5 +1,6 @@
 import type { SpellSlots } from '@pioneer/rules/engine';
-import { MagicTradition, SlotCount, SpellPreparation, SpellRank, StatisticKind } from '@pioneer/rules/sdk';
+import { SlotCount, SpellPreparation } from '@pioneer/rules/rule-elements';
+import { MagicTradition, SpellRank, StatisticKind } from '@pioneer/rules/sdk';
 
 import type { SpellcastingEntryLine } from '../spellcasting/spellcasting-entry-line';
 import { statistic, term } from './breakdown-fixtures';

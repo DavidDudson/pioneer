@@ -1,15 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  ActionCost,
-  ContentId,
-  Frequency,
-  RollOption,
-  RuleElement,
-  TriggerEvent,
-  TriggerEventType,
-} from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/rule-elements';
+import { ActionCost, ContentId, Frequency, RollOption, TriggerEvent, TriggerEventType } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 

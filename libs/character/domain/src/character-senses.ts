@@ -1,6 +1,7 @@
 import { battleFormInPlay, sensesInPlay } from '@pioneer/rules/engine';
 import type { AncestryVision, SenseInPlay } from '@pioneer/rules/engine';
-import { AncestryId, ContentId, Origin, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId, Origin } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { ANCESTRY_SLOT } from './character-slots';

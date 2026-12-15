@@ -11,12 +11,12 @@ import type {
   MagicItemFields,
   SpellFields,
 } from '@pioneer/rules/core/testing';
+import type { AncestryDefinition } from '@pioneer/rules/sdk';
+import { ContentLicense } from '@pioneer/rules/sdk';
 import { capitalise } from '@pioneer/shared/utils';
 import * as z from 'zod';
 
-import type { AncestryDefinition } from '../ancestry';
 import { ContentPack } from '../content-pack';
-import { ContentLicense } from '../license';
 import type { CreatureDefinition, VariantRuleDefinition } from '../typed-content';
 
 /** Who wrote the test pack's homebrew; a fixed id so packs built twice are equal. */

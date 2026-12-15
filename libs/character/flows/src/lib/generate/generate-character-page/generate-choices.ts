@@ -1,6 +1,7 @@
 import type { GenerateLock } from '@pioneer/character/domain';
-import { ChoiceValue } from '@pioneer/rules/sdk';
-import type { SlotKey, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { WeaponCategory } from '@pioneer/rules/rule-elements';
+import type { SlotKey, WeaponGroup } from '@pioneer/rules/sdk';
 
 /** The key of `messages` that `picked` names, or undefined for no choice. */
 export function keyOf<TKey extends WeaponCategory | WeaponGroup>(

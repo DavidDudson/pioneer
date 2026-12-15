@@ -1,4 +1,5 @@
 import type { GrantRoot } from '@pioneer/rules/grants';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import {
   ConditionValue,
   ContentId,
@@ -8,7 +9,7 @@ import {
   EventRef,
   OriginHopKind,
 } from '@pioneer/rules/sdk';
-import type { ContentRegistry, OriginHop } from '@pioneer/rules/sdk';
+import type { OriginHop } from '@pioneer/rules/sdk';
 import { Pg, Uuid } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';

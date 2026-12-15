@@ -1,5 +1,6 @@
-import { contentPackFromContents, PackId } from '@pioneer/rules/sdk';
-import type { ContentPack, ContentPackLoader, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/rule-elements';
+import type { ContentPack, ContentPackLoader, PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { PackId } from '@pioneer/rules/sdk';
 
 import { bookRegistry } from './book-registry';
 import { checkPackSources } from './source-check';

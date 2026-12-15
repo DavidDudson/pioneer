@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { ChoiceValue, ContentRegistry, Level, Predicate, RollOption, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { Level, Predicate, RollOption, SlotKey } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 
 import { SlotInvalidMessage, SlotStatus } from './character-slot';

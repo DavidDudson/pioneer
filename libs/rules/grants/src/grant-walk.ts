@@ -1,18 +1,9 @@
 import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { isChoiceRef, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
-import type {
-  ChoiceValue,
-  ConditionValue,
-  ContentId,
-  GrantItemElement,
-  Origin,
-  OriginHop,
-  Predicate,
-  RuleSlug,
-  SlotKey,
-  Take,
-} from '@pioneer/rules/sdk';
+import { isChoiceRef } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, GrantItemElement, RuleSlug } from '@pioneer/rules/rule-elements';
+import { OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import type { ConditionValue, ContentId, Origin, OriginHop, Predicate, SlotKey, Take } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import { choiceTarget, readChoices } from './choices';

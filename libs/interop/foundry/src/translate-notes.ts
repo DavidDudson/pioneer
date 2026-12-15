@@ -1,4 +1,4 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 import { expandLocalize } from './foundry-lang';
 import type { LangValues } from './foundry-lang';

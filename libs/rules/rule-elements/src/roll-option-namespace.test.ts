@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
 import { NamespaceKind, PackId, RollOptionNamespace, RulesMessage } from '@pioneer/rules/core';
+import { ContentLicense } from '@pioneer/rules/sdk';
 import { fieldIssues, message } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { ContentPackSchema } from './content-pack';
 import { ContentRegistry } from './content-registry';
-import { ContentLicense } from './license';
 import { ContentPackBuilder } from './testing';
 
 const SANITY = RollOptionNamespace.parse('sanity');

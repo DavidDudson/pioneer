@@ -1,17 +1,10 @@
+// oxlint-disable import/max-dependencies -- the picks a slot read watches are its own, read here with the rest of the slot reads
 import { grantLookup, resolveGrants } from '@pioneer/rules/grants';
 import type { ContentLookup, GrantResolution, GrantRoot, OwnedItem, RootSlotDefinition } from '@pioneer/rules/grants';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
+import type { ChoiceValue, ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
 import { LEGACY_CONTENT_VARIANT, Level, VariantStructure } from '@pioneer/rules/sdk';
-import type {
-  AttributeModifiers,
-  ChoiceValue,
-  CompanionKind,
-  ContentId,
-  ContentRegistry,
-  RollOption,
-  SlotKey,
-  VariantRuleEntry,
-} from '@pioneer/rules/sdk';
+import type { AttributeModifiers, CompanionKind, ContentId, RollOption, SlotKey } from '@pioneer/rules/sdk';
 
 import { attributeModifiers, boostContent, boostSets } from './attribute-boosts';
 import type { BoostContent } from './attribute-boosts';
@@ -38,7 +31,6 @@ import type { GrantsAt } from './skill-grants';
 import type { SkillReads } from './skill-training';
 import { spellContent } from './spell-content';
 import type { SpellContent } from './spell-content';
-// oxlint-disable-next-line import/max-dependencies -- the picks a slot read watches are its own, read here with the rest of the slot reads
 import { pickMap } from './tracked-choices';
 
 /**

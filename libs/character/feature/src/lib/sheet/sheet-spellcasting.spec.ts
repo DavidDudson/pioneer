@@ -18,9 +18,10 @@ import {
   playerCoreId,
 } from '@pioneer/character/domain/testing';
 import { specPacks } from '@pioneer/rules/catalog/spec-packs';
-import { ContentId, ContentKind, contentPackFromContents, ContentRegistry } from '@pioneer/rules/sdk';
-import type { PackContents } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { PackContents } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 import type { SpellcastingEntryLine } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 

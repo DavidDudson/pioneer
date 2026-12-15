@@ -1,5 +1,6 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
-import type { CriticalEffectElement, CriticalTrigger, Origin } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { CriticalEffectElement, CriticalTrigger } from '@pioneer/rules/rule-elements';
+import type { Origin } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';
 import { ownsStrike, reaches } from './strike-targets';

@@ -1,5 +1,5 @@
 /* oxlint-disable pioneer/no-magic-numbers -- fixture literals, as they stood in the spec that read them */
-import { predicateTable } from './predicate-from-tree';
+import { predicateTable } from '@pioneer/rules/sdk/testing';
 
 const SHIELD_BLOCK = '5c2d9a7e-3b1f-5e8c-a4d6-7f0b1c2e3d4f';
 

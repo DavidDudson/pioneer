@@ -1,5 +1,7 @@
-import { AncestryId, ContentId, ContentKind, LanguageCount } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry, ContentText, LanguageScript, Rarity } from '@pioneer/rules/sdk';
+import { LanguageCount } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId, ContentKind } from '@pioneer/rules/sdk';
+import type { ContentText, LanguageScript, Rarity } from '@pioneer/rules/sdk';
 
 /** A language a pick names: its entry, name, rarity and script. */
 export interface LanguageOption {

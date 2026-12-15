@@ -1,5 +1,7 @@
-import { DamageAmount, DamageDiceCategory } from '@pioneer/rules/sdk';
-import type { DamageDiceElement, DamageType, DiceCount, Origin } from '@pioneer/rules/sdk';
+import { DamageDiceCategory } from '@pioneer/rules/rule-elements';
+import type { DamageDiceElement } from '@pioneer/rules/rule-elements';
+import { DamageAmount } from '@pioneer/rules/sdk';
+import type { DamageType, DiceCount, Origin } from '@pioneer/rules/sdk';
 
 /** Flat splash damage a `DamageDice` element gives a Strike (Shockwave's), dealt to creatures near the target. */
 export interface RuleSplash {

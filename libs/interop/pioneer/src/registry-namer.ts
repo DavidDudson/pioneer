@@ -1,5 +1,5 @@
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentId } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 import type { ContentReference, ReferenceNamer } from './content-reference';
 

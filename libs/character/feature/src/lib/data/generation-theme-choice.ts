@@ -1,6 +1,7 @@
 import { favouring, NEUTRAL_THEME, withWeapon } from '@pioneer/character/domain';
 import type { GenerationTheme, WeaponTheme } from '@pioneer/character/domain';
-import type { Attribute, BaseWeapon, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import type { WeaponCategory } from '@pioneer/rules/rule-elements';
+import type { Attribute, BaseWeapon, WeaponGroup } from '@pioneer/rules/sdk';
 
 /**
  * What the generate dialog's theme controls hold: the attributes to favour and the weapon, a category with a group,

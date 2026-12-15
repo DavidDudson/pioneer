@@ -8,8 +8,9 @@ import {
 } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { Feet, HitPoints, Trait } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 import type { AncestryPickerRow, BackgroundPickerRow, HeritagePickerRow } from '@pioneer/rules/ui';
 import type { MessageParams } from '@pioneer/shared/kernel';
 

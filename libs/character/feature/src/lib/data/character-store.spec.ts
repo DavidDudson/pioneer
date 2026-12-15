@@ -9,7 +9,8 @@ import {
   CharacterPatchField,
   CORE_RULE_LIMITS,
 } from '@pioneer/character/domain';
-import { ChoiceValue, contentId, EntrySlug, PackId, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { contentId, EntrySlug, PackId, SlotKey } from '@pioneer/rules/sdk';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { JsonObject } from '../testing/json-fixture';

@@ -1,4 +1,4 @@
-import { ChangeMode, RuleElementKey } from '@pioneer/rules/sdk';
+import { ChangeMode, RuleElementKey } from '@pioneer/rules/rule-elements';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

@@ -1,6 +1,7 @@
 import { boostSets, BoostSource, flawSlots } from '@pioneer/character/domain';
 import type { BoostContent, BoostSet, BoostSlot, CharacterDocument } from '@pioneer/character/domain';
-import { Attribute, AttributeModifier, AttributeSchema, ChoiceValue, Level } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Attribute, AttributeModifier, AttributeSchema, Level } from '@pioneer/rules/sdk';
 import type { AttributeModifiers, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

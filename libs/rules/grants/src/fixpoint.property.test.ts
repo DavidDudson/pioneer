@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { isChoiceRef, RuleElementKey } from '@pioneer/rules/sdk';
+import { isChoiceRef, RuleElementKey } from '@pioneer/rules/rule-elements';
 import { predicateTable } from '@pioneer/rules/sdk/testing';
 import { assert, constantFrom, integer, oneof, property, record, shuffledSubarray, subarray, tuple } from 'fast-check';
 import type { Arbitrary } from 'fast-check';

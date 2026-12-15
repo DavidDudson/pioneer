@@ -1,4 +1,5 @@
-import type { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { SlotKey } from '@pioneer/rules/sdk';
 
 import type { Build, CharacterDocument } from './character-document';
 import { signatureKeyOf } from './signature-spells';

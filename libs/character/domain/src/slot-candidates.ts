@@ -1,4 +1,5 @@
-import { ChoiceValue, Level } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Level } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 
 import { boostSlots } from './attribute-boosts';

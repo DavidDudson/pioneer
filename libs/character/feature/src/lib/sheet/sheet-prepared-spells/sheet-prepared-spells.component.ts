@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import type { PickedPreparation } from '@pioneer/character/domain';
 import { Heading, List, ListItem, Stack, Text } from '@pioneer/frontier';
-import { SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
 import { TRADITION_MESSAGES } from '@pioneer/rules/ui';
 
 import type { PreparedEntryFields } from '../sheet-spell-picks';

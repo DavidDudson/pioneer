@@ -2,17 +2,10 @@ import { statisticContent, StatisticInputsJson, variantRulesInPlay } from '@pion
 import type { RuleInPlay, StatisticContent, StatisticInputs, StatisticResult } from '@pioneer/rules/engine';
 import { wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  Attribute,
-  contentId,
-  contentPackFromContents,
-  ContentRegistry,
-  Domain,
-  EntrySlug,
-  Proficiency,
-  VariantRuleId,
-} from '@pioneer/rules/sdk';
-import type { ContentPack, Selector } from '@pioneer/rules/sdk';
+import { contentPackFromContents, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentPack } from '@pioneer/rules/rule-elements';
+import { Attribute, contentId, Domain, EntrySlug, Proficiency, VariantRuleId } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 import { constantFrom, integer, record } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 

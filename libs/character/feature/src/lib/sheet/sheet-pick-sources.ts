@@ -2,7 +2,8 @@ import { computed } from '@angular/core';
 import type { Signal } from '@angular/core';
 import type { Character, CharacterSlot, LoreName } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
-import type { ChoiceValue, ContentId, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 import type { NamedStatistic, NamedStrike, SpellcastingEntryLine, StrikesShield } from '@pioneer/rules/ui';
 import type { MessageParams } from '@pioneer/shared/kernel';
 

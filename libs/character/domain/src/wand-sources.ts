@@ -1,5 +1,5 @@
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
 
 import { heldCount, wandOverchargeKey, wandUseKey } from './counted-resources';
 import type { CountedMaxima, SpentCounts, UseCountKey } from './counted-resources';

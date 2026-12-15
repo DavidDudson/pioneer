@@ -1,6 +1,6 @@
 import type { GrantResolution, OfferedOption } from '@pioneer/rules/grants';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { Level, SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { CharacterDocument } from './character-document';

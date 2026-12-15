@@ -24,8 +24,10 @@ import type {
   Persona,
   SlotContent,
 } from '@pioneer/character/domain';
-import { AncestryId, ChoiceValue, ContentKind } from '@pioneer/rules/sdk';
-import type { ClassRole, ContentRegistry, ContentSource, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentKind } from '@pioneer/rules/sdk';
+import type { ClassRole, SlotKey } from '@pioneer/rules/sdk';
 import { message, newId, ValidationError } from '@pioneer/shared/kernel';
 import type { Clock, FieldIssue, Temporal, UserId } from '@pioneer/shared/kernel';
 

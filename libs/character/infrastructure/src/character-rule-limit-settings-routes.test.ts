@@ -10,7 +10,7 @@ import {
 } from '@pioneer/character/application';
 import { AttachedCampaignName, CharacterId, CORE_RULE_LIMITS } from '@pioneer/character/domain';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';

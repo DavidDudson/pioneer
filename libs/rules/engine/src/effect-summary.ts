@@ -1,6 +1,8 @@
 import type { ResolveReference } from '@pioneer/rules/formula';
-import { Level, RuleElementKey, RuleIndex } from '@pioneer/rules/sdk';
-import type { ContentId, ContentLevel, Origin, RuleElements, Selector, SpellRank } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RuleElements } from '@pioneer/rules/rule-elements';
+import { Level, RuleIndex } from '@pioneer/rules/sdk';
+import type { ContentId, ContentLevel, Origin, Selector, SpellRank } from '@pioneer/rules/sdk';
 
 import { deriveDefences } from './defences';
 import type { Defences } from './defences';

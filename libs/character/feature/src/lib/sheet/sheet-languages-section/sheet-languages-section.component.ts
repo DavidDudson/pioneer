@@ -8,7 +8,8 @@ import {
   Injector,
 } from '@angular/core';
 import { Stack } from '@pioneer/frontier';
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { LanguageAdd, LanguagesView } from '@pioneer/rules/ui';
 import type { AddLanguage, LanguagePickerRow, RemoveLanguage } from '@pioneer/rules/ui';
 

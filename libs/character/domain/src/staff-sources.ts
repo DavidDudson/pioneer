@@ -1,5 +1,6 @@
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { SpellPreparation, SpellRank, STAFF_CANTRIP } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { SpellRank, STAFF_CANTRIP } from '@pioneer/rules/sdk';
 import type { Charges, ContentId, StaffRank } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

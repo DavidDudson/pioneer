@@ -1,7 +1,8 @@
 import { formLimits, itemContent } from '@pioneer/character/domain';
 import type { Character } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { SIZE_MESSAGES } from '@pioneer/rules/ui';
 import type { FormPreviewRow } from '@pioneer/rules/ui';
 

@@ -2,8 +2,8 @@ import { equippedRulesWithVariants, slotContent, withCompanions, withSupporting 
 import type { Character, CharacterDocument, ItemContent, SlotContent } from '@pioneer/character/domain';
 import { NO_MODIFIERS } from '@pioneer/rules/engine';
 import type { ModifierInputs } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { contentKey, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 
 import { companionsInForce, NO_COMPANION_READS } from '../data/registry-companions';
 import type { CompanionReads } from '../data/registry-companions';

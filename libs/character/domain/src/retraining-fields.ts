@@ -1,4 +1,5 @@
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

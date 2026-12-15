@@ -1,3 +1,4 @@
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { Signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -5,8 +6,9 @@ import { attributeModifiers, itemContent, runeContent } from '@pioneer/character
 import type { InvestedCount, ItemContent, RunedContent } from '@pioneer/character/domain';
 import { Alert, AsyncData, AsyncPending, AsyncRegion, Heading, Stack } from '@pioneer/frontier';
 import type { AsyncQuery } from '@pioneer/frontier';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { Attribute } from '@pioneer/rules/sdk';
-import type { AttributeModifier, ContentRegistry, Size } from '@pioneer/rules/sdk';
+import type { AttributeModifier, Size } from '@pioneer/rules/sdk';
 import { BulkView, ENTRY_PREVIEWS, InventoryView, InvestmentsView } from '@pioneer/rules/ui';
 import type { CarriedBulk, EntryPreviews, InventoryGroup, Investment } from '@pioneer/rules/ui';
 

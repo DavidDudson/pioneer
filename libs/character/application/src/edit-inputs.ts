@@ -24,7 +24,8 @@ import type {
   FormulaPatch,
   KitPatch,
 } from '@pioneer/character/domain';
-import type { ContentSource, CopperValue } from '@pioneer/rules/sdk';
+import type { ContentSource } from '@pioneer/rules/rule-elements';
+import type { CopperValue } from '@pioneer/rules/sdk';
 import { message, newId, ValidationError } from '@pioneer/shared/kernel';
 
 import { craftedItem, craftingStartCost } from './crafting-guard';

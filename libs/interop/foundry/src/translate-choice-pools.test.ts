@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentId, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind } from '@pioneer/rules/sdk';
 
 import { choicePoolsOf } from './translate-choice-pools';
 import type { PoolSource } from './translate-choice-pools';

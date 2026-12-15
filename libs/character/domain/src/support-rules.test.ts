@@ -1,15 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  CompanionKind,
-  ContentId,
-  ContentKind,
-  ContentRegistry,
-  HitPoints,
-  RuleElementKey,
-  SlotKey,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { CompanionKind, ContentId, ContentKind, HitPoints, SlotKey } from '@pioneer/rules/sdk';
 import { fixedClock, newId } from '@pioneer/shared/kernel';
 
 import { CompanionId, CompanionName } from './companion';

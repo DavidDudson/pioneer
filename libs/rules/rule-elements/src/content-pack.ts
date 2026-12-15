@@ -7,14 +7,11 @@ import {
   StatisticDefinition,
 } from '@pioneer/rules/core';
 import type { EntrySlug, Selector } from '@pioneer/rules/core';
+import { AncestryDefinition, ContentLicenseSchema, envelope, NPC_ONLY, npcDetailsOnNpc } from '@pioneer/rules/sdk';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { AncestryDefinition } from './ancestry';
-import { NPC_ONLY, npcDetailsOnNpc } from './creature';
-import { envelope } from './entry-envelope';
-import { ContentLicenseSchema } from './license';
 import { CreatureDefinition, EntryRules, VariantRuleDefinition } from './typed-content';
 import { ContentEntry } from './typed-content-entry';
 

@@ -1,18 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
 import { DefenceStatusKind, RuleInPlay } from '@pioneer/rules/engine';
-import {
-  ContentId,
-  contentPackFromContents,
-  isRollOptionStatement,
-  MagicTradition,
-  OriginHopKind,
-  RuleElementKey,
-  Size,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import { contentPackFromContents, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { encodedRule } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, isRollOptionStatement, MagicTradition, OriginHopKind, Size, SpellRank } from '@pioneer/rules/sdk';
 import type { PredicateStatement } from '@pioneer/rules/sdk';
-import { encodedRule } from '@pioneer/rules/sdk/testing';
 
 import { playerCorePack } from './json-packs';
 import { chosen, effectRulesOf, formRulesOf, viewOf } from './testing/battle-forms';

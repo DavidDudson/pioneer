@@ -17,7 +17,7 @@ import type {
   SpendLimits,
 } from '@pioneer/character/domain';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { message, ValidationError } from '@pioneer/shared/kernel';
 import type { Temporal } from '@pioneer/shared/kernel';
 

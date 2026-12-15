@@ -15,7 +15,8 @@ import {
   Text,
 } from '@pioneer/frontier';
 import type { SelectOption } from '@pioneer/frontier';
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { OptionPicker } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 import * as z from 'zod';

@@ -8,8 +8,9 @@ import type {
   EffectMode,
   StrikeEffect,
 } from '@pioneer/rules/engine';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentId, ContentKind, ContentLevel, Selector, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, ContentRegistry, SpellRank } from '@pioneer/rules/sdk';
+import type { SpellRank } from '@pioneer/rules/sdk';
 import type { PreviewEffect } from '@pioneer/rules/ui';
 
 import { traitNames } from './sheet-build';
