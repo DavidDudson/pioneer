@@ -12,9 +12,10 @@ describe(checkRulesJson, () => {
   });
 
   it('returns the value as Pioneer encodes it, not as typed', () => {
-    expect(checkRulesJson(RulesSchema.Predicate, '["a:b",{"not":"c:d"}]')).toStrictEqual({
+    expect(checkRulesJson(RulesSchema.Predicate, '{"roots":[0,2],"nodes":["a:b","c:d",{"not":1}]}')).toStrictEqual({
       status: CheckStatus.Valid,
-      parsed: '[\n  "a:b",\n  {\n    "not": "c:d"\n  }\n]',
+      parsed:
+        '{\n  "nodes": [\n    "a:b",\n    "c:d",\n    {\n      "not": 1\n    }\n  ],\n  "roots": [\n    0,\n    2\n  ]\n}',
     });
   });
 
@@ -25,12 +26,19 @@ describe(checkRulesJson, () => {
   });
 
   it('lists each problem with its path and a message descriptor', () => {
-    const outcome = checkRulesJson(RulesSchema.Predicate, '["Frightened", { "and": ["a:b"], "label": "x" }]');
+    const outcome = checkRulesJson(
+      RulesSchema.Predicate,
+      '{ "nodes": ["Frightened", "a:b", { "and": [1], "label": "x" }], "roots": [0, 2] }',
+    );
+
     expect(outcome).toStrictEqual({
       status: CheckStatus.Invalid,
       issues: [
-        { path: [0], message: message(RulesMessage.RollOptionFormat) },
-        { path: [1, 'label'], message: message(ValidationMessage.UnrecognizedKeys, { count: 1, keys: 'label' }) },
+        { path: ['nodes', 0], message: message(RulesMessage.RollOptionFormat) },
+        {
+          path: ['nodes', 2, 'label'],
+          message: message(ValidationMessage.UnrecognizedKeys, { count: 1, keys: 'label' }),
+        },
       ],
     });
   });
@@ -65,7 +73,9 @@ describe('checkRulesJson for rule elements', () => {
   });
 
   it('points into a martial proficiency', () => {
-    const json = '{ "key": "MartialProficiency", "slug": "shields", "definition": ["item:trait:shield"], "value": 2 }';
+    const json =
+      '{ "key": "MartialProficiency", "slug": "shields", "definition": { "nodes": ["item:trait:shield"], "roots": [0] }, "value": 2 }';
+
     expect(checkRulesJson(RulesSchema.RuleElement, json)).toStrictEqual({
       status: CheckStatus.Invalid,
       issues: [{ path: ['value'], message: message(ValidationMessage.InvalidValue) }],

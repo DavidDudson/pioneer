@@ -1,5 +1,5 @@
 import type {
-  ContentEntry,
+  ContentEntryJson,
   ContentId,
   ContentKind,
   ContentLevel,
@@ -78,7 +78,7 @@ const facetsJson = customType<{ data: EntryFacets; driverData: EntryFacets }>({
 });
 
 /**
- * One row per content entry. `data` holds the whole `ContentEntry`, so a row reads back as the entry; the other
+ * One row per content entry. `data` holds the whole `ContentEntry` as a pack file stores it (`ContentEntryJson`), so a row reads back through `ContentEntry.parse`; the other
  * columns copy the envelope fields the content browser filters and sorts on.
  */
 export const contentEntries = pgTable(
@@ -100,7 +100,7 @@ export const contentEntries = pgTable(
     // What the entry gives each facet of its kind, so the server filters and counts on it: `entryFacets` of `data`.
     // Whoever writes the entry writes it, and the migrate command fixes any that are out of step.
     facets: facetsJson().notNull().default({}),
-    data: jsonb().$type<ContentEntry>().notNull(),
+    data: jsonb().$type<ContentEntryJson>().notNull(),
     updatedAt: timestamp({ withTimezone: true, mode: 'string' }).notNull(),
     // Set when an entry is archived (ADR-0062). Null is live. A row is never deleted, and the slug stays held.
     // An author archives a homebrew entry; the seed archives an official one that left its pack.

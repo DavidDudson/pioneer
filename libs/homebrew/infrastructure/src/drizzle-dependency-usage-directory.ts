@@ -1,7 +1,7 @@
 import { DependencyUsageDirectory } from '@pioneer/homebrew/application';
 import { UsingEntryName } from '@pioneer/homebrew/domain';
 import { contentEntries } from '@pioneer/rules/infrastructure';
-import type { ContentEntry, ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentEntryJson, ContentPackId } from '@pioneer/rules/sdk';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
@@ -9,7 +9,7 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 const REFERENCED_UUID = /"(?<id>[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})"(?!:)/giu;
 
 /** Whether any string in the entry's JSON is one of `ids`: an entry references another by its id wherever it does. */
-function mentionsAny(entry: ContentEntry, ids: ReadonlySet<string>): boolean {
+function mentionsAny(entry: ContentEntryJson, ids: ReadonlySet<string>): boolean {
   return JSON.stringify(entry)
     .matchAll(REFERENCED_UUID)
     .some((found) => ids.has(found.groups?.['id']?.toLowerCase() ?? ''));

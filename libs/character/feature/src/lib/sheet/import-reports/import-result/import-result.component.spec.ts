@@ -124,7 +124,7 @@ describe(ImportResult, () => {
     const fixture = await render({ ...EMPTY, ruleBreakingPicks: RuleBreakingCount.parse(1) });
 
     expect(text(fixture)).toContain(
-      '1 heritage, language or spell fits no slot, so it was kept as imported but breaks a rule.',
+      '1 heritage, language, spell or attribute boost fits no slot, so it was kept as imported but breaks a rule.',
     );
   });
 
