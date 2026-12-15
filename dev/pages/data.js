@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797369028496,
+  "lastUpdate": 1797369556631,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14818,6 +14818,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 218,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "175ac4916a5bb243e5ab1e9f24db05b57936d587",
+          "message": "refactor(rules): extract rules-core from rules-sdk (#2994)\n\n* refactor(rules): extract rules-core from rules-sdk\n\nMove the leaf modules of the rules model (ids, units, formulas, predicates,\nrich text, reference types and their test helpers) into a new rules-core\nlibrary that imports no rule element. rules-sdk imports them through\n@pioneer/rules/core and keeps re-exporting them, so its public API is\nunchanged. Lint path exemptions follow the moved files.\n\nRefs #2256\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(rules): apply the brand lint to rules-core\n\nThe domain-code lint matched libs/rules/sdk but not the new rules-core, so\nthe moved files stopped being checked. Add core to the pattern, restore the\npredicate-table exemptions that oxlint --fix had dropped, and point the docs\nat the moved files.\n\nRefs #2256\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* style(catalog): format remaster-audit.ts\n\nbun fmt --check flags it on main, which fails the lint workspace job.\n\nRefs #2256\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): translate two validation keys into de and fr\n\nvalidation.unknownCompanion and validation.collarFamiliarTaken reached\nmain without de and fr text, which the shipped-locale check rejects.\n\nRefs #2256\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* refactor(rules): move rule elements into rules-rule-elements (#3001)\n\n* refactor(rules): move rule elements and typed content into rules-rule-elements\n\nMove rule-element-*, the typed content entry layer, content packs, the\nregistry and bundles, and their testing arbitraries out of rules-sdk into\na new rules-rule-elements library with the same Nx tags. The typed/pack\nlayer moves too: leaving it behind kept an sdk <-> rule-elements cycle.\n\nImporters use the new aliases @pioneer/rules/rule-elements and\n@pioneer/rules/rule-elements/testing; sdk re-exports nothing from them.\nsdk exposes the internals the moved files need through its index and\ntesting index.\n\nAffected projects for a change that touches only rule elements, from\nnx graph: 32 before, 29 after (53 projects). No cycle between rules-sdk\nand rules-rule-elements.\n\nCloses #2260\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(character): repoint collar pets spec, translate two validation keys\n\ncollar-pets.test.ts, new on main, imported ContentPackBuilder and\nfixedContent from the sdk testing entry; they live in\n@pioneer/rules/rule-elements/testing now.\n\nvalidation.unknownCompanion and validation.collarFamiliarTaken reached\nmain without de and fr text, which the shipped-locale check rejects.\n\nRefs #2260\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* style(catalog): format remaster-audit.ts\n\nbun fmt --check flags it on main, which fails the lint workspace job.\n\nRefs #2260\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T07:14:05+10:00",
+          "tree_id": "987f157182c2f6c1a5529af253bcec089b457431",
+          "url": "https://github.com/DavidDudson/pioneer/commit/175ac4916a5bb243e5ab1e9f24db05b57936d587"
+        },
+        "date": 1797369549962,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 503,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4930,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1377,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7306,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
