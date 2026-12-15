@@ -2,8 +2,15 @@ import { Negated, PredicateMessage, SummaryKind, Truth } from '@pioneer/rules/pr
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
+import { predicateJson } from './example-json';
+import type { JsonValue } from './example-json';
 import { checkVerdict, EXAMPLE_FACTS, VerdictStatus } from './predicate-verdict';
 import { rulesExample, RulesTool } from './rules-check';
+
+/** Statements written as trees, typed into the page as the table it stores. */
+function typed(statements: ReadonlyArray<JsonValue>): string {
+  return JSON.stringify(predicateJson(statements));
+}
 
 describe(checkVerdict, () => {
   it('opens on an example that depends on the situation', () => {
@@ -13,7 +20,7 @@ describe(checkVerdict, () => {
 
   it('keeps every statement verdict, nested ones under their compound', () => {
     const check = checkVerdict(
-      '["self:effect:rage", { "or": ["terrain:forest", "feat:power-attack"] }]',
+      typed(['self:effect:rage', { or: ['terrain:forest', 'feat:power-attack'] }]),
       'self:effect:rage',
       CORE_NAMESPACES,
     );
@@ -41,7 +48,8 @@ describe(checkVerdict, () => {
 
   it('shows comparisons as JSON and conditionals by their operators', () => {
     const check = checkVerdict(
-      '[{ "gte": ["self:level", 5] }, { "if": "self:effect:rage", "then": "action:strike" }]',
+      // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+      typed([{ gte: ['self:level', 5] }, { if: 'self:effect:rage', then: 'action:strike' }]),
       '',
       CORE_NAMESPACES,
     );
@@ -57,12 +65,12 @@ describe(checkVerdict, () => {
   });
 
   it('skips blank lines and surrounding spaces in the roll options', () => {
-    const check = checkVerdict('["terrain:forest"]', '\n  terrain:forest  \r\n\n', CORE_NAMESPACES);
+    const check = checkVerdict(typed(['terrain:forest']), '\n  terrain:forest  \r\n\n', CORE_NAMESPACES);
     expect(check).toMatchObject({ status: VerdictStatus.Valid, truth: Truth.True });
   });
 
   it('names the lines that are not roll options', () => {
-    expect(checkVerdict('[]', 'self:level:5\nFrightened\n\nnope', CORE_NAMESPACES)).toStrictEqual({
+    expect(checkVerdict(typed([]), 'self:level:5\nFrightened\n\nnope', CORE_NAMESPACES)).toStrictEqual({
       status: VerdictStatus.InvalidFacts,
       lines: [2, 4],
     });
@@ -70,7 +78,7 @@ describe(checkVerdict, () => {
 
   it('reports the predicate before the roll options', () => {
     expect(checkVerdict('[', 'Frightened', CORE_NAMESPACES)).toStrictEqual({ status: VerdictStatus.NotJson });
-    expect(checkVerdict('["Frightened"]', 'Frightened', CORE_NAMESPACES)).toMatchObject({
+    expect(checkVerdict(typed(['Frightened']), 'Frightened', CORE_NAMESPACES)).toMatchObject({
       status: VerdictStatus.Invalid,
     });
   });

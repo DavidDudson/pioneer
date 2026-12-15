@@ -272,6 +272,7 @@ export {
 export { AncestryData, AncestryDefinition, AncestryId, LanguageList } from './ancestry';
 
 export {
+  AnathemaTag,
   DeityCategory,
   DeityData,
   DeityDomain,

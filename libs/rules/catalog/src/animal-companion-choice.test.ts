@@ -63,7 +63,7 @@ describe('the Animal Companion feats', () => {
 
     expect(errors).toEqual([]);
     expect(open).toHaveLength(1);
-    expect(open[0]?.options).toHaveLength(17);
+    expect(open[0]?.options).toHaveLength(64);
     expect(open[0]?.options.map(({ label }) => String(label))).toContain('Wolf');
   });
 

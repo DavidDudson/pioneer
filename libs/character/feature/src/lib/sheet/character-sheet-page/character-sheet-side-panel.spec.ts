@@ -188,7 +188,10 @@ describe('CharacterSheetPage side panel', () => {
 
     harness.fixture.destroy();
     arrive(StubSidePanel);
-    await settle();
+    // The sheet is gone, so there is nothing for the application to stabilise: only the host's late load has to run.
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 0);
+    });
 
     expect(TestBed.inject(ShellSearch).hidden()).toBe(false);
   });

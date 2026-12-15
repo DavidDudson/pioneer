@@ -9,6 +9,7 @@ import { installRulesFakes } from '@pioneer/rules/sdk/testing';
 
 import { characterActions } from './available-actions';
 import type { CharacterDocument } from './character-document';
+import { DEITY_SLOT } from './character-slots';
 import { characterStatisticInputs } from './character-statistics';
 import { ConditionInstanceId } from './conditions';
 import { FRESH_PLAY } from './play-state';
@@ -53,6 +54,12 @@ builder.withItem(ContentKind.Action, 'spin-web', { cost: 'two' });
 builder.withCondition('spidery', [
   { key: 'BattleForm', form: { actions: [{ action: builder.idOf(ContentKind.Action, 'spin-web') }] } },
 ]);
+
+builder.withItem(ContentKind.Action, 'lie', { cost: 'one', universal: true, skills: ['skill:deception'] });
+
+builder.withDeity('torag', { anathema: ['lie'] });
+
+builder.withDeity('abadar');
 
 builder.withNamespace('self', NamespaceKind.Known);
 
@@ -107,6 +114,26 @@ describe('characterActions', () => {
   test('an action that needs a condition is unavailable until the character has it', () => {
     expect(find(actionsOf(standing), 'stand')?.status).toBe(ActionStatus.Unavailable);
     expect(find(actionsOf(lying), 'stand')?.status).toBe(ActionStatus.Available);
+  });
+});
+
+const followerOf = (deity: string): CharacterDocument =>
+  new CharacterBuilder().picking(String(DEITY_SLOT), ContentId.parse(builder.idOf(ContentKind.Deity, deity))).build()
+    .document;
+
+describe('characterActions anathema', () => {
+  test('an action that breaks the deity anathema is flagged and stays available', () => {
+    const lie = find(actionsOf(followerOf('torag')), 'lie');
+
+    expect(lie?.anathema).toStrictEqual(['lie']);
+    expect(lie?.status).not.toBe(ActionStatus.Unavailable);
+  });
+
+  test.each([
+    { who: 'a follower of a deity with no anathema tags', document: followerOf('abadar') },
+    { who: 'a character with no deity', document: standing },
+  ])('nothing is flagged for $who', ({ document }) => {
+    expect(actionsOf(document).flatMap(({ anathema }) => anathema)).toStrictEqual([]);
   });
 });
 

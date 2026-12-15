@@ -20,6 +20,8 @@ export {
 
 export { ContentEntry } from './typed-content-entry';
 
+export type { ContentEntryJson } from './typed-content-entry';
+
 export { CreatureAbility, CreatureData, CreatureDefinition, KIND_DATA, VariantRuleDefinition } from './typed-content';
 
 export {

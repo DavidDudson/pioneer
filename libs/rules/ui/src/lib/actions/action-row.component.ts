@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { ActionIcon, Badge, HoverCard, HoverCardContent, Link, Stack, Text } from '@pioneer/frontier';
-import type { ActionIconCost, BadgeTone } from '@pioneer/frontier';
+import { ActionIcon, Badge, BadgeTone, HoverCard, HoverCardContent, Link, Stack, Text } from '@pioneer/frontier';
+import type { ActionIconCost } from '@pioneer/frontier';
 import { ActionStatus } from '@pioneer/rules/engine';
 import { StatisticKind } from '@pioneer/rules/sdk';
 
@@ -29,10 +29,18 @@ export interface ShownAction {
   readonly costIcon?: ActionCostIcon | undefined;
   /** What an item action spends and has left ("2/3 uses"); absent for any other action. */
   readonly resource?: string | undefined;
+  /** "Anathema: lying": what it breaks of the character's deity's anathema, worded; empty when it breaks none. */
+  readonly anathemaWarnings: ReadonlyArray<string>;
   /** Why it is not plainly available, worded. */
   readonly reasons: ReadonlyArray<string>;
   /** "+2 circumstance when your shield is raised (Steel Shield)": the roll's lines that apply only in some situations. */
   readonly conditions: ReadonlyArray<string>;
+}
+
+/** A badge beside an action's name: what it spends, or what it breaks. */
+interface ActionBadge {
+  readonly label: string;
+  readonly tone: BadgeTone;
 }
 
 const STATUS_TONES: Readonly<Record<ActionStatus, BadgeTone>> = {
@@ -75,6 +83,15 @@ export class ActionRow {
   protected readonly Check = StatisticKind.Check;
   /** Where the name opens the action in the page's side panel; none when the page has no panel. */
   protected readonly panel = computed((): PanelLink | undefined => this.#previews.panel?.(this.action().line.id));
+  /** The resource an item action spends, then a warning for each anathema it breaks. */
+  protected readonly badges = computed((): ReadonlyArray<ActionBadge> => {
+    const { resource, anathemaWarnings } = this.action();
+
+    return [
+      ...(resource === undefined ? [] : [{ label: resource, tone: BadgeTone.Neutral }]),
+      ...anathemaWarnings.map((label) => ({ label, tone: BadgeTone.Warning })),
+    ];
+  });
   protected readonly statusKey = computed(() => ACTION_STATUS_MESSAGES[this.action().line.status]);
   protected readonly statusTone = computed(() => STATUS_TONES[this.action().line.status]);
 }

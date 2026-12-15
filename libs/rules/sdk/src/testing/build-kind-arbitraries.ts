@@ -22,7 +22,7 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { DeityCategory, DeityDomain, DivineFont, Sanctification, SanctificationModal } from '../deity';
+import { AnathemaTag, DeityCategory, DeityDomain, DivineFont, Sanctification, SanctificationModal } from '../deity';
 
 /** The most boosts the ancestry schema allows. */
 const ANCESTRY_BOOSTS_MAX = 4;
@@ -82,6 +82,7 @@ const deitySpells: Arbitrary<Array<JsonObject>> = shuffledSubarray(SPELL_RANKS, 
   (ranks) => tuple(...ranks.map((rank) => deitySpell(rank))),
 );
 
+const anathema: Arbitrary<Array<string>> = shuffledSubarray(Object.values(AnathemaTag));
 const sanctificationModal: Arbitrary<string> = constantFrom(...Object.values(SanctificationModal));
 const sanctified: Arbitrary<Array<string>> = shuffledSubarray(Object.values(Sanctification), { minLength: 1 });
 
@@ -94,6 +95,7 @@ const deityData: Arbitrary<JsonObject> = withOptional(
     skills,
     weapons: slugs,
     spells: deitySpells,
+    anathema,
   }),
   { sanctification: record({ modal: sanctificationModal, what: sanctified }) },
 );
@@ -108,6 +110,7 @@ const philosophyData: Arbitrary<JsonObject> = withOptional(
     skills,
     weapons: slugs,
     spells: constant([]),
+    anathema,
   }),
   { sanctification: record({ modal: sanctificationModal, what: sanctified }) },
 );

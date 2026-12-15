@@ -402,6 +402,10 @@
         "recharge": "Utilisable à nouveau",
         "unapplied": "Non appliqué : appliquez son effet à la main."
       },
+      "anathema": {
+        "lie": "Anathème : mentir",
+        "createUndead": "Anathème : créer des morts-vivants"
+      },
       "recharge": {
         "turn": "Au prochain tour.",
         "round": "Au prochain round.",

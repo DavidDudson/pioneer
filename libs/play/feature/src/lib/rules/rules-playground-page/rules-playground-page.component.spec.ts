@@ -1,6 +1,8 @@
 import type { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it } from 'vitest';
 
+import { predicateJson } from '../example-json';
+import type { JsonValue } from '../example-json';
 import {
   chooseSchema,
   openPlayground,
@@ -58,18 +60,22 @@ describe('RulesPlaygroundPage', () => {
   });
 
   it('points at each problem with text from the rules and kernel bundles', async () => {
-    const harness = await openTyped('["Frightened", { "and": ["a:b"], "label": "x" }]');
+    const harness = await openTyped(
+      '{ "nodes": ["Frightened", "a:b", { "and": [1], "label": "x" }], "roots": [0, 2] }',
+    );
 
     const text = pageText(harness);
     expect(text).toContain('2 problems');
-    expect(text).toContain('[0]');
+    expect(text).toContain('nodes[0]');
     expect(text).toContain('Use a namespace and a name joined by colons, like self:condition:frightened.');
-    expect(text).toContain('[1].label');
+    expect(text).toContain('nodes[2].label');
     expect(text).toContain('“label” is not a field here.');
   });
 
   it('describes the textarea with the problem summary, so screen readers announce it', async () => {
-    const harness = await openTyped('["Frightened", { "and": ["a:b"], "label": "x" }]');
+    const harness = await openTyped(
+      '{ "nodes": ["Frightened", "a:b", { "and": [1], "label": "x" }], "roots": [0, 2] }',
+    );
 
     const textarea = present(harness.routeNativeElement?.querySelector('textarea'));
     const describedBy = present(textarea.getAttribute('aria-describedby'));
@@ -210,25 +216,29 @@ describe('RulesPlaygroundPage', () => {
   });
 
   // Snapshot of the en wording for Player Core conditions, from the rules/predicate vocabulary.
-  it.each([
-    ['["target:mark:hunted-prey"]', 'It holds when the target is your hunted prey.'],
-    ['["terrain:forest"]', 'It holds when you are in forest.'],
+  const WORDINGS: ReadonlyArray<readonly [ReadonlyArray<JsonValue>, string]> = [
+    [['target:mark:hunted-prey'], 'It holds when the target is your hunted prey.'],
+    [['terrain:forest'], 'It holds when you are in forest.'],
     [
-      '["encounter:round:1", { "or": ["self:participant:initiative:stat:deception", "self:participant:initiative:stat:stealth"] }]',
+      [
+        'encounter:round:1',
+        { or: ['self:participant:initiative:stat:deception', 'self:participant:initiative:stat:stealth'] },
+      ],
       'It holds when encounter:round:1 applies and either you rolled initiative with Deception or you rolled initiative with Stealth.',
     ],
+    [['terrain:forest', { not: 'lighting:darkness' }], 'It holds when you are in forest and you are not in darkness.'],
+    // oxlint-disable-next-line unicorn/no-thenable -- the conditional is { if, then } (ADR-0002); then is a statement, never a function
+    [[{ if: 'terrain:forest', then: 'action:seek' }], 'It holds when you are not in forest or you use Seek.'],
     [
-      '["terrain:forest", { "not": "lighting:darkness" }]',
-      'It holds when you are in forest and you are not in darkness.',
-    ],
-    ['[{ "if": "terrain:forest", "then": "action:seek" }]', 'It holds when you are not in forest or you use Seek.'],
-    [
-      '[{ "not": "target:trait:undead" }, { "gte": ["target:level", 5] }]',
+      [{ not: 'target:trait:undead' }, { gte: ['target:level', 5] }],
       'It holds when the target is not undead and target:level is at least 5.',
     ],
-  ] as const)('words %s in English', async (predicate, expected) => {
+  ];
+
+  it.each(WORDINGS)('words %j in English', async (statements, expected) => {
     const harness = await openOn('Predicate verdict');
-    await typeJson(harness, predicate);
+    const table = predicateJson(statements);
+    await typeJson(harness, JSON.stringify(table));
     expect(pageText(harness)).toContain(expected);
   });
 });

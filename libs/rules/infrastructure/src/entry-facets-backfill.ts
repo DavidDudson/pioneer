@@ -1,3 +1,4 @@
+import { ContentEntry } from '@pioneer/rules/rule-elements';
 import { entryFacets } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
@@ -32,7 +33,7 @@ async function fixFrom(db: BunSQLDatabase, after: ContentId | undefined, fixedBe
   }
 
   const stale = page.flatMap(({ id, data, facets, updatedAt }) => {
-    const wanted = entryFacets(data);
+    const wanted = entryFacets(ContentEntry.parse(data));
 
     return Bun.deepEquals(facets, wanted, true) ? [] : [{ id, wanted, updatedAt }];
   });

@@ -1,9 +1,9 @@
 # Pioneer
 
 Pathfinder 2e (remaster) character manager: Nx monorepo, Bun + Elysia + Drizzle/Postgres API, Angular web app.
-Architecture, ADRs and the roadmap live in `docs/`; UI rules in `.claude/rules/frontier/` (`ui.md` and `components.md`
-for templates, `build.md` and `theme.md` for frontier internals, `routes.md`, `storybook.md`; they load by path, so open
-one directly when it did not); licensing in `NOTICE.md`. Read the relevant ones before changing an area.
+Architecture, ADRs and the roadmap live in `docs/`; UI rules in `.claude/rules/frontier/` (`ui.md`, `components.md` for
+templates; `build.md`, `theme.md` for frontier internals; `routes.md`, `storybook.md`; they load by path, so open one
+directly when it did not); licensing in `NOTICE.md`. Read the relevant ones before changing an area.
 
 ## Workflow
 
@@ -19,9 +19,8 @@ Project management is GitHub only: milestones M0-M12 and i18n, epics as issues, 
   `feature` library (ADR-0028).
 - PR titles are Conventional Commits too (squash merge). The user merges.
 
-Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import), `checks` (local lint, format,
-typecheck and test commands, and what CI runs), `frontier-taste` (read frontier's visual rules before UI work).
-Everything else comes from
+Repo skills in `.claude/skills`: `reimport` (re-run the Foundry content import), `checks` (local lint, format, typecheck,
+test commands, what CI runs), `frontier-taste` (frontier's visual rules, before UI work). Everything else comes from
 overbridge's plugins, with pioneer's rules in `.overbridge/ext/` and `.overbridge/personas/`:
 
 | Need                                        | Skill                                   | Pioneer's part                                                    |
@@ -49,11 +48,10 @@ touched project's `typecheck`, and the specs next to the change (`bunx nx run <p
 Never run `bun run affected`, `nx affected`, `bun run lint:workspace` or `bun run check` locally: the affected space
 is often large and they use a lot of CPU. Run every lint, typecheck or test command through
 `overbridge check pioneer -- <command>`. It runs the command in the dev shell, once the machine's load is under 70% of
-its cores. It also takes a turn in a queue shared by all workspaces, so only one workspace runs checks at a time and
-the others wait. Check `uptime` first if you are unsure how busy the machine is. A run is killed after 3 minutes
-(180 s, exit 124). If one times out, stop and ask the user whether to allow 6 minutes. Rerun with
-`--timeout-seconds 360` only after they say yes. Never raise the limit on your own. Never wrap the call in a longer
-timeout or run it in the background to get round it.
+its cores, in a queue shared by all workspaces (one runs checks at a time, the others wait). Check `uptime` first if
+you are unsure how busy the machine is. A run is killed after 3 minutes (180 s, exit 124). If one times out,
+stop and ask the user whether to allow 6 minutes. Rerun with `--timeout-seconds 360` only after they say yes. Never
+raise the limit on your own. Never wrap the call in a longer timeout or run it in the background to get round it.
 
 **Specs:** route tests send requests through `routeClient` from `@pioneer/shared/server/testing`. Other specs keep a
 small stateful fake instead of `vi.fn`/`mock` spies (assert its state or the output). `bun run audit:specs` lists the
