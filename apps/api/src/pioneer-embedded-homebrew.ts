@@ -145,7 +145,9 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
       .from(contentEntries)
       .where(eq(contentEntries.packId, pack.id));
 
-    return new Map(rows.map(({ data }) => [data.slug, data]));
+    const entries = rows.map(({ data }) => ContentEntry.parse(data));
+
+    return new Map(entries.map((entry) => [entry.slug, entry]));
   }
 
   /**
@@ -180,7 +182,7 @@ export class PioneerEmbeddedHomebrew extends EmbeddedHomebrew {
         .from(contentEntries)
         .where(and(eq(contentEntries.packId, locked.id), isNull(contentEntries.archivedAt)));
 
-      const hash = contentHash({ file: locked.data, entries: rows.map(({ data }) => data) });
+      const hash = contentHash({ file: locked.data, entries: rows.map(({ data }) => ContentEntry.parse(data)) });
       await tx
         .update(contentPacks)
         .set({ version: nextVersion(locked.version), updatedAt: at, contentHash: hash })

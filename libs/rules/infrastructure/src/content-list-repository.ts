@@ -1,6 +1,5 @@
-import { CONTENT_FILTER_PROPERTIES, ContentSort, EntryTextField, SearchTotal } from '@pioneer/rules/sdk';
+import { CONTENT_FILTER_PROPERTIES, ContentEntry, ContentSort, EntryTextField, SearchTotal } from '@pioneer/rules/sdk';
 import type {
-  ContentEntry,
   ContentFacetQuery,
   ContentListPage,
   ContentListQuery,
@@ -88,8 +87,8 @@ export class ContentListRepository {
 }
 
 /** An entry as the list gives it: named in the locale and without its description. */
-function listed({ data, name }: { readonly data: ContentEntry; readonly name: ContentText }): ContentEntry {
-  return { ...data, name, description: [] };
+function listed({ data, name }: { readonly data: unknown; readonly name: ContentText }): ContentEntry {
+  return { ...ContentEntry.parse(data), name, description: [] };
 }
 
 /** The name text of the entry in `locale`: joined only for a locale other than the source's. */

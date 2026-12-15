@@ -1,7 +1,8 @@
 import { DependencyUsageDirectory } from '@pioneer/homebrew/application';
 import { UsingEntryName } from '@pioneer/homebrew/domain';
 import { contentEntries } from '@pioneer/rules/infrastructure';
-import type { ContentEntry, ContentPackId } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
@@ -45,7 +46,7 @@ export class DrizzleDependencyUsageDirectory extends DependencyUsageDirectory {
 
     // Sorted here so no query needs an index for it.
     return own
-      .filter((entry) => mentionsAny(entry.data, ids))
+      .filter((entry) => mentionsAny(ContentEntry.parse(entry.data), ids))
       .map((entry) => UsingEntryName.parse(entry.name))
       .toSorted((left, right) => left.localeCompare(right));
   }

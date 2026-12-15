@@ -1,7 +1,8 @@
 import { HomebrewEntryRepository } from '@pioneer/homebrew/application';
 import type { EntryRef, EntryWrite, StoredHomebrewEntry } from '@pioneer/homebrew/application';
 import { contentEntries, contentEntryRow, contentHash, contentPacks } from '@pioneer/rules/infrastructure';
-import type { ContentEntry, ContentPackId } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/sdk';
+import type { ContentPackId } from '@pioneer/rules/sdk';
 import { nextVersion, Temporal } from '@pioneer/shared/kernel';
 import { stampAudit } from '@pioneer/shared/server';
 import type { Executor } from '@pioneer/shared/server';
@@ -14,8 +15,8 @@ function toStored(row: EntryRow): StoredHomebrewEntry {
   const updatedAt = Temporal.Instant.from(row.updatedAt);
 
   return row.archivedAt === null
-    ? { entry: row.data, updatedAt }
-    : { entry: row.data, updatedAt, archivedAt: Temporal.Instant.from(row.archivedAt) };
+    ? { entry: ContentEntry.parse(row.data), updatedAt }
+    : { entry: ContentEntry.parse(row.data), updatedAt, archivedAt: Temporal.Instant.from(row.archivedAt) };
 }
 
 /** Stamps the audit context and locks the pack's live row, which is the owner's alone to write to. */
@@ -44,7 +45,7 @@ async function moveOn(tx: Executor, pack: ContentPackId, { now }: EntryWrite): P
     .from(contentEntries)
     .where(and(eq(contentEntries.packId, pack), isNull(contentEntries.archivedAt)));
 
-  const hash = contentHash({ file: row.data, entries: live.map(({ data }) => data) });
+  const hash = contentHash({ file: row.data, entries: live.map(({ data }) => ContentEntry.parse(data)) });
 
   await tx
     .update(contentPacks)

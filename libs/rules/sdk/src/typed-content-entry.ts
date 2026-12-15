@@ -44,3 +44,6 @@ export type ContentEntry = z.output<typeof Entry>;
 
 /** One content entry of any kind (content-model.md) with every rule element parsed; the issues of `ContentEntryModel` plus rule element errors. */
 export const ContentEntry: z.ZodType<ContentEntry> = z.unknown().check(checkKnownKind).pipe(Entry.check(checkEntry));
+
+/** An entry as a pack file or the content table stores it: rule element predicates are tables, not trees. */
+export type ContentEntryJson = z.input<typeof ContentEntry>;

@@ -1,18 +1,11 @@
-import { contentPackId, entryFacets, EntryTextField, PackVisibility } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentLevel,
-  ContentPackId,
-  Level,
-  PackContents,
-  PackContentsLoader,
-  PackId,
-} from '@pioneer/rules/sdk';
+import { ContentEntry, contentPackId, entryFacets, EntryTextField, PackVisibility } from '@pioneer/rules/sdk';
+import type { ContentLevel, ContentPackId, Level, PackContents, PackContentsLoader, PackId } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, newId, nextVersion, SOURCE_CONTENT_LOCALE } from '@pioneer/shared/kernel';
 import type { Clock, ValueOf, Version } from '@pioneer/shared/kernel';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import type { BunSQLDatabase, BunSQLQueryResultHKT } from 'drizzle-orm/bun-sql';
 import type { PgDatabase } from 'drizzle-orm/pg-core';
+import * as z from 'zod';
 
 import { contentHash } from './content-hash';
 import { contentEntries, contentEntryTexts, contentPacks } from './content.table';
@@ -93,7 +86,7 @@ export function contentEntryRow(packId: ContentPackId, entry: ContentEntry, at: 
     rarity,
     traits: [...traits],
     facets: entryFacets(entry),
-    data: entry,
+    data: z.encode(ContentEntry, entry),
     updatedAt: at,
   };
 }
