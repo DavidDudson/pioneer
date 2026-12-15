@@ -1,6 +1,7 @@
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { RuleElementKey, SenseAcuity } from '@pioneer/rules/sdk';
-import type { SenseElement } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { SenseElement } from '@pioneer/rules/rule-elements';
+import { SenseAcuity } from '@pioneer/rules/sdk';
 
 import { battleFormInPlay } from './battle-form';
 import { LineStatusKind, OverrideStatusKind, SuppressionReason } from './breakdown';

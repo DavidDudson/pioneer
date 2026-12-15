@@ -1,6 +1,6 @@
 import { CharacterPatchField } from '@pioneer/character/domain';
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 
 import { assertBoonAllowed } from './boon-guard';
 import { assertRitualAllowed } from './ritual-guard';

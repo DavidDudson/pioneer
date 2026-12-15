@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 import { KindDataGapReason } from './kind-data-gaps';
 import { FIGHTER } from './testing/build-fixtures';

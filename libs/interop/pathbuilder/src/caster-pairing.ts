@@ -1,4 +1,4 @@
-import type { SpellPreparation } from '@pioneer/rules/sdk';
+import type { SpellPreparation } from '@pioneer/rules/rule-elements';
 import { foldName } from '@pioneer/shared/utils';
 
 import type { ImportedCaster } from './read-spells';

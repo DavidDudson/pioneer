@@ -1,10 +1,9 @@
+import { BookId, RulesMessage } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, PlainDateCodec } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import { ContentLicense, ContentLicenseSchema } from './license';
-import { RulesMessage } from './messages';
-import { BookId } from './source-ref';
 
 /** Who published a book: Paizo, or Pioneer for the rules it adds itself. Third-party books join as they are imported. */
 export const Publisher = { Paizo: 'paizo', Pioneer: 'pioneer' } as const;

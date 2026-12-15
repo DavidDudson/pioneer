@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentLicense, ContentPack, ContentRegistry, NamespaceKind } from '@pioneer/rules/sdk';
+import { ContentPack, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentLicense, NamespaceKind } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, predicateFrom } from '@pioneer/rules/sdk/testing';
 
 import { coreRules } from './testing/core-rules';

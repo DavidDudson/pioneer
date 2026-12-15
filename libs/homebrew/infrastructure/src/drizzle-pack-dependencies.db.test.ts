@@ -5,17 +5,10 @@ import type { PackEnablementDirectory } from '@pioneer/homebrew/application';
 import { UsingEntryName } from '@pioneer/homebrew/domain';
 import { fixtureOwnerId, HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
 import { contentEntries, seedContentPacks } from '@pioneer/rules/infrastructure';
-import {
-  ContentId,
-  contentId,
-  contentPackId,
-  ContentText,
-  EntrySlug,
-  packContentsFromFiles,
-  PackId,
-  PackVisibility,
-} from '@pioneer/rules/sdk';
-import type { ContentPackId, PackContents, PackContentsLoader, PackDependencyEdge } from '@pioneer/rules/sdk';
+import { packContentsFromFiles, PackVisibility } from '@pioneer/rules/rule-elements';
+import type { PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, contentPackId, ContentText, EntrySlug, PackId } from '@pioneer/rules/sdk';
+import type { ContentPackId, PackDependencyEdge } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { ConflictError, fixedClock, newId } from '@pioneer/shared/kernel';
 import type { UserId } from '@pioneer/shared/kernel';

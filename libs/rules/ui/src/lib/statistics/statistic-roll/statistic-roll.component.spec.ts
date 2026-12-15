@@ -9,16 +9,8 @@ import type {
   StatisticValue,
   SubstituteRollLine,
 } from '@pioneer/rules/engine';
-import {
-  DegreeChange,
-  ModifierType,
-  Predicate,
-  RollKept,
-  RuleSlug,
-  StatisticKind,
-  SubstitutedRoll,
-  SubstituteEffect,
-} from '@pioneer/rules/sdk';
+import { RollKept, RuleSlug, SubstitutedRoll, SubstituteEffect } from '@pioneer/rules/rule-elements';
+import { DegreeChange, ModifierType, Predicate, StatisticKind } from '@pioneer/rules/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {

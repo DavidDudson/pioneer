@@ -1,5 +1,7 @@
-import { MagicTradition, SpellPreparation } from '@pioneer/rules/sdk';
-import type { MagicTradition as Tradition, SpellPreparation as Preparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import type { SpellPreparation as Preparation } from '@pioneer/rules/rule-elements';
+import { MagicTradition } from '@pioneer/rules/sdk';
+import type { MagicTradition as Tradition } from '@pioneer/rules/sdk';
 
 /** Message keys the spellcasting list renders with, spelled out so the key check sees them. */
 export const SpellcastingMessage = {

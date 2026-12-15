@@ -1,14 +1,20 @@
+import {
+  ArmorCategory,
+  AttributeModifier,
+  Feet,
+  Hardness,
+  HitPoints,
+  physicalFields,
+  PropertyRuneEnergies,
+  PropertyRunes,
+  ReinforcingGrade,
+  RuneGrade,
+  Slug,
+  WeaponRunes,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { AttributeModifier } from './attribute';
-import { Slug } from './content-id';
-import { ArmorCategory } from './martial-category';
-import { Hardness, physicalFields } from './physical-item';
-import { PropertyRuneEnergies, PropertyRunes, ReinforcingGrade, RuneGrade } from './rune';
-import { Feet, HitPoints } from './units';
-import { WeaponRunes } from './weapon';
 
 /** Armour categories, barding included; barding has no proficiency of its own. */
 export const ArmorItemCategory = {

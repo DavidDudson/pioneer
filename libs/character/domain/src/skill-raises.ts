@@ -1,7 +1,8 @@
 import { resolvedRules } from '@pioneer/rules/grants';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { Proficiency, RuleElementKey, Selector, SkillCount } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { Proficiency, Selector, SkillCount } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { sum } from '@pioneer/shared/utils';
 

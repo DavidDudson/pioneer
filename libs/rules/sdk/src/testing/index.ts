@@ -2,17 +2,11 @@
  * Test-only builders and fakes. Import from `@pioneer/rules/sdk/testing` in
  * tests; never from production code (kept out of the main barrel).
  */
-export { ContentPackBuilder } from './content-pack-builder';
 
-export type { MagicItemFields } from './content-pack-fields';
-
-export { automaticEnding } from './condition-endings';
-
-export { fixedContent } from './fixed-content';
-
-export { installRulesFakes } from './fakes';
+export type { MagicItemFields, RuleJson, Plain, JsonObject, JsonValue } from '@pioneer/rules/core/testing';
 
 export {
+  automaticEnding,
   actorFormulaText,
   actorReferencePath,
   itemReferencePath,
@@ -24,28 +18,29 @@ export {
   rollOptionText,
   unknownReferencePath,
   validFormulaText,
-} from './arbitraries';
+  richTextJson,
+  EntryIdentityJson,
+  slugText,
+  PLAYER_CORE_PROFICIENCY_BONUS,
+  CORE_NAMESPACES,
+  plain,
+} from '@pioneer/rules/core/testing';
 
-export { encodedEntries, encodedRule, predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
+export { installRulesFakes } from './fakes';
 
-export { ruleElementJson } from './rule-element-strike-arbitraries';
+export { predicateFrom, predicateTable, statementFrom } from './predicate-from-tree';
 
-export { richTextJson } from './rich-text-arbitraries';
+export type { PredicateTableJson } from '@pioneer/rules/core';
 
-export { contentEntryJson } from './content-entry-arbitraries';
+export {
+  ancestryData,
+  archetypeData,
+  backgroundData,
+  classData,
+  deityOrPhilosophyData,
+  heritageData,
+} from './build-kind-arbitraries';
 
-export { EntryIdentityJson, slugText } from './json-arbitraries';
+export { effectData, ritualData, spellcastingTraditionData, spellData } from './magic-kind-arbitraries';
 
-export { PLAYER_CORE_PROFICIENCY_BONUS } from './proficiency-bonus';
-
-export { CORE_NAMESPACES } from './roll-option-namespaces';
-
-export type { RuleJson } from './rule-json';
-
-export { plain } from './plain';
-
-export type { Plain } from './plain';
-
-export type { JsonObject, JsonValue } from './json-value';
-
-export type { PredicateTableJson } from '../predicate-table';
+export { filterStateOf } from '../facet-state-testing';

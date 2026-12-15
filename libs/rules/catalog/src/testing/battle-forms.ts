@@ -10,18 +10,9 @@ import {
 import type { Defences, SenseInPlay, StatisticInputs, Strike } from '@pioneer/rules/engine';
 import { wielded } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import {
-  contentId,
-  contentPackFromContents,
-  EntrySlug,
-  Level,
-  PackId,
-  RollOption,
-  RuleElementKey,
-  Selector,
-  Size,
-} from '@pioneer/rules/sdk';
-import { encodedRule } from '@pioneer/rules/sdk/testing';
+import { contentPackFromContents, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { encodedRule } from '@pioneer/rules/rule-elements/testing';
+import { contentId, EntrySlug, Level, PackId, RollOption, Selector, Size } from '@pioneer/rules/sdk';
 
 import { howlOfTheWildPack, playerCorePack } from '../json-packs';
 import { core } from './core-rules';

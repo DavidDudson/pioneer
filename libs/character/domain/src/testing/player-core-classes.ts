@@ -1,5 +1,6 @@
-import { ContentId, contentId, ContentKind, ContentLicense, ContentPack, EntrySlug, PackId } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { ContentPack } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentId, contentId, ContentKind, ContentLicense, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type * as z from 'zod';
 
 import entries from './player-core-classes.json';

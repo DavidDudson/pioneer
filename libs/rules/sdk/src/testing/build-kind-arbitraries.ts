@@ -1,3 +1,14 @@
+import { Attribute, SPELL_RANK_MAX } from '@pioneer/rules/core';
+import {
+  contentIdJson,
+  LIST_MAX,
+  size,
+  skillSelectorText,
+  slugText,
+  smallint,
+  withOptional,
+} from '@pioneer/rules/core/testing';
+import type { JsonObject } from '@pioneer/rules/core/testing';
 import {
   array,
   constant,
@@ -11,12 +22,7 @@ import {
 } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
 
-import { Attribute } from '../attribute';
 import { AnathemaTag, DeityCategory, DeityDomain, DivineFont, Sanctification, SanctificationModal } from '../deity';
-import { SPELL_RANK_MAX } from '../spell-rank';
-import { skillSelectorText } from './arbitraries';
-import { contentIdJson, LIST_MAX, size, slugText, smallint, withOptional } from './json-arbitraries';
-import type { JsonObject } from './json-value';
 
 /** The most boosts the ancestry schema allows. */
 const ANCESTRY_BOOSTS_MAX = 4;

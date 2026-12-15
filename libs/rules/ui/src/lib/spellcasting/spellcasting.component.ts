@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge, EmptyState, EmptyStateTitle, Heading, List, ListItem, Skeleton, Stack, Text } from '@pioneer/frontier';
 import type { SpellSlots } from '@pioneer/rules/engine';
-import { SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';

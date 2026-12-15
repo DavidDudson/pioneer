@@ -8,8 +8,9 @@ import {
 import type { Character, Companion, CompanionPlay, CompanionsPlay } from '@pioneer/character/domain';
 import { FamiliarSense } from '@pioneer/rules/engine';
 import type { FamiliarInputs, FamiliarStatistics, StatisticResult } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { CompanionKind, CompanionMovement, EntrySlug, Level, Modifier, Selector, Trait } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { FamiliarCardMovement, FamiliarCardSense, FamiliarCardStatus } from '@pioneer/rules/ui';
 import type { FamiliarCardHitPoints, FamiliarCardSpeed, FamiliarCardView } from '@pioneer/rules/ui';
 

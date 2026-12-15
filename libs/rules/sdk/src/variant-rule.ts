@@ -1,11 +1,8 @@
+import { ContentId, ContentText, EntrySlug, RuleReferences, SourceRef } from '@pioneer/rules/core';
 import { Uuid } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentId, EntrySlug } from './content-id';
-import { ContentText } from './content-text';
-import { RuleReferences } from './rule-reference';
-import { SourceRef } from './source-ref';
 import { VariantRuleLimits } from './variant-rule-limits';
 
 /**

@@ -4,17 +4,9 @@ import { ANCESTRY_SLOT, CharacterCommand, CharacterName, CharacterPatchField } f
 import type { CharacterId, CharacterPatch, PatchCharacterBody } from '@pioneer/character/domain';
 import type { JsonObject } from '@pioneer/character/domain/testing';
 import { humanAncestryId } from '@pioneer/character/domain/testing';
-import {
-  AncestryId,
-  ChoiceValue,
-  contentId,
-  ContentKind,
-  EntrySlug,
-  NamespaceKind,
-  PackId,
-  SlotKey,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { AncestryId, contentId, ContentKind, EntrySlug, NamespaceKind, PackId, SlotKey } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

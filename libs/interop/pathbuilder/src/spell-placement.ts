@@ -1,6 +1,6 @@
 import { needsAccess, preparedReads, preparedSlots, SPELL_ACCESS_MAX } from '@pioneer/character/domain';
 import type { CharacterDocument, PreparedSlot } from '@pioneer/character/domain';
-import { ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import type { ContentId, SlotKey } from '@pioneer/rules/sdk';
 
 import { pairCasters } from './caster-pairing';

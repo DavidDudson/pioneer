@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, contentPackFromContents, EnvironmentData, RollOption, Slug } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentKind, EnvironmentData, RollOption, Slug } from '@pioneer/rules/sdk';
 import { plain } from '@pioneer/rules/sdk/testing';
 import type { Plain } from '@pioneer/rules/sdk/testing';
 

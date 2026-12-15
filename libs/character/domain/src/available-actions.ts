@@ -2,16 +2,9 @@ import { ActionOriginKind, availableActions } from '@pioneer/rules/engine';
 import type { ActionCandidate, AvailableAction, FormInPlay } from '@pioneer/rules/engine';
 import type { GrantEntry } from '@pioneer/rules/grants';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
+import type { ContentEntry, ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ContentKind } from '@pioneer/rules/sdk';
-import type {
-  ActionData,
-  ContentEntry,
-  ContentId,
-  ContentRegistry,
-  EntrySlug,
-  Origin,
-  Trait,
-} from '@pioneer/rules/sdk';
+import type { ActionData, ContentId, EntrySlug, Origin, Trait } from '@pioneer/rules/sdk';
 
 import { abilityFrequencies } from './ability-frequency';
 import type { CharacterDocument } from './character-document';

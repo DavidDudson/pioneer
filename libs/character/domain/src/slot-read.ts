@@ -1,6 +1,7 @@
 import type { ContentLookup } from '@pioneer/rules/grants';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { ContentId } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentText, Level, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentText, Level, SlotKey } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';
 

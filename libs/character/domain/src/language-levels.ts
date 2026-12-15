@@ -1,8 +1,10 @@
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { Level, Proficiency, RollOption, RuleElementKey, RuleIndex } from '@pioneer/rules/sdk';
-import type { ContentId, ContentText, LanguageElement, Predicate, Selector } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { LanguageElement } from '@pioneer/rules/rule-elements';
+import { Level, Proficiency, RollOption, RuleIndex } from '@pioneer/rules/sdk';
+import type { ContentId, ContentText, Predicate, Selector } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX, CHARACTER_LEVEL_MIN } from './character-fields';

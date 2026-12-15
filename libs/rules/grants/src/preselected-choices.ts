@@ -1,5 +1,6 @@
-import { isChoiceRef, RuleSlug } from '@pioneer/rules/sdk';
-import type { ChoiceValue, GrantItemElement, OriginHop } from '@pioneer/rules/sdk';
+import { isChoiceRef, RuleSlug } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, GrantItemElement } from '@pioneer/rules/rule-elements';
+import type { OriginHop } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { EntryAt, EntryChoices } from './choices';

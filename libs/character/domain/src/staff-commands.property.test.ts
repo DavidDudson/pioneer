@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { Attribute, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { Attribute, SpellRank } from '@pioneer/rules/sdk';
 import { array, assert, constantFrom, property } from 'fast-check';
 
 import { slotCountKey, slotMaxima } from './counted-resources';

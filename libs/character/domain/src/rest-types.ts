@@ -1,4 +1,5 @@
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 import type { ConditionChange, ConditionValue, ContentId, HitPoints } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';

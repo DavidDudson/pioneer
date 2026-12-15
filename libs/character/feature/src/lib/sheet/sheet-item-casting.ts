@@ -2,7 +2,8 @@ import { rulesInPlay, spellContent } from '@pioneer/character/domain';
 import type { Character, EquippedRules } from '@pioneer/character/domain';
 import { itemCasting } from '@pioneer/rules/engine';
 import type { StatisticResult } from '@pioneer/rules/engine';
-import type { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import { sheetSources } from './sheet-sources';

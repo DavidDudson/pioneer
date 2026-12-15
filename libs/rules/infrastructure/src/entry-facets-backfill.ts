@@ -1,4 +1,5 @@
-import { ContentEntry, entryFacets } from '@pioneer/rules/sdk';
+import { ContentEntry } from '@pioneer/rules/rule-elements';
+import { entryFacets } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';

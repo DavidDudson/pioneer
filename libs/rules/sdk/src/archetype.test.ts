@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentId } from '@pioneer/rules/core';
+
 import { ArchetypeData, DEDICATION_LOCK_DEFAULT, DedicationLock } from './archetype';
-import { ContentId } from './content-id';
 
 const dedication = ContentId.parse(crypto.randomUUID());
 

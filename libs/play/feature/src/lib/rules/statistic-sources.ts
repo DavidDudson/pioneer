@@ -3,7 +3,8 @@ import { coreRulesCatalog } from '@pioneer/rules/catalog';
 import { statisticContent, variantRulesInPlay } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import type { NamespaceTable } from '@pioneer/rules/predicate';
-import { contentId, ContentRegistry, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { contentId, EntrySlug, PackId, VariantRuleId } from '@pioneer/rules/sdk';
 import type { ProficiencyBonusTable } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

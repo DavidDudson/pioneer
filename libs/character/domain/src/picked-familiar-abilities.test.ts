@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { ChoiceValue, ContentId, ContentText, EntrySlug, FamiliarAbilityType, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentText, EntrySlug, FamiliarAbilityType, SlotKey } from '@pioneer/rules/sdk';
 
 import type { FamiliarAbilityContent, FamiliarAbilityOption } from './familiar-ability-content';
 import { pickedFamiliarAbilities } from './picked-familiar-abilities';

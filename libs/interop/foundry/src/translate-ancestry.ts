@@ -1,4 +1,5 @@
-import { ContentKind, OwnTrait } from '@pioneer/rules/sdk';
+import { OwnTrait } from '@pioneer/rules/rule-elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 import type { ContentId, Size } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 

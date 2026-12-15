@@ -1,14 +1,9 @@
+import { ContentText, Dc, ProficiencySchema, RulesMessage, SkillSelector, uniqueItems } from '@pioneer/rules/core';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ContentText } from './content-text';
-import { RulesMessage } from './messages';
-import { ProficiencySchema } from './proficiency';
-import { SkillSelector } from './selector';
 import { castingFields } from './spell-casting';
-import { uniqueItems } from './unique-items';
-import { Dc } from './units';
 
 const CHECK_SKILLS_MAX = 5;
 const SECONDARY_CHECKS_MAX = 8;

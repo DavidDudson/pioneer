@@ -1,5 +1,5 @@
 import { Truth } from '@pioneer/rules/predicate';
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ContentId, Origin, Slug } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs } from './rule-in-play';

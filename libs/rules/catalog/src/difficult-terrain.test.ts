@@ -3,8 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import { deriveStatistics, factsUnderForm } from '@pioneer/rules/engine';
 import type { RuleInPlay } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
-import { ContentKind, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import { encodedRule } from '@pioneer/rules/sdk/testing';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { encodedRule } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind, Selector } from '@pioneer/rules/sdk';
 
 import { core, fighter, noFacts, totals } from './testing/core-rules';
 import { packEntries } from './testing/pack-entries';

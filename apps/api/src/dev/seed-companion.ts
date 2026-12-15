@@ -11,16 +11,8 @@ import {
 } from '@pioneer/character/domain';
 import { DrizzleCharacterCompanionRepository, DrizzleCharacterRepository } from '@pioneer/character/infrastructure';
 import { DevUser } from '@pioneer/identity/dev-users';
-import {
-  AncestryId,
-  ChoiceValue,
-  CompanionKind,
-  ContentId,
-  contentId,
-  EntrySlug,
-  PackId,
-  SlotKey,
-} from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { AncestryId, CompanionKind, ContentId, contentId, EntrySlug, PackId, SlotKey } from '@pioneer/rules/sdk';
 import type { Clock } from '@pioneer/shared/kernel';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 

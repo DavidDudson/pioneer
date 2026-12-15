@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { SlotKey } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { CharacterBuilder } from './testing';

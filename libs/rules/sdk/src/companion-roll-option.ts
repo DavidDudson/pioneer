@@ -1,7 +1,7 @@
-import { companionRollOption } from './companion-kind';
-import type { CompanionKind } from './companion-kind';
+import { companionRollOption, RollOption } from '@pioneer/rules/core';
+import type { CompanionKind } from '@pioneer/rules/core';
+
 import type { CompanionTier } from './companion-tier';
-import { RollOption } from './roll-option';
 
 /**
  * The moment's companion facts are situational: absent reads as unknown, so a roll that does not say leaves a

@@ -1,4 +1,4 @@
-import type { ContentPackLoader } from '@pioneer/rules/sdk';
+import type { ContentPackLoader } from '@pioneer/rules/rule-elements';
 
 import { packLoader } from './checked-loader';
 import { coreRulesLoader } from './core-rules-loader';

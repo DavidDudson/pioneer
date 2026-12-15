@@ -3,9 +3,11 @@ import { describe, expect, test } from 'bun:test';
 import { slotContent } from '@pioneer/character/domain';
 import type { CharacterDocument } from '@pioneer/character/domain';
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
-import { ContentId, ContentKind, ContentRegistry, ContentText } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, ContentKind, ContentText } from '@pioneer/rules/sdk';
 import type { JsonObject, PredicateTableJson } from '@pioneer/rules/sdk/testing';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { entryLookup } from './content-lookup';
 import { ImportKind, PathbuilderName } from './import-kind';

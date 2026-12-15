@@ -37,8 +37,10 @@ import type {
   SpellGap,
   UnplacedBoost,
 } from '@pioneer/interop/pathbuilder';
-import { AncestryId, ChoiceValue, ContentId, VariantStructure } from '@pioneer/rules/sdk';
-import type { ContentRegistry, SlotKey, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { AncestryId, ContentId, VariantStructure } from '@pioneer/rules/sdk';
+import type { SlotKey } from '@pioneer/rules/sdk';
 import { fieldIssues, message, ValidationError } from '@pioneer/shared/kernel';
 import type { FieldIssue } from '@pioneer/shared/kernel';
 import { foldName } from '@pioneer/shared/utils';

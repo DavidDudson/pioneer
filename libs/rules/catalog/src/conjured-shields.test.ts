@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentEntryFile, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { ContentEntryFile, RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 
 /** The `GrantShield` rules of the effect `slug` in `pack`. */

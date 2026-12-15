@@ -2,7 +2,8 @@ import { evaluate, FormulaText, FormulaValue, parseFormula } from '@pioneer/rule
 import type { ResolveReference } from '@pioneer/rules/formula';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { Truth } from '@pioneer/rules/predicate';
-import { knownReference, Proficiency, ReferenceKind, RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { knownReference, Proficiency, ReferenceKind } from '@pioneer/rules/sdk';
 import type { Level, Origin, ProficiencyBonusFormula, ProficiencyBonusTable } from '@pioneer/rules/sdk';
 
 import { DEFAULT_PRIORITY } from './modifier';

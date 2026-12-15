@@ -8,8 +8,8 @@ import {
   CriticalEffectKind,
   CriticalSaveStatistic as SaveStatistic,
   CriticalTrigger,
-} from '@pioneer/rules/sdk';
-import type { CriticalDuration, CriticalSaveStatistic } from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { CriticalDuration, CriticalSaveStatistic } from '@pioneer/rules/rule-elements';
 
 import { DAMAGE_TYPE_MESSAGES, DURATION_MESSAGES } from '../rich-text/rich-text-messages';
 import {

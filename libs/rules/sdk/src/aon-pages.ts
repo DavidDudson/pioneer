@@ -1,7 +1,7 @@
+import { AonUrl, PageNumber } from '@pioneer/rules/core';
 import * as z from 'zod';
 
 import { AonListedEntry } from './aon-listing';
-import { AonUrl, PageNumber } from './source-ref';
 
 /** `content/aon/pages/<book>.json`: the page AoN prints for each of a book's entries, by the entry's URL (ADR-0073). */
 export const AonPagesFile = z.strictObject({

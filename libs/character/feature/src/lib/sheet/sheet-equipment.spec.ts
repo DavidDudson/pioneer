@@ -25,8 +25,8 @@ import {
 import { ContentLoader } from '@pioneer/rules/data-access';
 import { LineStatusKind } from '@pioneer/rules/engine';
 import type { StatisticValue } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { ConditionValue, OriginHopKind } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { NamedStatistic } from '@pioneer/rules/ui';
 import { beforeAll, describe, expect, it } from 'vitest';
 

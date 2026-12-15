@@ -1,11 +1,11 @@
+import { SourceKind } from '@pioneer/rules/core';
+import type { SourceRef } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { Book } from './book';
 import { ProductLine } from './book';
 import type { ContentLicense } from './license';
 import { isLegacyLicense } from './license';
-import { SourceKind } from './source-ref';
-import type { SourceRef } from './source-ref';
 
 /** Whether a source is from the remaster or from before it. */
 export const SourceEdition = { Remaster: 'remaster', Legacy: 'legacy' } as const;

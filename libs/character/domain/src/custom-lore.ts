@@ -1,5 +1,6 @@
 import { statisticContent } from '@pioneer/rules/engine';
 import type { StatisticContent } from '@pioneer/rules/engine';
+import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import {
   ContentText,
   LORE_CHOICE_PREFIX,
@@ -11,7 +12,6 @@ import {
   Slug,
   StatisticDefinition,
 } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';

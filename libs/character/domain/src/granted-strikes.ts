@@ -2,15 +2,10 @@ import { alterItem, FIST_DAMAGE, FIST_TRAITS, NO_MODIFIERS } from '@pioneer/rule
 import type { ModifierInputs, WeaponInputs } from '@pioneer/rules/engine';
 import type { GrantResolution } from '@pioneer/rules/grants';
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import {
-  BaseWeapon,
-  NumericItemProperty,
-  RollOptionTail,
-  RuleElementKey,
-  Slug,
-  WeaponCategory,
-} from '@pioneer/rules/sdk';
-import type { Origin, StrikeElement } from '@pioneer/rules/sdk';
+import { NumericItemProperty, RuleElementKey, WeaponCategory } from '@pioneer/rules/rule-elements';
+import type { StrikeElement } from '@pioneer/rules/rule-elements';
+import { BaseWeapon, RollOptionTail, Slug } from '@pioneer/rules/sdk';
+import type { Origin } from '@pioneer/rules/sdk';
 
 import { gradeOf } from './item-alteration-inputs';
 

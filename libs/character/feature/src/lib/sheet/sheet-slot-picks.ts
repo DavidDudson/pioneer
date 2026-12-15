@@ -3,7 +3,7 @@ import type { Signal } from '@angular/core';
 import { loreDisplayName, LoreName, loreSelectionOf, TypedLore } from '@pioneer/character/domain';
 import type { Character, CharacterSlot } from '@pioneer/character/domain';
 import type { InlineEdit, SelectOption } from '@pioneer/frontier';
-import { ChoiceValue } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
 import type { SlotKey } from '@pioneer/rules/sdk';
 import type { AttributePickerRow, SkillPickerRow, SlotPickerRow } from '@pioneer/rules/ui';
 import type { MessageDescriptor } from '@pioneer/shared/kernel';

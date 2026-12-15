@@ -1,4 +1,5 @@
-import { Bulk, ChoiceValue, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Bulk, ContentId, DegreeOfSuccessSchema, RichText, SlotKey } from '@pioneer/rules/sdk';
 import { Version } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';

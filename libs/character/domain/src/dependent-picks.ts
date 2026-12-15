@@ -1,5 +1,6 @@
 import type { RootSlot } from '@pioneer/rules/grants';
-import { ChoiceValue, ContentText, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentText, Level, SlotKey } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';

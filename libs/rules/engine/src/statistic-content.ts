@@ -1,5 +1,6 @@
-import { ContentId, OriginHopKind, RuleElementKey, RuleIndex, Selector, SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentRegistry, RuleElement, VariantRuleEntry } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue, ContentRegistry, RuleElement, VariantRuleEntry } from '@pioneer/rules/rule-elements';
+import { ContentId, OriginHopKind, RuleIndex, Selector, SlotKey } from '@pioneer/rules/sdk';
 
 import type { StatisticContent } from './derive-statistics';
 import type { RuleInPlay } from './rule-in-play';

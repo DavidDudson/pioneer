@@ -1,6 +1,7 @@
 import { familiarAbilityContent, VERSATILE_FORM, versatileFormSwaps } from '@pioneer/character/domain';
 import type { Character, ResourcesSpent, SlotContent } from '@pioneer/character/domain';
-import type { ContentRegistry, FamiliarKind } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { FamiliarKind } from '@pioneer/rules/sdk';
 import type { FamiliarSwapView } from '@pioneer/rules/ui';
 
 import { familiarAbilityViews } from './sheet-familiar-abilities';

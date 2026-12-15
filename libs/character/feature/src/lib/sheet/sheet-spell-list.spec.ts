@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
-import { MagicTradition, SpellPreparation, TargetValue } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { MagicTradition, TargetValue } from '@pioneer/rules/sdk';
 import type { SpellDetailLine, SpellRowLine } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 

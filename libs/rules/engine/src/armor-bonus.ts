@@ -1,4 +1,5 @@
-import { Attribute, Modifier, ModifierTarget, ModifierType, RuleSlug } from '@pioneer/rules/sdk';
+import { ModifierTarget, RuleSlug } from '@pioneer/rules/rule-elements';
+import { Attribute, Modifier, ModifierType } from '@pioneer/rules/sdk';
 import type { AttributeModifier, AttributeModifiers, CheckPenalty, Origin, RuneGrade } from '@pioneer/rules/sdk';
 
 import type { ModifierSource } from './modifier';

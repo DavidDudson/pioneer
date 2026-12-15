@@ -1,22 +1,20 @@
 import { SlotStatus, SlotSubjectKind } from '@pioneer/character/domain';
 import type { CharacterSlot } from '@pioneer/character/domain';
 import { grantLookup } from '@pioneer/rules/grants';
+import { ChoiceValue, ContentRegistry, putUnsupportedPacks } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
 import {
-  ChoiceValue,
   ContentId,
   contentId,
   ContentKind,
   ContentLicense,
   contentPackId,
-  ContentRegistry,
   ContentText,
   EntrySlug,
   PackId,
-  putUnsupportedPacks,
   SlotKey,
   Take,
 } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
 import type { ChoiceLine } from '@pioneer/rules/ui';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';

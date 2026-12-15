@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { CompanionKind } from './companion-kind';
+import { CompanionKind, NamespaceKind, RollOptionNamespace } from '@pioneer/rules/core';
+import { CORE_NAMESPACES } from '@pioneer/rules/core/testing';
+
 import {
   COMPANION_MOUNTED,
   companionTierRollOption,
@@ -8,8 +10,6 @@ import {
   THREATENED_BY_COMPANION,
 } from './companion-roll-option';
 import { CompanionTier } from './companion-tier';
-import { NamespaceKind, RollOptionNamespace } from './roll-option-namespace';
-import { CORE_NAMESPACES } from './testing/roll-option-namespaces';
 
 describe('the companion roll options', () => {
   test('name the reach, the threat and the mounted state', () => {

@@ -2,8 +2,8 @@ import { withPlay } from '@pioneer/character/domain';
 import type { ActiveEffect, Character } from '@pioneer/character/domain';
 import type { LocaleFormat } from '@pioneer/frontier';
 import type { StatisticResult } from '@pioneer/rules/engine';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { Selector } from '@pioneer/rules/sdk';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
 import type { FormPreview, FormPreviewRow } from '@pioneer/rules/ui';
 
 import { withoutForms } from './sheet-effects';

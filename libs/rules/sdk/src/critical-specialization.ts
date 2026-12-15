@@ -1,7 +1,5 @@
-import type { RichText } from './rich-text';
-import { BlockKind, InlineKind, RichTextString, TextMark } from './rich-text';
-import type { PersistentDamage } from './weapon';
-import { WeaponGroup } from './weapon';
+import type { PersistentDamage, RichText } from '@pioneer/rules/core';
+import { BlockKind, InlineKind, RichTextString, TextMark, WeaponGroup } from '@pioneer/rules/core';
 
 /**
  * What a weapon group does on a critical hit, as the Remaster rules word it: Player Core page 283, and Guns & Gears

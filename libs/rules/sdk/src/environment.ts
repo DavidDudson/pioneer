@@ -1,13 +1,16 @@
+import {
+  ContentId,
+  ContentText,
+  DamageTypeSchema,
+  DurationCount,
+  DurationUnitSchema,
+  RulesMessage,
+  Slug,
+  Trait,
+} from '@pioneer/rules/core';
 import { issueParams, message } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { ContentId, Slug } from './content-id';
-import { ContentText } from './content-text';
-import { DamageTypeSchema } from './damage';
-import { RulesMessage } from './messages';
-import { DurationCount, DurationUnitSchema } from './rich-text';
-import { Trait } from './trait';
 
 /** The most restrictions and consequences an environment lists. */
 const LIST_MAX = 16;

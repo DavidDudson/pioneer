@@ -16,7 +16,7 @@ import {
   itemFixtureId,
   playerCoreClasses,
 } from '@pioneer/character/domain/testing';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
+import { fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { FIRST_VERSION, fixedClock, ValidationError } from '@pioneer/shared/kernel';
 import type { Version } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';

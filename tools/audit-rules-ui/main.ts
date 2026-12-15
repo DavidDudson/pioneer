@@ -33,7 +33,7 @@ const [packs, sources, namespaces, backlog, registry] = await Promise.all([
   loadSources(),
   loadNamespaces(),
   backlogTally(),
-  readText('libs/rules/sdk/src/rule-key.ts'),
+  readText('libs/rules/core/src/rule-key.ts'),
 ]);
 
 const keys = ruleKeys(registry);

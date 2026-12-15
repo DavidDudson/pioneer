@@ -3,19 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import { resolveGrants, toggleKeyOf } from '@pioneer/rules/grants';
 import type { GrantEntry, GrantResolution, ToggleStates } from '@pioneer/rules/grants';
 import { lookupOf } from '@pioneer/rules/grants/testing';
+import { contentPackFromContents, RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ToggleKey } from '@pioneer/rules/sdk';
-import {
-  contentPackFromContents,
-  Level,
-  OriginHopKind,
-  RollOption,
-  RuleElementKey,
-  RuleIndex,
-  Size,
-  Slug,
-  slugName,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import { Level, OriginHopKind, RollOption, RuleIndex, Size, Slug, slugName, SpellRank } from '@pioneer/rules/sdk';
 
 import { playerCorePack } from './json-packs';
 import { chosen, effectRulesOf, viewOf } from './testing/battle-forms';

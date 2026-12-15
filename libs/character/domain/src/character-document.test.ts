@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, ContentId, SlotKey } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, SlotKey } from '@pioneer/rules/sdk';
 
 import { CorruptCharacterDocumentError, decodeCharacterDocument } from './character-document';
 import {

@@ -1,8 +1,9 @@
-import { Rarity } from './entry-fields';
+import { Rarity } from '@pioneer/rules/core';
+import type { Level } from '@pioneer/rules/core';
+
 import { CommonFacet, FacetValue, RangeBound } from './facet';
 import { SelectionKind } from './facet-filter';
 import type { FilterState } from './facet-filter';
-import type { Level } from './units';
 
 const UNIQUE = FacetValue.parse(Rarity.Unique);
 const ARTIFACT = FacetValue.parse('artifact');

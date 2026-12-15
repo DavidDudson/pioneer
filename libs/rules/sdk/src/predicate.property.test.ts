@@ -1,14 +1,20 @@
 import { describe, expect, test } from 'bun:test';
 
+import {
+  Domain,
+  Origin,
+  Predicate,
+  PREDICATE_DEPTH_MAX,
+  PredicateStatement,
+  RollOption,
+  Selector,
+  SlotKey,
+  SourceRef,
+} from '@pioneer/rules/core';
+import type { PredicateTableJson, TableJson } from '@pioneer/rules/core';
 import { assert, constantFrom, integer, jsonValue, property, string } from 'fast-check';
 import * as z from 'zod';
 
-import { Origin } from './origin';
-import { Predicate, PREDICATE_DEPTH_MAX, PredicateStatement } from './predicate';
-import type { PredicateTableJson, TableJson } from './predicate-table';
-import { RollOption } from './roll-option';
-import { Domain, Selector, SlotKey } from './selector';
-import { SourceRef } from './source-ref';
 import { keyPathText, predicateStatementJson, predicateTable, predicateTreeJson, rollOptionText } from './testing';
 import type { JsonObject } from './testing';
 

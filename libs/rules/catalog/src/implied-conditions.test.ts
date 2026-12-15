@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { resolveGrants } from '@pioneer/rules/grants';
 import type { GrantedItem } from '@pioneer/rules/grants';
 import { inputsOf } from '@pioneer/rules/grants/testing';
-import { ConditionValue, ContentId, OriginHopKind, RuleElementKey, slugName } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { ConditionValue, ContentId, OriginHopKind, slugName } from '@pioneer/rules/sdk';
 import { assert, property, shuffledSubarray } from 'fast-check';
 
 import { conditionGrantEntries as entries, conditions, idNamed } from './testing/condition-entries';

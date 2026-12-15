@@ -1,11 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
+import { Attribute, AttributeModifier, AttributeModifiers, Slug } from '@pioneer/rules/core';
 import { fakeSeeded } from '@pioneer/shared/kernel/testing';
 import { assert, constantFrom, integer, nat, property } from 'fast-check';
 
 import { AncestryDefinition } from './ancestry';
-import { Attribute, AttributeModifier, AttributeModifiers } from './attribute';
-import { Slug } from './content-id';
 import { installRulesFakes } from './testing';
 
 installRulesFakes();

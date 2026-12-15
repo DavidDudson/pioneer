@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { RollOption, SLOT_COUNT_MAX } from '@pioneer/rules/sdk';
+import { SLOT_COUNT_MAX } from '@pioneer/rules/rule-elements';
+import { RollOption } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { JsonObject, RuleJson } from '@pioneer/rules/sdk/testing';
 

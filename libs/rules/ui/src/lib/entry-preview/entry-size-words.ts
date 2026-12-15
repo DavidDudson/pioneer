@@ -1,5 +1,6 @@
 import type { SizeEffect } from '@pioneer/rules/engine';
-import { SizeSchema, SizeSteps } from '@pioneer/rules/sdk';
+import { SizeSteps } from '@pioneer/rules/rule-elements';
+import { SizeSchema } from '@pioneer/rules/sdk';
 
 import { SIZE_MESSAGES } from '../build-summary/build-summary-messages';
 import { EntryPreviewMessage } from './entry-preview-messages';

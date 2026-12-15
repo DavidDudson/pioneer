@@ -1,11 +1,12 @@
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { CriticalSpecializationElement, NoteElement } from '@pioneer/rules/rule-elements';
 import {
   alternateSpecializationOf,
   criticalSpecializationOf,
   DegreeOfSuccess,
   grievousSpecializationOf,
-  RuleElementKey,
 } from '@pioneer/rules/sdk';
-import type { ContentText, CriticalSpecializationElement, NoteElement, Origin, RichText } from '@pioneer/rules/sdk';
+import type { ContentText, Origin, RichText } from '@pioneer/rules/sdk';
 
 import type { RuleInPlay } from './rule-in-play';
 import { ETCHED_ATTACK, ETCHED_DAMAGE, ownsStrike, reaches } from './strike-targets';

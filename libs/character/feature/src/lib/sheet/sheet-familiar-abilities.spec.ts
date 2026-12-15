@@ -5,8 +5,9 @@ import {
   playerCoreClassId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
-import { ContentId, ContentRegistry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId } from '@pioneer/rules/sdk';
 import type { FamiliarAbilityView } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';
 

@@ -3,8 +3,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import { CharacterCommand, CharacterPatchField, RetrainDays } from '@pioneer/character/domain';
 import type { Character, CharacterPatch } from '@pioneer/character/domain';
 import { CharacterBuilder, humanAncestryId } from '@pioneer/character/domain/testing';
-import { ChoiceValue, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { SlotKey } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, fixedClock, newId, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 

@@ -25,15 +25,8 @@ import type {
   SlotCountKey,
   UseCountKey,
 } from '@pioneer/character/domain';
-import type {
-  ActionCost,
-  ContentId,
-  ContentRegistry,
-  Origin,
-  Slug,
-  SpellPreparation,
-  SpellRank,
-} from '@pioneer/rules/sdk';
+import type { ContentRegistry, SpellPreparation } from '@pioneer/rules/rule-elements';
+import type { ActionCost, ContentId, Origin, Slug, SpellRank } from '@pioneer/rules/sdk';
 
 import { sheetSlotContent } from './sheet-slot-content';
 

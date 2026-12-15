@@ -1,5 +1,5 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { SlotKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';

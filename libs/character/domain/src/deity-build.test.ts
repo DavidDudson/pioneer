@@ -2,16 +2,10 @@ import { describe, expect, test } from 'bun:test';
 
 import { multipleAttackPenalty } from '@pioneer/rules/engine';
 import type { WeaponInputs } from '@pioneer/rules/engine';
-import {
-  ContentId,
-  ContentKind,
-  ContentRegistry,
-  Modifier,
-  RuleSlug,
-  Selector,
-  WeaponDamage,
-} from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry, RuleSlug } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, ContentKind, Modifier, Selector, WeaponDamage } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import { characterDeity } from './character-deity';
 import type { SheetDeity } from './character-deity';

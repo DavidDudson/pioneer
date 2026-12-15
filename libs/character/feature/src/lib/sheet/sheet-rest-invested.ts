@@ -1,6 +1,6 @@
 import { isInvestable, itemContent } from '@pioneer/character/domain';
 import type { Character, InventoryItemId } from '@pioneer/character/domain';
-import type { ContentRegistry } from '@pioneer/rules/sdk';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 
 import type { RestLine } from './sheet-rest';
 

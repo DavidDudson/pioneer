@@ -1,5 +1,6 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { Level } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentId, Selector, SlotKey } from '@pioneer/rules/sdk';
+import type { ContentId, Selector, SlotKey } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { documentSkills } from './custom-lore';

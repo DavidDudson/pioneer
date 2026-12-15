@@ -1,5 +1,7 @@
-import { ConditionGroup, ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RuleElement } from '@pioneer/rules/rule-elements';
+import { ConditionGroup, ContentKind } from '@pioneer/rules/sdk';
+import type { ContentId } from '@pioneer/rules/sdk';
 import { present } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

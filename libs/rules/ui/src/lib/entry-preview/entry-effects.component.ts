@@ -16,7 +16,8 @@ import type {
   StrikeEffect,
   TempHitPointsEffect,
 } from '@pioneer/rules/engine';
-import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema, FastHealingType } from '@pioneer/rules/sdk';
+import { FastHealingType } from '@pioneer/rules/rule-elements';
+import { DamageContextSchema, DamageGroupSchema, DamageTypeSchema } from '@pioneer/rules/sdk';
 import type { DamageAdjustmentSubject } from '@pioneer/rules/sdk';
 
 import { modifierValue } from '../breakdown/line-words';

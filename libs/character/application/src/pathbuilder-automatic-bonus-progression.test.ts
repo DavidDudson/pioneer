@@ -3,8 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import type { JsonObject } from '@pioneer/character/domain/testing';
 import type { PathbuilderFileJson } from '@pioneer/interop/pathbuilder';
 import { mordredExport } from '@pioneer/interop/pathbuilder/testing';
-import { Attribute, ContentKind, ContentRegistry, VariantRuleId, VariantStructure } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { Attribute, ContentKind, VariantRuleId, VariantStructure } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 
 import { InMemoryCharacterRepository } from './in-memory-character-repository';

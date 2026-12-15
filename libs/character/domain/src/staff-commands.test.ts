@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SpellcastingInPlay } from '@pioneer/rules/engine';
-import { Attribute, SpellPreparation, SpellRank } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { Attribute, SpellRank } from '@pioneer/rules/sdk';
 
 import { CharacterLevel } from './character-fields';
 import { CountDelta, slotCountKey, slotMaxima, spentAfter } from './counted-resources';

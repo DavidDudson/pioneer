@@ -10,8 +10,8 @@ import {
   untypedDamage,
 } from '@pioneer/character/domain';
 import { hitPointsContent, humanAncestryId, staffSpellId } from '@pioneer/character/domain/testing';
+import { fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { DegreeOfSuccess, HitPoints } from '@pioneer/rules/sdk';
-import { fixedContent } from '@pioneer/rules/sdk/testing';
 import type { JsonObject } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, nextVersion, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';

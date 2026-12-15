@@ -1,4 +1,5 @@
-import { RuleElementKey, slugName } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { slugName } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
 import { resolveUuid } from './entry-references';

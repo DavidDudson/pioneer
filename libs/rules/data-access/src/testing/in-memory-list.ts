@@ -1,11 +1,7 @@
-import { CONTENT_FILTER_PROPERTIES, ContentSort, entryFacets, SearchTotal } from '@pioneer/rules/sdk';
-import type {
-  ContentEntry,
-  ContentFacetQuery,
-  ContentListPage,
-  ContentListQuery,
-  SearchText,
-} from '@pioneer/rules/sdk';
+import { CONTENT_FILTER_PROPERTIES, ContentSort } from '@pioneer/rules/rule-elements';
+import type { ContentEntry, ContentFacetQuery, ContentListPage, ContentListQuery } from '@pioneer/rules/rule-elements';
+import { entryFacets, SearchTotal } from '@pioneer/rules/sdk';
+import type { SearchText } from '@pioneer/rules/sdk';
 import {
   conditionHolds,
   FACET_PAGE_SIZE,

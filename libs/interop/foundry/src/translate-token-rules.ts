@@ -1,4 +1,4 @@
-import { NumericAlterationMode, RuleElementKey } from '@pioneer/rules/sdk';
+import { NumericAlterationMode, RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ContentId } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 

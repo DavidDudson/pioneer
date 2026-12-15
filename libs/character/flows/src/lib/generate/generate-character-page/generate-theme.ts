@@ -1,4 +1,5 @@
-import { Attribute, ClassRole, WeaponCategory, WeaponGroup } from '@pioneer/rules/sdk';
+import { WeaponCategory } from '@pioneer/rules/rule-elements';
+import { Attribute, ClassRole, WeaponGroup } from '@pioneer/rules/sdk';
 import { ATTRIBUTE_MESSAGES } from '@pioneer/rules/ui';
 
 /** The attributes the theme can favour, in sheet order, each with the message that names it. */

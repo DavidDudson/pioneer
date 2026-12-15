@@ -1,3 +1,4 @@
+import { ContentKind } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import {
@@ -11,7 +12,6 @@ import {
   SkillValue,
 } from './action-facet-values';
 import type { ContentEntryModel } from './content-entry';
-import { ContentKind } from './content-kind';
 import { FacetId, FacetLabel, facetLabels, FacetType } from './facet';
 import type { FacetDefinition, FacetLeaf } from './facet';
 import { FeatCategory } from './feat';

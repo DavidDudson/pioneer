@@ -7,11 +7,11 @@ import {
   SLOT_COUNT_MAX,
   SlotCount,
   SlotRank,
-  SPELL_RANK_MAX,
   SpellPreparation,
-  SpellRank,
-} from '@pioneer/rules/sdk';
-import type { ContentId, GrantedSpell, Origin, RuleSlug, Slug, SpellSlotsElement } from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { GrantedSpell, RuleSlug, SpellSlotsElement } from '@pioneer/rules/rule-elements';
+import { SPELL_RANK_MAX, SpellRank } from '@pioneer/rules/sdk';
+import type { ContentId, Origin, Slug } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs, RuleInPlay } from './rule-in-play';
 import { truthOf } from './rule-value';

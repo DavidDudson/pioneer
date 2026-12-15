@@ -1,11 +1,7 @@
+import { Attributes, HitPoints, Slug, uniqueItems } from '@pioneer/rules/core';
 import { Pg } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { Attributes } from './attribute';
-import { Slug } from './content-id';
-import { uniqueItems } from './unique-items';
-import { HitPoints } from './units';
 
 /** How many skills a class trains beyond its fixed ones; the Intelligence modifier adds to it. */
 export const SkillCount = Pg.smallint().nonnegative().brand<'SkillCount'>();

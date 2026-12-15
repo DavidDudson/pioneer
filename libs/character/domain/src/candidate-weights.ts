@@ -1,5 +1,5 @@
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { Attribute, ContentId } from '@pioneer/rules/sdk';
-import type { ChoiceValue } from '@pioneer/rules/sdk';
 
 import { SlotSubjectKind } from './character-slot';
 import type { CharacterSlot, SlotStatus } from './character-slot';

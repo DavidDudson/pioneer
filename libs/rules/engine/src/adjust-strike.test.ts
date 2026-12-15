@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { FormulaValue } from '@pioneer/rules/formula';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { DamageType, InventoryItemId, NumericItemProperty, RollOptionTail, Slug, Trait } from '@pioneer/rules/sdk';
+import { NumericItemProperty } from '@pioneer/rules/rule-elements';
+import { DamageType, InventoryItemId, RollOptionTail, Slug, Trait } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 

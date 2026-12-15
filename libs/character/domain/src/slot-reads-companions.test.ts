@@ -1,14 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
 import {
-  ChoiceValue,
   CompanionKind,
   companionRollOption,
   CompanionTier,
   companionTierRollOption,
   ContentId,
   contentId,
-  ContentRegistry,
   EntrySlug,
   Level,
   PackId,

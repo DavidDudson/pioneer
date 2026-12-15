@@ -1,3 +1,4 @@
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import { deriveStatistics, NO_SITUATION, variantRulesInPlay, vitalsInPlay } from '@pioneer/rules/engine';
 import type {
   RollContext,
@@ -8,8 +9,9 @@ import type {
   StrikeRulesInput,
   VitalsInPlay,
 } from '@pioneer/rules/engine';
+import type { ContentRegistry, VariantRuleEntry } from '@pioneer/rules/rule-elements';
 import { AncestryId } from '@pioneer/rules/sdk';
-import type { ContentRegistry, Selector, VariantRuleEntry } from '@pioneer/rules/sdk';
+import type { Selector } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';
 import type { CharacterDocument } from './character-document';

@@ -10,7 +10,8 @@ import {
 } from '@pioneer/character/domain';
 import type { CharacterDocument, LoreNames, SkillOption, SkillSlot, SlotContent } from '@pioneer/character/domain';
 import type { ChoiceSlot } from '@pioneer/rules/grants';
-import { ChoiceValue, Level, Proficiency, ProficiencySchema } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Level, Proficiency, ProficiencySchema } from '@pioneer/rules/sdk';
 import type { Selector, SlotKey, Slug } from '@pioneer/rules/sdk';
 import { foldName } from '@pioneer/shared/utils';
 import * as z from 'zod';

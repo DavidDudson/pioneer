@@ -1,8 +1,10 @@
 import { CharacterBuilder } from '@pioneer/character/domain/testing';
 import { EffectChange, EffectMode } from '@pioneer/rules/engine';
-import { ContentKind, ContentRegistry } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { ContentKind } from '@pioneer/rules/sdk';
+import { PLAYER_CORE_PROFICIENCY_BONUS } from '@pioneer/rules/sdk/testing';
 import { describe, expect, it } from 'vitest';
 
 import { sheetEntryEffects } from './sheet-entry-effects';

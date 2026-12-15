@@ -1,16 +1,14 @@
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
-import { AdjustedCheck, Domain, RuleElementKey, SubstituteEffect } from '@pioneer/rules/sdk';
+import { AdjustedCheck, RuleElementKey, SubstituteEffect } from '@pioneer/rules/rule-elements';
 import type {
   AdjustDegreeOfSuccessElement,
-  ContentId,
-  ContentText,
   ModifierTarget,
-  Predicate,
   RollKept,
-  StatisticDefinition,
   SubstituteRollElement,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import { Domain } from '@pioneer/rules/sdk';
+import type { ContentId, ContentText, Predicate, StatisticDefinition } from '@pioneer/rules/sdk';
 
 import type { ModifierLabel } from './breakdown';
 import { reaches } from './collect';

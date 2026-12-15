@@ -1,7 +1,10 @@
+// oxlint-disable max-lines -- the rule elements import from their own library, two lines more than the limit left
 import type { ChoiceSlot, ContentLookup } from '@pioneer/rules/grants';
 import { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentId, ContentKind, Level, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ChoiceValue, ContentLevel, ContentText, RichText, SlotKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, Level } from '@pioneer/rules/sdk';
+import type { ContentLevel, ContentText, RichText, SlotKey } from '@pioneer/rules/sdk';
 
 import type { CharacterDocument } from './character-document';
 import { CHARACTER_LEVEL_MAX, CHARACTER_LEVEL_MIN } from './character-fields';

@@ -1,3 +1,4 @@
+// oxlint-disable import/max-dependencies -- the rule elements now import from their own library beside the sdk, one more module than before the split
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 
 import { CampaignPackId } from '@pioneer/campaign/domain';
@@ -17,7 +18,8 @@ import {
   DrizzlePackDependencyRepository,
   DrizzlePackDirectory,
 } from '@pioneer/homebrew/infrastructure';
-import { ContentPackId, PackVisibility } from '@pioneer/rules/sdk';
+import { PackVisibility } from '@pioneer/rules/rule-elements';
+import { ContentPackId } from '@pioneer/rules/sdk';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, QueryRecorder, testDatabaseUrl, unindexedQueries } from '@pioneer/shared/server/testing';

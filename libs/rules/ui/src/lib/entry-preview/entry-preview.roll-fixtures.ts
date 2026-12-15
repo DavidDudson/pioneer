@@ -9,20 +9,22 @@ import type {
   RollTwiceEffect,
 } from '@pioneer/rules/engine';
 import {
+  DamageProperty,
+  ModifierTarget,
+  NumericAlterationMode,
+  RollKept,
+  RuleNumber,
+} from '@pioneer/rules/rule-elements';
+import {
   ContentId,
   ContentText,
-  DamageProperty,
   DamageType,
   DegreeChange,
   DegreeOfSuccess,
   DiceCount,
   DieSize,
-  ModifierTarget,
   ModifierType,
-  NumericAlterationMode,
   RichText,
-  RollKept,
-  RuleNumber,
 } from '@pioneer/rules/sdk';
 
 import { line } from '../testing/breakdown-fixtures';

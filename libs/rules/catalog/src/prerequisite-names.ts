@@ -1,6 +1,7 @@
 import { kindOption } from '@pioneer/rules/grants';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
 import { ContentKind, slugName } from '@pioneer/rules/sdk';
-import type { ContentEntry, RollOption } from '@pioneer/rules/sdk';
+import type { RollOption } from '@pioneer/rules/sdk';
 
 /**
  * The kinds a prerequisite names by their name: other feats, ancestry features, ancestries, heritages, classes and

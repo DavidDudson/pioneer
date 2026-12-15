@@ -1,15 +1,23 @@
+import {
+  ACTION_COUNT,
+  ActionCost,
+  ActionCostSchema,
+  AreaKind,
+  AreaKindSchema,
+  DieSize,
+  Feet,
+  Miles,
+  RichText,
+  RulesMessage,
+  SaveSelector,
+  Selector,
+  SpellRank,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
-import { ACTION_COUNT } from './action';
-import { RulesMessage } from './messages';
-import { ActionCost, ActionCostSchema, AreaKind, AreaKindSchema, RichText } from './rich-text';
-import { SaveSelector, Selector } from './selector';
-import { SpellRank } from './spell-rank';
 import { SpellTargets } from './spell-targets';
-import { Feet, Miles } from './units';
-import { DieSize } from './weapon';
 
 /** The units a casting time or a duration is counted in, from rounds to years ("3 days", "1 year"). */
 export const SpellTimeUnit = {

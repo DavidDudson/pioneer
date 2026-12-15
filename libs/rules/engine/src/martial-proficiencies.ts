@@ -1,6 +1,8 @@
 import { Truth } from '@pioneer/rules/predicate';
-import { MartialKind, RollOptionNamespace, RuleElementKey, Selector } from '@pioneer/rules/sdk';
-import type { MartialProficiencyElement, RollOptionTail } from '@pioneer/rules/sdk';
+import { MartialKind, RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { MartialProficiencyElement } from '@pioneer/rules/rule-elements';
+import { RollOptionNamespace, Selector } from '@pioneer/rules/sdk';
+import type { RollOptionTail } from '@pioneer/rules/sdk';
 
 import type { ModifierInputs } from './rule-in-play';
 import { truthOf } from './rule-value';

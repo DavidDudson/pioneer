@@ -1,5 +1,6 @@
-import { Level, SlotKey, SlotRank, Slug, SpellRank } from '@pioneer/rules/sdk';
-import type { ChoiceValue } from '@pioneer/rules/sdk';
+import { SlotRank } from '@pioneer/rules/rule-elements';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { Level, SlotKey, Slug, SpellRank } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { CharacterDocument } from './character-document';

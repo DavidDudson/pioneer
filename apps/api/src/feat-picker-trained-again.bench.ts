@@ -8,15 +8,8 @@ import {
   slotPrerequisiteStatus,
 } from '@pioneer/character/domain';
 import { contentCatalog } from '@pioneer/rules/catalog/official-packs';
-import {
-  ChoiceValue,
-  ContentId,
-  ContentKind,
-  ContentRegistry,
-  facetsFor,
-  filterEntries,
-  prerequisitesMetFacet,
-} from '@pioneer/rules/sdk';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKind, facetsFor, filterEntries, prerequisitesMetFacet } from '@pioneer/rules/sdk';
 import { benchmark } from '@pioneer/shared/bench';
 
 import { level20Builds } from './level-20-build';

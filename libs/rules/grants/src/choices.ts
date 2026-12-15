@@ -1,18 +1,9 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { ContentId, contentIdOf, OriginHopKind, RuleElementKey, RuleIndex } from '@pioneer/rules/sdk';
-import type {
-  ChoiceSetElement,
-  ChoiceValue,
-  ContentText,
-  Origin,
-  OriginHop,
-  RollOption,
-  RuleElement,
-  RuleSlug,
-  SlotKey,
-  Take,
-} from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ChoiceSetElement, ChoiceValue, RuleElement, RuleSlug } from '@pioneer/rules/rule-elements';
+import { ContentId, contentIdOf, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import type { ContentText, Origin, OriginHop, RollOption, SlotKey, Take } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { ContentLookup, GrantEntry, GrantError } from './grant-entry';

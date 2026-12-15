@@ -1,16 +1,5 @@
-import {
-  ChoiceValue,
-  ContentId,
-  ContentKindSchema,
-  ContentText,
-  Level,
-  RuleSlug,
-  SlotKey,
-  SlotRank,
-  Slug,
-  SpellRank,
-  Take,
-} from '@pioneer/rules/sdk';
+import { ChoiceValue, RuleSlug, SlotRank } from '@pioneer/rules/rule-elements';
+import { ContentId, ContentKindSchema, ContentText, Level, SlotKey, Slug, SpellRank, Take } from '@pioneer/rules/sdk';
 import { MessageDescriptorSchema } from '@pioneer/shared/kernel';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';

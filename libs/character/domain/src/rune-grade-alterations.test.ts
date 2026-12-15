@@ -3,8 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import type { ModifierInputs, StatisticInputs } from '@pioneer/rules/engine';
 import { inPlay } from '@pioneer/rules/engine/testing';
 import { PredicateFacts } from '@pioneer/rules/predicate';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
 import { Modifier, RuneGrade } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES, installRulesFakes, predicateTable } from '@pioneer/rules/sdk/testing';
+import { CORE_NAMESPACES, installRulesFakes, predicateTable } from '@pioneer/rules/sdk/testing';
 import type { RuleJson } from '@pioneer/rules/sdk/testing';
 
 import { characterStatisticInputs } from './character-statistics';

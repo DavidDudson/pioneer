@@ -1,4 +1,5 @@
-import { ContentId, SpellPreparation, SpellRank, STAFF_CANTRIP } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
+import { ContentId, SpellRank, STAFF_CANTRIP } from '@pioneer/rules/sdk';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { clamp } from '@pioneer/shared/utils';
 import * as z from 'zod';

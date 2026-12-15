@@ -1,15 +1,19 @@
+import {
+  Attribute,
+  AttributeModifiersWire,
+  AttributeSchema,
+  ContentText,
+  EntrySlug,
+  Feet,
+  HitPoints,
+  RuleReferences,
+  RuleSlug,
+  SizeSchema,
+  Trait,
+  WeaponDamage,
+} from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { Attribute, AttributeModifiersWire, AttributeSchema } from './attribute';
-import { EntrySlug } from './content-id';
-import { ContentText } from './content-text';
-import { RuleReferences } from './rule-reference';
-import { RuleSlug } from './rule-slug';
-import { SizeSchema } from './size';
-import { Trait } from './trait';
-import { Feet, HitPoints } from './units';
-import { WeaponDamage } from './weapon';
 
 /** The skills a companion can have, with the attribute each one uses. A Lore is not one of them. */
 export const CompanionSkill = {

@@ -1,5 +1,6 @@
 import type { ContentLookup, GrantRoot } from '@pioneer/rules/grants';
-import { Attribute, ContentKind, OriginHopKind, RollOption, RuleElementKey, Slug } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import { Attribute, ContentKind, OriginHopKind, RollOption, Slug } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 
 import { attributeModifiers } from './attribute-boosts';

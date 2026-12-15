@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentRegistry, LanguageCount, Level, SlotKey } from '@pioneer/rules/sdk';
+import { ContentRegistry, LanguageCount } from '@pioneer/rules/rule-elements';
+import { Level, SlotKey } from '@pioneer/rules/sdk';
 import type { ContentId } from '@pioneer/rules/sdk';
 import { CORE_NAMESPACES, plain } from '@pioneer/rules/sdk/testing';
 

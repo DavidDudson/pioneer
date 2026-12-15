@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ContentKind, RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentEntry, RuleElement } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { ContentEntry, RuleElement } from '@pioneer/rules/rule-elements';
+import { ContentKind } from '@pioneer/rules/sdk';
 
 import { packEntries } from './testing/pack-entries';
 

@@ -3,7 +3,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { INVENTORY_KINDS, PlayCommandField, Resource } from '@pioneer/character/domain';
 import type { PlayCommand, SlotCountKey } from '@pioneer/character/domain';
 import { AsyncButton, AsyncData, AsyncPending, AsyncRegion, Skeleton, Stack, Text } from '@pioneer/frontier';
-import { SpellPreparation } from '@pioneer/rules/sdk';
+import { SpellPreparation } from '@pioneer/rules/rule-elements';
 import type { ContentKind } from '@pioneer/rules/sdk';
 
 import { CharacterStore } from '../../data/character-store';

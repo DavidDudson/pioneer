@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { RulesMessage } from '@pioneer/rules/core';
 import { fieldIssues, message, Temporal } from '@pioneer/shared/kernel';
 import { assert, boolean, constantFrom, integer, property, record, uniqueArray } from 'fast-check';
 import type { Arbitrary } from 'fast-check';
@@ -7,7 +8,6 @@ import * as z from 'zod';
 
 import { Book, BOOK_TITLES, Books, Publisher } from './book';
 import { ContentLicense } from './license';
-import { RulesMessage } from './messages';
 
 const AON_SOURCE_ID_MAX = 9999;
 const EARLIEST = Temporal.PlainDate.from('2019-01-01');

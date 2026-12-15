@@ -1,14 +1,18 @@
+import {
+  AttributeBoost,
+  Attributes,
+  ContentId,
+  ContentText,
+  EntrySlug,
+  Feet,
+  HitPoints,
+  LanguageCount,
+  SizeSchema,
+  Trait,
+  uniqueItems,
+} from '@pioneer/rules/core';
 import { Uuid } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { AttributeBoost, Attributes } from './attribute';
-import { ContentId, EntrySlug } from './content-id';
-import { ContentText } from './content-text';
-import { LanguageCount } from './language-count';
-import { SizeSchema } from './size';
-import { Trait } from './trait';
-import { uniqueItems } from './unique-items';
-import { Feet, HitPoints } from './units';
 
 /** Id of an ancestry content entry (UUIDv5 of `<pack>/<slug>`). */
 export const AncestryId = Uuid.brand<'AncestryId'>();

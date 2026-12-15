@@ -1,5 +1,5 @@
 import type { ChoiceSlot, ContentLookup, GrantResolution } from '@pioneer/rules/grants';
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ContentText } from '@pioneer/rules/sdk';
 
 /** A `ChoiceSet` slot that lists its options, with the name of the entry asking. */

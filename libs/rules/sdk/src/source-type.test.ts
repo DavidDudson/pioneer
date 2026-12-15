@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
+import { SourceRef } from '@pioneer/rules/core';
+
 import { Book, ProductLine } from './book';
 import { ContentLicense } from './license';
-import { SourceRef } from './source-ref';
 import { SourceType, sourceType } from './source-type';
 
 const PLAYER_CORE = SourceRef.parse({ kind: 'book', book: 'player-core' });

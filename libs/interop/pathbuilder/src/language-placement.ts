@@ -1,6 +1,7 @@
 import { knownLanguages, languageReads, languageSlots } from '@pioneer/character/domain';
 import type { CharacterDocument, SlotContent } from '@pioneer/character/domain';
-import { ChoiceValue, ContentId, Level } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, Level } from '@pioneer/rules/sdk';
 import type { SlotKey } from '@pioneer/rules/sdk';
 
 import type { ContentLookup } from './content-lookup';

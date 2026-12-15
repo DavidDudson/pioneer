@@ -1,6 +1,8 @@
 import { FormulaValue } from '@pioneer/rules/formula';
-import { DamageFormula, NumericItemProperty, RichText, RollOptionTail, slugName, Trait } from '@pioneer/rules/sdk';
-import type { ContentEntry, DamageType } from '@pioneer/rules/sdk';
+import { NumericItemProperty } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { DamageFormula, RichText, RollOptionTail, slugName, Trait } from '@pioneer/rules/sdk';
+import type { DamageType } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import { alterItem } from './item-alterations';

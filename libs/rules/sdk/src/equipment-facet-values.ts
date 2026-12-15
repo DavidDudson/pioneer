@@ -1,11 +1,9 @@
+import { BulkWeight, Coin, ContentKind, Trait, UsageType } from '@pioneer/rules/core';
+import type { Bulk, Price } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 
 import type { ContentEntryModel } from './content-entry';
-import { ContentKind } from './content-kind';
-import { BulkWeight, Coin, UsageType } from './physical-item';
-import type { Bulk, Price } from './physical-item';
-import { Trait } from './trait';
 
 /** The equipment kinds, which share one facet set so a mixed list filters alike. */
 export const EquipmentKind = {

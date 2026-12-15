@@ -13,9 +13,9 @@ import {
   skillFixtureId,
   skillFixtures,
 } from '@pioneer/character/domain/testing';
+import type { ContentSource } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
 import { ContentKind, NamespaceKind, SlotKey } from '@pioneer/rules/sdk';
-import type { ContentSource } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
 import { fixedClock, newId, UserId } from '@pioneer/shared/kernel';
 import type { Problem } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';

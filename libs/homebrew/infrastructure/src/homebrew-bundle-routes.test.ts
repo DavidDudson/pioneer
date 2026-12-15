@@ -10,7 +10,7 @@ import {
 } from '@pioneer/homebrew/application';
 import type { HomebrewPack } from '@pioneer/homebrew/domain';
 import { HomebrewPackBuilder } from '@pioneer/homebrew/domain/testing';
-import { ContentManifest, PackVisibility } from '@pioneer/rules/sdk';
+import { ContentManifest, PackVisibility } from '@pioneer/rules/rule-elements';
 import { newId, UserId } from '@pioneer/shared/kernel';
 import { problemHandler } from '@pioneer/shared/server';
 import { FakeAuthenticator, routeClient } from '@pioneer/shared/server/testing';

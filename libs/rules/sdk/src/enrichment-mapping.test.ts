@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import type { JsonValue } from '@pioneer/rules/core';
+
 import { EnrichmentMappingFile } from './enrichment-mapping';
-import type { JsonValue } from './json-bounds';
 
 const FEAT = 'feat:power-attack';
 const AON = 'https://2e.aonprd.com/Feats.aspx?ID=4689';

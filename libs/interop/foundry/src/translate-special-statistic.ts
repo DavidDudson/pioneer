@@ -1,4 +1,4 @@
-import { RuleElementKey, SpecialStatisticBase } from '@pioneer/rules/sdk';
+import { RuleElementKey, SpecialStatisticBase } from '@pioneer/rules/rule-elements';
 
 /**
  * Foundry's `SpecialStatistic` in Pioneer's spelling: `extends` names the class a statistic is taken from

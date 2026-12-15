@@ -7,12 +7,10 @@ import {
   AdjustedCheck,
   DamageDiceCategory,
   DamageProperty,
-  DamageType,
-  DiceCount,
   NumericAlterationMode,
   RollKept,
-  RulesMessage,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import { DamageType, DiceCount, RulesMessage } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 import { describe, expect, it } from 'vitest';
 

@@ -1,10 +1,7 @@
+import { RulesMessage, Trait, uniqueItems } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 import { issueParams, message, Pg } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { RulesMessage } from './messages';
-import { Trait } from './trait';
-import { uniqueItems } from './unique-items';
 
 /** What a spell can target. "1 creature or object" is two targets, one of each. */
 export const TargetKind = {

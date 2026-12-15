@@ -1,13 +1,13 @@
 import { summarisePredicate, Truth } from '@pioneer/rules/predicate';
-import { FastHealingType, RuleElementKey } from '@pioneer/rules/sdk';
+import { FastHealingType, RuleElementKey } from '@pioneer/rules/rule-elements';
 import type {
   ActorTraitsElement,
   BattleFormElement,
   CreatureSizeElement,
   FastHealingElement,
-  HitPoints,
   TempHPElement,
-} from '@pioneer/rules/sdk';
+} from '@pioneer/rules/rule-elements';
+import type { HitPoints } from '@pioneer/rules/sdk';
 
 import { SuppressionReason } from './breakdown';
 import { EffectChange, EffectStatusKind } from './effect-line';

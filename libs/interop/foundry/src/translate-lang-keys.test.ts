@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RuleElement, tabledRule } from '@pioneer/rules/sdk';
+import { RuleElement } from '@pioneer/rules/rule-elements';
+import { tabledRule } from '@pioneer/rules/sdk';
 
 import { UnresolvedTextReason } from './foundry-lang';
 import type { FoundryLang } from './foundry-release';

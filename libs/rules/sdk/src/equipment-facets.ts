@@ -1,6 +1,7 @@
+import { ContentKind, WeaponGroup } from '@pioneer/rules/core';
+
 import { ArmorItemCategory } from './armor';
 import type { ContentEntryModel } from './content-entry';
-import { ContentKind } from './content-kind';
 import {
   EquipmentKind,
   isConsumable,
@@ -16,7 +17,6 @@ import type { EquipmentEntry } from './equipment-facet-values';
 import { FacetId, FacetLabel, facetLabels, FacetType, RangeScale } from './facet';
 import type { FacetDefinition, FacetDerive, FacetLeaf } from './facet';
 import { DAMAGE_TYPE_FACET } from './spell-facets';
-import { WeaponGroup } from './weapon';
 
 /** A facet that reads items only: entries of other kinds give it no value. */
 function ofItems(read: (entry: EquipmentEntry) => ReadonlyArray<FacetLeaf>): FacetDerive {

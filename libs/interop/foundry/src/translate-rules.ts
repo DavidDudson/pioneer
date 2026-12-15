@@ -1,5 +1,7 @@
-import { RuleElementKey } from '@pioneer/rules/sdk';
-import type { ContentId, RuleElement } from '@pioneer/rules/sdk';
+// oxlint-disable import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RuleElement } from '@pioneer/rules/rule-elements';
+import type { ContentId } from '@pioneer/rules/sdk';
 
 import { NO_REFERENCES } from './entry-references';
 import type { EntryReferences } from './entry-references';
@@ -47,7 +49,6 @@ import {
   ownedFlagsOnce,
   pickedFlagsIn,
   withOwnedPicks,
-  // oxlint-disable-next-line import/max-dependencies -- where every Foundry rule element is shaped, one translator module for each kind
 } from './translate-owned-picks';
 import { suboptionOptionsOf, withRollScope } from './translate-roll-options';
 import { backlogged, localizedRule } from './translate-rule-text';

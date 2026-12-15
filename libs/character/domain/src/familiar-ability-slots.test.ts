@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ChoiceValue, CompanionKind, ContentRegistry, SlotKey } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { CompanionKind, SlotKey } from '@pioneer/rules/sdk';
+import { CORE_NAMESPACES } from '@pioneer/rules/sdk/testing';
 
 import type { CharacterDocument } from './character-document';
 import { SlotStatus, SlotSubjectKind } from './character-slot';

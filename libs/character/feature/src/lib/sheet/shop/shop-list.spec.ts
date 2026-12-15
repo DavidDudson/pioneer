@@ -1,8 +1,8 @@
 import type { ItemContent, ItemEntry } from '@pioneer/character/domain';
+import { ContentEntry } from '@pioneer/rules/rule-elements';
 import {
   availableItems,
   CommonFacet,
-  ContentEntry,
   contentId,
   ContentKind,
   EntrySlug,

@@ -1,3 +1,4 @@
+import { ContentId, ContentKindSchema, ContentPackId } from '@pioneer/rules/core';
 import {
   commaList,
   ContentLocale,
@@ -8,9 +9,6 @@ import {
   SOURCE_CONTENT_LOCALE,
 } from '@pioneer/shared/kernel';
 import * as z from 'zod';
-
-import { ContentId, ContentPackId } from './content-id';
-import { ContentKindSchema } from './content-kind';
 
 const SEARCH_TEXT_LENGTH_MAX = 100;
 

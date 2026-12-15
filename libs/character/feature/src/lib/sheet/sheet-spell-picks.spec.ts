@@ -9,7 +9,8 @@ import {
   spellFixtureId,
   spellFixtures,
 } from '@pioneer/character/domain/testing';
-import { ContentRegistry, SlotKey, SpellFacet } from '@pioneer/rules/sdk';
+import { ContentRegistry } from '@pioneer/rules/rule-elements';
+import { SlotKey, SpellFacet } from '@pioneer/rules/sdk';
 import type { QueryParams } from '@pioneer/rules/sdk';
 import type { SpellPickerRow } from '@pioneer/rules/ui';
 import { describe, expect, it } from 'vitest';

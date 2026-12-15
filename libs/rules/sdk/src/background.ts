@@ -1,6 +1,5 @@
+import { AttributeBoost } from '@pioneer/rules/core';
 import * as z from 'zod';
-
-import { AttributeBoost } from './attribute';
 
 const BOOSTS_MAX = 3;
 

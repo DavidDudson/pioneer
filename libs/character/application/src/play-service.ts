@@ -52,7 +52,8 @@ import type {
 } from '@pioneer/character/domain';
 import { cryptoRandom } from '@pioneer/rules/dice';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import type { ContentRegistry, ContentSource, HitPoints } from '@pioneer/rules/sdk';
+import type { ContentRegistry, ContentSource } from '@pioneer/rules/rule-elements';
+import type { HitPoints } from '@pioneer/rules/sdk';
 import { NotFoundError, Uuid, VersionConflictError } from '@pioneer/shared/kernel';
 import type { Clock, UserId } from '@pioneer/shared/kernel';
 

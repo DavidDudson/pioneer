@@ -1,4 +1,5 @@
-import { ArmorCategory, ArmorGroup, ContentKind, DamageType, entrySlug, Slug } from '@pioneer/rules/sdk';
+import { ArmorCategory } from '@pioneer/rules/rule-elements';
+import { ArmorGroup, ContentKind, DamageType, entrySlug, Slug } from '@pioneer/rules/sdk';
 import type { ArmorItemCategory, EntrySlug, EtchingRestriction } from '@pioneer/rules/sdk';
 
 import type { ItemEntry } from './inventory-content';

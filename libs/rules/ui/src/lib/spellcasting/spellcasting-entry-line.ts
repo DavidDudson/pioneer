@@ -1,5 +1,6 @@
 import type { SpellSlots } from '@pioneer/rules/engine';
-import type { MagicTradition, SpellPreparation } from '@pioneer/rules/sdk';
+import type { SpellPreparation } from '@pioneer/rules/rule-elements';
+import type { MagicTradition } from '@pioneer/rules/sdk';
 
 import type { NamedStatistic } from '../statistics/statistics.component';
 

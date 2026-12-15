@@ -1,14 +1,7 @@
-import {
-  ContentId,
-  contentId,
-  ContentKind,
-  ContentRegistry,
-  EntrySlug,
-  packContentsFromFiles,
-  PackId,
-} from '@pioneer/rules/sdk';
-import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/sdk/testing';
+import { ContentRegistry, packContentsFromFiles } from '@pioneer/rules/rule-elements';
+import type { ContentPack, PackContents, PackContentsLoader } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, encodedEntries } from '@pioneer/rules/rule-elements/testing';
+import { ContentId, contentId, ContentKind, EntrySlug, PackId } from '@pioneer/rules/sdk';
 import type { MagicItemFields } from '@pioneer/rules/sdk/testing';
 
 import { itemContent } from '../inventory-content';

@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, PredicateFacts, Truth } from '@pioneer/rules/predicate';
-import { ContentKind, RollOption, RuleElementKey } from '@pioneer/rules/sdk';
-import type { RuleElement } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RuleElement } from '@pioneer/rules/rule-elements';
+import { ContentKind, RollOption } from '@pioneer/rules/sdk';
 
 import { coreNamespaces } from './testing/fighter';
 import { packEntries } from './testing/pack-entries';

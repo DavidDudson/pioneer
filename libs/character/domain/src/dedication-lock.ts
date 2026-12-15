@@ -1,6 +1,7 @@
 import type { GrantedItem } from '@pioneer/rules/grants';
+import type { ChoiceValue } from '@pioneer/rules/rule-elements';
 import { ContentId, DedicationLock, OriginHopKind, RollOption } from '@pioneer/rules/sdk';
-import type { ChoiceValue, Level, SlotKey } from '@pioneer/rules/sdk';
+import type { Level, SlotKey } from '@pioneer/rules/sdk';
 
 import type { FeatContent } from './feat-content';
 

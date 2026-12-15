@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
-import { AncestryId, ChoiceValue, ContentRegistry, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
-import { ContentPackBuilder } from '@pioneer/rules/sdk/testing';
+import { ChoiceValue, ContentRegistry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder } from '@pioneer/rules/rule-elements/testing';
+import { AncestryId, SlotKey, VariantStructure } from '@pioneer/rules/sdk';
 
 import { attributeModifiers, boostSlots, BoostSource } from './attribute-boosts';
 import type { BoostContent, BoostSlot } from './attribute-boosts';

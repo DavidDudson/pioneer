@@ -2,8 +2,9 @@ import { describe, expect, test } from 'bun:test';
 
 import { alterAction } from '@pioneer/rules/engine';
 import { PredicateFacts, withKnown } from '@pioneer/rules/predicate';
-import { contentPackFromContents, RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
+import { contentPackFromContents } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { RollOption, RollOptionNamespace } from '@pioneer/rules/sdk';
 
 import { playerCorePack } from './json-packs';
 import { effectRulesOf } from './testing/battle-forms';

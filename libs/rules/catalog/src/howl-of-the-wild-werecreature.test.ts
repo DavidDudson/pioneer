@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
-import { RuleElementKey } from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
 
 import { chosen, effectRulesOf, HOWL_OF_THE_WILD_EFFECTS, viewOf } from './testing/battle-forms';
 import type { FormView } from './testing/battle-forms';

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { SlotRank, SpellPreparation } from '@pioneer/rules/sdk';
+import { SlotRank, SpellPreparation } from '@pioneer/rules/rule-elements';
 
 import { readPathbuilderExport } from './read-pathbuilder-export';
 import type { ImportedCaster } from './read-spells';

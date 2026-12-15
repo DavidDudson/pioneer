@@ -1,7 +1,5 @@
+import { AonUrl, BookId, EntrySlug, PageNumber } from '@pioneer/rules/core';
 import * as z from 'zod';
-
-import { EntrySlug } from './content-id';
-import { AonUrl, BookId, PageNumber } from './source-ref';
 
 /**
  * Where one entry is in print and on Archives of Nethys: its book, and its page and AoN entry once known

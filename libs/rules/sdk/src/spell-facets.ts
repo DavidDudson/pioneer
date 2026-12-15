@@ -1,4 +1,5 @@
-import { ContentKind } from './content-kind';
+import { ContentKind, MagicTradition } from '@pioneer/rules/core';
+
 import { FacetId, FacetLabel, facetLabels, FacetType } from './facet';
 import type { FacetDefinition, FacetDerive, FacetLeaf } from './facet';
 import {
@@ -16,7 +17,6 @@ import {
   targetValues,
 } from './spell-facet-values';
 import type { SpellEntry } from './spell-facet-values';
-import { MagicTradition } from './spellcasting-tradition';
 
 /** A facet that reads spells only: entries of other kinds give it no value. */
 function ofSpells(read: (entry: SpellEntry) => ReadonlyArray<FacetLeaf>): FacetDerive {

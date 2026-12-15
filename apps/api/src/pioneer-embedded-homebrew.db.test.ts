@@ -10,9 +10,10 @@ import { DrizzleHomebrewPackRepository } from '@pioneer/homebrew/infrastructure'
 import { HomebrewEntryOutcome, HomebrewPackStatus, PioneerFileJson } from '@pioneer/interop/pioneer';
 import type { PioneerCharacterFile } from '@pioneer/interop/pioneer';
 import { contentEntries, contentEntryRow, contentPacks } from '@pioneer/rules/infrastructure';
-import { PackId, PackVisibility } from '@pioneer/rules/sdk';
-import type { ContentEntry } from '@pioneer/rules/sdk';
-import { ContentPackBuilder, fixedContent } from '@pioneer/rules/sdk/testing';
+import { PackVisibility } from '@pioneer/rules/rule-elements';
+import type { ContentEntry } from '@pioneer/rules/rule-elements';
+import { ContentPackBuilder, fixedContent } from '@pioneer/rules/rule-elements/testing';
+import { PackId } from '@pioneer/rules/sdk';
 import { FIRST_VERSION, fixedClock, newId, nextVersion, UserId, ValidationError } from '@pioneer/shared/kernel';
 import { rejection } from '@pioneer/shared/kernel/testing';
 import { createTestDatabase, testDatabaseUrl } from '@pioneer/shared/server/testing';

@@ -1,4 +1,5 @@
-import { ChoiceValue, ContentId, Level, PackId, RichText, SlotKey, Slug, uniqueItems } from '@pioneer/rules/sdk';
+import { ChoiceValue } from '@pioneer/rules/rule-elements';
+import { ContentId, Level, PackId, RichText, SlotKey, Slug, uniqueItems } from '@pioneer/rules/sdk';
 import { UserId } from '@pioneer/shared/kernel';
 import * as z from 'zod';
 

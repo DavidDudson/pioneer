@@ -1,7 +1,8 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
+import type { ContentRegistry } from '@pioneer/rules/rule-elements';
 import { EntrySlug, RollOption } from '@pioneer/rules/sdk';
-import type { ContentId, ContentRegistry, Predicate, SpellEffectEntry } from '@pioneer/rules/sdk';
+import type { ContentId, Predicate, SpellEffectEntry } from '@pioneer/rules/sdk';
 import * as z from 'zod';
 
 import type { CharacterDocument } from './character-document';

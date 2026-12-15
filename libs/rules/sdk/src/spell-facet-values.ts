@@ -1,14 +1,11 @@
+import type { ContentKind, Selector } from '@pioneer/rules/core';
+import { ActionCost, AreaKind, Feet, Trait } from '@pioneer/rules/core';
 import type { ValueOf } from '@pioneer/shared/kernel';
 
 import type { ContentEntryModel } from './content-entry';
-import type { ContentKind } from './content-kind';
-import { ActionCost, AreaKind } from './rich-text';
-import type { Selector } from './selector';
 import { CastTimeType, SpellDurationType, SpellRangeType, SpellTimeUnit } from './spell-casting';
 import type { SingleCastTime, SingleDuration, SingleRange } from './spell-casting';
 import { TargetKind } from './spell-targets';
-import { Trait } from './trait';
-import { Feet } from './units';
 
 export type SpellEntry = Extract<ContentEntryModel, { readonly kind: typeof ContentKind.Spell }>;
 

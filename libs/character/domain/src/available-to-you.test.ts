@@ -1,16 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
+import { ContentRegistry, RuleSlug, SlotRank } from '@pioneer/rules/rule-elements';
 import {
   CommonFacet,
   ContentKind,
-  ContentRegistry,
   facetsFor,
   filterEntries,
   Origin,
   PREREQUISITES_MET_FACET,
   prerequisitesMetFacet,
-  RuleSlug,
-  SlotRank,
   SpellFacet,
   SpellRank,
 } from '@pioneer/rules/sdk';

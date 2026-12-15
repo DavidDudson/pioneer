@@ -1,6 +1,7 @@
 import { Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import type { BattleFormBracket, BattleFormElement, Level } from '@pioneer/rules/sdk';
+import type { BattleFormBracket, BattleFormElement } from '@pioneer/rules/rule-elements';
+import type { Level } from '@pioneer/rules/sdk';
 
 import { truthOf } from './rule-value';
 

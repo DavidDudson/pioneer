@@ -1,15 +1,9 @@
 import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
-import { Domain, parentOptions, RuleElementKey, RuleIndex, ToggleKey } from '@pioneer/rules/sdk';
-import type {
-  ContentId,
-  Origin,
-  Predicate,
-  RollOption,
-  RollOptionElement,
-  RuleElement,
-  Slug,
-} from '@pioneer/rules/sdk';
+import { RuleElementKey } from '@pioneer/rules/rule-elements';
+import type { RollOptionElement, RuleElement } from '@pioneer/rules/rule-elements';
+import { Domain, parentOptions, RuleIndex, ToggleKey } from '@pioneer/rules/sdk';
+import type { ContentId, Origin, Predicate, RollOption, Slug } from '@pioneer/rules/sdk';
 
 import type { GrantEntry } from './grant-entry';
 import { optionOf } from './option-of';
