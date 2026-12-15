@@ -1058,6 +1058,8 @@
   },
   "validation": {
     "unknownAncestry": "Cette ascendance n’est pas disponible. Choisissez-en une autre.",
+    "unknownCompanion": "Ce compagnon n'est pas avec vous. Choisissez l'un de vos compagnons.",
+    "collarFamiliarTaken": "Un collier de silvanshee amène un animal qui prend la place du familier. Libérez d'abord votre familier.",
     "exportUnnamedContent": "{count, plural, one {# élément que ce personnage utilise ne figure} many {# d’éléments que ce personnage utilise ne figurent} other {# éléments que ce personnage utilise ne figurent}} dans aucun pack de contenu chargé, donc le fichier {count, plural, one {le} many {les} other {les}} perdrait.",
     "slotNotOpen": "Ce personnage n’a pas ce choix, à aucun niveau : rien ne peut donc être choisi.",
     "selectionNotOffered": "Cette option n’est proposée pour ce choix à aucun niveau. Choisissez-en une autre.",
