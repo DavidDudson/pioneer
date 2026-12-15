@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797368914081,
+  "lastUpdate": 1797368970731,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14698,6 +14698,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 210,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fb3f49cd1ef011d7c45a5ba4be8a800030e02d24",
+          "message": "feat(content): flag actions that are anathema to the deity (#3003)\n\n* feat(content): flag actions that are anathema to the deity\n\nDeity data gains curated anathema tags (lie, create-undead). An engine matcher keyed on entry slug marks the actions that break them, and the action row shows the warning in text. 22 deities are tagged in the committed packs; kill anathema stays prose because every deity qualifies it.\n\nRefs #502\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(content): apply review findings to anathema flags\n\nDrop the lie tag from The Readied Strike, whose anathema only covers lying to allies; trim doc comments; keep the matcher internal to the engine; name the worded row field for what it holds.\n\nRefs #502\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T07:04:43+10:00",
+          "tree_id": "a6f2d43f7d7059271caa858b7c96ed3c2585084f",
+          "url": "https://github.com/DavidDudson/pioneer/commit/fb3f49cd1ef011d7c45a5ba4be8a800030e02d24"
+        },
+        "date": 1797368963620,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 503,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4929,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 223,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1377,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7307,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
