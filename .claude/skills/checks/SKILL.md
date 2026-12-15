@@ -11,6 +11,10 @@ A `plan` job runs first (`tools/ci-plan-run.ts`): it keeps the entries of `.gith
 change affects, and the `ci:*` scripts run `nx affected` against its base, so a change to docs or content runs lint and
 little else. A new project needs no entry; a new job group does.
 
+Nx caches typecheck, test and lint by their inputs. The dev shell points `NX_CACHE_DIRECTORY` at
+`~/.cache/nx/pioneer`, shared by every worktree, so a rerun on unchanged inputs replays instead of running. CI keeps
+its own `.nx/cache`.
+
 ## Formatters and linters
 
 Run these in the devshell. The agent shell does not load direnv, so `overbridge check pioneer -- <cmd>` enters the shell

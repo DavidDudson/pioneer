@@ -101,6 +101,10 @@
             export TEST_DATABASE_URL="''${TEST_DATABASE_URL:-postgres://$USER@127.0.0.1:$PGPORT/pioneer_test}"
             # The origin browsers use in dev: the Angular server, which proxies /api. OAuth callbacks live under it.
             export PUBLIC_ORIGIN="''${PUBLIC_ORIGIN:-http://localhost:$WEB_PORT}"
+            # One Nx cache for every worktree of this repo (a workspace is a worktree, so the default .nx/cache starts
+            # empty in each and never replays another's typecheck, test or lint). Task hashes use workspace-relative
+            # inputs, so entries are valid across checkouts. CI sets its own NX_CACHE_DIRECTORY and keeps it.
+            export NX_CACHE_DIRECTORY="''${NX_CACHE_DIRECTORY:-''${XDG_CACHE_HOME:-$HOME/.cache}/nx/pioneer}"
           ''
           # Storybook's Vitest runner drives Chromium through Playwright. Nix's browsers instead of
           # `playwright install`; the npm `playwright` version in package.json must match playwright-driver.
