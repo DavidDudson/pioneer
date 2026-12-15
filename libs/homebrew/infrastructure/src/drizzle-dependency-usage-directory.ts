@@ -1,8 +1,7 @@
 import { DependencyUsageDirectory } from '@pioneer/homebrew/application';
 import { UsingEntryName } from '@pioneer/homebrew/domain';
 import { contentEntries } from '@pioneer/rules/infrastructure';
-import { ContentEntry } from '@pioneer/rules/sdk';
-import type { ContentPackId } from '@pioneer/rules/sdk';
+import type { ContentEntryJson, ContentPackId } from '@pioneer/rules/sdk';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 
@@ -10,7 +9,7 @@ import type { BunSQLDatabase } from 'drizzle-orm/bun-sql';
 const REFERENCED_UUID = /"(?<id>[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})"(?!:)/giu;
 
 /** Whether any string in the entry's JSON is one of `ids`: an entry references another by its id wherever it does. */
-function mentionsAny(entry: ContentEntry, ids: ReadonlySet<string>): boolean {
+function mentionsAny(entry: ContentEntryJson, ids: ReadonlySet<string>): boolean {
   return JSON.stringify(entry)
     .matchAll(REFERENCED_UUID)
     .some((found) => ids.has(found.groups?.['id']?.toLowerCase() ?? ''));
@@ -46,7 +45,7 @@ export class DrizzleDependencyUsageDirectory extends DependencyUsageDirectory {
 
     // Sorted here so no query needs an index for it.
     return own
-      .filter((entry) => mentionsAny(ContentEntry.parse(entry.data), ids))
+      .filter((entry) => mentionsAny(entry.data, ids))
       .map((entry) => UsingEntryName.parse(entry.name))
       .toSorted((left, right) => left.localeCompare(right));
   }
