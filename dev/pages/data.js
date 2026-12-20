@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797369556631,
+  "lastUpdate": 1797804352549,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14878,6 +14878,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 212,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9e87b9646391d1d12d4e5702014b670ab20dde2a",
+          "message": "feat(lint): fail classes Tailwind generates no CSS for (#3007)\n\n* feat(lint): fail classes Tailwind generates no CSS for\n\nAdd pioneer/known-classes: it builds Tailwind's design system from\nfrontier.css and reports a class in a cva(), cx(), host.class or\nsatisfies map that generates nothing. It found fr-screen-flash's\n`border-lg`, which has never existed, so its frame never rendered;\nthe dead border classes and the \"frame\" wording are removed.\n\nVariant selectors (compoundVariants conditions, defaultVariants,\nunion types, other calls) are not class names and are skipped.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(lint): check decorator host classes, key lint cache on css\n\nknown-classes skipped `host.class` inside @Component(...) because the\nwalk stopped at the first call; it now treats host.class as a class slot\nthere. Quoted selector keys are recognised, and the lint cache inputs\ninclude the stylesheets the rule reads.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* fix(lint): skip fragments and conditions in known-classes\n\nStrings in a ${…} of a template, comparison operands and conditional\ntests are not class names; a satisfies map inside a callback is now\nchecked, and a quoted `class` key counts as one. `as const satisfies`\nmaps stay unchecked: message-key and description maps use the same form.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T07:53:58+10:00",
+          "tree_id": "19ef2418619c1989cbf97ae6c4e5d280f91e241e",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9e87b9646391d1d12d4e5702014b670ab20dde2a"
+        },
+        "date": 1797804348404,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 503,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 4930,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1378,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 7306,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 211,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
