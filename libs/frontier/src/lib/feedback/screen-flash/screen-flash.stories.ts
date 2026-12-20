@@ -12,8 +12,8 @@ const meta: Meta<ScreenFlash> = {
 
 export default meta;
 
-/** A gold wash and frame that fade. */
+/** A gold wash that fades. */
 export const Celebrate: ScreenFlashStory = {};
 
-/** A red wash and frame that fade while they shake. */
+/** A red wash that fades while it shakes. */
 export const Alarm: ScreenFlashStory = { args: { tone: FlashTone.Alarm } };

@@ -7,17 +7,17 @@ export const FlashTone = { Celebrate: 'celebrate', Alarm: 'alarm' } as const;
 
 export type FlashTone = ValueOf<typeof FlashTone>;
 
-const flashClasses = cva('border-lg pointer-events-none fixed inset-none z-overlay block', {
+const flashClasses = cva('pointer-events-none fixed inset-none z-overlay block', {
   variants: {
     tone: {
-      [FlashTone.Celebrate]: 'animate-flash border-celebrate bg-celebrate',
-      [FlashTone.Alarm]: 'animate-flash-shake border-alarm bg-alarm',
+      [FlashTone.Celebrate]: 'animate-flash bg-celebrate',
+      [FlashTone.Alarm]: 'animate-flash-shake bg-alarm',
     } satisfies Record<FlashTone, string>,
   },
 });
 
 /**
- * A flash over the whole viewport: a gold wash and frame for `celebrate`, a red one that also shakes for `alarm`. It
+ * A flash over the whole viewport: a gold wash for `celebrate`, a red one that also shakes for `alarm`. It
  * fades on its own, never takes a click, focus or a screen reader's attention, and reduced motion shortens it to
  * nothing.
  *
