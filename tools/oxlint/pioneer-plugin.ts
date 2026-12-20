@@ -14,6 +14,7 @@ import { noAwaitInCondition, noDerivedTypes, noInlineReturnTypes } from './code-
 import { noColourLiteral } from './colour-literals.ts';
 import { componentKeys } from './component-keys.ts';
 import { elevationLevels } from './elevation-levels.ts';
+import { knownClasses } from './known-classes.ts';
 import { maxPropertyRuns } from './property-rules.ts';
 
 const FRONTIER = /(?:^|\/)libs\/frontier\//u;
@@ -254,6 +255,7 @@ const plugin = {
     'no-route-resolvers': noRouteResolvers,
     'layout-variants': layoutVariants,
     'class-tokens': classTokens,
+    'known-classes': knownClasses,
     'elevation-levels': elevationLevels,
     'no-colour-literal': noColourLiteral,
     'no-await-in-condition': noAwaitInCondition,

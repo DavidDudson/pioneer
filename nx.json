@@ -17,7 +17,8 @@
       "{workspaceRoot}/tools/oxlint/**/*.ts",
       "!{workspaceRoot}/tools/oxlint/**/*.test.ts",
       "{workspaceRoot}/tools/class-tokens.ts",
-      "{workspaceRoot}/tools/layout-variants.ts"
+      "{workspaceRoot}/tools/layout-variants.ts",
+      "{workspaceRoot}/libs/frontier/src/styles/**/*.css"
     ]
   },
   "targetDefaults": {

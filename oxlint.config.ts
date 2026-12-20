@@ -213,6 +213,8 @@ export default defineConfig({
     'pioneer/no-route-resolvers': 'error',
     'pioneer/layout-variants': 'error',
     'pioneer/class-tokens': 'error',
+    // A class Tailwind generates nothing for fails silently (frontier.css is the design system it asks).
+    'pioneer/known-classes': 'error',
     // A panel or overlay takes its surface from an elevation level (.claude/rules/frontier/theme.md, "Token tiers").
     'pioneer/elevation-levels': 'error',
     // Colour is a token, never a literal (.claude/rules/frontier/theme.md, "Theme contract").
@@ -416,6 +418,8 @@ export default defineConfig({
     'pioneer/no-route-resolvers': 'error',
     'pioneer/layout-variants': 'error',
     'pioneer/class-tokens': 'error',
+    // A class Tailwind generates nothing for fails silently (frontier.css is the design system it asks).
+    'pioneer/known-classes': 'error',
     // A panel or overlay takes its surface from an elevation level (.claude/rules/frontier/theme.md, "Token tiers").
     'pioneer/elevation-levels': 'error',
     // Colour is a token, never a literal (.claude/rules/frontier/theme.md, "Theme contract").
