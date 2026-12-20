@@ -105,21 +105,23 @@ export class ContentLoader {
 
   /**
    * A registry of every official pack with the entries of `kinds`, then the homebrew `homebrew` packs the user may read
-   * (a character's or a campaign's, with what they extend), then the likely next kinds prefetched when idle. A load
+   * (a character's or a campaign's, with what they extend), then, unless `prefetch` is false, the likely next kinds
+   * prefetched when idle. The character list asks for no prefetch: it reads names, and the next steps are not its own. A load
    * that fails reads the manifests again and tries once more: a re-seed since the session read them makes the bundles
    * they name a 404.
    */
   public async registry(
     kinds: ReadonlyArray<ContentKind>,
     homebrew: ReadonlyArray<ContentPackId> = [],
+    prefetch = true,
   ): Promise<ContentRegistry> {
     try {
-      return await this.#build(kinds, homebrew);
+      return await this.#build(kinds, homebrew, prefetch);
     } catch {
       this.#cache.forgetManifest();
       this.#cache.forgetHomebrew();
 
-      return this.#build(kinds, homebrew);
+      return this.#build(kinds, homebrew, prefetch);
     }
   }
 
@@ -209,7 +211,11 @@ export class ContentLoader {
     }
   }
 
-  async #build(kinds: ReadonlyArray<ContentKind>, homebrew: ReadonlyArray<ContentPackId>): Promise<ContentRegistry> {
+  async #build(
+    kinds: ReadonlyArray<ContentKind>,
+    homebrew: ReadonlyArray<ContentPackId>,
+    prefetch: boolean,
+  ): Promise<ContentRegistry> {
     const [manifest, brewed] = await Promise.all([this.#cache.manifest(), this.#cache.homebrewManifest(homebrew)]);
 
     const packs = await Promise.all([
@@ -223,7 +229,9 @@ export class ContentLoader {
       registry.register(pack);
     }
 
-    this.#prefetch(manifest, likelyNext(kinds));
+    if (prefetch) {
+      this.#prefetch(manifest, likelyNext(kinds));
+    }
 
     return registry;
   }

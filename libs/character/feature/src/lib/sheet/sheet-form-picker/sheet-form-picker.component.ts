@@ -38,9 +38,9 @@ export class SheetFormPicker {
   readonly #sheet = inject(SheetState);
   readonly #i18n = inject(TranslocoService);
   readonly #format = inject(LocaleFormat);
-  readonly #registry = injectContentRegistry(FORM_PICKER_CONTENT_KINDS);
-
   protected readonly pending = this.spender.pendingForm;
+  /** The spells and effects a cast offers are read only while one is open. */
+  readonly #registry = injectContentRegistry(FORM_PICKER_CONTENT_KINDS, () => this.pending() !== undefined);
 
   /** The value of the form picked, among the options. */
   protected readonly picked = signal<string | undefined>(undefined);

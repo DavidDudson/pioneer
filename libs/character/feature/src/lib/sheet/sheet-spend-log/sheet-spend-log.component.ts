@@ -40,8 +40,12 @@ export class SheetSpendLog {
   readonly #i18n = inject(TranslocoService);
   readonly #play = inject(PlayStore);
 
-  protected readonly registry = injectContentRegistry(SPEND_CONTENT_KINDS);
   protected readonly playQuery = this.#play.play;
+  /** The names come from the content, which an empty log never needs. */
+  protected readonly registry = injectContentRegistry(
+    SPEND_CONTENT_KINDS,
+    () => (this.#play.play.data()?.play.spendLog.length ?? 0) > 0,
+  );
 
   /** The log's rows, with the names of the actions the content has. */
   protected readonly rows = computed((): ReadonlyArray<SpendRow> => {

@@ -10,11 +10,11 @@ import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { resettableUses } from '../sheet-counted';
 import type { UseView } from '../sheet-counted';
-import { FEAT_CONTENT_KINDS } from '../sheet-feats';
+import { FEAT_ENTRY_KINDS } from '../sheet-feats';
 import { describeSaveError } from '../sheet-field';
 
 /** What the uses are read from: the same content the counts of the sheet read. */
-const USE_CONTENT_KINDS: ReadonlyArray<ContentKind> = [...new Set([...FEAT_CONTENT_KINDS, ...INVENTORY_KINDS])];
+const USE_CONTENT_KINDS: ReadonlyArray<ContentKind> = [...new Set([...FEAT_ENTRY_KINDS, ...INVENTORY_KINDS])];
 
 /**
  * The uses of feats, actions and items with a frequency that only the player or a rest gives back (a frequency of a

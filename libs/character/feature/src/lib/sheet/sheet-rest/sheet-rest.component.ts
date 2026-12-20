@@ -11,7 +11,7 @@ import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';
 import { PlayStore } from '../../data/play-store';
 import { SheetFamiliarReplace } from '../sheet-familiar-replace/sheet-familiar-replace.component';
-import { FEAT_CONTENT_KINDS } from '../sheet-feats';
+import { FEAT_ENTRY_KINDS } from '../sheet-feats';
 import { sheetPreparedSlots, SPELL_CONTENT_KINDS } from '../sheet-prepared-spells';
 import { restLines } from '../sheet-rest';
 import type { RestLine } from '../sheet-rest';
@@ -28,7 +28,7 @@ import type { StaffOption, StaffSlotOption } from '../sheet-staff';
 import { SheetState } from '../sheet-state';
 
 /** The kinds the actions read: the character's, so its slots resolve, and the items it carries, so its staves do. */
-const REST_CONTENT_KINDS: ReadonlyArray<ContentKind> = [...FEAT_CONTENT_KINDS, ...INVENTORY_KINDS];
+const REST_CONTENT_KINDS: ReadonlyArray<ContentKind> = [...FEAT_ENTRY_KINDS, ...INVENTORY_KINDS];
 
 /** The value of the option that picks nothing. */
 const NONE = 'none';

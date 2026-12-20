@@ -29,10 +29,10 @@ export interface InvestedChange {
 })
 export class SheetRestInvested {
   readonly #characters = inject(CharacterStore);
-  readonly #registry = injectContentRegistry(INVENTORY_KINDS);
-
   /** Whether daily preparations is chosen; nothing shows, and nothing stays staged, until it is. */
   public readonly active = input(false);
+  /** The items are read only while daily preparations is chosen: nothing shows before. */
+  readonly #registry = injectContentRegistry(INVENTORY_KINDS, () => this.active());
   public readonly disabled = input(false);
   public readonly changed = output<InvestedChange>();
 

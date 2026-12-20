@@ -17,7 +17,14 @@ export interface FilterOption {
 export class CharacterFilterOptions {
   readonly #content = inject(ContentLoader);
   readonly #format = inject(LocaleFormat);
-  readonly #registry = injectQuery(() => contentRegistryQuery(this.#content, CHARACTER_CONTENT_KINDS));
+  readonly #registry = injectQuery(() =>
+    contentRegistryQuery(this.#content, CHARACTER_CONTENT_KINDS, {
+      homebrew: [],
+      unsupported: [],
+      variants: [],
+      prefetch: false,
+    }),
+  );
 
   /** Every loaded class, by name; none while the content loads. */
   public readonly classes = computed((): ReadonlyArray<FilterOption> => {
