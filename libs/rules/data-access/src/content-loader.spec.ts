@@ -193,10 +193,11 @@ describe(ContentLoader, () => {
     expect(lizardfolk?.pack.manifest.title).toBe(ContentText.parse('Homebrew'));
   });
 
-  it('fetches only the kinds asked for', async () => {
-    const { loader, delivery } = load();
+  it('fetches only the kinds asked for, and prefetches nothing when told not to', async () => {
+    const { loader, delivery, idle } = load();
 
-    await loader.registry([ContentKind.Ancestry]);
+    await loader.registry([ContentKind.Ancestry], [], false);
+    idle();
 
     expect(kindsFetched(delivery.requests)).toStrictEqual(['ancestry']);
   });

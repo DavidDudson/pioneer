@@ -64,17 +64,23 @@ export interface CharacterContentSet {
   readonly variants: ReadonlyArray<VariantRuleId>;
 }
 
-const NO_CONTENT: CharacterContentSet = { homebrew: [], unsupported: [], variants: [] };
+/** What a registry is built over, and whether the loader may prefetch the kinds likely to be read next. */
+export interface ContentRegistryOptions extends CharacterContentSet {
+  readonly prefetch?: boolean;
+}
+
+const NO_CONTENT: ContentRegistryOptions = { homebrew: [], unsupported: [], variants: [] };
 
 /**
  * A registry of `kinds` from the content bundles, which `loader` keeps in the browser: only those kinds are fetched,
  * and a kind kept from an earlier visit needs no request. Homebrew packs come from the content the loader fetches for
  * the signed-in user, so they are never kept in the browser. The enabled variant rules are recorded on the registry.
+ * `prefetch: false` is for a page that reads the kinds and goes no further: the list's filter names.
  */
 export function contentRegistryQuery(
   loader: ContentLoader,
   kinds: ReadonlyArray<ContentKind>,
-  { homebrew, unsupported, variants }: CharacterContentSet = NO_CONTENT,
+  { homebrew, unsupported, variants, prefetch = true }: ContentRegistryOptions = NO_CONTENT,
 ): ContentRegistryQuery {
   return {
     queryKey: [
@@ -86,7 +92,7 @@ export function contentRegistryQuery(
       variants.toSorted(),
     ],
     queryFn: async (): Promise<ContentRegistry> => {
-      const registry = await loader.registry(kinds, [...homebrew, ...unsupported]);
+      const registry = await loader.registry(kinds, [...homebrew, ...unsupported], prefetch);
       putUnsupportedPacks(registry, unsupported);
       putVariantsInForce(registry, variants);
 

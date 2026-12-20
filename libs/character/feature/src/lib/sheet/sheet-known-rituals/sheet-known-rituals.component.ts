@@ -8,6 +8,7 @@ import { OptionPicker } from '@pioneer/rules/ui';
 
 import { CharacterStore } from '../../data/character-store';
 import { injectContentRegistry } from '../../data/content-registry-query';
+import { SheetConfigurationState } from '../sheet-configuration/sheet-configuration-state';
 import { contentOfKind, heldViews, unheldChoices } from '../sheet-held-content';
 import type { HeldView, NamedContent } from '../sheet-held-content';
 
@@ -23,7 +24,9 @@ import type { HeldView, NamedContent } from '../sheet-held-content';
 })
 export class SheetKnownRituals {
   readonly #store = inject(CharacterStore);
-  readonly #registry = injectContentRegistry([ContentKind.Ritual]);
+  readonly #configuration = inject(SheetConfigurationState);
+  /** The rituals are named and offered only in the configuration drawer, so they load when it opens. */
+  readonly #registry = injectContentRegistry([ContentKind.Ritual], () => this.#configuration.open());
 
   readonly #known = computed(() => this.#store.selected()?.document.build.rituals ?? []);
   readonly #options = computed((): ReadonlyArray<NamedContent> => {

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import {
@@ -59,6 +60,7 @@ function takesAction(row: ActiveRow, turn: TurnState | undefined): boolean {
     AsyncPending,
     AsyncRegion,
     Badge,
+    NgTemplateOutlet,
     SheetDismissButton,
     Skeleton,
     Stack,
@@ -73,8 +75,14 @@ export class SheetActiveList {
   readonly #play = inject(PlayStore);
   readonly #spender = inject(SheetSpender);
 
-  protected readonly registry = injectContentRegistry(ACTIVE_CONTENT_KINDS);
   protected readonly playQuery = this.#play.play;
+  /** Whether a spell or effect is active: the names come from the content, which an empty list never fetches. */
+  protected readonly holdsAny = computed((): boolean => {
+    const read = this.#play.play.data();
+
+    return read !== undefined && (read.play.activeSpells.length > 0 || read.play.effects.length > 0);
+  });
+  protected readonly registry = injectContentRegistry(ACTIVE_CONTENT_KINDS, () => this.holdsAny());
   protected readonly spell = ActiveKind.Spell;
 
   protected readonly sourceKey = sourceKeyOf;

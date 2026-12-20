@@ -29,6 +29,9 @@ export const FEAT_CONTENT_KINDS: ReadonlyArray<ContentKind> = [
   ContentKind.Archetype,
 ];
 
+/** The kinds a panel reads feats' own data from, without the archetypes the feat pickers add. */
+export const FEAT_ENTRY_KINDS: ReadonlyArray<ContentKind> = [...CHARACTER_CONTENT_KINDS, ContentKind.Feat];
+
 /** One feat slot on the sheet: its label, the feats it offers, and why its pick counts for nothing. */
 export interface SheetFeatSlot {
   readonly key: SlotKey;
