@@ -10,6 +10,8 @@ export interface AstNode {
   readonly key?: AstNode;
   readonly expression?: AstNode | boolean;
   readonly arguments?: ReadonlyArray<AstNode>;
+  readonly expressions?: ReadonlyArray<AstNode>;
+  readonly test?: AstNode | null | undefined;
 }
 
 function isBuilderArgument(parent: AstNode, child: AstNode): boolean {
@@ -23,7 +25,7 @@ function isBuilderArgument(parent: AstNode, child: AstNode): boolean {
 }
 
 function isClassProperty(parent: AstNode): boolean {
-  return parent.type === 'Property' && parent.key?.type === 'Identifier' && parent.key.name === 'class';
+  return parent.type === 'Property' && (parent.key?.name === 'class' || parent.key?.value === 'class');
 }
 
 function isSatisfiedObject(parent: AstNode, child: AstNode): boolean {

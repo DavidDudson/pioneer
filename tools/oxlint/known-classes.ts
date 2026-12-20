@@ -88,6 +88,32 @@ function inClassSlot(callee: string, keys: ReadonlyArray<string>): boolean {
   return BUILDERS.has(callee) ? selectorFree(keys) : keys[0] === 'class' && keys[1] === 'host';
 }
 
+/** Whether `child` can add a class to `parent`'s value: a comparison, a condition and a `${…}` fragment cannot. */
+function contributes(parent: AstNode, child: AstNode): boolean {
+  if (parent.type === 'BinaryExpression') {
+    return false;
+  }
+
+  if (parent.type === 'ConditionalExpression') {
+    return parent.test !== child;
+  }
+
+  return !(parent.type === 'TemplateLiteral' && parent.expressions?.includes(child) === true);
+}
+
+/** What `parent` settles about a string below it: undefined while the walk should go on. */
+function verdict(parent: AstNode, child: AstNode, keys: ReadonlyArray<string>): boolean | undefined {
+  if (!contributes(parent, child)) {
+    return false;
+  }
+
+  if (parent.type === 'CallExpression') {
+    return inClassSlot(parent.callee?.name ?? '', keys);
+  }
+
+  return parent.type === 'TSSatisfiesExpression' ? selectorFree(keys) : undefined;
+}
+
 /**
  * Whether a string is a class name rather than a variant selector. `holdsClasses` takes in everything inside `cva()`
  * and `cx()`; here a type (`Record<Tone | 'inherit', string>`), a call that is not one of them
@@ -105,8 +131,10 @@ function isClassName(node: AstNode): boolean {
   while (current.parent !== undefined && current.parent !== null) {
     const { parent } = current;
 
-    if (parent.type === 'CallExpression') {
-      return inClassSlot(parent.callee?.name ?? '', keys);
+    const settled = verdict(parent, current, keys);
+
+    if (settled !== undefined) {
+      return settled;
     }
 
     keys.push(...propertyKey(parent));
