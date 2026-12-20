@@ -64,11 +64,28 @@ export function unknownClasses(candidates: ReadonlyArray<string>): ReadonlyArray
   return candidates.filter((candidate, index) => generated[index] === null && !isMarker(candidate));
 }
 
+/** The name of a property key, written bare or quoted. */
+function keyName(key: AstNode | undefined): string | undefined {
+  return key?.name ?? STRING.safeParse(key?.value).data;
+}
+
+/** The property name `node` sits under, as a list of none or one. */
+function propertyKey(node: AstNode): ReadonlyArray<string> {
+  const key = node.type === 'Property' ? keyName(node.key) : undefined;
+
+  return key === undefined ? [] : [key];
+}
+
 /** `keys` are the property names around a string, innermost first. */
 function selectorFree(keys: ReadonlyArray<string>): boolean {
   const [innermost = ''] = keys;
 
   return !keys.includes('defaultVariants') && (!keys.includes('compoundVariants') || CLASS_KEYS.has(innermost));
+}
+
+/** A `cva()` / `cx()` argument outside the selectors, or a component's `host.class`. */
+function inClassSlot(callee: string, keys: ReadonlyArray<string>): boolean {
+  return BUILDERS.has(callee) ? selectorFree(keys) : keys[0] === 'class' && keys[1] === 'host';
 }
 
 /**
@@ -89,12 +106,10 @@ function isClassName(node: AstNode): boolean {
     const { parent } = current;
 
     if (parent.type === 'CallExpression') {
-      return parent.callee?.name !== undefined && BUILDERS.has(parent.callee.name) && selectorFree(keys);
+      return inClassSlot(parent.callee?.name ?? '', keys);
     }
 
-    if (parent.type === 'Property' && parent.key?.name !== undefined) {
-      keys.push(parent.key.name);
-    }
+    keys.push(...propertyKey(parent));
 
     current = parent;
   }

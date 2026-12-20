@@ -5,6 +5,7 @@ export interface AstNode {
   readonly type: string;
   readonly parent?: AstNode | null;
   readonly name?: string;
+  readonly value?: unknown;
   readonly callee?: AstNode;
   readonly key?: AstNode;
   readonly expression?: AstNode | boolean;

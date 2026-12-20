@@ -32,6 +32,9 @@ describe('pioneer/known-classes', () => {
     ['a misspelt token', "const a = cva('text-capton');", ['`text-capton`']],
     ['a variant map entry', "const a = { a: 'gap-huge' } satisfies Record<'a', string>;", ['`gap-huge`']],
     ['host class', "const a = { host: { class: 'p-nope' } };", ['`p-nope`']],
+    ['a decorator host class', "@Component({ host: { class: 'p-nope' } }) class A {}", ['`p-nope`']],
+    ['a whole class beside an interpolation', `const a = cva(\`block border-lg \${x}\`);`, ['`border-lg`']],
+    ['a class after a continued token', `const a = cva(\`\${x}-lg border-lg\`);`, ['`border-lg`']],
     ['an unknown variant', "const a = cx('nope:flex');", ['`nope:flex`']],
     [
       'a compound variant class',
@@ -48,6 +51,7 @@ describe('pioneer/known-classes', () => {
     ['a marker', "const a = cva('group peer group/row');"],
     ['an empty variant', "const a = cva('', { variants: { tone: { none: '' } } });"],
     ['a compound variant selector', "const a = cva('', { compoundVariants: [{ size: 'xs', class: 'px-xs' }] });"],
+    ['a quoted default variant key', "const a = cva('', { 'defaultVariants': { tone: 'inherit' } });"],
     ['a default variant', "const a = cva('', { defaultVariants: { tone: 'inherit' } });"],
     ['a union type in a map', "const a = { inherit: '' } satisfies Record<Tone | 'inherit', string>;"],
     ['a variant call argument', "const a = cx(variants({ role: 'header' }));"],
