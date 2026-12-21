@@ -44,14 +44,14 @@ loads when you read TypeScript or templates.
 ## Checks
 
 **CI runs the full checks; locally run only small, cheap ones.** Verify with oxlint and `bun fmt` on the files, the
-touched project's `typecheck`, and the specs next to the change (`bunx nx run <project>:test --include="**/<name>.spec.ts"`).
+touched project's `typecheck`, and the specs next to the change (`nx run <project>:test --include="**/<name>.spec.ts"`).
 Never run `bun run affected`, `nx affected`, `bun run lint:workspace` or `bun run check` locally: the affected space
 is often large and they use a lot of CPU. Run every lint, typecheck or test command through
-`overbridge check pioneer -- <command>`. It runs the command in the dev shell, once the machine's load is under 70% of
-its cores, in a queue shared by all workspaces (one runs checks at a time, the others wait). Check `uptime` first if
-you are unsure how busy the machine is. A run is killed after 3 minutes (180 s, exit 124). If one times out,
-stop and ask the user whether to allow 6 minutes. Rerun with `--timeout-seconds 360` only after they say yes. Never
-raise the limit on your own. Never wrap the call in a longer timeout or run it in the background to get round it.
+`overbridge check pioneer -- <command>`. It runs the command in the dev shell, in a queue shared by all workspaces
+that runs several checks at once while the machine's CPU and load allow. Run package bins by name (`nx`, `oxlint`),
+never through `bunx` or `npx`, which the guard refuses. A run over the time limit is killed (exit 124): split it into
+smaller checks, since the limit is set in the root `config.yml` and cannot be raised per run. Never wrap the call in a
+longer timeout or run it in the background to get round it.
 
 **Specs:** route tests send requests through `routeClient` from `@pioneer/shared/server/testing`. Other specs keep a
 small stateful fake instead of `vi.fn`/`mock` spies (assert its state or the output). `bun run audit:specs` lists the
