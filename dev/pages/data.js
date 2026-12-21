@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797804352549,
+  "lastUpdate": 1797812809228,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -14938,6 +14938,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 211,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "88b202a4014948755195ce1d3ce616ef91160d2c",
+          "message": "perf(web): load sheet and list content only when it is needed (#3008)\n\nPage budgets has been red on main since 2026-12-15. The list pulled 1.2 MB of\nfeats through the loader's idle prefetch, and the sheet loaded ritual, spell,\nitem and archetype bundles that a fresh character never reads.\n\n- rules-data-access: registry() takes a prefetch flag; the character list's\n  filter options turn it off.\n- sheet: the ritual, spend log, active list, form picker and invested-item\n  registries load only once they have something to show; the rest, use-reset\n  and spell-resource panels no longer load archetypes.\n\nMeasured with perf:pages: /characters 411 requests, 3.75 MB; /characters/:id\n1,181 requests, 6.89 MB. The budgets are unchanged.\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T09:24:17+10:00",
+          "tree_id": "8b526fb770ad10a1e5ed4c2a34251615a85c23ef",
+          "url": "https://github.com/DavidDudson/pioneer/commit/88b202a4014948755195ce1d3ce616ef91160d2c"
+        },
+        "date": 1797812802484,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 411,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 3748,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1181,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 218,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
