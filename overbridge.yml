@@ -8,7 +8,7 @@ project-management:
 # set (see CLAUDE.md "Checks"), so they are left unset rather than pointed at `nx affected`. Skills run lint through
 # `overbridge check`, which queues it across workspaces in the dev shell.
 commands:
-  lint: bunx oxlint
+  lint: oxlint
   format: bun fmt
 
 # Agents, skills and terminals run commands in the Nix dev shell (the agent shell does not load direnv). overbridge
