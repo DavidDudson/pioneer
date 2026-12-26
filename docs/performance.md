@@ -207,6 +207,8 @@ Profile of `generateCharacter` at level 20 (`bun --cpu-prof`), CPU time on a loa
 - **Guards that parse.** `isRollOptionStatement`, `isRollOptionOperand`, `isChoiceRef` and `isChoiceSelector` ran
   `safeParse(...).success`, and nearly every input they see is a rejection, which builds a full issue list. They now
   use `schema.validate`, the compiled assert-only path. `anti-slop/no-runtime-typeof` rules out a `typeof` check.
+  `isRollOptionStatement` and `isRollOptionOperand` now run no schema: their inputs are already parsed, so
+  `instanceof` and `Number.isFinite` tell the shapes apart.
 - **Grants resolved twice.** `characterSlots` resolved the grants at each level above the character's own again,
   although `skillReads` holds them for the document; `grantRefusal` resolved the picks without the slot at up to 20
   levels for every candidate. Both share one resolution per document, level and slot.

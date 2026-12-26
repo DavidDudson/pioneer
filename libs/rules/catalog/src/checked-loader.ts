@@ -5,11 +5,11 @@ import { PackId } from '@pioneer/rules/sdk';
 import { bookRegistry } from './book-registry';
 import { checkPackSources } from './source-check';
 
-const PACKS = new WeakMap<PackContents, ContentPack>();
+const PACKS = new WeakMap<PackContents, WeakRef<ContentPack>>();
 
 function packOf(contents: PackContents): ContentPack {
-  const pack = PACKS.get(contents) ?? contentPackFromContents(contents);
-  PACKS.set(contents, pack);
+  const pack = PACKS.get(contents)?.deref() ?? contentPackFromContents(contents);
+  PACKS.set(contents, new WeakRef(pack));
 
   return pack;
 }

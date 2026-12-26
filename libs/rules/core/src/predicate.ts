@@ -40,7 +40,6 @@ export type PredicateCompound =
 /** Every statement in an array must hold; an empty array always holds. */
 export type Predicate = ReadonlyArray<PredicateStatement>;
 
-/** `RollOption` and `PredicateNumber` compiled to fast paths: the guards below run for every statement evaluated. */
 const CompiledRollOption = z.compile(RollOption);
 
 /** Deepest JSON nesting a predicate may have (arrays and objects both count), so a walk of it can't exhaust the stack. */
