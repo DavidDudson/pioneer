@@ -178,6 +178,7 @@ export {
   OverrideNote,
   parentOptions,
   RuleIndex,
+  ruleIndexAt,
   type ComparisonOperands,
   isPredicateComparison,
   isRollOptionOperand,

@@ -5,6 +5,15 @@ import { PackId } from '@pioneer/rules/sdk';
 import { bookRegistry } from './book-registry';
 import { checkPackSources } from './source-check';
 
+const PACKS = new WeakMap<PackContents, ContentPack>();
+
+function packOf(contents: PackContents): ContentPack {
+  const pack = PACKS.get(contents) ?? contentPackFromContents(contents);
+  PACKS.set(contents, pack);
+
+  return pack;
+}
+
 /**
  * A loader whose pack must also pass the registry source checks, so a wrongly sourced entry fails to load. The pack
  * files never change while the process runs, so it reads and checks them once: Player Core alone takes seconds.
@@ -14,7 +23,7 @@ export function checkedLoader(id: string, load: () => Promise<PackContents>): Pa
 
   const loadChecked = async (): Promise<PackContents> => {
     const contents = await load();
-    checkPackSources(contentPackFromContents(contents), bookRegistry);
+    checkPackSources(packOf(contents), bookRegistry);
 
     return contents;
   };
@@ -32,7 +41,7 @@ export function checkedLoader(id: string, load: () => Promise<PackContents>): Pa
 /** `load`'s pack as a `ContentPack`, built once: a pack's definitions never change while the process runs. */
 export function packLoader({ id, load }: PackContentsLoader): ContentPackLoader {
   let pack: Promise<ContentPack> | undefined = undefined;
-  const build = async (): Promise<ContentPack> => contentPackFromContents(await load());
+  const build = async (): Promise<ContentPack> => packOf(await load());
 
   return {
     id,

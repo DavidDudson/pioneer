@@ -1,7 +1,7 @@
 import { isChoiceSelector, RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ChoiceSelector, RuleElement } from '@pioneer/rules/rule-elements';
-import { RuleIndex, Selector } from '@pioneer/rules/sdk';
-import type { Origin, Take } from '@pioneer/rules/sdk';
+import { ruleIndexAt, Selector } from '@pioneer/rules/sdk';
+import type { Origin, RuleIndex, Take } from '@pioneer/rules/sdk';
 
 import type { GrantEntry } from './grant-entry';
 import type { GrantResolution } from './resolve-grants';
@@ -49,7 +49,7 @@ export function resolvedRules(resolution: GrantResolution): ReadonlyArray<Resolv
 
   return resolution.items.flatMap(({ entry, origin, take }) =>
     entry.rules.flatMap((element, index): Array<ResolvedRule> => {
-      const rule = RuleIndex.parse(index);
+      const rule = ruleIndexAt(index);
 
       if (element.key !== RuleElementKey.Proficiency || !isChoiceSelector(element.selector)) {
         return take === FIRST_TAKE ? [{ entry, origin, rule, element }] : [];

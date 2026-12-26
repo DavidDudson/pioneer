@@ -3,7 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { ContentRegistry, packContentsFromFiles } from '@pioneer/rules/rule-elements';
 import { AncestryId, contentId, CreatureId, EntrySlug, HitPoints, Level, PackId, Selector } from '@pioneer/rules/sdk';
 
-import { checkedLoader, contentCatalog } from './official-packs';
+import { checkedLoader, packLoader } from './checked-loader';
+import { contentCatalog } from './official-packs';
 import { SourceCheckError } from './source-check';
 
 const coreRules = PackId.parse('core-rules');
@@ -179,9 +180,9 @@ describe('content catalog', () => {
     const packFile = { id: homebrew, title: 'Homebrew', publisher: 'Someone', license: 'homebrew' };
     const loader = checkedLoader('homebrew', async () => packContentsFromFiles(packFile, [[language]]));
 
-    const failure = loader.load();
+    const outcomes = await Promise.allSettled([loader.load(), packLoader(loader).load()]);
+    const rejected = { status: 'rejected', reason: expect.any(SourceCheckError) };
 
-    expect(failure).rejects.toThrow(SourceCheckError);
-    await failure.catch(() => undefined);
+    expect(outcomes).toMatchObject([rejected, rejected]);
   });
 });

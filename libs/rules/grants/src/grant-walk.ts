@@ -2,7 +2,7 @@ import { evaluatePredicate, summarisePredicate, Truth } from '@pioneer/rules/pre
 import type { PredicateFacts, PredicateSummary } from '@pioneer/rules/predicate';
 import { isChoiceRef } from '@pioneer/rules/rule-elements';
 import type { ChoiceValue, GrantItemElement, RuleSlug } from '@pioneer/rules/rule-elements';
-import { OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
+import { OriginHopKind, ruleIndexAt } from '@pioneer/rules/sdk';
 import type { ConditionValue, ContentId, Origin, OriginHop, Predicate, SlotKey, Take } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
@@ -239,7 +239,7 @@ class Walker {
     { element, index }: { readonly element: GrantItemElement; readonly index: number },
     visit: Visit,
   ): void {
-    const hop: OriginHop = { kind: OriginHopKind.Grant, by: at.entry.id, rule: RuleIndex.parse(index) };
+    const hop: OriginHop = { kind: OriginHopKind.Grant, by: at.entry.id, rule: ruleIndexAt(index) };
     const target = this.#target(at, { element, hop }, choices);
     const fixed = target === undefined ? undefined : preselectedChoices(at, { element, hop }, choices);
     this.#errors.push(...(fixed?.errors ?? []));

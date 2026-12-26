@@ -166,6 +166,7 @@ export {
   OriginHopKind,
   OverrideNote,
   RuleIndex,
+  ruleIndexAt,
   parentOptions,
 } from './origin';
 
