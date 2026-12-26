@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798311036995,
+  "lastUpdate": 1798311261800,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -15100,6 +15100,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters: LCP",
             "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1181,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b4f926d983b7a289a7d23c8eee082c8c8fc8bb04",
+          "message": "perf(rules): stop re-validating content that is already checked (#3012)\n\n* perf(rules): stop re-validating content that is already checked\n\nBuild each checked pack once per process, narrow predicate statements by\nshape instead of re-running their schemas, and parse each rule index once.\n\nRefs #2778\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* perf(rules): let an unused built pack be collected\n\nSeeding only reads pack contents, so hold the pack built for the source\ncheck weakly. Drop text that described the old schema guards.\n\nRefs #2778\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-27T04:43:29+10:00",
+          "tree_id": "db09139b4df3a1a472befa8f3d40263e94094a6c",
+          "url": "https://github.com/DavidDudson/pioneer/commit/b4f926d983b7a289a7d23c8eee082c8c8fc8bb04"
+        },
+        "date": 1798311257539,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 411,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 3748,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 212,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           },
