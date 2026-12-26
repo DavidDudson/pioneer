@@ -40,9 +40,7 @@ export type PredicateCompound =
 /** Every statement in an array must hold; an empty array always holds. */
 export type Predicate = ReadonlyArray<PredicateStatement>;
 
-/** `RollOption` and `PredicateNumber` compiled to fast paths: the guards below run for every statement evaluated. */
 const CompiledRollOption = z.compile(RollOption);
-const CompiledPredicateNumber = z.compile(PredicateNumber);
 
 /** Deepest JSON nesting a predicate may have (arrays and objects both count), so a walk of it can't exhaust the stack. */
 export const PREDICATE_DEPTH_MAX = 32;
@@ -355,12 +353,12 @@ export const PredicateStatement: z.ZodType<PredicateStatement> = z.codec(
 
 /** Whether a statement is a bare roll option rather than a comparison or compound. */
 export function isRollOptionStatement(statement: PredicateStatement): statement is RollOption {
-  return CompiledRollOption.validate(statement);
+  return !(statement instanceof Object);
 }
 
 /** Whether a comparison's right operand is another roll option rather than a number. */
 export function isRollOptionOperand(operand: RollOption | PredicateNumber): operand is RollOption {
-  return !CompiledPredicateNumber.validate(operand);
+  return !Number.isFinite(operand);
 }
 
 /** Whether a statement is a numeric or text comparison (`eq`, `gt`, `gte`, `lt`, `lte`) rather than an option or compound. */

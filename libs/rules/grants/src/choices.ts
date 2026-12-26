@@ -2,8 +2,8 @@ import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { ChoiceSetElement, ChoiceValue, RuleElement, RuleSlug } from '@pioneer/rules/rule-elements';
-import { ContentId, contentIdOf, OriginHopKind, RuleIndex } from '@pioneer/rules/sdk';
-import type { ContentText, Origin, OriginHop, RollOption, SlotKey, Take } from '@pioneer/rules/sdk';
+import { ContentId, contentIdOf, OriginHopKind, ruleIndexAt } from '@pioneer/rules/sdk';
+import type { ContentText, Origin, OriginHop, RollOption, RuleIndex, SlotKey, Take } from '@pioneer/rules/sdk';
 import { message } from '@pioneer/shared/kernel';
 
 import type { ContentLookup, GrantEntry, GrantError } from './grant-entry';
@@ -264,7 +264,7 @@ export function readChoices(at: EntryAt, context: ChoiceContext): EntryChoices {
 
   for (const [index, element] of at.entry.rules.entries()) {
     if (isChoiceSet(element)) {
-      reader.read({ element, rule: RuleIndex.parse(index) });
+      reader.read({ element, rule: ruleIndexAt(index) });
     }
   }
 

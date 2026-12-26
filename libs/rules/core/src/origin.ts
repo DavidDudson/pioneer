@@ -15,6 +15,15 @@ export const RuleIndex = Pg.smallint().nonnegative().brand<'RuleIndex'>();
 
 export type RuleIndex = z.infer<typeof RuleIndex>;
 
+const RULE_INDEXES: Array<RuleIndex> = [];
+
+export function ruleIndexAt(position: z.input<typeof RuleIndex>): RuleIndex {
+  const index = RULE_INDEXES[position] ?? RuleIndex.parse(position);
+  RULE_INDEXES[position] = index;
+
+  return index;
+}
+
 /** One item in a character's inventory. */
 export const InventoryItemId = Uuid.brand<'InventoryItemId'>();
 

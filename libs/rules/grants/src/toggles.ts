@@ -2,8 +2,8 @@ import { evaluatePredicate, Truth } from '@pioneer/rules/predicate';
 import type { PredicateFacts } from '@pioneer/rules/predicate';
 import { RuleElementKey } from '@pioneer/rules/rule-elements';
 import type { RollOptionElement, RuleElement } from '@pioneer/rules/rule-elements';
-import { Domain, parentOptions, RuleIndex, ToggleKey } from '@pioneer/rules/sdk';
-import type { ContentId, Origin, Predicate, RollOption, Slug } from '@pioneer/rules/sdk';
+import { Domain, parentOptions, ruleIndexAt, ToggleKey } from '@pioneer/rules/sdk';
+import type { ContentId, Origin, Predicate, RollOption, RuleIndex, Slug } from '@pioneer/rules/sdk';
 
 import type { GrantEntry } from './grant-entry';
 import { optionOf } from './option-of';
@@ -141,7 +141,7 @@ export function entryOptions(
 
   for (const [index, element] of entry.rules.entries()) {
     if (isRollOption(element)) {
-      reader.element(element, RuleIndex.parse(index));
+      reader.element(element, ruleIndexAt(index));
     }
   }
 
