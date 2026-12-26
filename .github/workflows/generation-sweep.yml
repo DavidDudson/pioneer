@@ -28,14 +28,8 @@ jobs:
       matrix:
         # The `api:test` configurations that hold generation tests (apps/api/project.json).
         configuration:
-          - generate-1
-          - generate-2
-          - generate-3
-          - generate-4
-          - generate-spells-1
-          - generate-spells-2
-          - generate-spells-3
-          - generate-spells-4
+          - generate-characters
+          - generate-spells
           - generation
     defaults:
       run:
