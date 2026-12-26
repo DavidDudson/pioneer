@@ -276,7 +276,7 @@ describe.skipIf(adminUrl === undefined)('compiled api binary (postgres)', () => 
     RUN_TIMEOUT,
   );
 
-  test(
+  test.serial(
     '`health` succeeds against a serving instance and fails when nothing listens',
     async () => {
       const databaseUrl = await emptyDatabase();
