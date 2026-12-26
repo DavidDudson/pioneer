@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797904813210,
+  "lastUpdate": 1798311036995,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -15058,6 +15058,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 213,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9aad0755d0b2d6099f73d38689d789c61441b489",
+          "message": "ci(api): merge the server api jobs from 12 to 6 (#3011)\n\n* ci(api): merge the server api jobs from 12 to 6\n\nThe generation specs are split into more files and run with\nbun test --parallel, replacing the eight name-pattern shards. The other\napi specs run as two file shards.\n\nRefs #2246\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* ci(api): share one rest test command and serialise the health test\n\nBoth rest shards now come from one command with every split spec named,\nso a new spec file cannot be skipped by both. The health test expects a\nclosed port, so it no longer runs beside the other binary tests.\n\nRefs #2246\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* ci(api): keep api test caching and run binary tests serially\n\nThe explicit default command dropped the inferred cache and inputs.\nRunning the binary tests concurrently pushed them past the child timeout.\n\nRefs #2246\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* ci(api): exclude the split specs only from the rest test shards\n\nThe exclusions sat on the default api test command, so an unconfigured\nrun skipped the generation and binary specs.\n\nRefs #2246\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* ci(api): run the api db specs in parallel\n\nThe rest shards ran their files one at a time, leaving the second over the\njob time target. Each db spec creates its own database. The binary tests\nrun two at a time; unbounded concurrency pushed them past the child timeout.\n\nRefs #2246\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-27T04:42:46+10:00",
+          "tree_id": "78d1764ee1fa6dfff36001892db28fd584130bcf",
+          "url": "https://github.com/DavidDudson/pioneer/commit/9aad0755d0b2d6099f73d38689d789c61441b489"
+        },
+        "date": 1798311031179,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 411,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 3748,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 208,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1181,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 217,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
