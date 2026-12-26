@@ -5,16 +5,7 @@
 import * as z from 'zod';
 
 /** Targets that still shard by test name, as `<project.json>#<target>:<configuration>`. The list only shrinks. */
-export const NAME_PATTERN_SHARDS: ReadonlySet<string> = new Set([
-  'apps/api/project.json#test:generate-spells-1',
-  'apps/api/project.json#test:generate-spells-2',
-  'apps/api/project.json#test:generate-spells-3',
-  'apps/api/project.json#test:generate-spells-4',
-  'apps/api/project.json#test:generate-1',
-  'apps/api/project.json#test:generate-2',
-  'apps/api/project.json#test:generate-3',
-  'apps/api/project.json#test:generate-4',
-]);
+export const NAME_PATTERN_SHARDS: ReadonlySet<string> = new Set();
 
 const BUN_TEST_BY_NAME = /\bbun test\b.*(?:--test-name-pattern|\s-t)(?:[\s=]|$)/u;
 

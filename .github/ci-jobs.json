@@ -134,40 +134,16 @@
       "args": "--projects=tag:platform:web --exclude=character-feature,character-flows,rules-ui,content-ui,play-ui,frontier,rules-data-access,identity-data-access,identity-dev-sign-in,identity-feature,campaign-feature,homebrew-feature --parallel=2"
     },
     {
-      "name": "server api",
-      "id": "server-api",
-      "args": "--projects=api --configuration=rest",
+      "name": "server api 1",
+      "id": "server-api-1",
+      "args": "--projects=api --configuration=rest-1",
       "db": true
     },
     {
-      "name": "server api generation",
-      "id": "server-api-generation",
-      "args": "--projects=api --configuration=generation"
-    },
-    {
-      "name": "server api themes",
-      "id": "server-api-themes",
-      "args": "--projects=api --configuration=generate-themes"
-    },
-    {
-      "name": "server api spells 1",
-      "id": "server-api-spells-1",
-      "args": "--projects=api --configuration=generate-spells-1"
-    },
-    {
-      "name": "server api spells 2",
-      "id": "server-api-spells-2",
-      "args": "--projects=api --configuration=generate-spells-2"
-    },
-    {
-      "name": "server api spells 3",
-      "id": "server-api-spells-3",
-      "args": "--projects=api --configuration=generate-spells-3"
-    },
-    {
-      "name": "server api spells 4",
-      "id": "server-api-spells-4",
-      "args": "--projects=api --configuration=generate-spells-4"
+      "name": "server api 2",
+      "id": "server-api-2",
+      "args": "--projects=api --configuration=rest-2",
+      "db": true
     },
     {
       "name": "server api binary",
@@ -176,24 +152,19 @@
       "db": true
     },
     {
-      "name": "server api characters 1",
-      "id": "server-api-generate-1",
-      "args": "--projects=api --configuration=generate-1"
+      "name": "server api characters",
+      "id": "server-api-characters",
+      "args": "--projects=api --configuration=generate-characters"
     },
     {
-      "name": "server api characters 2",
-      "id": "server-api-generate-2",
-      "args": "--projects=api --configuration=generate-2"
+      "name": "server api spells",
+      "id": "server-api-spells",
+      "args": "--projects=api --configuration=generate-spells"
     },
     {
-      "name": "server api characters 3",
-      "id": "server-api-generate-3",
-      "args": "--projects=api --configuration=generate-3"
-    },
-    {
-      "name": "server api characters 4",
-      "id": "server-api-generate-4",
-      "args": "--projects=api --configuration=generate-4"
+      "name": "server api generation",
+      "id": "server-api-generation",
+      "args": "--projects=api --configuration=generation"
     },
     {
       "name": "server rules",
