@@ -35,6 +35,8 @@
     },
     "test": {
       "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^production"],
       "configurations": {
         "rest-1": {
           "args": "--shard=1/2"
@@ -43,7 +45,7 @@
           "args": "--shard=2/2"
         },
         "binary": {
-          "command": "bun test --concurrent apps/api/src/binary.db.test.ts"
+          "command": "bun test apps/api/src/binary.db.test.ts"
         },
         "generate-characters": {
           "command": "bun test --parallel apps/api/src/generate-character.test.ts apps/api/src/generate-character-classes-1.test.ts apps/api/src/generate-character-classes-2.test.ts"
