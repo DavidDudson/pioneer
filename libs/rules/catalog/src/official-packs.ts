@@ -71,8 +71,6 @@ import {
   troublesInGraycePack,
 } from './orc-packs';
 
-export { checkedLoader } from './checked-loader';
-
 /**
  * Every official pack's files under `content/packs` (ADR-0003), as lazy loaders. The content seed upserts them into
  * Postgres; a new pack is one directory there plus one line here.
