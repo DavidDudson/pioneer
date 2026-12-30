@@ -55,7 +55,7 @@ export interface ContentRegistryQuery {
 }
 
 /** The packs and variant rules a character's registry is built over. */
-export interface CharacterContentSet {
+interface CharacterContentSet {
   /** The homebrew packs the character uses. */
   readonly homebrew: ReadonlyArray<ContentPackId>;
   /** The homebrew packs it holds content from that are not in force: loaded so what it holds resolves, and flagged. */

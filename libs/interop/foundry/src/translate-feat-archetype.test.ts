@@ -119,6 +119,7 @@ describe('translateKindData: deities and kits', () => {
       skills: ['skill:medicine'],
       weapons: ['dagger'],
       spells: [{ rank: 1, spell: idOf('spell:mindlink') }],
+      anathema: [],
     });
   });
 
