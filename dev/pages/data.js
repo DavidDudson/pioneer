@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798311261800,
+  "lastUpdate": 1798593442974,
   "repoUrl": "https://github.com/DavidDudson/pioneer",
   "entries": {
     "Pioneer page budgets": [
@@ -15178,6 +15178,66 @@ window.BENCHMARK_DATA = {
           {
             "name": "page /characters/:id: LCP",
             "value": 217,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "DavidDudson@users.noreply.github.com",
+            "name": "David Dudson",
+            "username": "DavidDudson"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "88b2b59a4f3d5ef6a934fbb6682b0357a40344ff",
+          "message": "fix(ci): repair the red checks on main (#3013)\n\n* fix(ci): repair the red checks on main\n\nLint: drop two exports nothing imports.\n\nDeity test: expect the empty anathema list the translator now writes.\n\nAPI specs: since the rest shards run in parallel, database hooks outrun\nBun's 5s default and the workers can pass Postgres' 100 connections.\nGive the shards 30s, the bug report seed 90s like the other seeding\nspecs, and CI's Postgres 300 connections.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n* fix(ci): give the compiled api binary runs more time\n\nThe seeding runs take 50-60s on a CI runner when two run at once, so the\n60s child timeout killed some of them with SIGTERM.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T11:12:57+10:00",
+          "tree_id": "06f7dba9c99ec801fab188c676c1a7ee84e67d1f",
+          "url": "https://github.com/DavidDudson/pioneer/commit/88b2b59a4f3d5ef6a934fbb6682b0357a40344ff"
+        },
+        "date": 1798593436952,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "page /characters: requests",
+            "value": 411,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters: transfer",
+            "value": 3748,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters: LCP",
+            "value": 222,
+            "unit": "ms",
+            "extra": "median of the Lighthouse runs, simulated"
+          },
+          {
+            "name": "page /characters/:id: requests",
+            "value": 1181,
+            "unit": "requests",
+            "extra": "all resources, desktop preset"
+          },
+          {
+            "name": "page /characters/:id: transfer",
+            "value": 6887,
+            "unit": "KB",
+            "extra": "transfer size of all resources"
+          },
+          {
+            "name": "page /characters/:id: LCP",
+            "value": 216,
             "unit": "ms",
             "extra": "median of the Lighthouse runs, simulated"
           }
